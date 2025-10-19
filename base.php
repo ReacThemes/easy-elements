@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 final class Easyel_Elements_Elementor_Extension {
 
-	const VERSION = '1.0.0';
+	const VERSION = EASYELEMENTS_VER;
 
 	private static $_instance = null;
 
@@ -18,8 +18,8 @@ final class Easyel_Elements_Elementor_Extension {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'init' ] );
-	}
 
+	}
 
 	public function init() {
 		// Safety checks
@@ -31,28 +31,83 @@ final class Easyel_Elements_Elementor_Extension {
 		// Assets
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_assets' ] );
 		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_styles' ] );	
+
+		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_easyel_gsap_scripts'], 99 );
+		add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_easyel_gsap_scripts'], 99 );
+
 	}
 
 	public function enqueue_frontend_assets() {
 		$dir = plugin_dir_url( __FILE__ );
+
 		if ( is_admin() ) return;
 		wp_enqueue_style( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/css/swiper-bundle.min.css', [], '8.0.7' );
-		wp_enqueue_style( 'eel-elements-plugins', $dir . 'assets/css/plugins.css', [], '1.0.0' );		
+		wp_enqueue_style( 'easy-hfe-elementor', EASYELEMENTS_ASSETS_URL . 'header-footer/css/easy-hfe-elementor.css', [], self::VERSION  );
+
+		
+		wp_enqueue_style( 'eel-elements-plugins', $dir . 'assets/css/plugins.css', [], self::VERSION );		
 		wp_enqueue_script( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/swiper-bundle.min.js', [ 'jquery' ], '8.0.7', true );
 		wp_enqueue_script( 'eel-plugins', $dir . 'assets/js/plugins.js', [ 'jquery' ], '2.2.1', true );
-		wp_enqueue_script( 'eel-custom-js', $dir . 'assets/js/custom.js', [ 'jquery' ], '1.0.0', true );		
+		wp_enqueue_script( 'eel-custom-js', $dir . 'assets/js/custom.js', [ 'jquery' ], self::VERSION, true );		
 	}
 
 
 	public function enqueue_admin_styles() {
+
+		global $pagenow;
+		$screen = get_current_screen();
+
 		$dir = plugin_dir_url( __FILE__ );
 		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.css', [], self::VERSION );
 		wp_enqueue_style( 'e-e-easy-custom-icons', $dir . 'admin/icons/css/easy-icons.css', [], self::VERSION );
-		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false);
+		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false, self::VERSION );
+
+		if ( ( 'ee-elementor-hf' == $screen->id && ( 'post.php' == $pagenow || 'post-new.php' == $pagenow ) ) || ( 'edit.php' == $pagenow && 'edit-ee-elementor-hf' == $screen->id ) ) {
+			wp_enqueue_script( 'easy-ehf-admin-script',  $dir . 'assets/header-footer/js/ee-ehf-admin.js', [ 'jquery', 'updates' ], time(), true );
+
+		}
 	}
 
 	public function enqueue_editor_scripts() {
 		wp_enqueue_style( 'eel-elements-editor', plugin_dir_url( __FILE__ ) . 'assets/css/editor.css', [], self::VERSION );
+	}
+
+	function enqueue_easyel_gsap_scripts() {
+
+		if ( ! did_action( 'elementor/loaded' ) ) return;
+
+		$suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
+
+		$scripts = [
+			'gsap' => "assets/js/gsap/gsap{$suffix}.js",
+			'scrolltrigger' => "assets/js/gsap/ScrollTrigger{$suffix}.js",
+			'splittext' => "assets/js/gsap/SplitText{$suffix}.js",
+			'splittype' => "assets/js/gsap/splittype{$suffix}.js",
+			'eel-easyel-animation' => "assets/js/gsap/easyel-animation.js",
+		];
+
+		foreach($scripts as $handle => $path){
+			$deps = [];
+			if($handle === 'scrolltrigger' || $handle === 'splittext') $deps = ['gsap'];
+			if($handle === 'eel-easyel-animation') $deps = ['gsap','scrolltrigger','splittext', 'splittype'];
+
+			wp_enqueue_script(
+				$handle,
+				EASYELEMENTS_DIR_URL . $path,
+				$deps,
+				self::VERSION,
+				true
+			);
+		}
+
+		// Fixed defer
+		add_filter('script_loader_tag', function($tag, $handle){
+			$defer_scripts = ['gsap','scrolltrigger','splittext','eel-easyel-animation'];
+			if(in_array($handle, $defer_scripts)){
+				return str_replace(' src', ' defer src', $tag);
+			}
+			return $tag;
+		}, 10, 2);
 	}
 
 
@@ -74,7 +129,7 @@ final class Easyel_Elements_Elementor_Extension {
 			'icon'  => 'fa fa-plug',
 		] );
 		$elements_manager->add_category( 'easyelements_category_pro', [
-			'title' => esc_html__( 'Easy Elements Pro', 'easy-elements-pro' ),
+			'title' => esc_html__( 'Easy Elements Pro', 'easy-elements' ),
 			'icon'  => 'fa fa-plug',
 		] );		
 	}
@@ -106,8 +161,11 @@ final class Easyel_Elements_Elementor_Extension {
 			'domain_search'  				=> [ 'class' => '\Easyel_Domain_Search_Widget',    			'file' => __DIR__ . '/widgets/domain-search/domain-search.php','tab' => 'widget' ],
 			'easy_offcanvas'  				=> [ 'class' => '\Easyel_Offcanvas_Widget',    				'file' => __DIR__ . '/widgets/offcanvas/offcanvas.php' ,'tab' => 'widget'],
 			'easy_scroll_to_top'  			=> [ 'class' => '\Easyel_Scroll_To_Top_Widget',    			'file' => __DIR__ . '/widgets/scroll-to-top/scroll.php' ,'tab' => 'widget'],
-			'easy_table'  					=> [ 'class' => '\Easyel_Table_Elementor_Widget',    		'file' => __DIR__ . '/widgets/table/table-normal.php','tab' => 'widget' ],
-			'easy_cf7'  					=> [ 'class' => '\easyel__CF7_Widget',    					'file' => __DIR__ . '/widgets/cf7/contact-cf7.php','tab' => 'widget' ],
+			'easy_table'  					=> [ 'class' => '\Easyel_Table_Elementor_Widget',    				'file' => __DIR__ . '/widgets/table/table-normal.php','tab' => 'widget' ],
+			'easy_cf7'  					=> [ 'class' => '\easyel__CF7_Widget',    				'file' => __DIR__ . '/widgets/cf7/contact-cf7.php','tab' => 'widget' ],
+			'easy_gallery'  				=> [ 'class' => '\Easyel__Gallery_Widget',    				'file' => __DIR__ . '/widgets/gallery/gallery.php','tab' => 'widget' ],
+			'image_reveal'  				=> [ 'class' => '\Easyel_Image_Reveal__Widget',    		'file' => __DIR__ . '/widgets/reveal/reveal.php','tab' => 'widget' ],
+			'rotate_text'  				=> [ 'class' => '\Easyel_Rotate_Text__Widget',    		'file' => __DIR__ . '/widgets/rotate-text/rotate-text.php','tab' => 'widget' ],
 			'easy_feature'					=> [ 'class' => '\Easyel_Feature_Widget',    				'file' => __DIR__ . '/widgets/feature/feature.php','tab' => 'widget' ],
 			'easy_progress'					=> [ 'class' => '\Easyel_Progress_Widget',    				'file' => __DIR__ . '/widgets/progress/progress.php','tab' => 'widget' ],
 		];
