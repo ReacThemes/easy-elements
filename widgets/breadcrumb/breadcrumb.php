@@ -263,6 +263,35 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $this->end_controls_section();
     }
 
+    protected function enqueue_styles() {
+        $handle = 'eel-breadcrumb-style'; // CSS handle
+        $custom_css = '';
+
+        $settings = $this->get_settings_for_display();
+        $text_color = !empty($settings['breadcrumb_text_color']) ? $settings['breadcrumb_text_color'] : '';
+        $icon_color = !empty($settings['breadcrumb_icon_color']) ? $settings['breadcrumb_icon_color'] : '';
+        $separator_color = !empty($settings['breadcrumb_separator_color']) ? $settings['breadcrumb_separator_color'] : '';
+
+        if ($text_color) {
+            $custom_css .= '.eel-breadcrumb { color: ' . esc_attr($text_color) . '; }';
+        }
+
+        if ($icon_color) {
+            $custom_css .= '.eel-breadcrumb .breadcrumb-icon { color: ' . esc_attr($icon_color) . '; }';
+        }
+
+        if ($separator_color) {
+            $custom_css .= '.eel-breadcrumb .breadcrumb-separator { color: ' . esc_attr($separator_color) . '; }';
+        }
+
+        wp_register_style( $handle, false, [], EASYELEMENTS_VER ); 
+        wp_enqueue_style( $handle );
+
+        if ( $custom_css ) {
+            wp_add_inline_style( $handle, $custom_css );
+        }
+    }
+
     protected function render() {
         $settings = $this->get_settings_for_display();
         $show_category_path = $settings['show_category_path'] === 'yes';
@@ -270,31 +299,18 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $home_title = !empty($settings['home_title']) ? $settings['home_title'] : '';
         $custom_separator = isset($settings['separator_icon']) ? $settings['separator_icon'] : '';
 
-        // Inline style for custom colors
-        $text_color = !empty($settings['breadcrumb_text_color']) ? $settings['breadcrumb_text_color'] : '';
-        $icon_color = !empty($settings['breadcrumb_icon_color']) ? $settings['breadcrumb_icon_color'] : '';
-        $separator_color = !empty($settings['breadcrumb_separator_color']) ? $settings['breadcrumb_separator_color'] : '';
-        $custom_css = '';
-        if ($text_color) {
-            $custom_css .= '.eel-breadcrumb { color: ' . esc_attr($text_color) . '; }';
-        }
-        if ($icon_color) {
-            $custom_css .= '.eel-breadcrumb .breadcrumb-icon { color: ' . esc_attr($icon_color) . '; }';
-        }
-        if ($separator_color) {
-            $custom_css .= '.eel-breadcrumb .breadcrumb-separator { color: ' . esc_attr($separator_color) . '; }';
-        }
-        if ($custom_css) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output is trusted CSS.
-            echo '<style>' . $custom_css . '</style>';
-        }
+        // enqueue CSS
+        $this->enqueue_styles();
 
         if ( function_exists( 'get_easyel_breadcrumb' ) ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, function outputs trusted HTML.
-            echo get_easyel_breadcrumb('', '', $custom_separator, $home_title, '', '', $show_category_path, '', $home_icon_picker);
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, trusted function output
+            echo get_easyel_breadcrumb(
+                '', '', $custom_separator, $home_title, '', '', $show_category_path, '', $home_icon_picker
+            );
         } else {
             echo '<!-- Breadcrumb function not found -->';
         }
     }
+    
 }
 ?>

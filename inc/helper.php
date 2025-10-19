@@ -65,15 +65,16 @@ add_action('template_redirect', function(){
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$domain   = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        $base_url = isset($_POST['base_url']) ? esc_url_raw(wp_unslash($_POST['base_url'])) : '';
-		
-		if (!empty($domain) && !empty($base_url)) {
-			$redirect_url = $base_url . urlencode($domain);
-			wp_redirect($redirect_url);
-			exit;
-		}
+        $base_url = isset($_POST['base_url']) ? esc_url_raw( wp_unslash($_POST['base_url'] ) ) : '';
+
+        if ( !empty($domain) && !empty($base_url) && filter_var($base_url, FILTER_VALIDATE_URL) ) {
+            $redirect_url = esc_url_raw($base_url . urlencode($domain));
+            wp_redirect($redirect_url);
+            exit;
+        }
 	}
 });
+
 
 function easyel_get_extension_fields() {
     $fields = [

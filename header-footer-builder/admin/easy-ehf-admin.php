@@ -387,8 +387,17 @@ class Easy_EHF_Admin {
 			return;
 		}
 
-		$target_locations = EASY_EHF_Target_Rules_Fields::get_format_rule_value( $_POST, 'bsf-target-rules-location' );
-		$target_exclusion = EASY_EHF_Target_Rules_Fields::get_format_rule_value( $_POST, 'bsf-target-rules-exclusion' );
+		$raw_locations = EASY_EHF_Target_Rules_Fields::get_format_rule_value( $_POST, 'bsf-target-rules-location' );
+		$target_locations = is_array($raw_locations) 
+			? map_deep($raw_locations, 'sanitize_text_field') 
+			: sanitize_text_field($raw_locations);
+
+		$raw_exclusion = EASY_EHF_Target_Rules_Fields::get_format_rule_value( $_POST, 'bsf-target-rules-exclusion' );
+		$target_exclusion = is_array($raw_exclusion) 
+			? map_deep($raw_exclusion, 'sanitize_text_field') 
+			: sanitize_text_field($raw_exclusion);
+
+
 		$target_users     = [];
 
 		update_post_meta( $post_id, 'ehf_target_include_locations', $target_locations );

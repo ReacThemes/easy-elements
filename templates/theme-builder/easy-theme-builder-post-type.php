@@ -529,11 +529,11 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $conditions = isset($_POST['conditions'])
                 ? map_deep( wp_unslash( $_POST['conditions'] ), 'sanitize_text_field' ) : [];
 
-            if (!$post_id) {
+            if ( !$post_id ) {
                 wp_send_json_error(['message' => 'Invalid post ID']);
             }
 
-            $existing_posts = get_posts([
+            $existing_posts = get_posts( [
                 'post_type'   => 'easy_theme_builder',
                 'post_status' => 'publish',
                 'fields'      => 'ids',
@@ -546,16 +546,16 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     ],
                     [
                         'key'   => 'easyel_conditions',
-                        'value' => wp_json_encode($conditions),
+                        'value' => wp_json_encode($conditions), // already sanitized above
                     ],
                 ],
-            ]);
+            ] );
 
             $existing_posts = array_filter( $existing_posts, function( $post ) use ( $post_id ) {
                 return $post->ID != $post_id;
             });
 
-            if (!empty($existing_posts)) {
+            if ( !empty( $existing_posts ) ) {
                 wp_send_json_error([
                     'message' => 'A template with the same type and conditions already exists!'
                 ]);
@@ -567,10 +567,10 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             ]);
 
             // Update meta
-            update_post_meta($post_id, 'easyel_template_type', $template_type);
-            update_post_meta($post_id, 'easyel_conditions', wp_json_encode($conditions));
+            update_post_meta( $post_id, 'easyel_template_type', $template_type );
+            update_post_meta( $post_id, 'easyel_conditions', wp_json_encode($conditions) );
 
-            wp_send_json_success(['message' => 'Template updated successfully!']);
+            wp_send_json_success( [ 'message' => 'Template updated successfully!'] );
         }
 
     }
