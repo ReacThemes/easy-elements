@@ -533,6 +533,8 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 wp_send_json_error(['message' => 'Invalid post ID']);
             }
 
+            $easyel_conditions = wp_json_encode($conditions);
+
             $existing_posts = get_posts( [
                 'post_type'   => 'easy_theme_builder',
                 'post_status' => 'publish',
@@ -546,7 +548,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     ],
                     [
                         'key'   => 'easyel_conditions',
-                        'value' => wp_json_encode($conditions), // already sanitized above
+                        'value' => $easyel_conditions, // already sanitized above
                     ],
                 ],
             ] );
@@ -566,9 +568,11 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'post_title' => $template_name,
             ]);
 
+            
+
             // Update meta
             update_post_meta( $post_id, 'easyel_template_type', $template_type );
-            update_post_meta( $post_id, 'easyel_conditions', wp_json_encode($conditions) );
+            update_post_meta( $post_id, 'easyel_conditions',  $easyel_conditions );  // already sanitized above
 
             wp_send_json_success( [ 'message' => 'Template updated successfully!'] );
         }
