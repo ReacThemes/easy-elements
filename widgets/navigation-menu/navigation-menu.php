@@ -1853,12 +1853,20 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			$this->add_render_attribute( 'eel-main-menu', 'class', $settings['layout'] );
 
 			$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
+
+			if ( $settings['enable_sticky_header'] === 'yes' ) {
+				wp_enqueue_script(
+					'eel-sticky-header',
+					plugin_dir_url(__FILE__) . 'js/eel-sticky-header.js',
+					array('jquery'),
+					'1.0',
+					true
+				);
+			}	
+
+
 			if ( 'yes' === $settings['fixed_top_sticky'] ) {
 				$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
-				
-				// Properly enqueue JavaScript using wp_add_inline_script()
-				wp_register_script( 'eel-fixed-top-sticky', false, array(), EASYELEMENTS_VER, true );
-				wp_enqueue_script( 'eel-fixed-top-sticky' );
 
 				$inline_js = "
 					document.addEventListener('DOMContentLoaded', function() {
@@ -1869,7 +1877,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					});
 				";
 
-				wp_add_inline_script( 'eel-fixed-top-sticky', $inline_js );
+				wp_add_inline_script( 'eel-sticky-header', $inline_js );
 			}
 			if ( 'cta' === $settings['menu_last_item'] ) {
 
@@ -1960,14 +1968,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			</div>
 			<?php		
 		
-			if ( $settings['enable_sticky_header'] === 'yes' ) {
-				wp_enqueue_script(
-					'eel-sticky-header',
-					plugin_dir_url(__FILE__) . 'js/eel-sticky-header.js',
-					array('jquery'),
-					'1.0',
-					true
-				);
-			}						
+								
 	}
 }
