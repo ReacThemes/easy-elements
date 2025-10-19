@@ -98,3 +98,6 @@ function easyel_after_content_container_hfe() {
     echo '</div>';
 }
 add_action( 'hfe_footer', 'easyel_after_content_container_hfe', 5 );
+
+
+// animation injection

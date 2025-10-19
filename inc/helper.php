@@ -162,7 +162,7 @@ function easyel_get_extension_fields() {
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://easyelements.reactheme.com/',
         ],
-
+        
         'enable_wrapper_link' => [
             'label'   => __('Enable Wrapper Link', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
@@ -238,3 +238,19 @@ function safe_json_decode( $data ) {
     }
 }
 
+class Easy_Widget_Injection {
+    public static function init() {
+        add_filter( 'elementor/controls/animations/additional_animations', [ __CLASS__, 'inject_easy_animations' ] );
+    }
+
+    public static function inject_easy_animations( $animations ) {
+        $animations['Easy Animations'] = [
+            'scaleIn' => __( 'Scale In', 'easy-elements' ),
+        ];
+
+        return $animations;
+    }
+}
+
+// Initialize the class
+Easy_Widget_Injection::init();

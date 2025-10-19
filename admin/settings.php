@@ -868,7 +868,15 @@ class Easyel_Elements {
                 'demo_url'    => 'https://easyelements.reactheme.com/',
                 'is_pro'      => false,
                 'group'       => 'Animations'
-            ],                       
+            ],
+            'easy_feature' => [
+                'icon'        => 'easyelIcon-format-image',
+                'title'       => 'Easy Feature',
+                'description' => 'Easy Feature content.',
+                'demo_url'    => 'https://easyelements.reactheme.com/',
+                'is_pro'      => false,
+            ],
+                           
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );
