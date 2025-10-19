@@ -861,7 +861,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         </div>
                         
                     </div>
-                <? else:
+                <?php else:
                   include plugin_dir_path(__FILE__) . 'skins/' . $team_skin . '.php';
                  endif;
                 ?>

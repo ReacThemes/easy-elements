@@ -46,24 +46,24 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->start_controls_section(
 		'section_content',
 		[
-			'label' => esc_html__( 'Content', 'rtelements' ),
+			'label' => esc_html__( 'Content', 'easy-elements' ),
 		]
 	);
 
 	$this->add_control(
 		'text',
 		[
-			'label' => esc_html__( 'Text', 'rtelements' ),
+			'label' => esc_html__( 'Text', 'easy-elements' ),
 			'type' => \Elementor\Controls_Manager::TEXT,
 			'label_block' => true,	
-			'default' => esc_html__( 'Transforming Smile • Transforming Smile', 'rtelements' ),
+			'default' => esc_html__( 'Transforming Smile • Transforming Smile', 'easy-elements' ),
 		]
 	);
 
 	$this->add_control(
 		'icon',
 		[
-			'label' => esc_html__( 'Icon', 'rtelements' ),
+			'label' => esc_html__( 'Icon', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::ICONS,
 		]
 	);
@@ -76,7 +76,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->start_controls_section(
 		'section_txt_style',
 		[
-			'label' => esc_html__( 'Text', 'rtelements' ),
+			'label' => esc_html__( 'Text', 'easy-elements' ),
 			'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 		]
 	);
@@ -84,7 +84,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_control(
 		'text_color',
 		[
-			'label' => esc_html__( 'Text Color', 'rtelements' ),
+			'label' => esc_html__( 'Text Color', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::COLOR,
 			'separator' => 'before',
 			'selectors' => [
@@ -105,7 +105,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->start_controls_section(
 		'section_icon_style',
 		[
-			'label' => esc_html__( 'Icon', 'rtelements' ),
+			'label' => esc_html__( 'Icon', 'easy-elements' ),
 			'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 		]
 	);
@@ -113,7 +113,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_control(
 		'icon_color',
 		[
-			'label' => esc_html__( 'Color', 'rtelements' ),
+			'label' => esc_html__( 'Color', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::COLOR,
 			'selectors' => [
 				'{{WRAPPER}} .rts_rotate_text .rts__icon svg' => 'fill: {{VALUE}};',
@@ -125,7 +125,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_responsive_control(
 		'icon_width',
 		[
-			'label' => esc_html__( 'Size', 'rtelements' ),
+			'label' => esc_html__( 'Size', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::SLIDER,
 			'size_units' => [ '%', 'px' ],
 			'range' => [
@@ -145,7 +145,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->start_controls_section(
 		'section_text_style',
 		[
-			'label' => esc_html__( 'Wrapper', 'rtelements' ),
+			'label' => esc_html__( 'Wrapper', 'easy-elements' ),
 			'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
 		]
 	);
@@ -153,7 +153,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_control(
 		'content_area_bg_color',
 		[
-			'label'     => esc_html__( 'Background Color', 'rtelements' ),
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
 			'type'      => \Elementor\Controls_Manager::COLOR,
 			'separator' => 'before',
 			'selectors' => [
@@ -165,7 +165,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_responsive_control(
 		'content_area_width',
 		[
-			'label' => esc_html__( 'Width', 'rtelements' ),
+			'label' => esc_html__( 'Width', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::SLIDER,
 			'size_units' => [ '%', 'px' ],
 			'range' => [
@@ -184,7 +184,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_responsive_control(
 		'content_area_height',
 		[
-			'label' => esc_html__( 'Height', 'rtelements' ),
+			'label' => esc_html__( 'Height', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::SLIDER,
 			'size_units' => [ '%', 'px' ],
 			'range' => [
@@ -203,7 +203,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_responsive_control(
 		'content_area_border_radius',
 		[
-			'label' => esc_html__( 'Border Radius', 'rtelements' ),
+			'label' => esc_html__( 'Border Radius', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
 			'selectors' => [
@@ -215,7 +215,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	$this->add_responsive_control(
 		'content_area_padding',
 		[
-			'label' => esc_html__( 'Padding', 'rtelements' ),
+			'label' => esc_html__( 'Padding', 'easy-elements' ),
 			'type'  => \Elementor\Controls_Manager::DIMENSIONS,
 			'size_units' => [ 'px', '%' ],
 			'selectors' => [
