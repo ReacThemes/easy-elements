@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 // Define constants
-define( 'EASYELEMENTS_VER', '1.0.0' );
+define( 'EASYELEMENTS_VER', '1.0.1' );
 define( 'EASYELEMENTS_FILE', __FILE__ );
 define( 'EASYELEMENTS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EASYELEMENTS_DIR_URL', plugin_dir_url( __FILE__ ) );
