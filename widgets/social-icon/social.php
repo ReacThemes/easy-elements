@@ -422,77 +422,92 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 	 * Generates the HTML markup for the social icons
 	 */
 	protected function render() {
-    $settings = $this->get_settings_for_display();
-    
-    if ( empty( $settings['social_links'] ) ) {
-        return;
-    }
+		$settings = $this->get_settings_for_display();
 
-    $color_mode = $settings['color_mode'] ?? 'custom';
+		if ( empty( $settings['social_links'] ) ) {
+			return;
+		}
 
-    echo '<div class="eel-social-share"><div class="eel-social-buttons">';
+		$color_mode = $settings['color_mode'] ?? 'custom';
 
-    foreach ( $settings['social_links'] as $index => $link ) {
-        $link_title = $link['link_title'] ?? '';
-        $link_url   = $link['link_url']['url'] ?? '#';
-        $is_external = $link['link_url']['is_external'] ?? false;
-        $nofollow    = $link['link_url']['nofollow'] ?? false;
+		echo '<div class="eel-social-share"><div class="eel-social-buttons">';
 
-        $target = $is_external ? '_blank' : '_self';
-        $rel = '';
-        if ( $is_external && $nofollow ) $rel = 'nofollow noopener';
-        elseif ( $is_external ) $rel = 'noopener';
-        elseif ( $nofollow ) $rel = 'nofollow';
+		$custom_css = '';
 
-        $unique_class = 'eel-social-custom-' . $index;
-        $inline_style = '';
-        $hover_bg = '#166fe5';
-        $hover_icon = '#ffffff';
-        $bg_color = '#1877F2';
-        $icon_color = '#ffffff';
+		foreach ( $settings['social_links'] as $index => $link ) {
+			$link_title = $link['link_title'] ?? '';
+			$link_url   = $link['link_url']['url'] ?? '#';
+			$is_external = $link['link_url']['is_external'] ?? false;
+			$nofollow    = $link['link_url']['nofollow'] ?? false;
 
-        if ( $color_mode === 'custom' ) {
-            $bg_color = $link['background_color'] ?? $bg_color;
-            $icon_color = $link['icon_color'] ?? $icon_color;
-            $hover_bg = $link['hover_background_color'] ?? $hover_bg;
-            $hover_icon = $link['hover_icon_color'] ?? $hover_icon;
+			$target = $is_external ? '_blank' : '_self';
+			$rel = '';
 
-            $inline_style = sprintf(
-                'background-color: %s; color: %s;',
-                esc_attr($bg_color),
-                esc_attr($icon_color)
-            );
-        }
+			if ( $is_external && $nofollow ) {
+				$rel = 'nofollow noopener';
+			} elseif ( $is_external ) {
+				$rel = 'noopener';
+			} elseif ( $nofollow ) {
+				$rel = 'nofollow';
+			}
 
-        echo '<a href="' . esc_url($link_url) . '" class="eel-social-button ' . esc_attr($unique_class) . '"';
-        echo ' target="' . esc_attr($target) . '"';
-        if ( $rel ) echo ' rel="' . esc_attr($rel) . '"';
-        echo ' title="' . esc_attr($link_title) . '"';
-        if ( $inline_style ) echo ' style="' . esc_attr($inline_style) . '"';
-        echo '>';
+			$unique_class = 'eel-social-custom-' . $index;
 
-        \Elementor\Icons_Manager::render_icon( $link['icon'], [
-            'aria-hidden' => 'true',
-            'style' => 'color:' . esc_attr($icon_color) . '; fill:' . esc_attr($icon_color) . ';',
-        ]);
+			$hover_bg = '#166fe5';
+			$hover_icon = '#ffffff';
+			$bg_color = '#1877F2';
+			$icon_color = '#ffffff';
 
-        echo '</a>';
+			if ( 'custom' === $color_mode ) {
+				$bg_color   = $link['background_color'] ?? $bg_color;
+				$icon_color = $link['icon_color'] ?? $icon_color;
+				$hover_bg   = $link['hover_background_color'] ?? $hover_bg;
+				$hover_icon = $link['hover_icon_color'] ?? $hover_icon;
+			}
 
-        // Add hover styles dynamically
-        if ( $color_mode === 'custom' ) {
-            echo '<style>
-                .' . esc_attr($unique_class) . ':hover {
-                    background-color: ' . esc_attr($hover_bg) . ' !important;
-                }
-                .' . esc_attr($unique_class) . ':hover i,
-                .' . esc_attr($unique_class) . ':hover svg {
-                    color: ' . esc_attr($hover_icon) . ' !important;
-                    fill: ' . esc_attr($hover_icon) . ' !important;
-                }
-            </style>';
-        }
-    }
+			$inline_style = sprintf(
+				'background-color: %s; color: %s;',
+				esc_attr( $bg_color ),
+				esc_attr( $icon_color )
+			);
 
-    echo '</div></div>';
-}
+			echo '<a href="' . esc_url( $link_url ) . '" class="eel-social-button ' . esc_attr( $unique_class ) . '"';
+			echo ' target="' . esc_attr( $target ) . '"';
+			if ( $rel ) {
+				echo ' rel="' . esc_attr( $rel ) . '"';
+			}
+			echo ' title="' . esc_attr( $link_title ) . '"';
+			echo ' style="' . esc_attr( $inline_style ) . '"';
+			echo '>';
+
+			\Elementor\Icons_Manager::render_icon(
+				$link['icon'],
+				[
+					'aria-hidden' => 'true',
+					'style' => 'color:' . esc_attr( $icon_color ) . '; fill:' . esc_attr( $icon_color ) . ';',
+				]
+			);
+
+			echo '</a>';
+
+			if ( 'custom' === $color_mode ) {
+				$custom_css .= sprintf(
+					'.%1$s:hover{background-color:%2$s!important;}.%1$s:hover i,.%1$s:hover svg{color:%3$s!important;fill:%3$s!important;}',
+					esc_attr( $unique_class ),
+					esc_attr( $hover_bg ),
+					esc_attr( $hover_icon )
+				);
+			}
+		}
+
+		echo '</div></div>';
+
+		if ( ! empty( $custom_css ) ) {
+			$handle = 'easyel-social-share-inline';
+			wp_register_style( $handle, false, [], EASYELEMENTS_VER );
+			wp_enqueue_style( $handle );
+			wp_add_inline_style( $handle, $custom_css );
+		}
+	}
+
 }

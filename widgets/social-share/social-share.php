@@ -21,7 +21,7 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
 	    }
 	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/social-share.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
+	        wp_register_style( $handle, plugins_url( 'css/social-share.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 	    }
 
 	    return [ $handle ];
@@ -388,35 +388,40 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
 	            <?php endforeach; ?>
 	        </div>
 	    </div>
+		
+		<?php
 
-	    <script>
-	    jQuery(document).ready(function($) {
-	        // Copy link functionality
-	        $('.eel-copy-link').on('click', function(e) {
-	            e.preventDefault();
-	            var url = $(this).data('url');
-	            var tempInput = $('<input>');
-	            $('body').append(tempInput);
-	            tempInput.val(url).select();
-	            document.execCommand('copy');
-	            tempInput.remove();
-	            
-	            // Show success message
-	            var button = $(this);
-	            var originalIcon = button.find('i, svg').clone();
-	            button.find('i, svg').remove();
-	            button.append('<i class="fas fa-check"></i>');
-	            button.addClass('eel-copied');
-	            
-	            setTimeout(function() {
-	                button.find('i').remove();
-	                button.append(originalIcon);
-	                button.removeClass('eel-copied');
-	            }, 2000);
-	        });
-	    });
-	    </script>
-	    <?php
+		// Enqueue the JS for copy link functionality
+		wp_register_script( 'eel-copy-link', false, [ 'jquery' ], EASYELEMENTS_VER, true );
+		wp_enqueue_script( 'eel-copy-link' );
+
+		$inline_js = "
+			jQuery(document).ready(function($) {
+				$('.eel-copy-link').on('click', function(e) {
+					e.preventDefault();
+					var url = $(this).data('url');
+					var tempInput = $('<input>');
+					$('body').append(tempInput);
+					tempInput.val(url).select();
+					document.execCommand('copy');
+					tempInput.remove();
+
+					var button = $(this);
+					var originalIcon = button.find('i, svg').clone();
+					button.find('i, svg').remove();
+					button.append('<i class=\"fas fa-check\"></i>');
+					button.addClass('eel-copied');
+
+					setTimeout(function() {
+						button.find('i').remove();
+						button.append(originalIcon);
+						button.removeClass('eel-copied');
+					}, 2000);
+				});
+			});
+		";
+
+		wp_add_inline_script( 'eel-copy-link', $inline_js );
 	}
 
 	private function get_social_share_url($platform, $url, $title, $description, $image = '') {

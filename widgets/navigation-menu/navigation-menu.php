@@ -1855,14 +1855,21 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
 			if ( 'yes' === $settings['fixed_top_sticky'] ) {
 				$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
-				echo '<script>
-					document.addEventListener("DOMContentLoaded", function() {
-						const header = document.querySelector("header");
-						if(header){
-							header.classList.add("eel-fixed-top-sticky");
+				
+				// Properly enqueue JavaScript using wp_add_inline_script()
+				wp_register_script( 'eel-fixed-top-sticky', false, array(), EASYELEMENTS_VER, true );
+				wp_enqueue_script( 'eel-fixed-top-sticky' );
+
+				$inline_js = "
+					document.addEventListener('DOMContentLoaded', function() {
+						var header = document.querySelector('header');
+						if (header) {
+							header.classList.add('eel-fixed-top-sticky');
 						}
 					});
-				</script>';
+				";
+
+				wp_add_inline_script( 'eel-fixed-top-sticky', $inline_js );
 			}
 			if ( 'cta' === $settings['menu_last_item'] ) {
 

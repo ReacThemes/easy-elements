@@ -211,12 +211,21 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $screen = get_current_screen();
             if ( $screen && $screen->id === 'edit-easy_theme_builder' ) {   
 
+                $handle = 'easyel-theme-builder-admin-inline-js';
+                wp_register_script( $handle, false, [ 'jquery' ], EASYELEMENTS_VER, true );
+                wp_enqueue_script( $handle );
+
+                $inline_js = "
+                    jQuery(document).ready(function($) {
+                        $('.page-title-action')
+                            .attr('id', 'easyel-theme-builder-add-template')
+                            .attr('href', '#');
+                    });
+                ";
+                wp_add_inline_script( $handle, $inline_js );
+
             ?>
-            <script>
-                jQuery(document).ready(function($) {
-                    $('.page-title-action').attr('id', 'easyel-theme-builder-add-template').attr('href', '#');
-                });
-            </script>
+           
             <!-- Modal Overlay -->
             <div id="easyel-template-modal-edit" class="easyel-modal-overlay-edit easyel-edit-template-condition">
                 <div class="easyel-modal-content-edit">

@@ -961,17 +961,32 @@ class Easyel_Elements {
         easyel_pro_custom_fonts_page();
     }
 
+    /**
+     * Hide admin notices on the Easy Elements dashboard page.
+     */
     function easyel_hide_admin_notices() {
         $screen = get_current_screen();
-        if ( $screen && $screen->id === 'toplevel_page_easy-elements-dashboard' ) {
-            echo '<style>
-                .notice, .updated, .error, .update-nag, .notice-success, .notice-error, .notice-warning {
+
+        if ( $screen && 'toplevel_page_easy-elements-dashboard' === $screen->id ) {
+
+            $custom_css = '
+                .notice,
+                .updated,
+                .error,
+                .update-nag,
+                .notice-success,
+                .notice-error,
+                .notice-warning {
                     display: none !important;
                 }
-            </style>';
+            ';
+
+            $handle = 'easyel-admin-hide-notices';
+            wp_register_style( $handle, false, [], EASYELEMENTS_VER );
+            wp_enqueue_style( $handle );
+            wp_add_inline_style( $handle, $custom_css );
         }
     }
-
 }
 
 // Initialize the plugin

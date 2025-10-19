@@ -263,7 +263,7 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $this->end_controls_section();
     }
 
-    protected function enqueue_styles() {
+    protected function easy_enqueue_styles() {
         $handle = 'eel-breadcrumb-style'; // CSS handle
         $custom_css = '';
 
@@ -300,7 +300,7 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $custom_separator = isset($settings['separator_icon']) ? $settings['separator_icon'] : '';
 
         // enqueue CSS
-        $this->enqueue_styles();
+        $this->easy_enqueue_styles();
 
         if ( function_exists( 'get_easyel_breadcrumb' ) ) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, trusted function output
