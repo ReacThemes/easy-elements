@@ -328,7 +328,7 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 					'color_mode' => 'global',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .eel-social-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eel-social-button' => 'background-color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -344,7 +344,7 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 					'color_mode' => 'global',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .eel-social-button:hover' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',
+					'{{WRAPPER}} .eel-social-button:hover' => 'background-color: {{VALUE}} !important; border-color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -479,14 +479,17 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 			echo ' title="' . esc_attr( $link_title ) . '"';
 			echo ' style="' . esc_attr( $inline_style ) . '"';
 			echo '>';
-
-			\Elementor\Icons_Manager::render_icon(
-				$link['icon'],
-				[
-					'aria-hidden' => 'true',
-					'style' => 'color:' . esc_attr( $icon_color ) . '; fill:' . esc_attr( $icon_color ) . ';',
-				]
-			);
+			if ( $color_mode === 'custom' ) {
+				\Elementor\Icons_Manager::render_icon(
+					$link['icon'],
+					[
+						'aria-hidden' => 'true',
+						'style' => 'color:' . esc_attr( $icon_color ) . '; fill:' . esc_attr( $icon_color ) . ';',
+					]
+				);
+			}else{
+				\Elementor\Icons_Manager::render_icon($link['icon'],['aria-hidden' => 'true']);
+			}
 
 			echo '</a>';
 

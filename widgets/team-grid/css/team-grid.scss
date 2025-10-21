@@ -109,6 +109,9 @@
 // Team Grid Social 
 .eel-team-grid-social{
     padding-top: 20px;
+    .eel-team-social-hover{
+        
+    }
     ul{
         list-style: none;
         display: flex;
@@ -136,9 +139,10 @@
         }
     }
     &.posi_left,
-    &.posi_right{
+    &.posi_right,
+    &.posi_botttom_left,
+    &.posi_botttom_right{
         position: absolute;
-        top: 16px;
         z-index: 1;
         ul{
             flex-direction: column;
@@ -155,10 +159,20 @@
             }
         }
     }
-    &.posi_left{
+    &.posi_left,
+    &.posi_right{
+        top: 16px;
+    }
+    &.posi_botttom_left,
+    &.posi_botttom_right{
+        bottom: 16px;
+    }
+    &.posi_left,
+    &.posi_botttom_left{
         left: 16px;
     }
-    &.posi_right{
+    &.posi_right,
+    &.posi_botttom_right{
         right: 16px;
     }
 }
