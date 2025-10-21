@@ -26,91 +26,40 @@ final class Easyel_Elements_Elementor_Extension {
 
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
-		add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_editor_scripts' ] );
 
-		// Assets
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_frontend_assets' ] );
-		add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_admin_styles' ] );	
-
-		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_easyel_gsap_scripts'], 99 );
-		add_action( 'elementor/editor/after_enqueue_scripts', [ $this, 'enqueue_easyel_gsap_scripts'], 99 );
+		add_filter( 'body_class', [ $this, "easy_add_extra_body_class" ] );
+		add_action( 'easy_header', [ $this, 'easyel_before_content_container_hfe'], 20 );
+		add_action( 'easy_footer', [ $this, 'easyel_after_content_container_hfe' ], 5 );
 
 	}
 
-	public function enqueue_frontend_assets() {
-		$dir = plugin_dir_url( __FILE__ );
-
+	// Container Full site
+	public function easyel_before_content_container_hfe() {
 		if ( is_admin() ) return;
-		wp_enqueue_style( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/css/swiper-bundle.min.css', [], '8.0.7' );
-		wp_enqueue_style( 'easy-hfe-elementor', EASYELEMENTS_ASSETS_URL . 'header-footer/css/easy-hfe-elementor.css', [], self::VERSION  );
-
-		wp_enqueue_style( 'eel-elements-plugins', $dir . 'assets/css/plugins.css', [], self::VERSION );		
-		wp_enqueue_script( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/swiper-bundle.min.js', [ 'jquery' ], '8.0.7', true );
-		wp_enqueue_script( 'jarallax', $dir . 'assets/js/jarallax.js', [ 'jquery' ], '2.2.1', true );
-		wp_enqueue_script( 'eel-custom-js', $dir . 'assets/js/custom.js', [ 'jquery' ], self::VERSION, true );		
-	}
-
-
-	public function enqueue_admin_styles() {
-
-		global $pagenow;
-		$screen = get_current_screen();
-
-		$dir = plugin_dir_url( __FILE__ );
-		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.css', [], self::VERSION );
-		wp_enqueue_style( 'e-e-easy-custom-icons', $dir . 'admin/icons/css/easy-icons.css', [], self::VERSION );
-		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false, self::VERSION );
-
-		if ( ( 'ee-elementor-hf' == $screen->id && ( 'post.php' == $pagenow || 'post-new.php' == $pagenow ) ) || ( 'edit.php' == $pagenow && 'edit-ee-elementor-hf' == $screen->id ) ) {
-			wp_enqueue_script( 'easy-ehf-admin-script',  $dir . 'assets/header-footer/js/ee-ehf-admin.js', [ 'jquery', 'updates' ], time(), true );
-
+		if ( function_exists( 'elementor_theme_do_location' ) && \Elementor\Plugin::$instance->preview->is_preview() ) {
+			return;
 		}
+		echo '<div class="easyel-content-container">';
 	}
 
-	public function enqueue_editor_scripts() {
-		wp_enqueue_style( 'eel-elements-editor', plugin_dir_url( __FILE__ ) . 'assets/css/editor.css', [], self::VERSION );
+	/**
+	 * Close container before HFE Footer
+	 */
+	function easyel_after_content_container_hfe() {
+		if ( is_admin() ) return;
+		if ( function_exists( 'elementor_theme_do_location' ) && \Elementor\Plugin::$instance->preview->is_preview() ) {
+			return;
+		}
+		echo '</div>';
 	}
 
-	function enqueue_easyel_gsap_scripts() {
-
-		if ( ! did_action( 'elementor/loaded' ) ) return;
-
-		$suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
-
-		$scripts = [
-			'gsap' => "assets/js/gsap/gsap{$suffix}.js",
-			'scrolltrigger' => "assets/js/gsap/ScrollTrigger{$suffix}.js",
-			'splittext' => "assets/js/gsap/SplitText{$suffix}.js",
-			'splittype' => "assets/js/gsap/splittype{$suffix}.js",
-			'eel-easyel-animation' => "assets/js/gsap/easyel-animation.js",
-		];
-
-		foreach($scripts as $handle => $path){
-			$deps = [];
-			if($handle === 'scrolltrigger' || $handle === 'splittext') $deps = ['gsap'];
-			if($handle === 'splittype') $deps = ['gsap'];
-			if($handle === 'eel-easyel-animation') $deps = ['gsap','scrolltrigger','splittext','splittype'];
-
-			wp_enqueue_script(
-				$handle,
-				EASYELEMENTS_DIR_URL . $path,
-				$deps,
-				self::VERSION,
-				true
-			);
+	public function easy_add_extra_body_class( $classes ) {
+		if ( is_plugin_active( 'easy-elements/easy-elements.php' ) ) {
+			$classes[] = 'eel-easy-elements';
 		}
 
-		// Add defer attribute safely
-		add_filter('script_loader_tag', function($tag, $handle){
-			$defer_scripts = ['gsap','scrolltrigger','splittext','splittype','eel-easyel-animation'];
-			if(in_array($handle, $defer_scripts)){
-				return str_replace(' src', ' defer src', $tag);
-			}
-			return $tag;
-		}, 10, 2);
+		return $classes;
 	}
-
-
 
 	public function add_elementor_categories( $elements_manager ) {
 		$elements_manager->add_category( 'easyelements_category', [
