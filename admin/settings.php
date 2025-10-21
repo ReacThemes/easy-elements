@@ -749,8 +749,6 @@ class Easyel_Elements {
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
             ],
-
-            
             'post_tags' => [
                 'icon'        => 'easyelIcon-post-tag',    
                 'title'       => 'Easy Current Post Tags',
