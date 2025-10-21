@@ -27,10 +27,8 @@
 	    var $prevButton = $scope.find('.swiper-prev');
 	    var $pagination = $scope.find('.swiper-pagination');
 	    
-	    // Check if progress bar pagination is enabled
 	    var hasProgressBar = $pagination.hasClass('swiper-pagination-progressbar');
   	    
-  	    // Prepare effect-specific options
   	    var effectOptions = {};
   	    
   	    if (effect === 'cube') {
@@ -160,15 +158,13 @@
             }
         }
 
-        // Run on page load
         checkStickySection();
 
-        // Optional: Run on DOM changes (Elementor editor may load sections dynamically)
         const observer = new MutationObserver(checkStickySection);
         observer.observe(document.body, { childList: true, subtree: true });
     });
 
-	 //  image reveal animatioln 
+	
 	function initReveal() {
 		const revealElements = document.querySelectorAll(".eel-img-reveal-wrap");
 
@@ -177,14 +173,13 @@
 			if(target) target.classList.add("el-reveal-animate");
 		};
 
-		// Elementor editor detect
 		const isEditor = window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode();
 
 		if(isEditor){
-			// Editor preview: immediate trigger
+			
 			revealElements.forEach(el => revealAnimate(el));
 		} else {
-			// Frontend: scroll-triggered
+			
 			const observer = new IntersectionObserver((entries, obs) => {
 					entries.forEach(entry => {
 						if(entry.isIntersecting){

@@ -4,7 +4,7 @@ Tags: elementor, widgets, custom elements, page builder, easy elements
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,14 @@ No. It works with Elementor Free. Some features may enhance with Pro, but it's n
 Absolutely not. Easy Elements is optimized for speed and only loads what's necessary.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: Plugin Review Fix.
+* Added: Image Hover Effect new added.
+* Added: Parallax Image New Added.
+* Added: Animated Title.
+* Added: Animated Heading.
+
 
 = 1.0.0 =
 * Initial release with core widgets and basic structure.

@@ -40,7 +40,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 }
             }
         }
-
         return $options;
     }
 
@@ -694,6 +693,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+          'show_date_on_top',[
+            'label' => esc_html__( 'Show Date on Top', 'easy-elements' ),
+            'type' => \Elementor\Controls_Manager::SWITCHER,
+            'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+            'label_off' => esc_html__( 'No', 'easy-elements' ),
+            'default' => 'no',
+          ]  
+        );
 
         $this->add_responsive_control(
             'meta_icon_offset',
@@ -1546,6 +1554,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $thumb_anim = ($settings['thumb_animation'] ?? 'yes') === 'yes' ? 'eel--animate' : '';
         $anim_style = ($settings['eel_animation_style'] ?? 'left_right') === 'left_right' ? 'left_right' : 'top_bottom';
         $title_trim = $settings['title_trim'];
+        $date_options = ($settings['show_date_on_top'] === 'yes') ? 'd-block' : '';
         $excerpt_trim = $settings['excerpt_trim'];
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
         $paged = max( 1, get_query_var('paged') ? get_query_var('paged') : ( get_query_var('page') ? get_query_var('page') : 1 ) );
@@ -1602,6 +1611,13 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                             <div class="ee--blog-content">
                                 <?php if ( 'up_title' === $settings['meta_position'] ) : ?>
                                     <?php $this->render_blog_meta( $settings ); ?>
+                                <?php endif; ?>
+
+                                <?php if(!empty($date_options) && !empty($settings['show_date_on_top'])): ?>
+                                    <div class="eel--blog-date-top">
+                                        <h4><?php echo esc_html(get_the_time('d')); ?></h4>
+                                        <span><?php echo esc_html(get_the_time('M')); ?></span>
+                                    </div>
                                 <?php endif; ?>
 
                                 <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">

@@ -65,15 +65,16 @@ add_action('template_redirect', function(){
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$domain   = isset($_POST['domain']) ? sanitize_text_field(wp_unslash($_POST['domain'])) : '';
         // phpcs:ignore WordPress.Security.NonceVerification.Missing
-        $base_url = isset($_POST['base_url']) ? esc_url_raw(wp_unslash($_POST['base_url'])) : '';
-		
-		if (!empty($domain) && !empty($base_url)) {
-			$redirect_url = $base_url . urlencode($domain);
-			wp_redirect($redirect_url);
-			exit;
-		}
+        $base_url = isset($_POST['base_url']) ? esc_url_raw( wp_unslash($_POST['base_url'] ) ) : '';
+
+        if ( !empty($domain) && !empty($base_url) && filter_var($base_url, FILTER_VALIDATE_URL) ) {
+            $redirect_url = esc_url_raw($base_url . urlencode($domain));
+            wp_redirect($redirect_url);
+            exit;
+        }
 	}
 });
+
 
 function easyel_get_extension_fields() {
     $fields = [
@@ -162,7 +163,7 @@ function easyel_get_extension_fields() {
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://easyelements.reactheme.com/',
         ],
-
+        
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
@@ -263,3 +264,19 @@ function safe_json_decode( $data ) {
     }
 }
 
+class Easy_Widget_Injection {
+    public static function init() {
+        add_filter( 'elementor/controls/animations/additional_animations', [ __CLASS__, 'inject_easy_animations' ] );
+    }
+
+    public static function inject_easy_animations( $animations ) {
+        $animations['Easy Animations'] = [
+            'scaleIn' => __( 'Scale In', 'easy-elements' ),
+        ];
+
+        return $animations;
+    }
+}
+
+// Initialize the class
+Easy_Widget_Injection::init();

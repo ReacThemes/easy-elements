@@ -104,7 +104,16 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                  'condition' => [
                     'testimonials_skin' => ['skin3'],
                 ],
-                'description' => __('<strong> This button will work after 6 items </strong>', 'easy-elements'),
+                'description' => sprintf(
+                    // Translators: %s is the number of items after which the button will work.
+                    '<strong>%s</strong>',
+                    sprintf(
+                        // Translators: %s is the number of items after which the button will work.
+                        __('This button will work after %s items', 'easy-elements'),
+                        6
+                    )
+                ),
+
             ]
         );
 
@@ -177,15 +186,19 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
        $repeater->add_control(
            'quote_icon',
            [
-               'label'       => esc_html__( 'Quote Icon', 'easy-elements' ),
-               'type'        => \Elementor\Controls_Manager::ICONS,
-               'label_block' => true,
-               'default'     => [
-                   'value'   => 'fas fa-quote-right',
-                   'library' => 'fa-solid',
-               ],
-               'separator' => 'after',
-               'description' => __('<strong> Only Default skin supported </strong>', 'easy-elements'),
+                'label'       => esc_html__( 'Quote Icon', 'easy-elements' ),
+                'type'        => \Elementor\Controls_Manager::ICONS,
+                'label_block' => true,
+                'default'     => [
+                    'value'   => 'fas fa-quote-right',
+                    'library' => 'fa-solid',
+                ],
+                'separator' => 'after',
+                'description' => sprintf(
+                    '<strong>%s</strong>',
+                    __('Only Default skin supported', 'easy-elements')
+                ),
+
            ]
         );
         $repeater->add_control(
@@ -202,7 +215,11 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => '5',
                 'separator' => 'after',
-                'description' => __('<strong> [skin1, skin2, skin4 ] skins type not supported  </strong>', 'easy-elements'),
+                'description' => sprintf(
+                    '<strong>%s</strong>',
+                    __('[skin1, skin2, skin4] skins type not supported', 'easy-elements')
+                ),
+
             ]
         );
         $repeater->add_control(
@@ -211,7 +228,11 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__('Logo', 'easy-elements'),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [ '' ],
-                'description' => __('<strong> Default skin not supported </strong>', 'easy-elements'),
+                'description' => sprintf(
+                    '<strong>%s</strong>',
+                    __('Default skin not supported', 'easy-elements')
+                ),
+
             ]
         );
 

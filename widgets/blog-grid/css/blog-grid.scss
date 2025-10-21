@@ -244,3 +244,25 @@
     border-color: var(--e-global-color-primary);
     cursor: default;
 }
+.grid-item-inner{
+    position: relative;
+}
+.eel--blog-date-top {
+    h4{
+        margin: 0;
+        color: #fff;
+        font-size: 36px;
+        line-height: 1;
+    }
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--e-global-color-primary);
+    display: inline-block;
+    padding: 20px;
+    padding-bottom: 6px;
+    text-align: center;
+    border-radius: 4px;
+    color: #fff;
+    margin: 25px;
+}

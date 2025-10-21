@@ -91,7 +91,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     content: "";
     display: inline-block;
     border-radius: 5px;
-	background: url("../img/icons/rt-logo.svg") no-repeat center center/cover;
+	background: url("../img/icons/easy-editor-logo.svg") no-repeat center center/cover;
 }
 
 .elementor-icons-manager__tab-link i.rt-icon{
@@ -99,7 +99,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     height: 30px;
     content: "";
     border-radius: 100%;
-    background: url(../img/icons/rt-logo.svg) no-repeat center center/cover;
+    background: url(../img/icons/easy-editor-logo.svg) no-repeat center center/cover;
     display: inline-block;
     position: relative;
     top: 10px;
@@ -311,8 +311,7 @@ h1,h2 { color: #0073aa; }
 }
 /* Left Side */
 .easyel-nav-tab-item{
-    max-width: 340px;
-    width: 100%;
+    width: 20%;
 }
 .easyel-nav-tab-wrapper{
     position: sticky;
@@ -367,7 +366,7 @@ h1,h2 { color: #0073aa; }
 }
 /* Right Side  */
 #easyel-tab-content{
-    width: calc(100% - 340px);
+    width: 80%;
 }
 
 /************************/
@@ -456,9 +455,16 @@ h1,h2 { color: #0073aa; }
 .easyel-overview-area .easyel-docx-area{
     gap: 40px;
 }
+/* .easyel-overview-area .easyel-docx-image-area,
+.easyel-overview-area .easyel-docx-content-area{
+    width: 50%;
+} */
 .easyel-overview-area .easyel-docx-image-area{
     background: #F9FAFD;
     padding: 50px;
+}
+.easyel-overview-area .easyel-docx-image-area img{
+    max-width: 100%;
 }
 .easyel-overview-area .easyel-docx-content{
     max-width: 490px;
@@ -579,12 +585,9 @@ h1,h2 { color: #0073aa; }
 .easyel-faq-area{
     gap: 30px;
 }
-.easyel-faq-content-area{
+.easyel-faq-heading{
     max-width: 335px;
     width: 100%;
-}
-.easyel-faq-item-area{
-   width: calc(100% - 430px);
 }
 .easyel-faq-heading .easyel-title{
     font-size: 32px;
@@ -607,7 +610,7 @@ h1,h2 { color: #0073aa; }
 }
 .easyel-faq-item-heading span{
     display: inline-block;
-    width: 95%;
+    width: 93%;
 }
 .easyel-faq-item-heading:before {
     content: "↓"; 
@@ -932,13 +935,24 @@ h1,h2 { color: #0073aa; }
    /* Start Responsive Area  */
 /****************************/
 
-@media only screen and (max-width: 1680px) {
-    .easyel-faq-item-area {
-        width: calc(100% - 350px);
+@media only screen and (max-width: 1400px) {
+   .easyel-nav-tab-item {
+        width: 25%;
+    }
+    .easyel-plugin-settings-wrapper{
+        gap: 20px;
+    }
+    .easyel-section-gap {
+        padding: 80px 10px;
     }
 }
-@media only screen and (max-width: 1024px) {
-
+@media only screen and (max-width: 1250px) {
+    .easyel-section-heading .easyel-title{
+        font-size: 28px;
+    }
+    .easyel-section-heading .easyel-desc{
+        font-size: 16px;
+    }
 }
 @media only screen and (max-width: 768px) {
     /* .easyel-widgets-grid {

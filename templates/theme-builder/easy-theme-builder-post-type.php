@@ -211,12 +211,21 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $screen = get_current_screen();
             if ( $screen && $screen->id === 'edit-easy_theme_builder' ) {   
 
+                $handle = 'easyel-theme-builder-admin-inline-js';
+                wp_register_script( $handle, false, [ 'jquery' ], EASYELEMENTS_VER, true );
+                wp_enqueue_script( $handle );
+
+                $inline_js = "
+                    jQuery(document).ready(function($) {
+                        $('.page-title-action')
+                            .attr('id', 'easyel-theme-builder-add-template')
+                            .attr('href', '#');
+                    });
+                ";
+                wp_add_inline_script( $handle, $inline_js );
+
             ?>
-            <script>
-                jQuery(document).ready(function($) {
-                    $('.page-title-action').attr('id', 'easyel-theme-builder-add-template').attr('href', '#');
-                });
-            </script>
+           
             <!-- Modal Overlay -->
             <div id="easyel-template-modal-edit" class="easyel-modal-overlay-edit easyel-edit-template-condition">
                 <div class="easyel-modal-content-edit">
@@ -529,11 +538,13 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $conditions = isset($_POST['conditions'])
                 ? map_deep( wp_unslash( $_POST['conditions'] ), 'sanitize_text_field' ) : [];
 
-            if (!$post_id) {
+            if ( !$post_id ) {
                 wp_send_json_error(['message' => 'Invalid post ID']);
             }
 
-            $existing_posts = get_posts([
+            $easyel_conditions = wp_json_encode($conditions);
+
+            $existing_posts = get_posts( [
                 'post_type'   => 'easy_theme_builder',
                 'post_status' => 'publish',
                 'fields'      => 'ids',
@@ -546,16 +557,16 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     ],
                     [
                         'key'   => 'easyel_conditions',
-                        'value' => wp_json_encode($conditions),
+                        'value' => $easyel_conditions, // already sanitized above
                     ],
                 ],
-            ]);
+            ] );
 
             $existing_posts = array_filter( $existing_posts, function( $post ) use ( $post_id ) {
                 return $post->ID != $post_id;
             });
 
-            if (!empty($existing_posts)) {
+            if ( !empty( $existing_posts ) ) {
                 wp_send_json_error([
                     'message' => 'A template with the same type and conditions already exists!'
                 ]);
@@ -566,11 +577,13 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'post_title' => $template_name,
             ]);
 
-            // Update meta
-            update_post_meta($post_id, 'easyel_template_type', $template_type);
-            update_post_meta($post_id, 'easyel_conditions', wp_json_encode($conditions));
+            
 
-            wp_send_json_success(['message' => 'Template updated successfully!']);
+            // Update meta
+            update_post_meta( $post_id, 'easyel_template_type', $template_type );
+            update_post_meta( $post_id, 'easyel_conditions',  $easyel_conditions );  // already sanitized above
+
+            wp_send_json_success( [ 'message' => 'Template updated successfully!'] );
         }
 
     }

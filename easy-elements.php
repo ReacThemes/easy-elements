@@ -3,7 +3,7 @@
  * Plugin Name: Easy Elements
  * Plugin URI:  https://easyelements.reactheme.com/
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Themewant
  * Author URI:  http://themewant.com/
  * Text Domain: easy-elements
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 // Define constants
-define( 'EASYELEMENTS_VER', '1.0.0' );
+define( 'EASYELEMENTS_VER', '1.0.1' );
 define( 'EASYELEMENTS_FILE', __FILE__ );
 define( 'EASYELEMENTS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EASYELEMENTS_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -27,7 +27,7 @@ define( 'EASYELEMENTS_ASSETS_URL', EASYELEMENTS_DIR_URL . 'assets/' );
 
 define( 'EASYELEMENTS_URL', plugins_url( '/', __FILE__ ) );
 define( 'EASYELEMENTS_PATH', plugin_basename( __FILE__ ) );
-define( 'EASYELEMENTS_DOMAIN', trailingslashit( 'https://reacthemes.com' ) );
+define( 'EASYELEMENTS_DOMAIN', trailingslashit( 'http://themewant.com' ) );
 define( 'EASYELEMENTS_URL_ADMIN', plugin_dir_url( __FILE__ ) );
 define( 'EASYELEMENTS_ASSETS_ADMIN', trailingslashit( EASYELEMENTS_URL_ADMIN ) );
 
@@ -92,6 +92,7 @@ function easyel_before_content_container_hfe() {
     }
     echo '<div class="easyel-content-container">';
 }
+
 add_action( 'easy_header', 'easyel_before_content_container_hfe', 20 );
 
 /**
@@ -104,6 +105,7 @@ function easyel_after_content_container_hfe() {
     }
     echo '</div>';
 }
+
 add_action( 'easy_footer', 'easyel_after_content_container_hfe', 5 );
 
 add_action( 'plugins_loaded', function() {

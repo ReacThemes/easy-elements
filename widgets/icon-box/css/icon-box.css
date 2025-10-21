@@ -126,4 +126,16 @@
   top: 50%;
   transform: translate(50%, -50%);
   opacity: 0.4;
+}
+
+.hover-jelly .elementor-image-box-img {
+  display: inline-block;
+}
+
+.hover-jelly .elementor-image-box-img img {
+  transition: all 0.3s ease;
+}
+
+.hover-jelly:hover .elementor-image-box-img img {
+  animation: jello 1.5s;
 }/*# sourceMappingURL=icon-box.css.map */
