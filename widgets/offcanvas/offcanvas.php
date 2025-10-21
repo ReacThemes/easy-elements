@@ -79,7 +79,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Menu', 'easy-elements' ),
 				'condition' => [
-					'offcanvas_style' => 'eel-offcanvas-style-1',
+					'offcanvas_style' => 'classic',
 				],
 			]
 
@@ -95,7 +95,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'library' => '',
 				],
 				'condition' => [
-					'offcanvas_style' => 'eel-offcanvas-style-1',
+					'offcanvas_style' => 'classic',
 				],
 			]
 		);
@@ -110,7 +110,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'{{WRAPPER}} .eel-offcanvas-toggle-text .easy-btn-extra span' => 'border-color: {{VALUE}};',
 				],
 				'condition' => [
-					'offcanvas_style' => 'eel-offcanvas-style-2',
+					'offcanvas_style' => 'morden',
 				],
 			]
 		);
@@ -411,7 +411,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 	protected function render() {
 		$settings  = $this->get_settings_for_display();
 		$position  = $settings['position_offcanvas'];
-		$style     = $settings['offcanvas_style'];
+		$style     = $settings['offcanvas_style'] ?? '';
 		$btn_text  = ! empty( $settings['menu_text'] ) ? $settings['menu_text'] :  '';
 		$content_template = ! empty( $settings['content_template'] ) ? $settings['content_template'] : '';
 		$unique_id = 'eel-offcanvas-' . $this->get_id();
@@ -421,7 +421,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 		<div class="eel-offcanvas-wrapper <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
 			<div class="eel-offcanvas-toggle">
 
-			<?php if( $style == 'eel-offcanvas-style-1' ): ?>
+			<?php if( $style == 'classic' ): ?>
 				<span class="eel-offcanvas-toggle-text">
 					<?php if( !empty($btn_text) ):?> 
 						<em class="eel-icon-text"><?php echo esc_html( $btn_text ); ?></em>
@@ -447,7 +447,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					</label>
 					<?php } ?>
 				</span>
-			<?php elseif( $style == 'eel-offcanvas-style-2' ): ?>
+			<?php elseif( $style == 'morden' ): ?>
 				<span class="eel-offcanvas-toggle-text">
 					<div class="easy-btn-extra">
 						<span></span>
