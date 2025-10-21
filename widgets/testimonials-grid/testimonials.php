@@ -436,7 +436,6 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-
         $this->add_group_control(
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
@@ -445,7 +444,6 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap',
             ]
         );
-
 
         $this->add_responsive_control(
             'padding',

@@ -5,6 +5,7 @@ use Elementor\Controls_Manager;
 use Elementor\Responsive_Control;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Box_Shadow;
 
 defined( 'ABSPATH' ) || die();
 class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
@@ -66,7 +67,6 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         'default'   => esc_html__('Default', 'easy-elements'),
                         'skin1' => esc_html__('Skin 01', 'easy-elements'),
                         'skin2' => esc_html__('Skin 02', 'easy-elements'),
-                        'skin3' => esc_html__('Skin 03', 'easy-elements'),
                     ],
                 ]
             );
@@ -122,18 +122,6 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 ]
             );
             $this->add_control(
-                'link',
-                [
-                    'label' => esc_html__('Link', 'easy-elements'),
-                    'type' => Controls_Manager::URL,
-                    'placeholder' => 'https://example.com',
-                    'description' => esc_html__('You can add a page link here, such as the team member\'s profile page.', 'easy-elements'),
-                    'condition' => [
-                        'action_type' => 'link',
-                    ],
-                ]
-            );
-            $this->add_control(
                 'details',
                 [
                     'label' => esc_html__('Details', 'easy-elements'),
@@ -159,6 +147,18 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 ]
             );
             $this->add_control(
+                'link',
+                [
+                    'label' => esc_html__('Link', 'easy-elements'),
+                    'type' => Controls_Manager::URL,
+                    'placeholder' => 'https://example.com',
+                    'description' => esc_html__('You can add a page link here, such as the team member\'s profile page.', 'easy-elements'),
+                    'condition' => [
+                        'action_type' => 'link',
+                    ],
+                ]
+            );
+            $this->add_control(
                 'content_show',
                 [
                     'label' => esc_html__('Content Show', 'easy-elements'),
@@ -167,6 +167,9 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'options' => [
                         'inside' => esc_html__('Inside Image', 'easy-elements'),
                         'normal' => esc_html__('Normal', 'easy-elements'),
+                    ],
+                    'condition' => [
+                        'team_skin' => ['default','skin2'],
                     ],
                 ]
             );
@@ -198,6 +201,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 [
                     'type' => \Elementor\Controls_Manager::RAW_HTML,
                     'raw' => '<div class="eel-popup-note">' . esc_html__('Note: The Image Overlay supports both classic (solid color) and gradient backgrounds.', 'easy-elements') . '</div>',
+                    'separator' => 'before',
                 ]
             );
             $this->add_group_control(
@@ -206,7 +210,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'name' => 'image_overlay',
                     'label' => esc_html__('Image Overlay', 'easy-elements'),
                     'types' => [ 'classic', 'gradient' ],
-                    'selector' => '{{WRAPPER}} .ee--team-img .eel-image-overlay',
+                    'selector' => '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-image-overlay',
                 ]
             );
             $this->add_control(
@@ -218,6 +222,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label_off' => esc_html__( 'Hide', 'easy-elements' ),
                     'return_value' => 'yes',
                     'default' => 'no',
+                    'separator' => 'before',
                 ]
             );
 
@@ -242,10 +247,69 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'default' => 'default',
                     'options' => [
                         'default' => esc_html__('Default', 'easy-elements'),
-                        't_left' => esc_html__('Top Left', 'easy-elements'),
-                        't_right' => esc_html__('Top Right', 'easy-elements'),
+                        'posi_left' => esc_html__('Top Left', 'easy-elements'),
+                        'posi_right' => esc_html__('Top Right', 'easy-elements'),
                     ],
-                    'seperatop' => 'before',
+                ]
+            );
+            $this->add_responsive_control(
+                's_icon_posi_top',
+                [
+                    'label' => esc_html__( 'Top Position', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', 'em','%'],
+                    'range' => [
+                        'px' => [
+                            'min' => 0,
+                            'max' => 500,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid-social.posi_left, {{WRAPPER}} .eel-team-grid-social.posi_right' => 'top: {{SIZE}}{{UNIT}};',
+                    ],
+                    'condition' => [ 
+                        'social_icon_position' => ['posi_left','posi_right'],
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
+                's_icon_posi_left',
+                [
+                    'label' => esc_html__( 'Left Position', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', 'em','%'],
+                    'range' => [
+                        'px' => [
+                            'min' => 0,
+                            'max' => 500,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid-social.posi_left' => 'left: {{SIZE}}{{UNIT}};',
+                    ],
+                    'condition' => [ 
+                        'social_icon_position' => ['posi_left'],
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
+                's_icon_posi_right',
+                [
+                    'label' => esc_html__( 'Right Position', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', 'em','%'],
+                    'range' => [
+                        'px' => [
+                            'min' => 0,
+                            'max' => 500,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid-social.posi_right' => 'right: {{SIZE}}{{UNIT}};',
+                    ],
+                    'condition' => [ 
+                        'social_icon_position' => ['posi_right'],
+                    ],
                 ]
             );
 
@@ -302,30 +366,55 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'name'     => 'team_wrap_background',
                     'label'    => __( 'Background', 'easy-elements' ),
                     'types'    => [ 'classic', 'gradient' ],
-                    'selector' => '{{WRAPPER}} .ee--team-img',
+                    'selector' => '{{WRAPPER}} .eel-team-grid .ee--team-img',
                 ]
             );
 
-            $this->add_control(
+            $this->add_responsive_control(
                 'item_padding',
                 [
                     'label' => esc_html__( 'Padding', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
-            $this->add_control(
+            $this->add_responsive_control(
                 'item_bdr_radius',
                 [
                     'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
+                ]
+            );
+            $this->add_group_control(
+                \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name'     => 'team_border',
+                    'selector' => '{{WRAPPER}} .eel-team-grid .ee--team-img',
+                ]
+            );
+            $this->add_control(
+                'team_hover_border_color',
+                [
+                    'label' => esc_html__( 'Item Hover Border Color', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img:hover' => 'border-color: {{VALUE}}',
+                    ],
+                ]
+            );
+            $this->add_group_control(
+                \Elementor\Group_Control_Box_Shadow::get_type(),
+                [
+                    'name' => 'team_box_shadow',
+                    'label' => esc_html__('Box Shadow', 'easy-elements'),
+                    'selector' => '{{WRAPPER}} .eel-team-grid .ee--team-img',
                 ]
             );
 
@@ -351,7 +440,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         ],
                     ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-team-img-box' => 'max-width: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-box' => 'max-width: {{SIZE}}{{UNIT}};',
                     ],
                 ]
             );
@@ -367,18 +456,60 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         ],
                     ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-team-img-box img' => 'height: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-box img' => 'height: {{SIZE}}{{UNIT}};',
                     ],
                 ]
             );
-            $this->add_control(
+            $this->add_responsive_control(
+                'image_padding',
+                [
+                    'label' => esc_html__( 'Padding', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-area' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
                 'image_border_radius',
                 [
                     'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-team-img-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+            $this->add_control(
+                'image_below_bg',
+                [
+                    'label' => esc_html__( 'Below Background Color', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-area .eel-image-below-bg' => 'background-color: {{VALUE}}',
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
+                'image_below_height',
+                [
+                    'label' => esc_html__( 'Image BG Height', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-area .eel-image-below-bg' => 'height: {{SIZE}}%;',
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
+                'image_below_border_radius',
+                [
+                    'label' => esc_html__( 'Below BG Border Radius', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-img-area .eel-image-below-bg' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
@@ -400,43 +531,48 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Background Color', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-name-deg-wrap' => 'background-color: {{VALUE}}',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'background-color: {{VALUE}}',
+                    ],
+                    'condition' => [
+                        'team_skin!' => ['skin1']
                     ],
                 ]
             );
 
-            $this->add_control(
+            $this->add_responsive_control(
                 'wrap_padding',
                 [
                     'label' => esc_html__( 'Padding', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', 'em', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-name-deg-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
-
-            $this->add_control(
+            $this->add_responsive_control(
                 'wrap_margin',
                 [
                     'label' => esc_html__( 'Margin', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', 'em', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-name-deg-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
 
-            $this->add_control(
+            $this->add_responsive_control(
                 '_bdr_radius',
                 [
                     'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-name-deg-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'team_skin!' => ['skin1']
                     ],
                 ]
             );
@@ -460,7 +596,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         ],
                     ],
                     'selectors' => [
-                        '{{WRAPPER}} .ee--team-img .eel-name-deg-wrap' => 'text-align: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'text-align: {{VALUE}};',
                     ],
                 ]
             );
@@ -496,7 +632,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 ]
             );
 
-            $this->add_control(
+            $this->add_responsive_control(
                 'name_padding',
                 [
                     'label' => esc_html__( 'Padding', 'easy-elements' ),
@@ -547,6 +683,9 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Social Icon', 'easy-elements' ),
                 'tab'   => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'show_social_icon' => 'yes',
+                ]
             ]
          );
 
@@ -556,7 +695,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Color', 'easy-elements' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a' => 'color: {{VALUE}};',
                     ],
                 ]
             );
@@ -566,7 +705,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Hover Color', 'easy-elements' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a:hover' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a:hover' => 'color: {{VALUE}};',
                     ],
                 ]
             );
@@ -577,7 +716,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Background Color', 'easy-elements' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a' => 'background: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a' => 'background: {{VALUE}};',
                     ],
                 ]
             );
@@ -587,7 +726,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Hover Background Color', 'easy-elements' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a:hover' => 'background: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a:hover' => 'background: {{VALUE}};',
                     ],
                 ]
             );
@@ -597,7 +736,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 [
                     'name' => 's_icon_typography',
                     'label' => esc_html__( 'Typography', 'easy-elements' ),
-                    'selector' => '{{WRAPPER}} .eel-team-social ul li a',
+                    'selector' => '{{WRAPPER}} .eel-team-grid-social ul li a',
                 ]
             );
             $this->add_responsive_control(
@@ -607,7 +746,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => \Elementor\Controls_Manager::SLIDER,
                     'size_units' => [ 'px', 'em'],
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul' => 'gap: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul' => 'gap: {{SIZE}}{{UNIT}};',
                     ],
                 ]
             );
@@ -618,29 +757,64 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => \Elementor\Controls_Manager::SLIDER,
                     'size_units' => [ 'px', 'em'],
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                     ],
                 ]
             );
-            $this->add_control(
+            $this->add_responsive_control(
                 's_icon_radius',
                 [
                     'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social ul li a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social ul li a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
-            $this->add_control(
-                's_icon_area_margin',
+            $this->add_responsive_control(
+                's_icon_area_padding',
                 [
-                    'label' => esc_html__( 'Area Margin', 'easy-elements' ),
+                    'label' => esc_html__( 'Area Padding', 'easy-elements' ),
                     'type' => \Elementor\Controls_Manager::DIMENSIONS,
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-social' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+            $this->add_group_control(
+                \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'social_item_border',
+                    'selector' => '{{WRAPPER}} .eel-team-grid .eel-team-grid-social:not(.posi_left,.posi_right)',
+                    'description' => 'When social icon position is default then working it',
+                    'condition' => [
+                        'team_skin' => ['skin1']
+                    ],
+                ]
+            );
+            $this->add_responsive_control(
+                'team_social_icon_alignment',
+                [
+                    'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::CHOOSE,
+                    'options' => [
+                        'flex-start' => [
+                            'title' => esc_html__( 'Left', 'easy-elements' ),
+                            'icon'  => 'eicon-justify-start-h',
+                        ],
+                        'center' => [
+                            'title' => esc_html__( 'Center', 'easy-elements' ),
+                            'icon'  => 'eicon-justify-center-h',
+                        ],
+                        'right' => [
+                            'title' => esc_html__( 'Right', 'easy-elements' ),
+                            'icon'  => 'eicon-justify-end-h',
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-grid-social ul' => 'justify-content: {{VALUE}};',
                     ],
                 ]
             );
@@ -676,7 +850,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'label' => esc_html__( 'Name Color', 'easy-elements' ),
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .eel-popup-name' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-popup-name .eel-name' => 'color: {{VALUE}};',
                     ],
                 ]
             );
@@ -685,7 +859,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 [
                     'name' => 'popup_name_typography',
                     'label' => esc_html__( 'Name Typography', 'easy-elements' ),
-                    'selector' => '{{WRAPPER}} .eel-popup-name',
+                    'selector' => '{{WRAPPER}} .eel-popup-name .eel-name',
                 ]
             );
 
@@ -745,7 +919,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
         $team_skin = $settings['team_skin'];
         ?>
         
-        <div class="eel-team-wraps grid-layout layout-<?php echo esc_attr( $team_skin )?>">
+        <div class="eel-team-wraps eel-team-grid grid-layout <?php echo esc_attr( $team_skin )?>">
             <div class="grid-wrap">
                 <?php
                 $image_id = $settings['image']['id'] ?? '';
@@ -795,8 +969,9 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                         title="<?php echo esc_attr( $title ); ?>"
                                         loading="lazy"
                                         decoding="async" fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
+                                        <div class="eel-image-below-bg"></div>
+                                        <div class="eel-image-overlay"></div>
                                     </div>
-
                                     <?php if($settings['content_show'] == 'inside'):?>
                                         <div class="eel-name-deg-wrap <?php echo esc_attr( $settings['content_show'] )?>">
                                             <?php if ( ! empty( $name ) ) :
@@ -806,9 +981,8 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                                 <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
                                             <?php endif; ?>                   
                                         </div>
-                                    <?php endif; ?>  
+                                    <?php endif; ?> 
                                 </div>
-                                <div class="eel-image-overlay"></div>
                             <?php endif; ?>
                             <?php if($settings['content_show'] != 'inside'):?>
                                 <div class="eel-name-deg-wrap">
@@ -820,8 +994,12 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                     <?php endif; ?>                   
                                 </div>
                             <?php endif; ?>  
+                            <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
+                                </a>
+                            <?php endif; ?>
+                            
                             <?php if ( $settings['social_links'] ): ?>
-                                <div class="eel-team-social <?php echo esc_attr( $settings['social_icon_position'] )?>">
+                                <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'] )?>">
                                     <ul>
                                         <?php foreach (  $settings['social_links'] as $item ):?>
                                             <li>
@@ -833,38 +1011,34 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                         </ul>
                                 </div>
                             <?php endif; ?>
-                            <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
-                                </a>
-                            <?php endif; ?>
-                            <?php if ( $action_type === 'popup' ) : ?>
-                                <div id="<?php echo esc_attr($unique_id); ?>" class="eel-popup-modal" style="display:none;">
-                                    <div class="eel-popup-content">
-                                        <span class="eel-popup-close">&times;</span>
-                                        <div class="eel-popup-header">
-                                            <?php if ( ! empty( $name ) ) : ?>
-                                                <div class="eel-popup-name"><?php echo wp_kses_post( $name ); ?></div>
-                                            <?php endif; ?>
-                                            <?php if ( ! empty( $designation ) ) : ?>
-                                                <div class="eel-popup-designation"><?php echo esc_html( $designation ); ?></div>
-                                            <?php endif; ?>
-                                        </div>
-                                        <div class="eel-popup-details">
-                                            <?php if ( ! empty( $details ) ) : ?>
-                                                <?php echo nl2br( esc_html( $details ) ); ?>
-                                            <?php else : ?>
-                                                <p><?php esc_html_e( 'No additional details available.', 'easy-elements' ); ?></p>
-                                            <?php endif; ?>
-                                        </div>
-                                    </div>
-                                </div>
-                            <?php endif; ?>
                         </div>
-                        
                     </div>
                 <?php else:
                   include plugin_dir_path(__FILE__) . 'skins/' . $team_skin . '.php';
                  endif;
                 ?>
+                <?php if ( $action_type === 'popup' ) : ?>
+                    <div id="<?php echo esc_attr($unique_id); ?>" class="eel-popup-modal" style="display:none;">
+                        <div class="eel-popup-content">
+                            <span class="eel-popup-close">&times;</span>
+                            <div class="eel-popup-header">
+                                <?php if ( ! empty( $name ) ) : ?>
+                                    <div class="eel-popup-name"><?php echo wp_kses_post( $name ); ?></div>
+                                <?php endif; ?>
+                                <?php if ( ! empty( $designation ) ) : ?>
+                                    <div class="eel-popup-designation"><?php echo esc_html( $designation ); ?></div>
+                                <?php endif; ?>
+                            </div>
+                            <div class="eel-popup-details">
+                                <?php if ( ! empty( $details ) ) : ?>
+                                    <?php echo nl2br( esc_html( $details ) ); ?>
+                                <?php else : ?>
+                                    <p><?php esc_html_e( 'No additional details available.', 'easy-elements' ); ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </div>
+                <?php endif; ?>
             </div>
         </div>
         <?php
