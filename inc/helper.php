@@ -171,6 +171,15 @@ function easyel_get_extension_fields() {
             'group' => 'General Extensions',
             'demo_url'    => 'https://easyelements.reactheme.com/',
         ],
+
+        'enable_post_duplicator' => [
+            'label'   => __('Duplicator', 'easy-elements'),
+            'icon'        => 'dashicons-format-gallery',
+            'is_pro'  => false,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://easyelements.reactheme.com/',
+        ],
+
         'enable_visibility_control' => [
             'label'   => __('Visibility Control', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
