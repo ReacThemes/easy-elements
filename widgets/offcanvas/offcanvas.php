@@ -237,7 +237,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'label' => esc_html__( 'Hamburger Color', 'easy-elements' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
-						'{{WRAPPER}} .eel-modern-close-toggle span, {{WRAPPER}} .modern.eel-offcanvas-wrapper label span' => 'background: {{VALUE}};',
+						'.modern.eel-offcanvas-wrapper label span' => 'background: {{VALUE}} !important;',
 
 					],
 					'condition' => [
@@ -303,7 +303,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'label' => esc_html__( 'Icon Color', 'easy-elements' ),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
-						'.eel-modern-close-toggle span, .modern.eel-offcanvas-wrapper label span' => 'background: {{VALUE}} !important;',
+						'.eel-modern-close-toggle span, .modern.eel-offcanvas-wrapper label.eel-modern-close-toggle span' => 'background: {{VALUE}} !important;',
 					],
 					'condition' => [
 						'offcanvas_layout' => 'modern',
