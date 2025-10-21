@@ -392,7 +392,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 		    'sub_heading_icon_margin',
 		    [
 		        'label' => esc_html__( 'Icon Spacing', 'easy-elements' ),

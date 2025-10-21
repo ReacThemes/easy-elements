@@ -89,7 +89,8 @@ final class Easyel_Elements_Elementor_Extension {
 		foreach($scripts as $handle => $path){
 			$deps = [];
 			if($handle === 'scrolltrigger' || $handle === 'splittext') $deps = ['gsap'];
-			if($handle === 'eel-easyel-animation') $deps = ['gsap','scrolltrigger','splittext', 'splittype'];
+			if($handle === 'splittype') $deps = ['gsap'];
+			if($handle === 'eel-easyel-animation') $deps = ['gsap','scrolltrigger','splittext','splittype'];
 
 			wp_enqueue_script(
 				$handle,
@@ -100,15 +101,16 @@ final class Easyel_Elements_Elementor_Extension {
 			);
 		}
 
-		// Fixed defer
+		// Add defer attribute safely
 		add_filter('script_loader_tag', function($tag, $handle){
-			$defer_scripts = ['gsap','scrolltrigger','splittext','eel-easyel-animation'];
+			$defer_scripts = ['gsap','scrolltrigger','splittext','splittype','eel-easyel-animation'];
 			if(in_array($handle, $defer_scripts)){
 				return str_replace(' src', ' defer src', $tag);
 			}
 			return $tag;
 		}, 10, 2);
 	}
+
 
 
 	public function add_elementor_categories( $elements_manager ) {
