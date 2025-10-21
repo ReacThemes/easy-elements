@@ -2029,11 +2029,7 @@ header.eel-up-scroll {
 }
 
 @media only screen and (min-width: 1025px) {
-  header .e-con-full.e-flex,
-  header .e-con.e-flex > .e-con-inner,
-  header .e-con .elementor-widget,
-  header .e-con.e-con > .e-con-inner > .elementor-widget,
-  .eel-nav-menu.horizontal ul li.easyel-mega--current-active {
+  .eel-nav-menu.horizontal ul > li.easyel-mega--current-active {
     position: static;
   }
   .easyel--elementor-template-mega-menu {

@@ -330,6 +330,8 @@
         $('.easyel--elementor-template-mega-menu').parent().addClass("easyel-mega--current-active menu-item-has-children");
     }
 
+	
+
 	// Mobile Menu Sidebar
 	if ($('.sidebar-on-mobile').length) {
 		// Add icon inside each .sub-arrow dynamically
@@ -396,6 +398,27 @@
 	
 	$( window ).on( 'elementor/frontend/init', function () {
 		elementorFrontend.hooks.addAction( 'frontend/element_ready/eel-navigation-menu.default', WidgeteelNavMenuHandler );
+	});
+
+	jQuery(document).ready(function($) {
+		function updateElementorPositions() {
+			if ($('.easyel-mega--current-active').length) {
+				$('header .elementor-element').css('position', 'static');
+				$('.easyel-mega--current-active .elementor-element').css('position', '');
+			} else {
+				$('header .elementor-element').css('position', '');
+			}
+		}
+		updateElementorPositions();
+		const observer = new MutationObserver(() => {
+			updateElementorPositions();
+		});
+		observer.observe(document.body, {
+			attributes: true,
+			childList: true,
+			subtree: true,
+			attributeFilter: ['class']
+		});
 	});
 
 } )( jQuery ); 

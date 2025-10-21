@@ -945,7 +945,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 							'selectors' => [
 								'{{WRAPPER}} .menu-item a.eel-menu-item:hover,
 								{{WRAPPER}} .sub-menu a.eel-sub-menu-item:hover,
-								{{WRAPPER}} .menu-item.current-menu-item a.eel-menu-item,
+								{{WRAPPER}} nav ul.eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item,
 								{{WRAPPER}} .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}}',
 							],
 						]
@@ -959,7 +959,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 							'selectors' => [
 								'{{WRAPPER}} .menu-item a.eel-menu-item:hover,
 								{{WRAPPER}} .sub-menu a.eel-sub-menu-item:hover,
-								{{WRAPPER}} .menu-item.current-menu-item a.eel-menu-item,
+								{{WRAPPER}} nav ul.eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item,
 								{{WRAPPER}} .menu-item a.eel-menu-item.highlighted' => 'background-color: {{VALUE}}',
 							],
 						]
@@ -1000,9 +1000,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 							'type'      => Controls_Manager::COLOR,
 							'default'   => '',
 							'selectors' => [
-								'{{WRAPPER}} .menu-item.current-menu-item a.eel-menu-item,
-								{{WRAPPER}} .menu-item a.eel-menu-item.eel-active,
-								{{WRAPPER}} .menu-item.current-menu-ancestor a.eel-menu-item' => 'color: {{VALUE}}',
+								'{{WRAPPER}} nav ul.eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item,
+								{{WRAPPER}} nav ul.eel-nav-menu > .menu-item a.eel-menu-item.eel-active,
+								{{WRAPPER}} nav ul.eel-nav-menu > .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}}',
 							],
 						]
 					);
@@ -1014,7 +1014,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 							'type'      => Controls_Manager::COLOR,
 							'default'   => '',
 							'selectors' => [
-								'{{WRAPPER}} .menu-item.current-menu-item a.eel-menu-item,
+								'{{WRAPPER}} nav ul.eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item,
 								{{WRAPPER}} .menu-item.current-menu-ancestor a.eel-menu-item' => 'background-color: {{VALUE}}',
 							],
 						]
