@@ -60,7 +60,7 @@
                         });
                     }
                     break;
-                
+                    
                     
                 case 'split-lines-leftv2':
                     if(typeof SplitText !== "undefined"){
@@ -199,61 +199,143 @@
                     }
                     break;
 
+                    
+                    case 'text-reveal-scroll-1':
+                    if (typeof SplitType !== "undefined" && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
 
-                case 'split-scroll-pin':
-                    if (typeof SplitText !== "undefined") {
+                        gsap.registerPlugin(ScrollTrigger);
+
                         document.fonts.ready.then(() => {
-                            target.addClass('eel-split-scroll-pin');
+                            target.addClass('eel-text-reveal-scroll-1');
 
-                            let split, tl;
-                            const createSplit = () => {
-                                split && split.revert();
-                                tl && tl.revert();
+                            // SplitType revert if exists
+                            if (target[0].splitType) target[0].splitType.revert();
 
-                                split = new SplitText(target[0], { type: "chars" });
+                            const split = new SplitType(target[0], { types: 'chars' });
+                            const bgColor = $wrap.data('bg-color') || "#121212";
+                            const fgColor = $wrap.data('fg-color') || "#ffaa00ff";
 
-                                tl = gsap.timeline({
+                            // Lenis Smooth Scroll
+                            if (typeof Lenis !== "undefined") {
+                                const lenis = new Lenis();
+                                function raf(time) {
+                                    lenis.raf(time);
+                                    requestAnimationFrame(raf);
+                                }
+                                requestAnimationFrame(raf);
+                            }
+
+                            // GSAP Scroll animation
+                            gsap.fromTo(split.chars,
+                                { color: bgColor, opacity: 1 },
+                                {
+                                    color: fgColor,
+                                    opacity: 1,
+                                    duration: 0.3,
+                                    stagger: 0.02,
+                                    ease: "none",
                                     scrollTrigger: {
                                         trigger: $wrap[0],
-                                        start: "top top",
-                                        end: "+=150%",
-                                        pin: true,
-                                        scrub: 0.75,
+                                        start: "top 85%",
+                                        end: "top 10%",
+                                        scrub: true,
+                                        markers: false,
                                     }
-                                }).set(split.chars, { color: "#ffcc66", stagger: 0.1 }, 0.1);
-                            };
-                            createSplit();
-
-                            const debouncer = gsap.delayedCall(0.2, createSplit).pause();
-                            window.addEventListener("resize", () => debouncer.restart(true));
+                                }
+                            );
                         });
                     }
                     break;
-                
-                case 'text-reveal-scroll':
-                    if (typeof SplitType !== "undefined") {
-                        target.addClass('eel-text-reveal-scroll'); 
-                        const bgColor = $wrap.data('bg-color') || "#333";
-                        const fgColor = $wrap.data('fg-color') || "#ffcc66";
-                        const revealText = new SplitType(target[0], { types: 'chars' });
 
-                        gsap.fromTo(
-                            revealText.chars,
-                            { color: bgColor, opacity: 0.6 },
-                            {
-                                color: fgColor,
-                                opacity: 1,
-                                duration: 0.3,
-                                stagger: 0.02,
+                    
+
+                    case 'text-reveal-scroll-2':
+                    if (typeof SplitType !== "undefined" && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+
+                        gsap.registerPlugin(ScrollTrigger);
+
+                        document.fonts.ready.then(() => {
+                            target.addClass('eel-text-reveal-scroll-2');
+
+                            if (target[0].splitType) target[0].splitType.revert();
+
+                            const split = new SplitType(target[0], { types: 'chars' });
+                            const bgColor = $wrap.data('bg-color') || "#121212";
+                            const fgColor = $wrap.data('fg-color') || "#ffaa00ff";
+
+                            if (typeof Lenis !== "undefined") {
+                                const lenis = new Lenis();
+                                function raf(time) {
+                                    lenis.raf(time);
+                                    requestAnimationFrame(raf);
+                                }
+                                requestAnimationFrame(raf);
+                            }
+
+                            gsap.fromTo(split.chars,
+                                { y: "100%", color: bgColor, opacity: 0 },
+                                {
+                                    y: "0%",
+                                    color: fgColor,
+                                    opacity: 1,
+                                    duration: 0.8,
+                                    stagger: 0.08,
+                                    ease: "power2.out",
+                                    scrollTrigger: {
+                                        trigger: $wrap[0],
+                                        start: "top 85%",
+                                        end: "top 10%",
+                                        scrub: true,
+                                        markers: false,
+                                    }
+                                }
+                            );
+                        });
+                    }
+                    break;
+
+                    case 'text-fade-upscroll':
+                        if(typeof SplitType !== "undefined"){
+                            document.fonts.ready.then(()=>{
+                                target.addClass('eel-text-fade-upscroll');
+                                const split = new SplitType(target[0], { types: 'chars' });
+                                gsap.from(split.chars, {
+                                    opacity: 0,       // শুধু fade-in
+                                    duration: 1,
+                                    ease: "power1.out",
+                                    stagger: 0.02,
+                                    scrollTrigger: {
+                                        trigger: $wrap[0],
+                                        start: "top 85%",
+                                        end: "top 10%",
+                                        scrub: true
+                                    }
+                                });
+                            });
+                        }
+                        break;
+
+
+
+                case 'text-zoom-in':
+                    if(typeof SplitType !== "undefined"){
+                        document.fonts.ready.then(()=>{
+                            target.addClass('eel-text-zoom-in');
+                            const split = new SplitType(target[0], { types: 'chars' });
+                            gsap.from(split.chars, {
+                                scale: 0,
+                                opacity: 0,
+                                duration: 0.6,
+                                ease: "back.out(1.7)",
+                                stagger: 0.03,
                                 scrollTrigger: {
                                     trigger: $wrap[0],
-                                    start: "top 80%",
-                                    end: "top 20%",
-                                    scrub: true,
-                                    markers: false
+                                    start: "top 85%",
+                                    end: "top 10%",
+                                    scrub: true
                                 }
-                            }
-                        );
+                            });
+                        });
                     }
                     break;
 

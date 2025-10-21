@@ -26,7 +26,6 @@ class Easyel_Elements {
 
         add_action('wp_ajax_easy_elements_save_widget_setting', array( $this, "easy_elements_save_widget_setting" ) );
         add_action('wp_ajax_easy_elements_bulk_action', array( $this, 'easy_elements_bulk_action') );
-        add_action( 'admin_enqueue_scripts', array( $this, 'easyel_elements_enqueue_admin_hide_notices_css' ) );
         add_action('wp_ajax_easy_elements_toggle_widget', array( $this, 'easyel_elements_toggle_widget_callback') ) ;
         add_action('wp_ajax_easy_elements_save_global_extensions', array( $this, 'easy_elements_save_global_extensions') ) ;
         add_action('wp_ajax_easy_elements_save_global_extensions_bulk', array( $this, 'easy_elements_save_global_extensions_bulk') ) ;
@@ -97,27 +96,6 @@ class Easyel_Elements {
             'sanitize_callback' => 'absint',
             'default' => 0,
         ] );
-    }
-
-    // AJAX handler for saving minify css option
-    public function easy_elements_save_minify_css() {
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Unauthorized', 'easy-elements'));
-        }
-        check_ajax_referer('easy_elements_save_advance_settings_nonce', 'nonce');
-        $minify_css = isset($_POST['minify_css']) && $_POST['minify_css'] === '1' ? '1' : '0';
-        update_option('easyel_elements_minify_css', $minify_css);
-        wp_send_json_success();
-    }
-
-    public function easy_elements_save_minify_js( ) {
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Unauthorized', 'easy-elements'));
-        }
-        check_ajax_referer('easy_elements_save_advance_settings_nonce', 'nonce');
-        $minify_js = isset($_POST['minify_js']) && $_POST['minify_js'] === '1' ? '1' : '0';
-        update_option('easyel_elements_minify_js', $minify_js);
-        wp_send_json_success();
     }
 
     public function easy_elements_save_global_extensions_bulk() {
@@ -236,27 +214,6 @@ class Easyel_Elements {
         ]);
     }
 
-
-    public function easyel_elements_enqueue_admin_hide_notices_css( $hook ) {
-        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-        $allowed_pages     = [ 'easy-elements-dashboard', 'easy-elements-settings' ];
-        $allowed_post_type = 'ee-elementor-hf';
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
-        $is_custom_page     = isset( $_GET['page'] ) && in_array( $_GET['page'], $allowed_pages, true );
-        $is_custom_posttype = $screen && in_array( $screen->post_type, [ $allowed_post_type ], true );
-        if ( $is_custom_page || $is_custom_posttype ) {
-            // Check if optimize_css is enabled, if so, skip loading CSS
-            if (get_option('easyel_elements_minify_css', '0') === '1') {
-                return;
-            }
-            wp_enqueue_style(
-                'ee-admin-hide-notices',
-                EASYELEMENTS_DIR_URL . 'assets/css/admin/admin-hide-notices.css',
-                [],
-                '1.0.0'
-            );
-        }
-    }
 
     function easyel_elements_settings_callback() {
         $available_elements = $this->easyel_elements_get_available_widgets();

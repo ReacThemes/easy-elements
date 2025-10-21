@@ -240,6 +240,33 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
 			]
 		 );
             $this->add_control(
+                'social_icon_show',
+                [
+                    'label' => esc_html__('Icon Show', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::SELECT,
+                    'default' => 'dafault',
+                    'options' => [
+                        'dafault' => esc_html__('Dafault Show', 'easy-elements'),
+                        'hover_show' => esc_html__('Icon Hover Show', 'easy-elements'),
+                    ],
+                ]
+            );
+            $this->add_control(
+                'social_hover_icon',
+                [
+                    'label'       => esc_html__( 'Hover Icon', 'easy-elements' ),
+                    'type'        => \Elementor\Controls_Manager::ICONS,
+                    'label_block' => true,
+                    'default'     => [
+                        'value'   => 'fas fa-plus',
+                        'library' => 'fa-solid',
+                    ],
+                    'condition' => [ 
+                        'social_icon_show' => 'hover_show',
+                    ],
+                ]
+            );
+            $this->add_control(
                 'social_icon_position',
                 [
                     'label' => esc_html__('Icon Position', 'easy-elements'),
@@ -249,6 +276,8 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         'default' => esc_html__('Default', 'easy-elements'),
                         'posi_left' => esc_html__('Top Left', 'easy-elements'),
                         'posi_right' => esc_html__('Top Right', 'easy-elements'),
+                        'posi_botttom_left' => esc_html__('Bottom Left', 'easy-elements'),
+                        'posi_botttom_right' => esc_html__('Bottom Right', 'easy-elements'),
                     ],
                 ]
             );
@@ -789,9 +818,6 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'name' => 'social_item_border',
                     'selector' => '{{WRAPPER}} .eel-team-grid .eel-team-grid-social:not(.posi_left,.posi_right)',
                     'description' => 'When social icon position is default then working it',
-                    'condition' => [
-                        'team_skin' => ['skin1']
-                    ],
                 ]
             );
             $this->add_responsive_control(
@@ -999,7 +1025,12 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                             <?php endif; ?>
                             
                             <?php if ( $settings['social_links'] ): ?>
-                                <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'] )?>">
+                                <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].''.$settings['social_icon_show'] )?>">
+                                    <?php if( !empty( $settings['social_hover_icon']['value']) ): ?>
+                                        <div class="eel-team-social-hover">
+                                            <?php \Elementor\Icons_Manager::render_icon( $item['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                        </div>
+                                    <?php endif;?>
                                     <ul>
                                         <?php foreach (  $settings['social_links'] as $item ):?>
                                             <li>
@@ -1008,15 +1039,17 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                                 </a>
                                             </li>
                                         <?php endforeach; ?>
-                                        </ul>
+                                    </ul>
                                 </div>
                             <?php endif; ?>
                         </div>
                     </div>
+                <!-- Others Skins -->
                 <?php else:
                   include plugin_dir_path(__FILE__) . 'skins/' . $team_skin . '.php';
                  endif;
                 ?>
+
                 <?php if ( $action_type === 'popup' ) : ?>
                     <div id="<?php echo esc_attr($unique_id); ?>" class="eel-popup-modal" style="display:none;">
                         <div class="eel-popup-content">
