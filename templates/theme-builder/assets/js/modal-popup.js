@@ -361,18 +361,6 @@
                 populateSubOptions($(".easyel-condition-main", $row), 'all');
               }
 
-              // $wrapper.find(".easyel-condition-row-edit").each(function () {
-               
-              //   const $main = $(this).find(".easyel-condition-main");
-              //    console.log( $main.val() );
-              //   const $sub = $(this).find(".easyel-condition-sub");
-              //   if ( $main.val() === "entire-site" ) {
-              //       $sub.hide();
-              //   } else {
-              //       $sub.show();
-              //   }
-              // });
-
               $(".easyel-edit-template-condition").fadeIn().css({
                 visibility: "visible",
                 opacity: "1",

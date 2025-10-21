@@ -41,7 +41,8 @@ $includes = [
 		'inc/animation-control.php',
         'inc/jaralax-control.php',
         'inc/custom-code/easy-custom-code.php',
-        'easy-template-library/class-easy-elements-template-library.php'
+        'easy-template-library/class-easy-elements-template-library.php',
+        'inc/extension/duplicator/easy-duplicator.php',
     ],
     'admin' => [
         'admin/settings.php',
