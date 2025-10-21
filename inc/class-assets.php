@@ -21,7 +21,7 @@ class Easy_Elements_Assets {
     }
 
     public function enqueue_frontend_assets() {
-		$dir = plugin_dir_url( __FILE__ );
+		$dir = EASYELEMENTS_DIR_URL;
 
 		if ( is_admin() ) return;
 		wp_enqueue_style( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/css/swiper-bundle.min.css', [], '8.0.7' );
@@ -39,7 +39,7 @@ class Easy_Elements_Assets {
 		global $pagenow;
 		$screen = get_current_screen();
 
-		$dir = plugin_dir_url( __FILE__ );
+		$dir = EASYELEMENTS_DIR_URL;
 		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.css', [], self::VERSION );
 		wp_enqueue_style( 'e-e-easy-custom-icons', $dir . 'admin/icons/css/easy-icons.css', [], self::VERSION );
 		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false, self::VERSION );
@@ -51,7 +51,7 @@ class Easy_Elements_Assets {
 	}
 
     public function enqueue_editor_scripts() {
-		wp_enqueue_style( 'eel-elements-editor', plugin_dir_url( __FILE__ ) . 'assets/css/editor.css', [], self::VERSION );
+		wp_enqueue_style( 'eel-elements-editor', EASYELEMENTS_DIR_URL . 'assets/css/editor.css', [], self::VERSION );
 	}
 
     function enqueue_easyel_gsap_scripts() {
