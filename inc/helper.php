@@ -192,6 +192,13 @@ function easyel_get_extension_fields() {
             'group' => 'General Extensions',
             'demo_url'    => 'https://easyelements.reactheme.com/',
         ],
+        'enable_easy_custom_css' => [
+            'label'   => __('Custom CSS', 'easy-elements'),
+            'icon'        => 'dashicons-format-gallery',
+            'is_pro'  => true,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://easyelements.reactheme.com/',
+        ],
         
     ];
 
