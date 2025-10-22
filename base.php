@@ -244,6 +244,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/progress/progress.php',
 				'tab'   => 'widget',
 			],
+			'typewriter' => [
+				'class' => '\Easyel_Typewriter_Widget',
+				'file'  => __DIR__ . '/widgets/typewriter/typewriter.php',
+				'tab'   => 'widget',
+			],
 		];
 
 		foreach ( $widgets as $key => $data ) {

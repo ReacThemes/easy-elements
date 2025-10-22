@@ -3,7 +3,7 @@
  * Plugin Name: Easy Elements
  * Plugin URI:  https://easyelements.reactheme.com/
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
- * Version:     1.0.1
+ * Version:     1.0.0
  * Author:      Themewant
  * Author URI:  http://themewant.com/
  * Text Domain: easy-elements

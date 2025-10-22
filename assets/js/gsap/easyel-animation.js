@@ -797,3 +797,116 @@
     }
 
 })(jQuery);
+
+
+
+(function($){
+    "use strict";
+
+    function initTypewriter($scope) {
+        var $typewriterWrap = $scope.find('.eel-typewriter-wrap');
+
+        if (!$typewriterWrap.length) return;
+
+        $typewriterWrap.each(function() {
+            var $this = $(this);
+            var wordsData = $this.data('words');
+            var speed = $this.data('speed') || 0.1;
+            var delay = $this.data('delay') || 1;
+            var variant = ($this.data('variant') || 'classic').toString();
+            
+            if (!wordsData) return;
+            
+            var words = wordsData.split(',');
+            var textClass = $this.find('.typewriter-text');
+            var cursor = $this.find('.cursor');
+
+            if (!textClass.length || !cursor.length) return;
+
+            // Clear any existing animations
+            gsap.killTweensOf([textClass, cursor]);
+
+            // Cursor blink animation
+            gsap.to(cursor, {
+                opacity: 0,
+                duration: 0.5,
+                repeat: -1,
+                yoyo: true,
+                ease: "power2.inOut"
+            });
+
+            // Smooth typewriter with GSAP timeline
+            var currentWordIndex = 0;
+            var timeline = gsap.timeline({ repeat: -1 });
+
+            function buildWordSequence(word){
+                word = word.trim();
+                var lengthProxy = { i: 0 };
+
+                if (variant === 'fade') {
+                    // Fade out current, switch text, fade in
+                    timeline.to(textClass, { autoAlpha: 0, duration: 0.15, ease: "power2.out" });
+                    timeline.call(function(){ textClass.text(word); });
+                    timeline.to(textClass, { autoAlpha: 1, duration: 0.25, ease: "power2.out" });
+                    timeline.to({}, { duration: delay });
+                } else if (variant === 'slide') {
+                    // Slide bottom -> center (in), then center -> top (out)
+                    timeline.to(textClass, { yPercent: -60, autoAlpha: 0, duration: 0.25, ease: "power2.in" });
+                    timeline.call(function(){ textClass.text(word); });
+                    timeline.fromTo(textClass, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.4, ease: "power3.out" });
+                    timeline.to({}, { duration: delay });
+                } else if (variant === 'instant_clear') {
+                    // Type only, then instantly clear before next word
+                    timeline.to(lengthProxy, {
+                        i: word.length,
+                        duration: Math.max(0.01, word.length * speed),
+                        ease: "none",
+                        onUpdate: function(){
+                            var n = Math.round(lengthProxy.i);
+                            textClass.text(word.substring(0, n));
+                        }
+                    });
+                    timeline.to({}, { duration: delay });
+                    timeline.call(function(){ textClass.text(''); });
+                } else {
+                    // classic: type, hold, delete
+                    timeline.to(lengthProxy, {
+                        i: word.length,
+                        duration: Math.max(0.01, word.length * speed),
+                        ease: "none",
+                        onUpdate: function(){
+                            var n = Math.round(lengthProxy.i);
+                            textClass.text(word.substring(0, n));
+                        }
+                    });
+                    timeline.to({}, { duration: delay });
+                    timeline.to(lengthProxy, {
+                        i: 0,
+                        duration: Math.max(0.01, (word.length * speed) / 2),
+                        ease: "none",
+                        onUpdate: function(){
+                            var n = Math.round(lengthProxy.i);
+                            textClass.text(word.substring(0, n));
+                        }
+                    });
+                }
+            }
+
+            // build full loop
+            words.forEach(function(w){ buildWordSequence(w); });
+        });
+    }
+
+    // Initialize on document ready
+    $(document).ready(function() {
+        initTypewriter($(document));
+    });
+
+    // Initialize on Elementor frontend
+    $(window).on('elementor/frontend/init', function(){
+        if (typeof elementorFrontend !== 'undefined') {
+            elementorFrontend.hooks.addAction('frontend/element_ready/eel-typewriter.default', initTypewriter);
+        }
+    });
+
+})(jQuery);
