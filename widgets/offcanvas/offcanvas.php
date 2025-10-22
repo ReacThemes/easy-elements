@@ -425,7 +425,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 			<?php
 			if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
 			add_action( 'wp_footer', function() use ($settings, $unique_id, $blur) { ?>
-				<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($settings['position_offcanvas']); ?> <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
+				<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($blur); ?> <?php echo esc_attr($settings['position_offcanvas']); ?> <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
 					<div class="eel-offcanvas-overlay"></div>
 					<div class="eel-offcanvas-panel">
 						<?php if( $settings['offcanvas_layout'] == 'classic' ){ ?>
