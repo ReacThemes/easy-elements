@@ -3,7 +3,7 @@ use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
-use Elementor\Group_Control_Css_Filter;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -78,11 +78,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 				'label'   => __( 'Canvas Menu', 'easy-elements' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Menu', 'easy-elements' ),
-				'condition' => [
-					'offcanvas_style' => 'classic',
-				],
 			]
-
 		);
 
 		$this->add_control(
@@ -93,24 +89,6 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 				'default' => [
 					'value' => '',
 					'library' => '',
-				],
-				'condition' => [
-					'offcanvas_style' => 'classic',
-				],
-			]
-		);
-
-		$this->add_control(
-			'btn_line_color',
-			[
-				'label'   => __( 'Button Line Color', 'easy-elements' ),
-				'type'    => Controls_Manager::COLOR,
-				'default' => '',
-				'selectors' => [
-					'{{WRAPPER}} .eel-offcanvas-toggle-text .easy-btn-extra span' => 'border-color: {{VALUE}};',
-				],
-				'condition' => [
-					'offcanvas_style' => 'morden',
 				],
 			]
 		);
@@ -193,6 +171,18 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'value' => '',
 					'library' => '',
 				],
+			]
+		);
+
+		$this->add_control(
+		'need_blur_effect',
+			[
+				'label' => esc_html__( 'Enable Blur', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+				'label_off' => esc_html__( 'No', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'no',
 			]
 		);
 		$this->end_controls_section();
@@ -376,20 +366,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					],
 				]
 			);
-
-			$this->add_control(
-			'need_blur_effect',
-				[
-					'label' => esc_html__( 'Enable Blur', 'easy-elements' ),
-					'type' => \Elementor\Controls_Manager::SWITCHER,
-					'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-					'label_off' => esc_html__( 'No', 'easy-elements' ),
-					'return_value' => 'yes',
-					'default' => 'no',
-				]
-			);
-
-			$this->end_controls_section();
+		$this->end_controls_section();
 	}
 
 	private function get_eligible_canvas_templates() {
@@ -411,17 +388,14 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 	protected function render() {
 		$settings  = $this->get_settings_for_display();
 		$position  = $settings['position_offcanvas'];
-		$style     = $settings['offcanvas_style'] ?? '';
 		$btn_text  = ! empty( $settings['menu_text'] ) ? $settings['menu_text'] :  '';
 		$content_template = ! empty( $settings['content_template'] ) ? $settings['content_template'] : '';
-		$unique_id = 'eel-offcanvas-' . $this->get_id();
 		$blur = ( isset( $settings['need_blur_effect'] ) && $settings['need_blur_effect'] === 'yes' ) ? 'eel-blur-effect' : '';
+		$unique_id = 'eel-offcanvas-' . $this->get_id();
 		?>
 		
 		<div class="eel-offcanvas-wrapper <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
 			<div class="eel-offcanvas-toggle">
-
-			<?php if( $style == 'classic' ): ?>
 				<span class="eel-offcanvas-toggle-text">
 					<?php if( !empty($btn_text) ):?> 
 						<em class="eel-icon-text"><?php echo esc_html( $btn_text ); ?></em>
@@ -447,19 +421,11 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					</label>
 					<?php } ?>
 				</span>
-			<?php elseif( $style == 'morden' ): ?>
-				<span class="eel-offcanvas-toggle-text">
-					<div class="easy-btn-extra">
-						<span></span>
-						<span></span>
-					</div>
-				</span>
-			<?php endif; ?>
-			</div>	
+			</div>			
 			<?php
 			if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			add_action( 'wp_footer', function() use ($settings, $unique_id, $blur ) { ?>
-				<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($blur); ?> <?php echo esc_attr($settings['position_offcanvas']); ?> <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
+			add_action( 'wp_footer', function() use ($settings, $unique_id, $blur) { ?>
+				<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($settings['position_offcanvas']); ?> <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
 					<div class="eel-offcanvas-overlay"></div>
 					<div class="eel-offcanvas-panel">
 						<?php if( $settings['offcanvas_layout'] == 'classic' ){ ?>

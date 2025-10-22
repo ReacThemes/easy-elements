@@ -1,4 +1,6 @@
 .rt-elements-add-template-button {
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
   display: inline-flex;
   width: 40px;
   height: 40px;
@@ -7,4 +9,5 @@
   border-radius: 30px;
   vertical-align: -2px;
   cursor: pointer;
-}/*# sourceMappingURL=preview.css.map */
+}
+/*# sourceMappingURL=preview.css.map */

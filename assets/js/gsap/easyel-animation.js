@@ -96,6 +96,7 @@
                     }
                     break;
                 
+
                 case 'characters':
                     if(typeof SplitType !== "undefined"){
                         document.fonts.ready.then(()=>{

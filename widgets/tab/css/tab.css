@@ -3,28 +3,36 @@
   --e-global-color-secondary: #0B3665;
 }
 
-.ee-tabs-wrapper[data-tab-direction=right],
-.ee-tabs-wrapper[data-tab-direction=left] {
+.ee-tabs-wrapper[data-tab-direction='right'],
+.ee-tabs-wrapper[data-tab-direction='left'] {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
   gap: 46px;
 }
 
-.ee-tabs-wrapper[data-tab-direction=right] {
-  flex-direction: row-reverse;
+.ee-tabs-wrapper[data-tab-direction='right'] {
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
 }
 
-.ee-tabs-wrapper[data-tab-direction=right] .ee-tab-titles,
-.ee-tabs-wrapper[data-tab-direction=left] .ee-tab-titles {
+.ee-tabs-wrapper[data-tab-direction='right'] .ee-tab-titles,
+.ee-tabs-wrapper[data-tab-direction='left'] .ee-tab-titles {
   min-width: 37%;
+  display: -ms-grid;
   display: grid;
 }
 
-.ee-tabs-wrapper[data-tab-direction=left] .ee-tab-contents .ee-content-title,
-.ee-tabs-wrapper[data-tab-direction=right] .ee-tab-contents .ee-content-title {
+.ee-tabs-wrapper[data-tab-direction='left'] .ee-tab-contents .ee-content-title,
+.ee-tabs-wrapper[data-tab-direction='right'] .ee-tab-contents .ee-content-title {
   margin-top: 0;
 }
 
 .ee-tab-titles {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
   list-style: none;
   gap: 20px;
@@ -33,18 +41,21 @@
   padding: 0;
 }
 
-.ee-tabs-wrapper[data-tab-direction=top] .ee-tab-titles {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1019607843);
+.ee-tabs-wrapper[data-tab-direction='top'] .ee-tab-titles {
+  border-bottom: 1px solid #0000001a;
   padding: 0 0 36px;
 }
 
 .ee-tab-titles li {
-  align-items: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
   gap: 16px;
-  background: rgba(246, 244, 240, 0.368627451);
+  background: #f6f4f05e;
   border-radius: 16px;
   padding: 16px;
-  transition: all 0.5s ease;
+  -webkit-transition: all .5s ease;
+  transition: all .5s ease;
 }
 
 .ee-tab-titles li.active,
@@ -52,22 +63,30 @@
   background: var(--e-global-color-primary);
 }
 
-.ee-tabs-wrapper[data-icon-position=right] .ee-tab-titles li,
-.ee-tabs-wrapper[data-icon-position=left] .ee-tab-titles li {
+.ee-tabs-wrapper[data-icon-position='right'] .ee-tab-titles li,
+.ee-tabs-wrapper[data-icon-position='left'] .ee-tab-titles li {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
 }
 
-.ee-tabs-wrapper[data-icon-position=top] .ee-tab-titles li {
+.ee-tabs-wrapper[data-icon-position='top'] .ee-tab-titles li {
+  display: -ms-grid;
   display: grid;
   place-items: center;
 }
 
-.ee-tabs-wrapper[data-icon-position=top] .ee-tab-titles {
-  justify-content: center;
+.ee-tabs-wrapper[data-icon-position='top'] .ee-tab-titles {
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
 }
 
-.ee-tabs-wrapper[data-icon-position=right] .ee-tab-titles li {
-  flex-direction: row-reverse;
+.ee-tabs-wrapper[data-icon-position='right'] .ee-tab-titles li {
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: reverse;
+      -ms-flex-direction: row-reverse;
+          flex-direction: row-reverse;
   text-align: right;
 }
 
@@ -92,6 +111,7 @@
 
 .ee-tab-image,
 .ee-tab-icon {
+  display: -ms-grid;
   display: grid;
   height: 56px;
   background: #EFEFF9;
@@ -105,7 +125,7 @@
   display: none;
 }
 
-.ee-tabs-wrapper[data-tab-direction=top] .ee-tab-contents .ee-tab-content {
+.ee-tabs-wrapper[data-tab-direction='top'] .ee-tab-contents .ee-tab-content {
   margin-top: 30px;
 }
 
@@ -116,6 +136,7 @@
 .ee-tab-content {
   display: none;
   opacity: 0;
+  -webkit-transition: opacity 0.3s ease;
   transition: opacity 0.3s ease;
 }
 
@@ -135,7 +156,7 @@
   font-size: 16px;
   font-weight: 700;
   color: var(--e-global-color-secondary);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1215686275);
+  border-bottom: 1px solid #0000001f;
   line-height: 24px;
   display: inline-block;
 }
@@ -144,6 +165,7 @@
   font-size: 18px;
   top: 3px;
   position: relative;
+  -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
   margin-left: -5px;
   left: 5px;
@@ -155,4 +177,5 @@
 
 .ee-tab-contents .ee-read-more:hover i {
   left: 3px;
-}/*# sourceMappingURL=tab.css.map */
+}
+/*# sourceMappingURL=tab.css.map */

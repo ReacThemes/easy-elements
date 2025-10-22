@@ -35,7 +35,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Easy FAQ', 'easy-elements' );
+		return esc_html__( 'Accordion', 'easy-elements' );
 	}
 
 	public function get_icon() {

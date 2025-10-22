@@ -102,8 +102,10 @@
 }
 
 .eel-team-grid-social {
-  padding-top: 20px;
   position: relative;
+}
+.eel-team-grid-social .eel-team-social-hover {
+  transition: all 0.3s ease;
 }
 .eel-team-grid-social .eel-team-social-hover a,
 .eel-team-grid-social ul li a {
@@ -135,6 +137,22 @@
   margin: 0;
   padding: 0;
 }
+.eel-team-grid-social.hover_show ul {
+  position: absolute;
+  transition: all 0.8s ease;
+  opacity: 0;
+}
+.eel-team-grid-social.hover_show:hover .eel-team-social-hover {
+  opacity: 0;
+  visibility: hidden;
+}
+.eel-team-grid-social.hover_show:hover ul {
+  z-index: 2;
+  opacity: 1;
+}
+.eel-team-grid-social.default {
+  padding-top: 20px;
+}
 .eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right, .eel-team-grid-social.posi_botttom_left, .eel-team-grid-social.posi_botttom_right {
   position: absolute;
   z-index: 1;
@@ -164,25 +182,26 @@
 .eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right {
   top: 16px;
 }
+.eel-team-grid-social.posi_left.hover_show ul, .eel-team-grid-social.posi_right.hover_show ul {
+  transform: translateY(-100%);
+}
+.eel-team-grid-social.posi_left.hover_show:hover ul, .eel-team-grid-social.posi_right.hover_show:hover ul {
+  transform: translateY(-40%);
+}
 .eel-team-grid-social.posi_botttom_left, .eel-team-grid-social.posi_botttom_right {
   bottom: 16px;
+}
+.eel-team-grid-social.posi_botttom_left.hover_show ul, .eel-team-grid-social.posi_botttom_right.hover_show ul {
+  transform: translateY(50px);
+}
+.eel-team-grid-social.posi_botttom_left.hover_show:hover ul, .eel-team-grid-social.posi_botttom_right.hover_show:hover ul {
+  transform: translateY(-100%);
 }
 .eel-team-grid-social.posi_left, .eel-team-grid-social.posi_botttom_left {
   left: 16px;
 }
 .eel-team-grid-social.posi_right, .eel-team-grid-social.posi_botttom_right {
   right: 16px;
-}
-.eel-team-grid-social.hover_show ul {
-  position: absolute;
-  transform: translateY(50px);
-  transition: 1s;
-  opacity: 0;
-}
-.eel-team-grid-social.hover_show:hover ul {
-  transform: translateY(-96%);
-  z-index: 2;
-  opacity: 1;
 }
 
 .eel-popup-modal {

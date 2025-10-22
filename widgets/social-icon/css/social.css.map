@@ -1,1 +1,9 @@
-{"version":3,"sources":["social.scss","social.css"],"names":[],"mappings":"AAAA;EACI,iCAAA;ACCJ;;ADEA;EACI,oBAAA;ACCJ;;ADEA;EACI,aAAA;EACA,mBAAA;EACA,kBAAA;ACCJ","file":"social.css"}
+{
+    "version": 3,
+    "mappings": "AAAA,AAAA,KAAK,CAAC;EACF,wBAAwB,CAAA,QAAC;CAC5B;;AAED,AAAA,mBAAmB,CAAA;EACf,OAAO,EAAE,WAAW;CACvB;;AAED,AAAA,kBAAkB,CAAA;EACd,OAAO,EAAE,IAAI;EACb,WAAW,EAAE,MAAM;EACnB,UAAU,EAAE,MAAM;CACrB",
+    "sources": [
+        "social.scss"
+    ],
+    "names": [],
+    "file": "social.css"
+}

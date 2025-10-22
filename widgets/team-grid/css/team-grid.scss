@@ -108,8 +108,10 @@
 } 
 // Team Grid Social 
 .eel-team-grid-social{
-    padding-top: 20px;
     position: relative;
+    .eel-team-social-hover{
+        transition: all 0.3s ease;
+    }
     .eel-team-social-hover a,
     ul li a{
         color: #C2B4FF;
@@ -137,6 +139,26 @@
         margin: 0;
         padding: 0;
     }
+    &.hover_show{
+        ul{
+            position: absolute;
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+        &:hover{
+            .eel-team-social-hover{
+                opacity: 0;
+                visibility: hidden;
+            }
+            ul{
+                z-index: 2;
+                opacity: 1;
+            }
+        }
+    }
+    &.default{
+        padding-top: 20px;
+    }
     &.posi_left,
     &.posi_right,
     &.posi_botttom_left,
@@ -162,10 +184,22 @@
     &.posi_left,
     &.posi_right{
         top: 16px;
+        &.hover_show ul{
+            transform: translateY(-100%);
+        }
+        &.hover_show:hover ul{
+            transform: translateY(-40%);
+        }
     }
     &.posi_botttom_left,
     &.posi_botttom_right{
         bottom: 16px;
+        &.hover_show ul{
+             transform: translateY(50px)
+        }
+        &.hover_show:hover ul{
+            transform: translateY(-100%)
+        }
     }
     &.posi_left,
     &.posi_botttom_left{
@@ -175,19 +209,6 @@
     &.posi_botttom_right{
         right: 16px;
     }
-    &.hover_show{
-        ul{
-            position: absolute;
-            transform: translateY(50px);
-            transition: 1s;
-            opacity: 0;
-        }
-        &:hover ul{
-            transform: translateY(-96%);
-            z-index: 2;
-            opacity: 1;
-        }
-    } 
 }
 // Team Popup CSS 
 .eel-popup-modal {

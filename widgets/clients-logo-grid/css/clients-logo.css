@@ -1,53 +1,73 @@
 .e-e-clients-logo .grid-wrap {
+  display: -webkit-box;
+  display: -ms-flexbox;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 
 .e-e-clients-logo .grid-item {
-  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
   padding: 15px;
 }
 
 .e-e-clients-logo .grid-item .ee--logo-img {
   position: relative;
-  box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
   display: inline-block;
   max-width: 100%;
   width: 100%;
   overflow: hidden;
-  transition: all 0.5s ease;
+  -webkit-transition: all .5s ease;
+  transition: all .5s ease;
 }
 
 .e-e-clients-logo .e-e-grid-img {
   display: block;
   margin: 0 auto;
   height: auto;
-  transition: all 0.5s ease;
+  -webkit-transition: all .5s ease;
+  transition: all .5s ease;
 }
 
 .e-e-clients-logo .ee--logo-img.normal_grayscale img {
-  filter: grayscale(1);
+  -webkit-filter: grayscale(1);
+          filter: grayscale(1);
 }
+
 .e-e-clients-logo .ee--logo-img.hover_grayscale:hover img {
-  filter: grayscale(1);
+  -webkit-filter: grayscale(1);
+          filter: grayscale(1);
 }
+
 .e-e-clients-logo .ee--logo-img.hover_to_default img {
-  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+          filter: grayscale(100%);
 }
+
 .e-e-clients-logo .ee--logo-img.hover_to_default:hover img {
-  filter: grayscale(0%);
+  -webkit-filter: grayscale(0%);
+          filter: grayscale(0%);
 }
 
 /* On hover swap effect*/
 .ee--logo-img-normal,
 .ee--logo-img-hover {
   display: block;
+  -webkit-transition: -webkit-transform 0.5s ease !important;
+  transition: -webkit-transform 0.5s ease !important;
   transition: transform 0.5s ease !important;
+  transition: transform 0.5s ease, -webkit-transform 0.5s ease !important;
 }
 
 .ee--logo-img-normal {
-  transform: translateY(0);
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
 }
 
 .ee--logo-img-hover {
@@ -55,13 +75,17 @@
   top: 0;
   left: 0;
   right: 0;
-  transform: translateY(100%);
+  -webkit-transform: translateY(100%);
+          transform: translateY(100%);
 }
 
 .ee--logo-img:hover .ee--logo-img-normal {
-  transform: translateY(-100%);
+  -webkit-transform: translateY(-100%);
+          transform: translateY(-100%);
 }
 
 .ee--logo-img:hover .ee--logo-img-hover {
-  transform: translateY(0);
-}/*# sourceMappingURL=clients-logo.css.map */
+  -webkit-transform: translateY(0);
+          transform: translateY(0);
+}
+/*# sourceMappingURL=clients-logo.css.map */
