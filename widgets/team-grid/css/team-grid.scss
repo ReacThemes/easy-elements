@@ -109,8 +109,25 @@
 // Team Grid Social 
 .eel-team-grid-social{
     padding-top: 20px;
-    .eel-team-social-hover{
-        
+    position: relative;
+    .eel-team-social-hover a,
+    ul li a{
+        color: #C2B4FF;
+        transition: all .5s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        svg{
+            fill: currentColor;
+            height: 1em;
+        }
+        path{
+            fill: currentColor;  
+        }
+        &:hover{
+            color: var(--e-global-color-primary);
+            transform: translateY(-5px);
+        }
     }
     ul{
         list-style: none;
@@ -119,24 +136,6 @@
         gap: 1em;
         margin: 0;
         padding: 0;
-        li a{
-            color: #C2B4FF;
-            transition: all .5s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            svg{
-                fill: currentColor;
-                height: 1em;
-            }
-            path{
-              fill: currentColor;  
-            }
-            &:hover{
-                color: var(--e-global-color-primary);
-                transform: translateY(-5px);
-            }
-        }
     }
     &.posi_left,
     &.posi_right,
@@ -147,15 +146,16 @@
         ul{
             flex-direction: column;
             gap: 10px;
-            li a{
-                background: var(--e-global-color-primary);
-                color: #fff;
-                width: 32px;
-                height: 32px;
-                border-radius: 100%;
-                &:hover{
-                    background: #000;
-                }
+        }
+        .eel-team-social-hover a,
+        ul  li a{
+            background: var(--e-global-color-primary);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 100%;
+            &:hover{
+                background: #000;
             }
         }
     }
@@ -175,6 +175,19 @@
     &.posi_botttom_right{
         right: 16px;
     }
+    &.hover_show{
+        ul{
+            position: absolute;
+            transform: translateY(50px);
+            transition: 1s;
+            opacity: 0;
+        }
+        &:hover ul{
+            transform: translateY(-96%);
+            z-index: 2;
+            opacity: 1;
+        }
+    } 
 }
 // Team Popup CSS 
 .eel-popup-modal {

@@ -103,6 +103,29 @@
 
 .eel-team-grid-social {
   padding-top: 20px;
+  position: relative;
+}
+.eel-team-grid-social .eel-team-social-hover a,
+.eel-team-grid-social ul li a {
+  color: #C2B4FF;
+  transition: all 0.5s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.eel-team-grid-social .eel-team-social-hover a svg,
+.eel-team-grid-social ul li a svg {
+  fill: currentColor;
+  height: 1em;
+}
+.eel-team-grid-social .eel-team-social-hover a path,
+.eel-team-grid-social ul li a path {
+  fill: currentColor;
+}
+.eel-team-grid-social .eel-team-social-hover a:hover,
+.eel-team-grid-social ul li a:hover {
+  color: var(--e-global-color-primary);
+  transform: translateY(-5px);
 }
 .eel-team-grid-social ul {
   list-style: none;
@@ -112,48 +135,54 @@
   margin: 0;
   padding: 0;
 }
-.eel-team-grid-social ul li a {
-  color: #C2B4FF;
-  transition: all 0.5s ease;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.eel-team-grid-social ul li a svg {
-  fill: currentColor;
-  height: 1em;
-}
-.eel-team-grid-social ul li a path {
-  fill: currentColor;
-}
-.eel-team-grid-social ul li a:hover {
-  color: var(--e-global-color-primary);
-  transform: translateY(-5px);
-}
-.eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right {
+.eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right, .eel-team-grid-social.posi_botttom_left, .eel-team-grid-social.posi_botttom_right {
   position: absolute;
-  top: 16px;
   z-index: 1;
 }
-.eel-team-grid-social.posi_left ul, .eel-team-grid-social.posi_right ul {
+.eel-team-grid-social.posi_left ul, .eel-team-grid-social.posi_right ul, .eel-team-grid-social.posi_botttom_left ul, .eel-team-grid-social.posi_botttom_right ul {
   flex-direction: column;
   gap: 10px;
 }
-.eel-team-grid-social.posi_left ul li a, .eel-team-grid-social.posi_right ul li a {
+.eel-team-grid-social.posi_left .eel-team-social-hover a,
+.eel-team-grid-social.posi_left ul li a, .eel-team-grid-social.posi_right .eel-team-social-hover a,
+.eel-team-grid-social.posi_right ul li a, .eel-team-grid-social.posi_botttom_left .eel-team-social-hover a,
+.eel-team-grid-social.posi_botttom_left ul li a, .eel-team-grid-social.posi_botttom_right .eel-team-social-hover a,
+.eel-team-grid-social.posi_botttom_right ul li a {
   background: var(--e-global-color-primary);
   color: #fff;
   width: 32px;
   height: 32px;
   border-radius: 100%;
 }
-.eel-team-grid-social.posi_left ul li a:hover, .eel-team-grid-social.posi_right ul li a:hover {
+.eel-team-grid-social.posi_left .eel-team-social-hover a:hover,
+.eel-team-grid-social.posi_left ul li a:hover, .eel-team-grid-social.posi_right .eel-team-social-hover a:hover,
+.eel-team-grid-social.posi_right ul li a:hover, .eel-team-grid-social.posi_botttom_left .eel-team-social-hover a:hover,
+.eel-team-grid-social.posi_botttom_left ul li a:hover, .eel-team-grid-social.posi_botttom_right .eel-team-social-hover a:hover,
+.eel-team-grid-social.posi_botttom_right ul li a:hover {
   background: #000;
 }
-.eel-team-grid-social.posi_left {
+.eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right {
+  top: 16px;
+}
+.eel-team-grid-social.posi_botttom_left, .eel-team-grid-social.posi_botttom_right {
+  bottom: 16px;
+}
+.eel-team-grid-social.posi_left, .eel-team-grid-social.posi_botttom_left {
   left: 16px;
 }
-.eel-team-grid-social.posi_right {
+.eel-team-grid-social.posi_right, .eel-team-grid-social.posi_botttom_right {
   right: 16px;
+}
+.eel-team-grid-social.hover_show ul {
+  position: absolute;
+  transform: translateY(50px);
+  transition: 1s;
+  opacity: 0;
+}
+.eel-team-grid-social.hover_show:hover ul {
+  transform: translateY(-96%);
+  z-index: 2;
+  opacity: 1;
 }
 
 .eel-popup-modal {

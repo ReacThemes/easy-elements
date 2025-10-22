@@ -233,11 +233,7 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/rotate-text/rotate-text.php',
 				'tab'   => 'widget',
 			],
-			'easy_feature' => [
-				'class' => '\Easyel_Feature_Widget',
-				'file'  => __DIR__ . '/widgets/feature/feature.php',
-				'tab'   => 'widget',
-			],
+
 			'easy_progress' => [
 				'class' => '\Easyel_Progress_Widget',
 				'file'  => __DIR__ . '/widgets/progress/progress.php',

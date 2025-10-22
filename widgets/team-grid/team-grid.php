@@ -1055,7 +1055,9 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                 <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
                                     <?php if( !empty( $settings['social_hover_icon']['value']) ): ?>
                                         <div class="eel-team-social-hover">
-                                            <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                            <a href="#">
+                                                <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                            </a>
                                         </div>
                                     <?php endif;?>
                                     <ul>

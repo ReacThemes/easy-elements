@@ -851,9 +851,9 @@ class Easyel_Elements {
             ],
             'easy_feature' => [
                 'icon'        => 'easyelIcon-format-image',
-                'title'       => 'Easy Feature',
-                'description' => 'Easy Feature content.',
-                'demo_url'    => 'https://easyelements.reactheme.com/',
+                'title'       => 'Hover Image Box',
+                'description' => 'Hover image box content.',
+                'demo_url'    => 'https://easyelements.reactheme.com/hover-image-box/',
                 'is_pro'      => false,
                 'tab' => 'widget',
             ],          
