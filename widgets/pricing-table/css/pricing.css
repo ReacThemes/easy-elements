@@ -5,12 +5,11 @@
 
 .elementor-widget-eel-pricing > .elementor-widget-container {
   position: relative;
-  border: 1px solid #eeeeeeb8;
+  border: 1px solid rgba(238, 238, 238, 0.7215686275);
   padding: 30px;
   border-radius: 16px;
   overflow: hidden;
-  -webkit-box-shadow: 0 5px 16px #00000005;
-          box-shadow: 0 5px 16px #00000005;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.0196078431);
   background: #fff;
 }
 
@@ -36,37 +35,25 @@
 
 .eel-features li {
   padding: 10px 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  align-items: center;
 }
 
 .eel-features li + li {
-  border-top: 1px solid #eeeeeed9;
+  border-top: 1px solid rgba(238, 238, 238, 0.8509803922);
 }
 
 .eel-button {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
   display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   padding: 10px 26px;
   background-color: var(--e-global-color-primary);
   color: #fff;
   border-radius: 6px;
-  -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
-
 .eel-button.eel--full-btn {
   display: block;
 }
@@ -125,15 +112,9 @@
 
 .eel-features .feature-icon {
   font-size: 16px;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
   display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  align-items: center;
+  justify-content: center;
   margin-right: 8px;
   line-height: 1;
 }
@@ -164,18 +145,14 @@ li.icon-bg svg {
   top: 22px;
   right: -60px;
   z-index: 10;
-  -webkit-transform: rotate(45deg);
   transform: rotate(45deg);
   width: 200px;
   padding: 4px 0;
   white-space: nowrap;
   left: auto;
 }
-
 .featured.style2 .eel-ribbon.eel-left {
   left: -60px;
-  -webkit-transform: rotate(-45deg);
   transform: rotate(-45deg);
   right: auto;
-}
-/*# sourceMappingURL=pricing.css.map */
+}/*# sourceMappingURL=pricing.css.map */

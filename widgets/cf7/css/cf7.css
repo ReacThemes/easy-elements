@@ -15,18 +15,15 @@
   border-radius: 6px;
   font-size: 14px;
   line-height: 1.4;
-  -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
-  -webkit-box-sizing: border-box;
-          box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 /* Focus effect */
 .wpcf7-form-control:focus {
   border-color: #0073e6;
   outline: none;
-  -webkit-box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.15);
-          box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.15);
+  box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.15);
 }
 
 /* Textarea */
@@ -36,7 +33,7 @@
 }
 
 /* Submit button */
-.wpcf7 input[type="submit"] {
+.wpcf7 input[type=submit] {
   background: #0073e6;
   color: #fff;
   border: none;
@@ -45,11 +42,10 @@
   cursor: pointer;
   font-size: 15px;
   font-weight: 600;
-  -webkit-transition: background 0.3s ease;
   transition: background 0.3s ease;
 }
 
-.wpcf7 input[type="submit"]:hover {
+.wpcf7 input[type=submit]:hover {
   background: #005bb5;
 }
 
@@ -77,5 +73,4 @@
   background: #fef2f2;
   border: 1px solid #f87171;
   color: #7f1d1d;
-}
-/*# sourceMappingURL=cf7.css.map */
+}/*# sourceMappingURL=cf7.css.map */

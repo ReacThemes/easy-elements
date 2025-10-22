@@ -1,184 +1,88 @@
 .eel-reveal-img-main {
   opacity: 0;
-  -webkit-transform: translateX(-30px);
-          transform: translateX(-30px);
+  transform: translateX(-30px);
 }
 
 /* Left */
 .eel-reveal-img-main.el-reveal-animate {
-  -webkit-animation: moveright 1s ease forwards;
-          animation: moveright 1s ease forwards;
-}
-
-@-webkit-keyframes moveright {
-  from {
-    -webkit-clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
-    opacity: 0;
-    -webkit-transform: translateX(-30px);
-            transform: translateX(-30px);
-  }
-  to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    opacity: 1;
-    -webkit-transform: translateX(0);
-            transform: translateX(0);
-  }
+  animation: moveright 1s ease forwards;
 }
 
 @keyframes moveright {
   from {
-    -webkit-clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);
     opacity: 0;
-    -webkit-transform: translateX(-30px);
-            transform: translateX(-30px);
+    transform: translateX(-30px);
   }
   to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     opacity: 1;
-    -webkit-transform: translateX(0);
-            transform: translateX(0);
+    transform: translateX(0);
   }
 }
-
 /* Right */
 .eel-reveal-img-main.eel-reveal-direction-right.el-reveal-animate {
-  -webkit-animation-name: revealFromRight;
-          animation-name: revealFromRight;
-}
-
-@-webkit-keyframes revealFromRight {
-  from {
-    -webkit-clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
-            clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
-    opacity: 0;
-    -webkit-transform: translateX(30px);
-            transform: translateX(30px);
-  }
-  to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    opacity: 1;
-    -webkit-transform: translateX(0);
-            transform: translateX(0);
-  }
+  animation-name: revealFromRight;
 }
 
 @keyframes revealFromRight {
   from {
-    -webkit-clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
-            clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
+    clip-path: polygon(100% 0%, 100% 0%, 100% 100%, 100% 100%);
     opacity: 0;
-    -webkit-transform: translateX(30px);
-            transform: translateX(30px);
+    transform: translateX(30px);
   }
   to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     opacity: 1;
-    -webkit-transform: translateX(0);
-            transform: translateX(0);
+    transform: translateX(0);
   }
 }
-
 /* Top */
 .eel-reveal-img-main.eel-reveal-direction-top.el-reveal-animate {
-  -webkit-animation-name: revealFromTop;
-          animation-name: revealFromTop;
-}
-
-@-webkit-keyframes revealFromTop {
-  from {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
-    opacity: 0;
-    -webkit-transform: translateY(-30px);
-            transform: translateY(-30px);
-  }
-  to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
+  animation-name: revealFromTop;
 }
 
 @keyframes revealFromTop {
   from {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
     opacity: 0;
-    -webkit-transform: translateY(-30px);
-            transform: translateY(-30px);
+    transform: translateY(-30px);
   }
   to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
+    transform: translateY(0);
   }
 }
-
 /* Bottom */
 .eel-reveal-img-main.eel-reveal-direction-bottom.el-reveal-animate {
-  -webkit-animation-name: revealFromBottom;
-          animation-name: revealFromBottom;
-}
-
-@-webkit-keyframes revealFromBottom {
-  from {
-    -webkit-clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-    opacity: 0;
-    -webkit-transform: translateY(30px);
-            transform: translateY(30px);
-  }
-  to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-    opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
-  }
+  animation-name: revealFromBottom;
 }
 
 @keyframes revealFromBottom {
   from {
-    -webkit-clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
     opacity: 0;
-    -webkit-transform: translateY(30px);
-            transform: translateY(30px);
+    transform: translateY(30px);
   }
   to {
-    -webkit-clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
     opacity: 1;
-    -webkit-transform: translateY(0);
-            transform: translateY(0);
+    transform: translateY(0);
   }
 }
-
 .eel-reveal-img-main img {
   max-width: 100%;
   display: block;
   height: auto;
 }
-
 .eel-reveal-img-main.eel-reveal-center img {
   margin: auto;
 }
-
 .eel-reveal-img-main.eel-reveal-right img {
   margin-left: auto;
 }
 
 .eel-reveal-img-main {
   overflow: hidden;
-}
-/*# sourceMappingURL=reveal.css.map */
+}/*# sourceMappingURL=reveal.css.map */

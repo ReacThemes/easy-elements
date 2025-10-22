@@ -5,125 +5,81 @@
 
 .elementor-widget-eel-pricing-list > .elementor-widget-container {
   position: relative;
-  border: 1px solid #eeeeeeb8;
+  border: 1px solid rgba(238, 238, 238, 0.7215686275);
   padding: 30px;
   border-radius: 16px;
   overflow: hidden;
-  -webkit-box-shadow: 0 5px 16px #00000005;
-          box-shadow: 0 5px 16px #00000005;
-  background: -webkit-gradient(linear, left top, left bottom, from(#F6F4F0), to(rgba(255, 255, 255, 0)));
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.0196078431);
   background: linear-gradient(180deg, #F6F4F0 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .eel-pricing-list {
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  justify-content: space-between;
 }
-
 @media screen and (max-width: 767px) {
   .eel-pricing-list {
-    -ms-flex-wrap: wrap;
-        flex-wrap: wrap;
+    flex-wrap: wrap;
   }
 }
-
 .eel-pricing-list .eel-price-wrap {
-  -webkit-box-flex: 0;
-      -ms-flex: 0 0 25%;
-          flex: 0 0 25%;
+  flex: 0 0 25%;
   max-width: 25%;
 }
-
 @media screen and (max-width: 1024px) {
   .eel-pricing-list .eel-price-wrap {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 20%;
-            flex: 0 0 20%;
+    flex: 0 0 20%;
     max-width: 20%;
   }
 }
-
 @media screen and (max-width: 767px) {
   .eel-pricing-list .eel-price-wrap {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 30%;
-            flex: 0 0 30%;
+    flex: 0 0 30%;
     max-width: 30%;
   }
 }
-
 @media screen and (max-width: 575px) {
   .eel-pricing-list .eel-price-wrap {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 100%;
-            flex: 0 0 100%;
+    flex: 0 0 100%;
     max-width: 100%;
   }
 }
-
 .eel-pricing-list .eel-features {
-  -webkit-box-flex: 0;
-      -ms-flex: 0 0 50%;
-          flex: 0 0 50%;
+  flex: 0 0 50%;
   max-width: 50%;
-  display: -ms-inline-grid;
   display: inline-grid;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  justify-content: center;
 }
-
 @media screen and (max-width: 1024px) {
   .eel-pricing-list .eel-features {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 35%;
-            flex: 0 0 35%;
+    flex: 0 0 35%;
     max-width: 35%;
   }
 }
-
 @media screen and (max-width: 767px) {
   .eel-pricing-list .eel-features {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 100%;
-            flex: 0 0 100%;
+    flex: 0 0 100%;
     max-width: 100%;
   }
 }
-
 @media screen and (max-width: 575px) {
   .eel-pricing-list .eel-features {
-    -webkit-box-pack: start;
-        -ms-flex-pack: start;
-            justify-content: flex-start;
+    justify-content: flex-start;
   }
 }
-
 .eel-pricing-list .eel-btn-part {
-  -webkit-box-flex: 0;
-      -ms-flex: 0 0 25%;
-          flex: 0 0 25%;
+  flex: 0 0 25%;
   max-width: 25%;
 }
-
 @media screen and (max-width: 1024px) {
   .eel-pricing-list .eel-btn-part {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 45%;
-            flex: 0 0 45%;
+    flex: 0 0 45%;
     max-width: 45%;
   }
 }
-
 @media screen and (max-width: 767px) {
   .eel-pricing-list .eel-btn-part {
-    -webkit-box-flex: 0;
-        -ms-flex: 0 0 100%;
-            flex: 0 0 100%;
+    flex: 0 0 100%;
     max-width: 100%;
   }
 }
@@ -150,37 +106,25 @@
 
 .eel-features li {
   padding: 10px 0;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  align-items: center;
 }
 
 .eel-features li + li {
-  border-top: 1px solid #eeeeeed9;
+  border-top: 1px solid rgba(238, 238, 238, 0.8509803922);
 }
 
 .eel-button {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
   display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   padding: 10px 26px;
   background-color: var(--e-global-color-primary);
   color: #fff;
   border-radius: 6px;
-  -webkit-transition: all 0.3s ease;
   transition: all 0.3s ease;
 }
-
 .eel-button.eel--full-btn {
   display: block;
 }
@@ -239,15 +183,9 @@
 
 .eel-features .feature-icon {
   font-size: 16px;
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
   display: inline-flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
+  align-items: center;
+  justify-content: center;
   margin-right: 8px;
   line-height: 1;
 }
@@ -272,17 +210,14 @@
   top: 22px;
   right: -60px;
   z-index: 10;
-  -webkit-transform: rotate(45deg);
   transform: rotate(45deg);
   width: 200px;
   padding: 4px 0;
   white-space: nowrap;
   left: auto;
 }
-
 .featured.style2 .eel-ribbon.eel-left {
   left: -60px;
-  -webkit-transform: rotate(-45deg);
   transform: rotate(-45deg);
   right: auto;
 }
@@ -290,7 +225,6 @@
 .eel-ribbon.eel-gradient-bg {
   background: linear-gradient(68.75deg, var(--eel-gradient-1) 9.78%, var(--eel-gradient-2) 58.79%, var(--eel-gradient-3) 92.67%);
 }
-
 .eel-ribbon.eel-gradient-bg.eel-gradient-left {
   background: linear-gradient(-68.75deg, var(--eel-gradient-1) 9.78%, var(--eel-gradient-2) 58.79%, var(--eel-gradient-3) 92.67%);
 }
@@ -301,7 +235,6 @@
   background: transparent;
   border: 1px solid rgba(0, 0, 0, 0.15);
 }
-
 .eel-button-gradient-hover::after, .eel-button-gradient-hover::before {
   content: "";
   position: absolute;
@@ -309,31 +242,24 @@
   left: 0;
   width: 100%;
   height: 100%;
-  -webkit-transition: opacity 0.6s ease-in-out;
   transition: opacity 0.6s ease-in-out;
   z-index: 0;
 }
-
 .eel-button-gradient-hover::after {
   background: linear-gradient(68.75deg, var(--eel-gradient-1) 9.78%, var(--eel-gradient-2) 58.79%, var(--eel-gradient-3) 92.67%);
   opacity: 0;
 }
-
 .eel-button-gradient-hover::before {
   background: linear-gradient(-68.75deg, var(--eel-gradient-1) 9.78%, var(--eel-gradient-2) 58.79%, var(--eel-gradient-3) 92.67%);
   opacity: 0;
 }
-
 .eel-button-gradient-hover:hover::after {
   opacity: 0;
 }
-
 .eel-button-gradient-hover:hover::before {
   opacity: 1;
 }
-
 .eel-button-gradient-hover span {
   position: relative;
   z-index: 1;
-}
-/*# sourceMappingURL=pricing-list.css.map */
+}/*# sourceMappingURL=pricing-list.css.map */

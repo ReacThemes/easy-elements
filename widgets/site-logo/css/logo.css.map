@@ -1,9 +1,1 @@
-{
-    "version": 3,
-    "mappings": "AAAA,AAAA,cAAc,CAAC,CAAC,CAAC,GAAG,CAAC;EACjB,KAAK,EAAE,IAAI;EACX,OAAO,EAAE,KAAK;CACjB;;AACD,AAAA,cAAc,CAAC;EACX,OAAO,EAAE,YAAY;EAErB,MAAM,EAAE,IAAI;CACf;;AACD,AAAA,oBAAoB,CAAA;EAChB,KAAK,EAAE,KAAK;CACf;;AACD,AAAA,cAAc,CAAC,GAAG,CAAC;EACf,KAAK,EAAE,IAAI;EACX,MAAM,EAAE,IAAI;EACZ,OAAO,EAAE,KAAK;CACjB",
-    "sources": [
-        "logo.scss"
-    ],
-    "names": [],
-    "file": "logo.css"
-}
+{"version":3,"sources":["logo.scss","logo.css"],"names":[],"mappings":"AAAA;EACI,WAAA;EACA,cAAA;ACCJ;;ADCA;EACI,qBAAA;EAEA,YAAA;ACCJ;;ADCA;EACI,YAAA;ACEJ;;ADAA;EACI,WAAA;EACA,YAAA;EACA,cAAA;ACGJ","file":"logo.css"}

@@ -4,7 +4,6 @@
 }
 
 .eel-faq-accordion {
-  display: -ms-inline-grid;
   display: inline-grid;
   gap: 16px;
   width: 100%;
@@ -14,13 +13,11 @@
   background: #fbfbfb;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  -webkit-box-shadow: 0px 4px 6px -6px rgba(0, 0, 0, 0.25);
-          box-shadow: 0px 4px 6px -6px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 4px 6px -6px rgba(0, 0, 0, 0.25);
   padding: 32px;
 }
 
 .eel-faq-sticky .eel-faq-item {
-  position: -webkit-sticky;
   position: sticky;
   top: 70px;
 }
@@ -39,30 +36,21 @@
 
 .eel-faq-question {
   cursor: pointer;
-  display: -webkit-box;
-  display: -ms-flexbox;
   display: flex;
-  -webkit-box-pack: justify;
-      -ms-flex-pack: justify;
-          justify-content: space-between;
+  justify-content: space-between;
   gap: 10px;
   border-radius: 16px;
-  -webkit-transition: all .2s ease;
-  transition: all .2s ease;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
+  transition: all 0.2s ease;
+  align-items: center;
 }
 
 .eel-faq-icon {
   font-size: 24px;
   line-height: 0;
-  -webkit-transform: translateY(3px);
-          transform: translateY(3px);
+  transform: translateY(3px);
 }
-
 .eel-faq-icon svg {
-  height: .7em;
+  height: 0.7em;
   fill: #000;
 }
 
@@ -85,7 +73,6 @@
 .eel-faq-answer {
   overflow: hidden;
   max-height: 0;
-  -webkit-transition: max-height 0.3s ease;
   transition: max-height 0.3s ease;
 }
 
@@ -110,5 +97,4 @@
     position: unset;
     top: 0px;
   }
-}
-/*# sourceMappingURL=faq.css.map */
+}/*# sourceMappingURL=faq.css.map */

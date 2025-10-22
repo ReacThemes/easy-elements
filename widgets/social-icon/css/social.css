@@ -3,15 +3,11 @@
 }
 
 .eel-social-buttons {
-  display: -webkit-inline-box;
-  display: -ms-inline-flexbox;
   display: inline-flex;
 }
 
 .eel-social-button {
-  display: -ms-grid;
   display: grid;
   place-items: center;
   text-align: center;
-}
-/*# sourceMappingURL=social.css.map */
+}/*# sourceMappingURL=social.css.map */

@@ -20,15 +20,17 @@
     bindEvents: function () {
       const self = this;
 
-      // Open modal
-      self.$openBtn.on("click.easyel", function (e) {
+      $(document).on("click.easyel", "#easyel-theme-builder-add-template", function (e) {
         e.preventDefault();
-        self.$modal.fadeIn();
 
-        self.$modal.css({
-          visibility: "visible",
-          opacity: "1",
-        });
+        self.$modal = $("#easyel-template-modal");
+
+        self.$modal
+          .css({
+            visibility: "visible",
+            opacity: 0,
+          })
+          .animate({ opacity: 1 }, 200);
       });
 
       // Close modal

@@ -8,9 +8,7 @@
   cursor: pointer;
   right: 28px;
   z-index: 9999;
-  -webkit-transform: translateY(120px);
-          transform: translateY(120px);
-  -webkit-transition: all 0.5s ease 0s;
+  transform: translateY(120px);
   transition: all 0.5s ease 0s;
   opacity: 1;
   width: 40px;
@@ -19,22 +17,18 @@
   background: var(--e-global-color-primary);
   border-radius: 100px;
   color: var(--e-global-color-secondary);
-  display: -ms-grid;
   display: grid;
   place-content: center;
   opacity: 0;
   visibility: hidden;
 }
-
 #easyel-top-to-bottom svg {
   height: 1em;
   width: 1em;
 }
 
 #easyel-top-to-bottom.eel-scroll-visible {
-  -webkit-transform: translateY(-20px);
-          transform: translateY(-20px);
+  transform: translateY(-20px);
   opacity: 1;
   visibility: visible;
-}
-/*# sourceMappingURL=scroll.css.map */
+}/*# sourceMappingURL=scroll.css.map */

@@ -11,7 +11,6 @@
   top: 3px;
   left: 4px;
 }
-
 .easyel-tooltip svg {
   height: 1em;
   width: 1em;
@@ -19,11 +18,9 @@
 
 .easyel-tooltip .easyel-tooltip-content {
   position: absolute;
-  bottom: 125%;
-  /* show above icon */
+  bottom: 125%; /* show above icon */
   left: 50%;
-  -webkit-transform: translateX(-50%);
-          transform: translateX(-50%);
+  transform: translateX(-50%);
   background: #121212;
   color: #fff;
   padding: 5px 8px;
@@ -32,18 +29,14 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  -webkit-transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
-  transition: opacity 0.3s ease, -webkit-transform 0.3s ease;
   transition: opacity 0.3s ease, transform 0.3s ease;
-  transition: opacity 0.3s ease, transform 0.3s ease, -webkit-transform 0.3s ease;
   z-index: 9999;
 }
 
 .easyel-tooltip.show .easyel-tooltip-content {
   opacity: 1;
   pointer-events: auto;
-  -webkit-transform: translateX(-50%) translateY(-5px);
-          transform: translateX(-50%) translateY(-5px);
+  transform: translateX(-50%) translateY(-5px);
 }
 
 @media (max-width: 880px) {
@@ -54,5 +47,4 @@
   .table.easyel-table .easyel-table-body td {
     min-width: 150px;
   }
-}
-/*# sourceMappingURL=table.css.map */
+}/*# sourceMappingURL=table.css.map */
