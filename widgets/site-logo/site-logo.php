@@ -27,7 +27,7 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Site Logo', 'easy-elements' );
+		return __( 'Site Logo', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -49,6 +49,13 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		] );
 		$this->add_control( 'custom_image', [
 			'label'     => __( 'Custom Logo Image', 'easy-elements' ),
+			'type'      => Controls_Manager::MEDIA,
+			'dynamic'   => [ 'active' => true ],
+			'default'   => [ 'url' => Utils::get_placeholder_image_src() ],
+			'condition' => [ 'site_logo_fallback' => 'yes' ],
+		] );
+		$this->add_control( 'custom_sticky_image', [
+			'label'     => __( 'Custom Sticky Logo Image', 'easy-elements' ),
 			'type'      => Controls_Manager::MEDIA,
 			'dynamic'   => [ 'active' => true ],
 			'default'   => [ 'url' => Utils::get_placeholder_image_src() ],
@@ -219,6 +226,13 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 			} elseif ( ! empty( $settings['custom_image']['url'] ) ) {
 				return [ 'type' => 'image', 'url' => $settings['custom_image']['url'] ];
 			}
+			if ( ! empty( $settings['custom_sticky_image']['id'] ) ) {
+				if ( $url = $get_image_url( $settings['custom_sticky_image']['id'] ) ) {
+					return [ 'type' => 'image', 'url' => $url ];
+				}
+			} elseif ( ! empty( $settings['custom_sticky_image']['url'] ) ) {
+				return [ 'type' => 'image', 'url' => $settings['custom_sticky_image']['url'] ];
+			}
 		}
 
 		// 2. Kirki logo (entro_logo)
@@ -301,11 +315,16 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 			$attachment_id = 0;
 			if ( ! empty( $settings['custom_image']['id'] ) ) {
 				$attachment_id = $settings['custom_image']['id'];
+			} elseif ( ! empty( $settings['custom_sticky_image']['id'] ) ) {
+				$attachment_id = $settings['custom_sticky_image']['id'];
 			} else {
 				$attachment_id = attachment_url_to_postid( $logo_data['url'] );
 			}
 			if ( $attachment_id ) {
 				$sticky_logo_id  = get_theme_mod( 'sticky_logo' );
+				if ( ! empty( $settings['custom_sticky_image']['id'] ) ) {
+					$sticky_logo_id = $settings['custom_sticky_image']['id'];
+				}
 				$sticky_logo_url = is_numeric( $sticky_logo_id ) ? wp_get_attachment_image_url( $sticky_logo_id, 'full' ) : $sticky_logo_id;
 			
 				// Build class string

@@ -183,6 +183,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/social-share/social-share.php',
 				'tab'   => 'widget',
 			],
+			'typewriter' => [
+				'class' => '\Easyel_Typewriter_Widget',
+				'file'  => __DIR__ . '/widgets/typewriter/typewriter.php',
+				'tab'   => 'widget',
+			],
 			'social_icon' => [
 				'class' => '\Easyel_Social_Icon_Widget',
 				'file'  => __DIR__ . '/widgets/social-icon/social.php',
@@ -233,11 +238,7 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/rotate-text/rotate-text.php',
 				'tab'   => 'widget',
 			],
-			'easy_feature' => [
-				'class' => '\Easyel_Feature_Widget',
-				'file'  => __DIR__ . '/widgets/feature/feature.php',
-				'tab'   => 'widget',
-			],
+
 			'easy_progress' => [
 				'class' => '\Easyel_Progress_Widget',
 				'file'  => __DIR__ . '/widgets/progress/progress.php',

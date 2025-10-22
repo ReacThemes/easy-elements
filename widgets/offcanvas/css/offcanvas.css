@@ -105,45 +105,6 @@ body.eel-offcanvas-active::before {
   font-style: normal;
 }
 
-.easy-btn-extra {
-  position: relative;
-  width: 24px;
-  height: 12px;
-  cursor: pointer;
-}
-
-.easy-btn-extra * {
-  transition: all ease-in 0.5s;
-}
-
-.easy-btn-extra span {
-  content: "";
-  display: block;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  border-bottom: solid 2px #fff;
-}
-
-.easy-btn-extra span:nth-child(2) {
-  top: auto;
-  bottom: 0;
-  right: 0;
-}
-
-.sticky-header .easy-btn-extra span {
-  border-color: #fff;
-}
-
-.easy-btn-extra:hover span {
-  width: 70%;
-}
-
-.eel-offcanvas.eel-blur-effect {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
 .eel-modern-close-toggle,
 .modern.eel-offcanvas-wrapper label {
   position: relative;
@@ -172,6 +133,11 @@ body.eel-offcanvas-active::before {
 .eel-modern-close-toggle span:nth-of-type(3),
 .modern.eel-offcanvas-wrapper label span:nth-of-type(3) {
   bottom: 22%;
+}
+
+.eel-offcanvas.eel-blur-effect {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 body.eel-offcanvas-active .eel-modern-close-toggle span,

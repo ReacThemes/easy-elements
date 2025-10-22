@@ -108,9 +108,28 @@
 } 
 // Team Grid Social 
 .eel-team-grid-social{
-    padding-top: 20px;
+    position: relative;
     .eel-team-social-hover{
-        
+        transition: all 0.3s ease;
+    }
+    .eel-team-social-hover a,
+    ul li a{
+        color: #C2B4FF;
+        transition: all .5s ease;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        svg{
+            fill: currentColor;
+            height: 1em;
+        }
+        path{
+            fill: currentColor;  
+        }
+        &:hover{
+            color: var(--e-global-color-primary);
+            transform: translateY(-5px);
+        }
     }
     ul{
         list-style: none;
@@ -119,24 +138,26 @@
         gap: 1em;
         margin: 0;
         padding: 0;
-        li a{
-            color: #C2B4FF;
-            transition: all .5s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            svg{
-                fill: currentColor;
-                height: 1em;
+    }
+    &.hover_show{
+        ul{
+            position: absolute;
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+        &:hover{
+            .eel-team-social-hover{
+                opacity: 0;
+                visibility: hidden;
             }
-            path{
-              fill: currentColor;  
-            }
-            &:hover{
-                color: var(--e-global-color-primary);
-                transform: translateY(-5px);
+            ul{
+                z-index: 2;
+                opacity: 1;
             }
         }
+    }
+    &.default{
+        padding-top: 20px;
     }
     &.posi_left,
     &.posi_right,
@@ -147,25 +168,38 @@
         ul{
             flex-direction: column;
             gap: 10px;
-            li a{
-                background: var(--e-global-color-primary);
-                color: #fff;
-                width: 32px;
-                height: 32px;
-                border-radius: 100%;
-                &:hover{
-                    background: #000;
-                }
+        }
+        .eel-team-social-hover a,
+        ul  li a{
+            background: var(--e-global-color-primary);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 100%;
+            &:hover{
+                background: #000;
             }
         }
     }
     &.posi_left,
     &.posi_right{
         top: 16px;
+        &.hover_show ul{
+            transform: translateY(-100%);
+        }
+        &.hover_show:hover ul{
+            transform: translateY(-40%);
+        }
     }
     &.posi_botttom_left,
     &.posi_botttom_right{
         bottom: 16px;
+        &.hover_show ul{
+             transform: translateY(50px)
+        }
+        &.hover_show:hover ul{
+            transform: translateY(-100%)
+        }
     }
     &.posi_left,
     &.posi_botttom_left{

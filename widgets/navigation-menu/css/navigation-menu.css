@@ -1978,9 +1978,11 @@ header.eel-sticky-header-on.eel-up-scroll {
   display: none !important;
 }
 
+.eel-sticky-header-on.eel--fixed-top-sticky .eel-sticky-logo,
 .eel-sticky-header-on.eel-up-scroll .eel-sticky-logo {
   display: inline-block !important;
 }
+.eel-sticky-header-on.eel--fixed-top-sticky .eel-main-logo:not(.eel-no-sticky),
 .eel-sticky-header-on.eel-up-scroll .eel-main-logo:not(.eel-no-sticky) {
   display: none !important;
 }

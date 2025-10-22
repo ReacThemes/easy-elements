@@ -25,16 +25,16 @@
 
 			// fixed-top-sticky
 			if (isTopSticky) {
-				if (scroll <= 0) {
+				if (scroll > 0) {
+					header.addClass('eel--fixed-top-sticky'); 
+					header.css('margin-top', `-${topbarHeight}px`);
+				} else {
+					header.removeClass('eel--fixed-top-sticky'); 
 					header.css('margin-top', '0px');
-				} else if (scrollDirection === 'down') {
-					header.css('margin-top', `-${topbarHeight}px`);
-				} else if (scrollDirection === 'up') {
-					header.css('margin-top', `-${topbarHeight}px`);
 				}
 				return;
 			}
-
+			
 			//  sticky behavior
 			if (header.hasClass('eel-up-scroll')) {
 				header.css('margin-top', `-${topbarHeight}px`);
