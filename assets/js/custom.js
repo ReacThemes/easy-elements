@@ -166,10 +166,10 @@
 
 	
 	function initReveal() {
-		const revealElements = document.querySelectorAll(".eel-img-reveal-wrap");
+		const revealElements = document.querySelectorAll(".eel-img-reveal-wrap, .eel-img-advance-wrap");
 
 		const revealAnimate = (el) => {
-			const target = el.querySelector(".eel-reveal-img-main");
+			const target = el.querySelector(".eel-reveal-img-main, .eel-advance-img-main");
 			if(target) target.classList.add("el-reveal-animate");
 		};
 
