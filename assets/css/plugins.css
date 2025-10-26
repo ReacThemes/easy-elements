@@ -1880,7 +1880,7 @@
     transition: all 0.3s ease;
 }
 
-
+.eel-flip-img-scroll > .eel-advance-img-main-flip,
 .eel-flip-img-scroll > .elementor-widget-container {
     perspective: 1200px;
 }

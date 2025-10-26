@@ -26,7 +26,7 @@ class Easyel_Image_Reveal__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_categories() {
-        return [ 'pielements_category' ];
+        return [ 'easyelements_category' ];
     }
 
     public function get_keywords() {
