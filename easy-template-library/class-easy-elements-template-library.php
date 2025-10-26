@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 class Easy_Elements_Templates_Library {
 
 	private $assets_url;

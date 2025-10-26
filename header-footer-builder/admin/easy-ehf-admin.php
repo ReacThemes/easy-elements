@@ -1,7 +1,9 @@
 <?php
 use EASY_EHF\Lib\EASY_EHF_Target_Rules_Fields;
 
-defined( 'ABSPATH' ) or exit;
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
 
 /**
  * Easy_EHF_Admin setup

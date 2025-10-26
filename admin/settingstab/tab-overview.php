@@ -1,4 +1,8 @@
-
+<?php 
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
+?>
 <div class="wrap easyel-overview-area">
     <!-- Start Banner Area  -->
     <div class="easyel-banner-section easyel-border-radius-20 overflow-hidden easyel-position-rl">

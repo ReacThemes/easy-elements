@@ -4,7 +4,9 @@ use \Elementor\Repeater;
 use \Elementor\Group_Control_Border;
 use \Elementor\Group_Control_Typography;
 
-
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 /**
  * Elementor Table Widget.
  *

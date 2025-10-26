@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 $tab_slug = isset($current_tab) ? $current_tab : 'widget';
 $grouped_widgets = [];
 

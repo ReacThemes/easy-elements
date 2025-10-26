@@ -36,8 +36,8 @@ to retrieve template data.
 
 No user personal data is sent to this service.
 Service provider: Reacthemes (https://reactheme.com)
-Privacy policy: [link]
-Terms of Service: [link]
+Privacy policy: [https://reactheme.com/privacy-policy]
+Terms of Service: [https://reactheme.com/terms-of-service]
 
 
 == Frequently Asked Questions ==

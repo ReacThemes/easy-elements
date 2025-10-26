@@ -1,6 +1,10 @@
 <?php
 use EASY_EHF\Lib\EASY_EHF_Target_Rules_Fields;
 
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
+
 class Easy_Header_Footer_Elementor {
 	/**
 	 * Current theme template

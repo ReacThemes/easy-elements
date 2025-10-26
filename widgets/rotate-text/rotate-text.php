@@ -1,10 +1,9 @@
 <?php
-defined('ABSPATH') || die();
-
 use Elementor\Controls_Manager;
 use Elementor\Responsive_Control;
 use Elementor\Group_Control_Image_Size;
 
+defined('ABSPATH') || die();
 class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 {
 	public function get_style_depends() {

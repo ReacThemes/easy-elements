@@ -76,5 +76,5 @@ class Easy_Elements_Loader {
     }
 }
 
-// 🔹 Initialize
+//  Initialize
 Easy_Elements_Loader::instance();

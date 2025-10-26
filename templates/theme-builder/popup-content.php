@@ -1,3 +1,9 @@
+
+<?php 
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
+?>
 <!-- Modal Overlay -->
 <div id="easyel-template-modal" class="easyel-modal-overlay">
     <div class="easyel-modal-content">

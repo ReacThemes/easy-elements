@@ -1,6 +1,9 @@
 <?php
 namespace EASY_EHF\Lib;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 /**
  * Meta Boxes setup
  */
@@ -530,7 +533,7 @@ class EASY_EHF_Target_Rules_Fields {
 		
 		$output .= '<div class="target_rule-condition-wrap" >';
 		$output .= '<select name="' . esc_attr( $input_name ) . '[rule][{{data.id}}]" class="target_rule-condition form-control ast-input">';
-		$output .= '<option value="">' . __( 'Select', 'easy-elements' ) . '</option>';
+		$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 		foreach ( $selection_options as $group => $group_data ) {
 			$output .= '<optgroup label="' . $group_data['label'] . '">';
@@ -970,7 +973,7 @@ class EASY_EHF_Target_Rules_Fields {
 				/* Condition Selection */
 				$output     .= '<div class="user_role-condition-wrap" >';
 					$output .= '<select name="' . esc_attr( $input_name ) . '[' . $index . ']" class="user_role-condition form-control ast-input">';
-					$output .= '<option value="">' . __( 'Select', 'easy-elements' ) . '</option>';
+					$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 			foreach ( $selection_options as $group => $group_data ) {
 				$output .= '<optgroup label="' . $group_data['label'] . '">';

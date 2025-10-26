@@ -4,11 +4,14 @@
  *
  * @package EasyElements
  */
-include 'helper.php';
 use Elementor\Utils;
 use Elementor\Controls_Manager;
+// Prevent direct access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+include 'helper.php';
 
-defined( 'ABSPATH' ) || die();
 
 class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
 

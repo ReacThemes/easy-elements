@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+
 if ( ! class_exists( 'Easyel_Custom_Code' ) ) {
 
 	class Easyel_Custom_Code {

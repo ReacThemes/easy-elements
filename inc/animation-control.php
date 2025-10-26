@@ -1,4 +1,8 @@
 <?php 
+// Prevent direct access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 
 add_action( 'elementor/element/eel-heading/content_section/before_section_end', function( $element, $args ) {
 

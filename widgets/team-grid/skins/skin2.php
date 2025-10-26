@@ -1,3 +1,9 @@
+
+<?php 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 <div class="grid-item">
     <div class="ee--team-img">
         <?php if ( $action_type === 'link' && $link ) : ?>
