@@ -67,12 +67,7 @@ class Easy_Elements_Loader {
         $filepath = EASYELEMENTS_DIR_PATH . $file;
         if ( file_exists( $filepath ) ) {
             require_once $filepath;
-        } else {
-            // Optional: log missing file (useful during development)
-            if ( WP_DEBUG === true ) {
-                error_log( 'Easy Elements: Missing file → ' . $filepath );
-            }
-        }
+        } 
     }
 }
 

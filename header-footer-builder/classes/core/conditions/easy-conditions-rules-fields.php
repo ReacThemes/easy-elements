@@ -1115,109 +1115,151 @@ class EASY_EHF_Target_Rules_Fields {
 		global $wpdb;
 		global $post;
 
-		$post_type = $post_type ? esc_sql( $post_type ) : esc_sql( $post->post_type );
+		$post_type = isset( $post_type ) ? $post_type : $post->post_type;
 
 		if ( is_array( self::$current_page_data ) && isset( self::$current_page_data[ $post_type ] ) ) {
 			return apply_filters( 'astra_get_display_posts_by_conditions', self::$current_page_data[ $post_type ], $post_type );
 		}
 
 		$current_page_type = $this->get_current_page_type();
-
 		self::$current_page_data[ $post_type ] = array();
-
 		$option['current_post_id'] = self::$current_page_data['ID'];
-		$meta_header               = self::get_meta_option_post( $post_type, $option );
 
-		/* Meta option is enabled */
+		$meta_header = self::get_meta_option_post( $post_type, $option );
+
 		if ( false === $meta_header ) {
-			$current_post_type = esc_sql( get_post_type() );
+			$current_post_type = get_post_type();
 			$current_post_id   = false;
 			$q_obj             = get_queried_object();
+			$location          = isset( $option['location'] ) ? $option['location'] : '';
 
-			$location = isset( $option['location'] ) ? esc_sql( $option['location'] ) : '';
+			$where_clauses  = [];
+			$prepare_values = [];
 
-			$query = "SELECT p.ID, pm.meta_value FROM {$wpdb->postmeta} as pm
-						INNER JOIN {$wpdb->posts} as p ON pm.post_id = p.ID
-						WHERE pm.meta_key = '{$location}'
-						AND p.post_type = '{$post_type}'
-						AND p.post_status = 'publish'";
+			// Basic global
+			$where_clauses[]  = 'pm.meta_value LIKE %s';
+			$prepare_values[] = '%"basic-global"%';
 
-			$orderby = ' ORDER BY p.post_date DESC';
-
-			/* Entire Website */
-			$meta_args = "pm.meta_value LIKE '%\"basic-global\"%'";
-
+			// Switch for page types
 			switch ( $current_page_type ) {
 				case 'is_404':
-					$meta_args .= " OR pm.meta_value LIKE '%\"special-404\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"special-404"%';
 					break;
 				case 'is_search':
-					$meta_args .= " OR pm.meta_value LIKE '%\"special-search\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"special-search"%';
 					break;
 				case 'is_archive':
 				case 'is_tax':
 				case 'is_date':
 				case 'is_author':
-					$meta_args .= " OR pm.meta_value LIKE '%\"basic-archives\"%'";
-					$meta_args .= " OR pm.meta_value LIKE '%\"{$current_post_type}|all|archive\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"basic-archives"%';
 
-					if ( 'is_tax' == $current_page_type && ( is_category() || is_tag() || is_tax() ) ) {
-						if ( is_object( $q_obj ) ) {
-							$meta_args .= " OR pm.meta_value LIKE '%\"{$current_post_type}|all|taxarchive|{$q_obj->taxonomy}\"%'";
-							$meta_args .= " OR pm.meta_value LIKE '%\"tax-{$q_obj->term_id}\"%'";
-						}
-					} elseif ( 'is_date' == $current_page_type ) {
-						$meta_args .= " OR pm.meta_value LIKE '%\"special-date\"%'";
-					} elseif ( 'is_author' == $current_page_type ) {
-						$meta_args .= " OR pm.meta_value LIKE '%\"special-author\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"' . $current_post_type . '|all|archive"%';
+
+					if ( 'is_tax' === $current_page_type && is_object( $q_obj ) ) {
+						$where_clauses[]  = 'pm.meta_value LIKE %s';
+						$prepare_values[] = '%"' . $current_post_type . '|all|taxarchive|' . $q_obj->taxonomy . '"%';
+
+						$where_clauses[]  = 'pm.meta_value LIKE %s';
+						$prepare_values[] = '%"tax-' . intval( $q_obj->term_id ) . '"%';
+					} elseif ( 'is_date' === $current_page_type ) {
+						$where_clauses[]  = 'pm.meta_value LIKE %s';
+						$prepare_values[] = '%"special-date"%';
+					} elseif ( 'is_author' === $current_page_type ) {
+						$where_clauses[]  = 'pm.meta_value LIKE %s';
+						$prepare_values[] = '%"special-author"%';
 					}
 					break;
 				case 'is_home':
-					$meta_args .= " OR pm.meta_value LIKE '%\"special-blog\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"special-blog"%';
 					break;
 				case 'is_front_page':
-					$current_id      = esc_sql( get_the_id() );
+					$current_id      = get_the_ID();
 					$current_post_id = $current_id;
-					$meta_args      .= " OR pm.meta_value LIKE '%\"special-front\"%'";
-					$meta_args      .= " OR pm.meta_value LIKE '%\"{$current_post_type}|all\"%'";
-					$meta_args      .= " OR pm.meta_value LIKE '%\"post-{$current_id}\"%'";
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"special-front"%';
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"' . $current_post_type . '|all"%';
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"post-' . intval( $current_id ) . '"%';
 					break;
 				case 'is_singular':
-					$current_id      = esc_sql( get_the_id() );
+					$current_id      = get_the_ID();
 					$current_post_id = $current_id;
-					$meta_args      .= " OR pm.meta_value LIKE '%\"basic-singulars\"%'";
-					$meta_args      .= " OR pm.meta_value LIKE '%\"{$current_post_type}|all\"%'";
-					$meta_args      .= " OR pm.meta_value LIKE '%\"post-{$current_id}\"%'";
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"basic-singulars"%';
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"' . $current_post_type . '|all"%';
+
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"post-' . intval( $current_id ) . '"%';
 
 					$taxonomies = get_object_taxonomies( $q_obj->post_type );
 					$terms      = wp_get_post_terms( $q_obj->ID, $taxonomies );
 
-					foreach ( $terms as $key => $term ) {
-						$meta_args .= " OR pm.meta_value LIKE '%\"tax-{$term->term_id}-single-{$term->taxonomy}\"%'";
+					if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
+						foreach ( $terms as $term ) {
+							$where_clauses[]  = 'pm.meta_value LIKE %s';
+							$prepare_values[] = '%"tax-' . intval( $term->term_id ) . '-single-' . $term->taxonomy . '"%';
+						}
 					}
-
 					break;
 				case 'is_woo_shop_page':
-					$meta_args .= " OR pm.meta_value LIKE '%\"special-woo-shop\"%'";
+					$where_clauses[]  = 'pm.meta_value LIKE %s';
+					$prepare_values[] = '%"special-woo-shop"%';
 					break;
-				case '':
-					$current_post_id = get_the_id();
+				default:
+					$current_post_id = get_the_ID();
 					break;
 			}
 
-			// Ignore the PHPCS warning about constant declaration.
-			// @codingStandardsIgnoreStart
-			$posts  = $wpdb->get_results( $query . ' AND (' . $meta_args . ')' . $orderby );
-			// @codingStandardsIgnoreEnd
+			// Order by safely
+			$orderby = 'p.post_date DESC';
+			$where_sql = implode( ' OR ', $where_clauses );
 
-			foreach ( $posts as $local_post ) {
-				self::$current_page_data[ $post_type ][ $local_post->ID ] = array(
-					'id'       => $local_post->ID,
-					'location' => unserialize( $local_post->meta_value ),
-				);
+			$all_args = array_merge( [ $location, $post_type ], $prepare_values );
+
+			$sql = "
+				SELECT p.ID, pm.meta_value
+				FROM {$wpdb->postmeta} AS pm
+				INNER JOIN {$wpdb->posts} AS p ON pm.post_id = p.ID
+				WHERE pm.meta_key = %s
+				AND p.post_type = %s
+				AND p.post_status = 'publish'
+				AND ( $where_sql )
+				ORDER BY $orderby
+			";
+
+			// Caching
+			$cache_key = 'ehf_posts_' . md5( $sql . implode( ',', $all_args ) );
+			$posts     = wp_cache_get( $cache_key );
+
+			if ( false === $posts ) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$posts = $wpdb->get_results( $wpdb->prepare( $sql, ...$all_args ) );
+				wp_cache_set( $cache_key, $posts, '', HOUR_IN_SECONDS );
 			}
 
-			$option['current_post_id'] = $current_post_id;
+			if ( ! empty( $posts ) ) {
+				foreach ( $posts as $local_post ) {
+					self::$current_page_data[ $post_type ][ $local_post->ID ] = [
+						'id'       => $local_post->ID,
+						'location' => maybe_unserialize( $local_post->meta_value ),
+					];
+				}
+			}
+
+			$option['current_post_id'] = $current_post_id ?? false;
 
 			$this->remove_exclusion_rule_posts( $post_type, $option );
 			$this->remove_user_rule_posts( $post_type, $option );
@@ -1311,8 +1353,6 @@ class EASY_EHF_Target_Rules_Fields {
 
 			wp_cache_set( $cache_key, $all_headers, '', 3600 );
 		}
-
-
 
 		foreach ( $all_headers as $header ) {
 			$location_rules = unserialize( $header->meta_value );

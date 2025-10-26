@@ -12,7 +12,7 @@ class EASY_EHF_Canvas_Compat {
      *
      * @var EASY_EHF_Canvas_Compat
      */
-	private static $instance;
+	private static $instance = null;
 
 	/**
      * Initiate singleton

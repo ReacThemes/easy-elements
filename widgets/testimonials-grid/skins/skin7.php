@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 	<?php
 
-	//foreach ( $settings['easy_testimonials'] as $item ) :
+	
 		
 
 		// logo data
@@ -69,7 +69,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         <?php endif; ?>
                     </div>
             
-	<?php //endforeach; ?>
+	
 
     <?php if ( $i > 6 ) : ?>
        <div class="overlay"></div>

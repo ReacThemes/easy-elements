@@ -261,15 +261,15 @@ class Easyel_Typewriter_Widget extends \Elementor\Widget_Base {
 		$prefix = isset($settings['prefix_text']) ? $settings['prefix_text'] : '';
 		?>
 		<div class="eel-typewriter-wrap" 
-		     data-words="<?php echo $texts; ?>" 
-		     data-speed="<?php echo $speed; ?>" 
-		     data-delay="<?php echo $delay; ?>"
+		     data-words="<?php echo esc_attr( $texts ); ?>" 
+		     data-speed="<?php echo esc_attr( $speed ); ?>" 
+		     data-delay="<?php echo esc_attr( $delay ); ?>"
 		     data-variant="<?php echo esc_attr( $settings['typewriter_style'] ); ?>">
 			<?php if ( ! empty( $prefix ) ) : ?>
 				<span class="typewriter-prefix"><?php echo esc_html( $prefix ); ?> </span>
 			<?php endif; ?>
 			<span class="typewriter-text"></span>
-			<span class="cursor"><?php echo $cursor; ?></span>
+			<span class="cursor"><?php echo wp_kses_post( $cursor ); ?></span>
 		</div>
 		<?php
 	}
