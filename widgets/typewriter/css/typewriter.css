@@ -1,42 +1,18 @@
-<<<<<<< HEAD
 .eel-typewriter-wrap {
   display: inline-block;
   position: relative;
-=======
-.typewriter-text,
-.cursor {
-  font-family: "Montserrat", sans-serif;
-  font-size: 60px;
-  font-weight: 700;
-  color: #414142;
-  margin: 0;
-  padding: 0;
->>>>>>> 13a39d85a032ce3082264f95af84b69c8d800994
 }
-
 .eel-typewriter-wrap .typewriter-text {
   display: inline-block;
-<<<<<<< HEAD
   font-size: 36px;
   line-height: 0;
 }
-
 .eel-typewriter-wrap .cursor {
   display: inline-block;
-  -webkit-animation: blink 1s infinite;
-          animation: blink 1s infinite;
+  animation: blink 1s infinite;
   font-size: 30px;
   position: relative;
   top: -2px;
-}
-
-@-webkit-keyframes blink {
-  0%, 50% {
-    opacity: 1;
-  }
-  51%, 100% {
-    opacity: 0;
-  }
 }
 
 @keyframes blink {
@@ -46,8 +22,4 @@
   51%, 100% {
     opacity: 0;
   }
-}
-/*# sourceMappingURL=typewriter.css.map */
-=======
 }/*# sourceMappingURL=typewriter.css.map */
->>>>>>> 13a39d85a032ce3082264f95af84b69c8d800994

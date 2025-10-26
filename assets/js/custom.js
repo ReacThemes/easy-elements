@@ -66,18 +66,25 @@
   	            }
   	        };
   	    } else if (effect === 'creative') {
-  	        effectOptions = {
-  	            creativeEffect: {
-  	                prev: {
-  	                    shadow: true,
-  	                    translate: [0, 0, -400],
-  	                },
-  	                next: {
-  	                    translate: ['100%', 0, 0],
-  	                },
-  	            }
-  	        };
-  	    }
+			var creativeStyle = $slider.data('creative-style') || 'default';
+			if (creativeStyle === 'zoom') {
+				effectOptions = {
+					creativeEffect: {
+						limitProgress: true,
+						prev: { scale: 1.1, opacity: 0, translate: [0, 0, 0] },
+						next: { scale: 1.6, opacity: 0, translate: [0, 0, 0] },
+					},
+				};
+			} else {
+				effectOptions = {
+					creativeEffect: {
+						limitProgress: true,
+						prev: { shadow: true, translate: [0, 0, -400] },
+						next: { translate: ['100%', 0, 0] },
+					},
+				};
+			}
+		}
   	    
   	    new Swiper($slider[0], {
   	        loop: loop,

@@ -1,13 +1,1 @@
-<<<<<<< HEAD
-{
-    "version": 3,
-    "mappings": "AAAA,AAAA,oBAAoB,CAAC;EACjB,OAAO,EAAE,YAAY;EACrB,QAAQ,EAAE,QAAQ;CAarB;;AAfD,AAGI,oBAHgB,CAGhB,gBAAgB,CAAC;EACb,OAAO,EAAE,YAAY;EACrB,SAAS,EAAE,IAAI;EACf,WAAW,EAAE,CAAC;CACjB;;AAPL,AAQI,oBARgB,CAQhB,OAAO,CAAC;EACJ,OAAO,EAAE,YAAY;EACrB,SAAS,EAAE,iBAAiB;EAC5B,SAAS,EAAE,IAAI;EACf,QAAQ,EAAE,QAAQ;EAClB,GAAG,EAAE,IAAI;CACZ;;AAGL,UAAU,CAAV,KAAU;EACN,EAAE,EAAE,GAAG;IAAG,OAAO,EAAE,CAAC;;EACpB,GAAG,EAAE,IAAI;IAAG,OAAO,EAAE,CAAC",
-    "sources": [
-        "typewriter.scss"
-    ],
-    "names": [],
-    "file": "typewriter.css"
-}
-=======
-{"version":3,"sources":["typewriter.scss","typewriter.css"],"names":[],"mappings":"AAAA;;EAEE,qCAAA;EACA,eAAA;EACA,gBAAA;EACA,cAAA;EACA,SAAA;EACA,UAAA;ACCF;;ADCA;EACE,qBAAA;ACEF","file":"typewriter.css"}
->>>>>>> 13a39d85a032ce3082264f95af84b69c8d800994
+{"version":3,"sources":["typewriter.scss","typewriter.css"],"names":[],"mappings":"AAAA;EACI,qBAAA;EACA,kBAAA;ACCJ;ADAI;EACI,qBAAA;EACA,eAAA;EACA,cAAA;ACER;ADAI;EACI,qBAAA;EACA,4BAAA;EACA,eAAA;EACA,kBAAA;EACA,SAAA;ACER;;ADEA;EACI;IAAU,UAAA;ECEZ;EDDE;IAAY,UAAA;ECId;AACF","file":"typewriter.css"}
