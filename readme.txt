@@ -48,6 +48,10 @@ Absolutely not. Easy Elements is optimized for speed and only loads what's neces
 
 == Changelog ==
 
+= 1.0.2 =
+* Fix: Plugin Review Fix.
+* Added: Post Duplicator.
+
 = 1.0.1 =
 * Fix: Plugin Review Fix.
 * Added: Image Hover Effect new added.
