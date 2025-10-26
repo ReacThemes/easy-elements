@@ -28,6 +28,18 @@ Ideal for developers and designers who want to save time and stay in control.
 2. Activate the plugin through the 'Plugins' screen in WordPress.
 3. Edit a page with Elementor and find the new Easy Elements widgets in the panel.
 
+== External services ==
+
+This plugin connects to the Reactheme API to fetch ready-made templates.
+It sends a request to https://reactheme.com/products/wordpress/invena/template/wp-json/rtTemplates/v1/templates
+to retrieve template data.
+
+No user personal data is sent to this service.
+Service provider: Reacthemes (https://reactheme.com)
+Privacy policy: [link]
+Terms of Service: [link]
+
+
 == Frequently Asked Questions ==
 
 = Does this require Elementor Pro? =
