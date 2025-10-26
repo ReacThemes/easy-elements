@@ -517,7 +517,7 @@ class EASY_EHF_Target_Rules_Fields {
 		$type           = isset( $settings['type'] ) ? $settings['type'] : 'target_rule';
 		$class          = isset( $settings['class'] ) ? $settings['class'] : '';
 		$rule_type      = isset( $settings['rule_type'] ) ? $settings['rule_type'] : 'target_rule';
-		$add_rule_label = isset( $settings['add_rule_label'] ) ? $settings['add_rule_label'] : __( 'Add Rule', 'easy-elements' );
+		$add_rule_label = isset( $settings['add_rule_label'] ) ? $settings['add_rule_label'] : esc_html__( 'Add Rule', 'easy-elements' );
 		$saved_values   = $value;
 		$output         = '';
 
@@ -527,7 +527,7 @@ class EASY_EHF_Target_Rules_Fields {
 		$selection_options = self::$location_selection;
 
 		
-		$output .= '<script type="text/html" id="tmpl-easy-target-rule-' . $rule_type . '-condition">';
+		$output .= '<script type="text/html" id="tmpl-easy-target-rule-' . esc_attr( $rule_type ) . '-condition">';
 		$output .= '<div class="easyel-target-rule-condition ast-target-rule-{{data.id}}" data-rule="{{data.id}}" >';
 		$output .= '<span class="target_rule-condition-delete dashicons dashicons-dismiss"></span>';
 		
@@ -536,9 +536,9 @@ class EASY_EHF_Target_Rules_Fields {
 		$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 		foreach ( $selection_options as $group => $group_data ) {
-			$output .= '<optgroup label="' . $group_data['label'] . '">';
+			$output .= '<optgroup label="' . esc_attr( $group_data['label'] ) . '">';
 			foreach ( $group_data['value'] as $opt_key => $opt_value ) {
-				$output .= '<option value="' . $opt_key . '">' . $opt_value . '</option>';
+				$output .= '<option value="' . esc_attr( $opt_key ) . '">' . wp_kses_post( $opt_value ) . '</option>';
 			}
 			$output .= '</optgroup>';
 		}
@@ -556,9 +556,9 @@ class EASY_EHF_Target_Rules_Fields {
 		$output .= '</script>';
 
 		/* Wrapper Start */
-		$output .= '<div class="easyel-target-rule-wrapper ast-target-rule-' . $rule_type . '-on-wrap" data-type="' . $rule_type . '">';
+		$output .= '<div class="easyel-target-rule-wrapper ast-target-rule-' . esc_attr( $rule_type ) . '-on-wrap" data-type="' . esc_attr( $rule_type ) . '">';
 		
-		$output .= '<div class="easyel-target-rule-selector-wrapper ast-target-rule-' . $rule_type . '-on">';
+		$output .= '<div class="easyel-target-rule-selector-wrapper ast-target-rule-' . esc_attr( $rule_type ) . '-on">';
 		$output .= self::easy_generate_target_rule_selector( $rule_type, $selection_options, $input_name, $saved_values, $add_rule_label );
 		$output .= '</div>';
 
@@ -634,12 +634,12 @@ class EASY_EHF_Target_Rules_Fields {
 		$index = 0;
 
 		foreach ( $saved_values['rule'] as $index => $data ) {
-			$output .= '<div class="easyel-target-rule-condition ast-target-rule-' . $index . '" data-rule="' . $index . '" >';
+			$output .= '<div class="easyel-target-rule-condition ast-target-rule-' . esc_attr( $index ) . '" data-rule="' . esc_attr( $index ) . '" >';
 			/* Condition Selection */
 			$output .= '<span class="target_rule-condition-delete dashicons dashicons-dismiss"></span>';
 			$output .= '<div class="target_rule-condition-wrap" >';
-			$output .= '<select name="' . esc_attr( $input_name ) . '[rule][' . $index . ']" class="target_rule-condition form-control ast-input">';
-			$output .= '<option value="">' . __( 'Select', 'easy-elements' ) . '</option>';
+			$output .= '<select name="' . esc_attr( $input_name ) . '[rule][' . esc_attr( $index ) . ']" class="target_rule-condition form-control ast-input">';
+			$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 			foreach ( $selection_options as $group => $group_data ) {
 				$output .= '<optgroup label="' . $group_data['label'] . '">';
@@ -652,7 +652,7 @@ class EASY_EHF_Target_Rules_Fields {
 						$selected = 'selected="selected"';
 					}
 
-					$output .= '<option value="' . $opt_key . '" ' . $selected . '>' . $opt_value . '</option>';
+					$output .= '<option value="' . esc_attr( $opt_key ) . '" ' . esc_attr( $selected ) . '>' . wp_kses_post( $opt_value ) . '</option>';
 				}
 				$output .= '</optgroup>';
 			}
@@ -671,7 +671,7 @@ class EASY_EHF_Target_Rules_Fields {
 					if ( strpos( $sel_value, 'post-' ) !== false ) {
 						$post_id    = (int) str_replace( 'post-', '', $sel_value );
 						$post_title = get_the_title( $post_id );
-						$output    .= '<option value="post-' . $post_id . '" selected="selected" >' . $post_title . '</option>';
+						$output    .= '<option value="post-' . esc_attr( $post_id ) . '" selected="selected" >' . wp_kses_post( $post_title ) . '</option>';
 					}
 
 					// taxonomy options.
@@ -692,7 +692,7 @@ class EASY_EHF_Target_Rules_Fields {
 							}
 						}
 
-						$output .= '<option value="' . $sel_value . '" selected="selected" >' . $term_name . '</option>';
+						$output .= '<option value="' . esc_attr( $sel_value ) . '" selected="selected" >' . wp_kses_post( $term_name ) . '</option>';
 					}
 				}
 			}
@@ -704,13 +704,13 @@ class EASY_EHF_Target_Rules_Fields {
 
 		/* Add new rule */
 		$output .= '<div class="easyel_target_rule-add-rule-wrap">';
-		$output .= '<a href="#" class="button" data-rule-id="' . absint( $index ) . '" data-rule-type="' . $type . '">' . $add_rule_label . '</a>';
+		$output .= '<a href="#" class="button" data-rule-id="' . absint( $index ) . '" data-rule-type="' . esc_attr( $type ) . '">' . wp_kses_post( $add_rule_label ) . '</a>';
 		$output .= '</div>';
 
 		if ( 'display' == $type ) {
 			/* Add new rule */
 			$output .= '<div class="target_rule-add-exclusion-rule">';
-			$output .= '<a href="#" class="button">' . __( 'Add Exclusion Rule', 'easy-elements' ) . '</a>';
+			$output .= '<a href="#" class="button">' . esc_html__( 'Add Exclusion Rule', 'easy-elements' ) . '</a>';
 			$output .= '</div>';
 		}
 
@@ -927,7 +927,7 @@ class EASY_EHF_Target_Rules_Fields {
 		$type           = isset( $settings['type'] ) ? $settings['type'] : 'target_rule';
 		$class          = isset( $settings['class'] ) ? $settings['class'] : '';
 		$rule_type      = isset( $settings['rule_type'] ) ? $settings['rule_type'] : 'target_rule';
-		$add_rule_label = isset( $settings['add_rule_label'] ) ? $settings['add_rule_label'] : __( 'Add Rule', 'easy-elements' );
+		$add_rule_label = isset( $settings['add_rule_label'] ) ? $settings['add_rule_label'] : esc_html__( 'Add Rule', 'easy-elements' );
 		$saved_values   = $value;
 		$output         = '';
 
@@ -943,12 +943,12 @@ class EASY_EHF_Target_Rules_Fields {
 				/* Condition Selection */
 				$output     .= '<div class="user_role-condition-wrap" >';
 					$output .= '<select name="' . esc_attr( $input_name ) . '[{{data.id}}]" class="user_role-condition form-control ast-input">';
-					$output .= '<option value="">' . __( 'Select', 'easy-elements' ) . '</option>';
+					$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 		foreach ( $selection_options as $group => $group_data ) {
 			$output .= '<optgroup label="' . $group_data['label'] . '">';
 			foreach ( $group_data['value'] as $opt_key => $opt_value ) {
-				$output .= '<option value="' . $opt_key . '">' . $opt_value . '</option>';
+				$output .= '<option value="' . esc_attr( $opt_key ) . '">' . wp_kses_post( $opt_value ) . '</option>';
 			}
 			$output .= '</optgroup>';
 		}
@@ -968,17 +968,17 @@ class EASY_EHF_Target_Rules_Fields {
 			$output     .= '<div class="ast-user-role-selector-wrapper ast-user-role-display-on">';
 				$output .= '<div class="user_role-builder-wrap">';
 		foreach ( $saved_values as $index => $data ) {
-			$output     .= '<div class="easyel-user-role-condition ast-user-role-' . $index . '" data-rule="' . $index . '" >';
+			$output     .= '<div class="easyel-user-role-condition ast-user-role-' . esc_attr( $index ) . '" data-rule="' . esc_attr( $index ) . '" >';
 				$output .= '<span class="user_role-condition-delete dashicons dashicons-dismiss"></span>';
 				/* Condition Selection */
 				$output     .= '<div class="user_role-condition-wrap" >';
-					$output .= '<select name="' . esc_attr( $input_name ) . '[' . $index . ']" class="user_role-condition form-control ast-input">';
+					$output .= '<select name="' . esc_attr( $input_name ) . '[' . esc_attr( $index ) . ']" class="user_role-condition form-control ast-input">';
 					$output .= '<option value="">' . esc_html__( 'Select', 'easy-elements' ) . '</option>';
 
 			foreach ( $selection_options as $group => $group_data ) {
 				$output .= '<optgroup label="' . $group_data['label'] . '">';
 				foreach ( $group_data['value'] as $opt_key => $opt_value ) {
-					$output .= '<option value="' . $opt_key . '" ' . selected( $data, $opt_key, false ) . '>' . $opt_value . '</option>';
+					$output .= '<option value="' . esc_attr( $opt_key ) . '" ' . selected( $data, $opt_key, false ) . '>' . wp_kses_post( $opt_value ) . '</option>';
 				}
 				$output .= '</optgroup>';
 			}
@@ -989,7 +989,7 @@ class EASY_EHF_Target_Rules_Fields {
 				$output .= '</div>';
 				/* Add new rule */
 				$output .= '<div class="user_role-add-rule-wrap">';
-				$output .= '<a href="#" class="button" data-rule-id="' . absint( $index ) . '">' . $add_rule_label . '</a>';
+				$output .= '<a href="#" class="button" data-rule-id="' . absint( $index ) . '">' . wp_kses_post( $add_rule_label ) . '</a>';
 				$output .= '</div>';
 			$output     .= '</div>';
 		$output         .= '</div>';
@@ -1115,15 +1115,15 @@ class EASY_EHF_Target_Rules_Fields {
 		global $wpdb;
 		global $post;
 
-		$post_type = isset( $post_type ) ? $post_type : $post->post_type;
+		$post_type = $post_type ?: ( $post->post_type ?? 'post' );
 
 		if ( is_array( self::$current_page_data ) && isset( self::$current_page_data[ $post_type ] ) ) {
 			return apply_filters( 'astra_get_display_posts_by_conditions', self::$current_page_data[ $post_type ], $post_type );
 		}
 
-		$current_page_type = $this->get_current_page_type();
+		$current_page_type              = $this->get_current_page_type();
 		self::$current_page_data[ $post_type ] = array();
-		$option['current_post_id'] = self::$current_page_data['ID'];
+		$option['current_post_id']      = self::$current_page_data['ID'] ?? 0;
 
 		$meta_header = self::get_meta_option_post( $post_type, $option );
 
@@ -1131,25 +1131,27 @@ class EASY_EHF_Target_Rules_Fields {
 			$current_post_type = get_post_type();
 			$current_post_id   = false;
 			$q_obj             = get_queried_object();
-			$location          = isset( $option['location'] ) ? $option['location'] : '';
+			$location = isset( $option['location'] ) ? $option['location'] : '';
 
 			$where_clauses  = [];
 			$prepare_values = [];
 
-			// Basic global
+			// Default: global
 			$where_clauses[]  = 'pm.meta_value LIKE %s';
 			$prepare_values[] = '%"basic-global"%';
 
-			// Switch for page types
+			// Handle current page type
 			switch ( $current_page_type ) {
 				case 'is_404':
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"special-404"%';
 					break;
+
 				case 'is_search':
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"special-search"%';
 					break;
+
 				case 'is_archive':
 				case 'is_tax':
 				case 'is_date':
@@ -1162,7 +1164,7 @@ class EASY_EHF_Target_Rules_Fields {
 
 					if ( 'is_tax' === $current_page_type && is_object( $q_obj ) ) {
 						$where_clauses[]  = 'pm.meta_value LIKE %s';
-						$prepare_values[] = '%"' . $current_post_type . '|all|taxarchive|' . $q_obj->taxonomy . '"%';
+						$prepare_values[] = '%"' . $current_post_type . '|all|taxarchive|' . sanitize_key( $q_obj->taxonomy ) . '"%';
 
 						$where_clauses[]  = 'pm.meta_value LIKE %s';
 						$prepare_values[] = '%"tax-' . intval( $q_obj->term_id ) . '"%';
@@ -1174,14 +1176,15 @@ class EASY_EHF_Target_Rules_Fields {
 						$prepare_values[] = '%"special-author"%';
 					}
 					break;
+
 				case 'is_home':
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"special-blog"%';
 					break;
+
 				case 'is_front_page':
 					$current_id      = get_the_ID();
 					$current_post_id = $current_id;
-
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"special-front"%';
 
@@ -1191,6 +1194,7 @@ class EASY_EHF_Target_Rules_Fields {
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"post-' . intval( $current_id ) . '"%';
 					break;
+
 				case 'is_singular':
 					$current_id      = get_the_ID();
 					$current_post_id = $current_id;
@@ -1210,43 +1214,40 @@ class EASY_EHF_Target_Rules_Fields {
 					if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 						foreach ( $terms as $term ) {
 							$where_clauses[]  = 'pm.meta_value LIKE %s';
-							$prepare_values[] = '%"tax-' . intval( $term->term_id ) . '-single-' . $term->taxonomy . '"%';
+							$prepare_values[] = '%"tax-' . intval( $term->term_id ) . '-single-' . sanitize_key( $term->taxonomy ) . '"%';
 						}
 					}
 					break;
+
 				case 'is_woo_shop_page':
 					$where_clauses[]  = 'pm.meta_value LIKE %s';
 					$prepare_values[] = '%"special-woo-shop"%';
 					break;
+
 				default:
 					$current_post_id = get_the_ID();
 					break;
 			}
 
-			// Order by safely
-			$orderby = 'p.post_date DESC';
-			$where_sql = implode( ' OR ', $where_clauses );
+			$sql = "SELECT p.ID, pm.meta_value
+					FROM {$wpdb->postmeta} AS pm
+					INNER JOIN {$wpdb->posts} AS p ON pm.post_id = p.ID
+					WHERE pm.meta_key = %s
+					AND p.post_type = %s
+					AND p.post_status = 'publish'
+					AND ( " . implode( ' OR ', $where_clauses ) . " )
+					ORDER BY p.post_date DESC";
 
 			$all_args = array_merge( [ $location, $post_type ], $prepare_values );
 
-			$sql = "
-				SELECT p.ID, pm.meta_value
-				FROM {$wpdb->postmeta} AS pm
-				INNER JOIN {$wpdb->posts} AS p ON pm.post_id = p.ID
-				WHERE pm.meta_key = %s
-				AND p.post_type = %s
-				AND p.post_status = 'publish'
-				AND ( $where_sql )
-				ORDER BY $orderby
-			";
-
-			// Caching
 			$cache_key = 'ehf_posts_' . md5( $sql . implode( ',', $all_args ) );
 			$posts     = wp_cache_get( $cache_key );
 
 			if ( false === $posts ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
-				$posts = $wpdb->get_results( $wpdb->prepare( $sql, ...$all_args ) );
+				$prepared_sql = $wpdb->prepare( $sql, ...$all_args );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
+				$posts        = $wpdb->get_results( $prepared_sql );
 				wp_cache_set( $cache_key, $posts, '', HOUR_IN_SECONDS );
 			}
 
@@ -1423,7 +1424,7 @@ class EASY_EHF_Target_Rules_Fields {
 					$rule_set_titles = '<strong>' . implode( ',', $already_set_rule ) . '</strong>';
 
 					/* translators: %s post title. */
-					$notice = sprintf( __( 'The same display setting is already exist in %s post/s.', 'easy-elements' ), $rule_set_titles );
+					$notice = sprintf( esc_html__( 'The same display setting is already exist in %s post/s.', 'easy-elements' ), $rule_set_titles );
 
 					echo '<div class="error">';
 					echo '<p>' . wp_kses_post( $notice ) . '</p>';

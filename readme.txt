@@ -4,7 +4,7 @@ Tags: elementor, widgets, custom elements, page builder, easy elements
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -30,14 +30,12 @@ Ideal for developers and designers who want to save time and stay in control.
 
 == External services ==
 
-This plugin connects to the Reactheme API to fetch ready-made templates.
-It sends a request to https://reactheme.com/products/wordpress/invena/template/wp-json/rtTemplates/v1/templates
+This plugin connects to the wpeasyelements API to fetch ready-made templates.
+It sends a request to https://wpeasyelements.com
 to retrieve template data.
 
 No user personal data is sent to this service.
-Service provider: Reacthemes (https://reactheme.com)
-Privacy policy: [https://reactheme.com/privacy-policy]
-Terms of Service: [https://reactheme.com/terms-of-service]
+This service is provided by: Themewant (https://wpeasyelements.com)
 
 
 == Frequently Asked Questions ==

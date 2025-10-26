@@ -34,7 +34,6 @@ class Easy_Elements_Loader {
                 'inc/canvas-content.php',
                 'inc/extension/class-wrapper-link.php',
                 'inc/extension/custom-css/easy-custom-css.php',
-                'inc/animation-control.php',
                 'inc/jaralax-control.php',
                 'inc/custom-code/easy-custom-code.php',
                 'easy-template-library/class-easy-elements-template-library.php',

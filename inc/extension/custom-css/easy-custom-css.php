@@ -68,7 +68,7 @@ class Easy_Elements_Custom_CSS_Module {
                 </p>
                 <a href="%s" target="_blank" class="easy-elements-pro-btn">%s</a>
             </div>',
-            esc_url( 'https://themewant.com/easy-elements-pro' ),
+            esc_url( 'https://wpeasyelements.com' ),
             esc_html__( 'Get Pro', 'easy-elements' )
         );
 

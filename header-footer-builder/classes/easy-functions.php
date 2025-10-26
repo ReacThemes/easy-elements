@@ -7,6 +7,7 @@
  * @package Easy Elements
  * @since 1.0.0
  */
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 function ee_easy_header_enabled() {
 	$header_id = Easy_Header_Footer_Elementor::get_settings( 'type_header', '' );
