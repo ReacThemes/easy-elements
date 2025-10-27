@@ -1,4 +1,8 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+
 if ( ! class_exists( 'Easyel_Custom_Code' ) ) {
 
 	class Easyel_Custom_Code {
@@ -51,7 +55,7 @@ if ( ! class_exists( 'Easyel_Custom_Code' ) ) {
 					<div class="easyel-banner-content">
 						<h1><?php esc_html_e( 'Custom Code Manager', 'easy-elements' ); ?></h1>
 						<p><?php esc_html_e( 'Add custom JS Code where it appears on your site!', 'easy-elements' ); ?></p>
-						<a href="https://themewant.com/all-plugins/" target="_blank" class="easyel-upgrade-btn">
+						<a href="#" target="_blank" class="easyel-upgrade-btn">
 							<?php esc_html_e( 'Upgrade to Pro', 'easy-elements' ); ?>
 						</a>
 					</div>

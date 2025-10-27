@@ -1,3 +1,7 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+} ?>
 <?php if ( !is_404() ) {
     do_action( 'easy_footer' );
 } ?>

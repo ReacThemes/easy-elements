@@ -10,6 +10,9 @@
  */
 namespace EASY_EHF\Themes;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
 /**
  * Class EASY_EHF_Theme_Compatibility
  *

@@ -1085,7 +1085,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 
 	       	$border_position = $settings['border_position'] ?? '';
 			$unique_id = 'eel-heading-' . $this->get_id();
-			$animation = ! empty($settings['animation_type']) ? $settings['animation_type'] : '';
+			$animation = isset( $settings['animation_type'] ) && ! empty($settings['animation_type']) ? $settings['animation_type'] : '';
 	    ?>
 	    <div class="e-e-heading <?php echo esc_attr($border_position); ?>" <?php if(!empty($animation)) : ?>
         data-eel-animation="<?php echo esc_attr($animation); ?>"

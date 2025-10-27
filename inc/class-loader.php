@@ -34,7 +34,6 @@ class Easy_Elements_Loader {
                 'inc/canvas-content.php',
                 'inc/extension/class-wrapper-link.php',
                 'inc/extension/custom-css/easy-custom-css.php',
-                'inc/animation-control.php',
                 'inc/jaralax-control.php',
                 'inc/custom-code/easy-custom-code.php',
                 'easy-template-library/class-easy-elements-template-library.php',
@@ -67,14 +66,9 @@ class Easy_Elements_Loader {
         $filepath = EASYELEMENTS_DIR_PATH . $file;
         if ( file_exists( $filepath ) ) {
             require_once $filepath;
-        } else {
-            // Optional: log missing file (useful during development)
-            if ( WP_DEBUG === true ) {
-                error_log( 'Easy Elements: Missing file → ' . $filepath );
-            }
-        }
+        } 
     }
 }
 
-// 🔹 Initialize
+//  Initialize
 Easy_Elements_Loader::instance();

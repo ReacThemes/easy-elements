@@ -1,10 +1,12 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+
 class Easy_Elements_Templates_Library {
 
 	private $assets_url;
 	private $rest_url;
 
-	const SITE_URL  = 'https://reactheme.com/products/wordpress/invena/template/';
+	const SITE_URL  = 'https://wpeasyelements.com';
 
 	protected static $instance = null;
 
@@ -71,7 +73,6 @@ class Easy_Elements_Templates_Library {
 		</script> 
 		<?php
 	}
-
 }
 
 Easy_Elements_Templates_Library::getInstance();

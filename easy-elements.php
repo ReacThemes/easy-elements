@@ -1,9 +1,9 @@
 <?php
 /**
  * Plugin Name: Easy Elements
- * Plugin URI:  https://easyelements.reactheme.com/
+ * Plugin URI:  http://themewant.com/
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
- * Version:     1.0.0
+ * Version:     1.0.2
  * Author:      Themewant
  * Author URI:  http://themewant.com/
  * Text Domain: easy-elements
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define constants
-define( 'EASYELEMENTS_VER', '1.0.0' );
+define( 'EASYELEMENTS_VER', '1.0.2' );
 define( 'EASYELEMENTS_FILE', __FILE__ );
 define( 'EASYELEMENTS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EASYELEMENTS_DIR_URL', plugin_dir_url( __FILE__ ) );

@@ -1,10 +1,10 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
 use Elementor\Controls_Manager;
 use Elementor\Element_Base;
+
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
 
 class Easyel_custom_class {
 

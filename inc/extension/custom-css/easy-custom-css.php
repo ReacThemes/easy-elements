@@ -11,14 +11,14 @@ class Easy_Elements_Custom_CSS_Module {
 
     public static function init() {
 
-        // $tab_slug = 'extensions';
-        // $extensions_settings = get_option('easy_element_' . $tab_slug, [] );
+        $tab_slug = 'extensions';
+        $extensions_settings = get_option('easy_element_' . $tab_slug, [] );
 
-        // $enable_easy_custom_css = isset( $extensions_settings['enable_easy_custom_css'] ) ? $extensions_settings['enable_easy_custom_css'] : 0;
+        $enable_easy_custom_css = isset( $extensions_settings['enable_easy_custom_css'] ) ? $extensions_settings['enable_easy_custom_css'] : 0;
 
-        // if(  (int) $enable_easy_custom_css !== 1 ) {
-        //     return;
-        // }
+        if(  (int) $enable_easy_custom_css !== 1 ) {
+            return;
+        }
 
 		add_action( 'elementor/element/after_section_end', [ __CLASS__, 'register_controls' ], 10, 2 );
         add_action( 'elementor/editor/after_enqueue_styles', [ __CLASS__,"easy_custom_css" ] );    
@@ -68,7 +68,7 @@ class Easy_Elements_Custom_CSS_Module {
                 </p>
                 <a href="%s" target="_blank" class="easy-elements-pro-btn">%s</a>
             </div>',
-            esc_url( 'https://themewant.com/easy-elements-pro' ),
+            esc_url( 'https://wpeasyelements.com' ),
             esc_html__( 'Get Pro', 'easy-elements' )
         );
 

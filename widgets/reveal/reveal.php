@@ -238,6 +238,8 @@ class Easyel_Image_Reveal__Widget extends \Elementor\Widget_Base {
                 'image'
             );
 
+            $image_with_lazy = str_replace('<img ', '<img loading="lazy" ', $image_html );
+
             // Ensure $custom_url is a string
             $custom_url = ! empty( $custom_url ) ? (string) $custom_url : '';
 
@@ -248,13 +250,13 @@ class Easyel_Image_Reveal__Widget extends \Elementor\Widget_Base {
                     <?php if ( $custom_url !== '' ) : ?>
                         <a href="<?php echo esc_url( $custom_url ); ?>">
                             <?php 
-                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                            echo str_replace('<img ', '<img loading="lazy" ', $image_html); ?>
+                                echo wp_kses_post( $image_with_lazy ); 
+                            ?>
                         </a>
                     <?php else : ?>
                         <?php 
-                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                            echo str_replace('<img ', '<img loading="lazy" ', $image_html); ?>
+                            echo wp_kses_post( $image_with_lazy );  
+                        ?>
                     <?php endif; ?>
 
                 </div>

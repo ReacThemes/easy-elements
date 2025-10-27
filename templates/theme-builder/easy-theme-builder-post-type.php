@@ -2,6 +2,9 @@
 /**
  * Easy Theme Builder - Custom Post Type Registration (Singleton)
  */
+if (!defined('ABSPATH')) {
+    exit;
+} // Exit if accessed directly
 if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
     class Easyel_Theme_Builder_CPT {

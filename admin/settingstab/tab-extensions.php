@@ -1,4 +1,8 @@
 <?php
+// Prevent direct access
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
 $tab_slug = 'extensions';
 $extensions_settings = get_option('easy_element_' . $tab_slug, []);
 $defaults = array_fill_keys(array_keys(easyel_get_extension_fields()), 0);
