@@ -1885,6 +1885,11 @@
     perspective: 1200px;
 }
 
+.easy-img-cover .jarallax img {
+    width: 100% !important;
+    object-fit: cover ! important;
+}
+
 .eel-flip-img-scroll img {
     width: auto;
     transform: rotateX(0deg);

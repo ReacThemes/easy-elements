@@ -417,6 +417,7 @@
 	});
 
 
+
     // =================================
     // DOM Content Loaded Global Animations
     // =================================
@@ -510,6 +511,38 @@
                 }
             });
         });  
+
+
+        // Dynamic scroll zoom for Elementor widgets
+        gsap.utils.toArray('.eel-img-advance-wrap').forEach(wrapper => {
+            const img = wrapper.querySelector('img');
+            if (!img) return;
+
+            const zoomStartWidth = parseFloat(wrapper.dataset.zoomStartWidth) || 70;
+            const zoomWidth      = parseFloat(wrapper.dataset.zoomWidth) || 100;
+            const zoomStart      = wrapper.dataset.zoomStart || 'top 80%';
+            const zoomEnd        = wrapper.dataset.zoomEnd || 'top 30%';
+
+            if (wrapper.classList.contains('eel-flip-img-scroll-small')) {
+                // Small → Big
+                gsap.set(img, { width: zoomStartWidth + '%', margin: '0 auto' });
+                gsap.to(img, {
+                    width: zoomWidth + '%',
+                    ease: 'none',
+                    scrollTrigger: { trigger: img, start: zoomStart, end: zoomEnd, scrub: 0.5 }
+                });
+            } else if (wrapper.classList.contains('eel-flip-img-scroll')) {
+                // Big → Small or Flip
+                gsap.set(img, { width: '100%', margin: '0 auto' });
+                gsap.to(img, {
+                    width: zoomWidth + '%',
+                    ease: 'none',
+                    scrollTrigger: { trigger: img, start: zoomStart, end: zoomEnd, scrub: 0.5 }
+                });
+            }
+        });
+
+
         
         
         gsap.registerPlugin(ScrollTrigger);
@@ -910,3 +943,6 @@
     });
 
 })(jQuery);
+
+
+

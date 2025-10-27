@@ -289,7 +289,6 @@ class Easy_Widget_Injection {
         $animations['Easy Animations'] = [
             'scaleIn' => __( 'Scale In', 'easy-elements' ),
         ];
-
         return $animations;
     }
 }
