@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 
+if ( ! class_exists( 'Easyel_custom_class' ) ) {
 class Easyel_custom_class {
 
     public static function init() {
@@ -99,6 +100,6 @@ class Easyel_custom_class {
         $element->end_controls_section();
     }
 }
-
 Easyel_custom_class::init();
+}
 ?>
