@@ -28,6 +28,12 @@
   place-content: center;
   transition: all 0.4s ease-in;
 }
+.ee--icon-box .eel-icon.eel-icon-image {
+  min-width: auto;
+  height: auto;
+  background: transparent;
+  border-radius: 0;
+}
 .ee--icon-box .icon-box-description {
   font-size: 18px;
   color: var(--e-global-color-text);

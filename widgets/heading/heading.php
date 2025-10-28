@@ -220,7 +220,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		    [
 		        'label' => esc_html__( 'Sub Heading', 'easy-elements' ),
 		        'type' => \Elementor\Controls_Manager::TEXTAREA,
-		        'default' => esc_html__( 'Your Sub Heading', 'easy-elements' ),
+		        'default' => esc_html__( '', 'easy-elements' ),
 		        'label_block' => true,
 		    ]
 		);
@@ -1048,21 +1048,18 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	        echo '<div class="eel--separator-icon-wrap">';
 	        \Elementor\Icons_Manager::render_icon( $settings['select_icon_'], [ 'aria-hidden' => 'true' ] );
 	        echo '</div>';
-	    }
+	    }	 
+		if ( isset( $settings['separator_'] ) && 'image' === $settings['separator_'] && ! empty( $settings['sep_image']['url'] ) ) {
+			echo '<div class="eel--separator-icon-wrap">';
+			printf(
+				'<img src="%s" alt="%s" title="%s" class="eel-separator-img" loading="lazy" decoding="async" />',
+				esc_url( $settings['sep_image']['url'] ),
+				esc_attr__( 'Separator Image', 'easy-elements' ),
+				esc_attr__( 'Separator Image', 'easy-elements' )
+			);
 
-	    if ( 'image' === $settings['separator_'] && ! empty( $settings['sep_image']['url'] ) ) {
-	        echo '<div class="eel--separator-icon-wrap">';
-	        echo wp_kses_post(
-	            get_image_tag(
-	                0,
-	                esc_attr__( 'Separator Image', 'easy-elements' ),
-	                esc_attr__( 'Separator Image', 'easy-elements' ),
-	                '',
-	                $settings['sep_image']['url']
-	            )
-	        );
-	        echo '</div>';
-	    }
+			echo '</div>';
+		}
 	}
 
 	protected function render() {

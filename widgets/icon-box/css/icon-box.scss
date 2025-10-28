@@ -30,6 +30,12 @@
         font-size: 20px;
         place-content: center;
         transition: all 0.4s ease-in;
+        &.eel-icon-image{
+            min-width: auto;
+            height: auto;
+            background: transparent;
+            border-radius: 0;
+        }
     }
 
     .icon-box-description {
