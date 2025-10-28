@@ -27,7 +27,7 @@ final class EasyEl_Wrapper_Link {
         }
         
         add_action( 'plugins_loaded', [ $this, 'easyel_check_elementor' ] );
-        add_action( 'wp_enqueue_scripts', [ $this, 'easyel_enqueue_styles' ] );
+        
     }
 
     public function easyel_check_elementor() {
@@ -44,8 +44,7 @@ final class EasyEl_Wrapper_Link {
         add_action('elementor/element/container/section_layout/after_section_end', [ $this, 'easy_wrapper_link_register_section'] );
 
         add_action('elementor/element/container/easyel_wrapper_link_section/before_section_end', [ $this, 'easyel_add_wrapper_controls'], 10, 2 );
-
-         add_action( 'elementor/frontend/before_render', [ $this, 'easyel_link_before_render' ], 10, 1 );
+        add_action( 'elementor/frontend/before_render', [ $this, 'easyel_link_before_render' ], 10, 1 );
 
         $render_hooks = [
             'elementor/frontend/widget/before_render'   => 'should_script_enqueue',
@@ -57,8 +56,6 @@ final class EasyEl_Wrapper_Link {
             'elementor/frontend/before_render'          => 'should_script_enqueue',
             'elementor/frontend/container/before_render'=> 'should_script_enqueue',
         ];
-
-       
 
         foreach ( $render_hooks as $hook => $method ) {
             add_action( $hook, [ $this, $method ] );
@@ -102,32 +99,6 @@ final class EasyEl_Wrapper_Link {
 		}
 	}
 
-    public function easyel_enqueue_styles() {
-       
-        $version = defined('EASYELEMENTS_VER') ? EASYELEMENTS_VER : '1.0.0';
-
-        // wp_register_style( 
-        //     'easyel-wrapper-link-style', 
-        //     false, 
-        //     array(), 
-        //     $version 
-        // );
-
-        // wp_enqueue_style( 'easyel-wrapper-link-style' );
-
-        // $css = '
-        // .easyel-wrapper-link {
-        //     display: block;
-        //     color: inherit;
-        //     text-decoration: none;
-        // }
-        // .easyel-wrapper-link:focus { outline: none; }
-        // .elementor-widget .easyel-wrapper-inner { height: 100%; }
-        // ';
-
-        // wp_add_inline_style( 'easyel-wrapper-link-style', $css );
-    }
-
     public function enqueue_scripts() {
 		wp_enqueue_script( 'easyel-wrapper-link' );
 	}
@@ -139,55 +110,6 @@ final class EasyEl_Wrapper_Link {
 			$this->enqueue_scripts();
 		}
 	}
-
-
-    // public function easyel_maybe_open_wrapper( $widget ) {
-    //     $settings = $widget->get_settings_for_display();
-
-    //     $link = ! empty( $settings['easyel_wrapper_link_url'] ) ? $settings['easyel_wrapper_link_url'] : [];
-    //     if ( empty( $link['url'] ) ) {
-    //         return;
-    //     }
-
-    //     $target = ! empty( $link['is_external'] ) ? ' target="_blank"' : '';
-    //     $rel    = ! empty( $link['nofollow'] ) ? ' rel="nofollow"' : '';
-
-    //     echo sprintf(
-    //         '<a class="easyel-wrapper-link" href="%s"%s%s><span class="easyel-wrapper-inner">',
-    //         esc_url( $link['url'] ),
-    //         esc_attr( $target ),
-    //         esc_attr( $rel )
-    //     );
-
-    //     $this->easyel_push_open_wrapper( $widget );
-    // }
-
-    // public function easyel_maybe_close_wrapper( $widget ) {
-    //     if ( isset( $this->open_wrappers[ $widget->get_id() ] ) ) {
-    //         unset( $this->open_wrappers[ $widget->get_id() ] );
-    //         echo '</span></a>';
-    //     }
-    // }
-
-     /**
-     * Helper to track opened wrappers per widget instance to avoid mismatched closes.
-     * We store widget unique id in a static property.
-     */
-    //private $open_wrappers = [];
-
-    // private function easyel_push_open_wrapper( $widget ) {
-    //     $key = $this->easyel_widget_unique_key( $widget );
-    //     $this->open_wrappers[ $key ] = true;
-    // }
-
-    // private function easyel_widget_unique_key( $widget ) {
-        
-    //     if ( method_exists( $widget, 'get_id' ) ) {
-    //         return $widget->get_id();
-    //     }
-      
-    //     return spl_object_hash( $widget );
-    // }
 }
 
 EasyEl_Wrapper_Link::instance();
