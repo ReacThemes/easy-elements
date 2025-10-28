@@ -4,14 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 class Easy_Wrapper_Link_Controls {
 
 	public static function register_controls( $element ) {
-        $element->add_control(
-            'easyel_wrapper_link',
-            [
-                'label'        => __( 'Enable Wrapper Link', 'easy-elements' ),
-                'type'         => \Elementor\Controls_Manager::SWITCHER,
-                'return_value' => 'yes',
-            ]
-        );
 
         $element->add_control(
             'easyel_wrapper_link_url',
@@ -25,9 +17,6 @@ class Easy_Wrapper_Link_Controls {
                     'nofollow'    => false,
                 ],
                 'show_external' => true,
-                'condition'   => [
-                    'easyel_wrapper_link' => 'yes',
-                ],
             ]
         );
     }

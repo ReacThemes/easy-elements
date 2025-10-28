@@ -910,6 +910,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'advanced_search' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Advanced Search',
+                'description' => 'This Widget is advanced search',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );
