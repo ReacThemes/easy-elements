@@ -47,7 +47,9 @@ input.easy-large-text{
     background: #ffffff;
     border: 2px solid #efecec;
 }
-
+.hfe-large-text {
+    width: 100%;
+}
 
 .appearance_page_hfe-settings #adminmenu .wp-submenu a[href ="edit.php?post_type=ee-elementor-hf" ] {
     color: #ffffff;
