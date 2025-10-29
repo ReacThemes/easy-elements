@@ -96,6 +96,17 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'show_excerpt',
+            [
+                'label' => esc_html__( 'Show Excerpt', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
             'excerpt_trim',
             [
                 'label' => esc_html__( 'Excerpt Trim Words', 'easy-elements' ),
@@ -104,6 +115,9 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'min' => 5,
                 'max' => 200,
                 'description' => esc_html__('Limit number of words in the excerpt', 'easy-elements'),
+                'condition' => [
+                    'show_excerpt' => 'yes',
+                ]
             ]
         );
 
@@ -304,20 +318,8 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .eel--blog-img' => 'flex: 0 0 {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}};',
                 ],
             ]
-        );
-        
-        $this->add_control(
-            'show_pagination',
-            [
-                'label' => esc_html__( 'Show Pagination', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Show', 'easy-elements' ),
-                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
-                'return_value' => 'yes',
-                'default' => 'yes',
-            ]
-        );
-
+        );     
+    
         $this->add_control(
             'item_alignment',
             [
@@ -1176,6 +1178,181 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
 
         $this->start_controls_section(
+            'section_pagination_settings',
+            [
+                'label' => __( 'Pagination', 'easy-elements' ),
+                'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'show_pagination',
+            [
+                'label' => esc_html__( 'Show Pagination', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Show', 'easy-elements' ),
+                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+                'return_value' => 'yes',
+                'default' => 'yes',
+            ]
+        );
+
+        $this->start_controls_tabs( 'pagination__tabs' );
+
+        $this->start_controls_tab(
+            'pagination__normal',
+            [
+                'label' => __( 'Normal', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'pagination_color',
+            [
+                'label' => esc_html__( 'Color', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'pagination_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span',
+			]
+		);
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'pagination_typography',
+                'selector' => '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'pagination_border',
+                'selector' => '{{WRAPPER}} .eel-blog-pagination ul li a',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pagination_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'pagination_width',
+            [
+                'label' => esc_html__( 'Width', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 40,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'show_pagination' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'pagination_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span',
+			]
+		);
+
+        $this->add_control(
+            'pagination_alignment',
+            [
+                'label' => __( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-blog-pagination' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab(); 
+
+        $this->start_controls_tab(
+            'pagination__hover',
+            [
+                'label' => __( 'Hover', 'easy-elements' ),
+            ]
+        );
+
+         $this->add_control(
+            'pagination_color_current',
+            [
+                'label' => esc_html__( 'Color', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-blog-pagination ul li a:hover, {{WRAPPER}} .eel-blog-pagination ul li span.current' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'pagination_background_current',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-blog-pagination ul li span.current, {{WRAPPER}} .eel-blog-pagination ul li a:hover',
+			]
+		);
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'pagination_border_hover',
+                'selector' => '{{WRAPPER}} .eel-blog-pagination ul li span.current, {{WRAPPER}} .eel-blog-pagination ul li a:hover',
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
+
+
+        $this->start_controls_section(
             'section_item_style',
             [
                 'label' => __( 'Items Style', 'easy-elements' ),
@@ -1557,11 +1734,12 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $date_options = ($settings['show_date_on_top'] === 'yes') ? 'd-block' : '';
         $excerpt_trim = $settings['excerpt_trim'];
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
-        $paged = max( 1, get_query_var('paged') ? get_query_var('paged') : ( get_query_var('page') ? get_query_var('page') : 1 ) );
+        $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
 
         $args = [
             'post_type' => $post_type,
             'posts_per_page' => $settings['posts_per_page'],
+            'paged'          => $paged, 
             'orderby'        => 'date',
             'order'          => 'DESC',
         ];
@@ -1600,11 +1778,13 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                     <div class="grid-item-inner">
                         <?php if ( 'yes' === $settings['show_thumbnail'] ) { ?>
                             <div class="eel--blog-img <?php echo esc_attr( $thumb_anim ); ?> <?php echo esc_attr( $anim_style ); ?>">
+                                <a href="<?php the_permalink(); ?>">
                                 <?php
                                     if ( has_post_thumbnail() ) {
                                         the_post_thumbnail( $thumbnail_size );
                                     }
                                 ?>
+                                </a>
                             </div>
                         <?php } ?>
                         <div class="ee--blog-content-wrap">
@@ -1627,11 +1807,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 <?php if ( 'below_title' === $settings['meta_position'] ) : ?>
                                     <?php $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
-
+                                <?php if ( $settings['show_excerpt'] === 'yes' ) : ?>
                                 <div class="eel--blog-excerpt">
                                     <?php echo esc_html( $trimmed_excerpt ); ?>
                                 </div>
-
+                                <?php endif; ?>
                                 <?php if ( 'below_content' === $settings['meta_position'] ) : ?>
                                     <?php $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
@@ -1685,28 +1865,25 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             endwhile;
 
             echo '</div>'; 
+                if ( $settings['show_pagination'] === 'yes' ) {
+                    $big = 999999999;
+                    $pagination = paginate_links( [
+                        'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+                        'format'    => '?paged=%#%',
+                        'current'   => $paged,
+                        'total'     => $query->max_num_pages,
+                        'prev_text' => '&laquo;',
+                        'next_text' => '&raquo;',
+                        'type'      => 'list',
+                    ] );
 
-            if ( $settings['show_pagination'] === 'yes' ) {
-                $big = 999999999;
-                $pagination = paginate_links( [
-                    'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
-                    'format'    => '?paged=%#%',
-                    'current'   => $paged,
-                    'total'     => $query->max_num_pages,
-                    'prev_text' => '&laquo;',
-                    'next_text' => '&raquo;',
-                    'type'      => 'list',
-                ] );
-
-                if ( $pagination ) { // only output if not null
-                    echo '<nav class="eel-blog-pagination">';
-                    echo wp_kses_post( $pagination );
-                    echo '</nav>';
+                    if ( $pagination ) {
+                        echo '<nav class="eel-blog-pagination">';
+                        echo wp_kses_post( $pagination );
+                        echo '</nav>';
+                    }
                 }
-            }
-
             wp_reset_postdata();
-
         else :
             echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
         endif;

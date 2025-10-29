@@ -841,7 +841,7 @@ class Easyel_Elements {
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Animated Title',
                 'description' => 'Animated title text effect.',
-                'demo_url'    => 'https://wpeasyelements.com/',
+                'demo_url'    => 'https://wpeasyelements.com/animated-title/',
                 'is_pro'      => true,
                 'group'       => 'Animations',
                 'tab' => 'widget',
