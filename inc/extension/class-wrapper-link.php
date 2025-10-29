@@ -63,17 +63,23 @@ final class EasyEl_Wrapper_Link {
 
     }
 
-    public function easy_wrapper_link_register_section( $element ) {
+    public function easy_wrapper_link_register_section( $element_data ) {
 
-        $element->start_controls_section(
+        if ( 'section' === $element_data->get_name() || 'column' === $element_data->get_name() || 'container' === $element_data->get_name() ) {
+			$wrapper_position = \Elementor\Controls_Manager::TAB_ADVANCED;
+		} else {
+			$wrapper_position = \Elementor\Controls_Manager::TAB_CONTENT;
+		}
+
+        $element_data->start_controls_section(
             'easyel_wrapper_link_section',
             [
                 'label' => __( 'Easy Wrapper Link', 'easy-elements' ),
-                'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
+                'tab'   => $wrapper_position,
             ]
         );
        
-		$element->end_controls_section();
+		$element_data->end_controls_section();
 	}
 
     public function easyel_add_wrapper_controls( $element, $section_id ) {
@@ -83,7 +89,9 @@ final class EasyEl_Wrapper_Link {
     }
 
     public function easyel_link_before_render( $widget ) {
-		$wrapper_link = $widget->get_settings_for_display( 'easyel_wrapper_link_url' );
+		$settings = $widget->get_settings_for_display();
+
+        $wrapper_link = $settings['easyel_wrapper_link_url'];
 
 		if ( $wrapper_link && ! empty( $wrapper_link['url'] ) ) {
 			$wrapper_link['url'] = esc_url( $wrapper_link['url'] );
@@ -104,7 +112,10 @@ final class EasyEl_Wrapper_Link {
 	}
 
 	public function should_script_enqueue( $widget ) {
-		$element_link = $widget->get_settings_for_display( 'easyel_wrapper_link_url' );
+
+        $settings = $widget->get_settings_for_display();
+
+        $element_link = $settings['easyel_wrapper_link_url'];
 
 		if ( $element_link && ! empty( $element_link['url'] ) ) {
 			$this->enqueue_scripts();
