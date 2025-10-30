@@ -85,7 +85,7 @@
   font-size: 15px;
 }
 
-.ee-tab-titles img {
+.ee-tab-titles > img {
   height: 26px;
   display: block;
 }

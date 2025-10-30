@@ -354,7 +354,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Rating Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .eel-rating' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eel-rating span.star' => 'color: {{VALUE}};',
                 ],
                 'condition' => [ 
                     'testimonials_skin!' => ['skin1','skin2','skin4'],
@@ -368,7 +368,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Rating Size', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'selectors' => [
-                    '{{WRAPPER}} .eel-rating' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-rating span.star' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [ 
                     'testimonials_skin!' => ['skin1','skin2','skin4'],
@@ -453,6 +453,18 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'wrapper_gap',
+            [
+                'label' => __('Gap', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -585,6 +597,32 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'max_width',
+            [
+                'label' => esc_html__( 'Max Width', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 20,
+                        'max' => 500,
+                    ],
+                    'em' => [
+                        'min' => 1,
+                        'max' => 20,
+                    ],
+                    '%' => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-description' => 'max-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -596,6 +634,43 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     'show_image' => 'yes',
                 ],                
             ]
+        );
+
+        $this->add_control(
+            'author_meta_alignment',
+            [
+                'label'   => esc_html__( 'Author Info Alignment', 'easy-elements' ),
+                'type'    => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex-start'   => [
+                        'title' => esc_html__( 'flex-start', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'item-center', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-center',
+                    ],
+                    'flex-end'  => [
+                        'title' => esc_html__( 'flex-end', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => 'flex-start',
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-author-wrap' => 'align-items: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'author_meta_gap',[
+                'label' => esc_html__( 'Author Info Gap', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-author-wrap .eel-picture' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],                
+            ]  
         );
 
         $this->add_responsive_control(
@@ -634,14 +709,12 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();  
+
         $this->start_controls_section(
             'quote_icon_styles',
             [
-                'label' => esc_html__( 'Icon', 'easy-elements' ),
+                'label' => esc_html__( 'Quote Icon', 'easy-elements' ),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
-                'condition' => [
-                    'quote_icon!' => '',
-                ],
             ]
         ); 
         
@@ -656,13 +729,13 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-         $this->add_responsive_control(
+        $this->add_responsive_control(
             'quote_icon_size',
             [
                 'label'      => esc_html__( 'Size', 'easy-elements' ),
                 'type'       => \Elementor\Controls_Manager::SLIDER,
                 'selectors' => [
-                    '{{WRAPPER}} .eel-quote svg' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-quote svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
