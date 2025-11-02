@@ -86,7 +86,7 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_sticky_elements' => [
-            'label'   => __('Sticky Elements', 'easy-elements'),
+            'label'   => __('Pin Elements', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
@@ -114,7 +114,7 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_parallax_image' => [
-            'label'   => __('Image Parallax', 'easy-elements'),
+            'label'   => __('Background Parallax', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
@@ -133,14 +133,6 @@ function easyel_get_extension_fields() {
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'upcoming' => true,
-            'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
-        ],
-
-        'enable_image_hover_effect' => [
-            'label'   => __('Image Hover Effect', 'easy-elements'),
-            'icon'        => 'dashicons-format-gallery',
-            'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],

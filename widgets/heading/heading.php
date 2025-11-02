@@ -25,7 +25,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Heading', 'easy-elements' );
+		return __( 'Heading', 'easy-elements' );
 	}
 
 	public function get_icon() {
