@@ -51,6 +51,7 @@
   gap: 80px;
   padding: 80px;
   border-radius: 16px;
+  align-items: self-start;
 }
 .ee--tstml-inner-wrap .eel-author-wrap {
   display: inline-flex;

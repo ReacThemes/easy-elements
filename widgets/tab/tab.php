@@ -31,7 +31,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Easy Tabs', 'easy-elements' );
+        return esc_html__( 'Tabs', 'easy-elements' );
     }
 
     public function get_icon() {
@@ -743,22 +743,6 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();
-    }
-
-    private function get_eligible_templates() {
-        $templates = [];
-
-        $posts = get_posts([
-            'post_type' => 'elementor_library',
-            'posts_per_page' => -1,
-            'post_status' => 'publish',
-        ]);
-
-        foreach ( $posts as $post ) {
-            $templates[ $post->ID ] = $post->post_title;
-        }
-
-        return $templates;
     }
 
     protected function render() {

@@ -27,6 +27,13 @@
 	    var $prevButton = $scope.find('.swiper-prev');
 	    var $pagination = $scope.find('.swiper-pagination');
 	    
+	    // Prevent multiple instances and duplicated handlers if Elementor re-runs init
+	    if ($slider[0] && $slider[0].swiper) {
+	        try { $slider[0].swiper.destroy(true, true); } catch (e) {}
+	    }
+	    if ($nextButton.length) { $nextButton.off('click.easyStopAuto click.easyFadeNav'); }
+	    if ($prevButton.length) { $prevButton.off('click.easyStopAuto click.easyFadeNav'); }
+	    
 	    var hasProgressBar = $pagination.hasClass('swiper-pagination-progressbar');
   	    
   	    var effectOptions = {};
@@ -65,7 +72,7 @@
   	                perSlideOffset: 8,
   	            }
   	        };
-  	    } else if (effect === 'creative') {
+	    } else if (effect === 'creative') {
 			var creativeStyle = $slider.data('creative-style') || 'default';
 			if (creativeStyle === 'zoom') {
 				effectOptions = {
@@ -84,12 +91,34 @@
 					},
 				};
 			}
+		} else if (effect === 'fade') {
+			effectOptions = {
+				fadeEffect: { crossFade: true }
+			};
 		}
+	    
+	    // Loop handling tuned to avoid double-advance on loop edges
+	    var totalSlides = $slider.find('.swiper-slide').length;
+	    var isFade = effect === 'fade';
+	    var visibleSlides = isFade ? 1 : slidesPerView;
+	    var canLoop = totalSlides > visibleSlides;
+	    var loopConfig = {};
+	    if (loop && (canLoop || isFade)) {
+	        loopConfig = {
+	            loop: true,
+	            loopAdditionalSlides: isFade ? totalSlides : 20,
+	            loopedSlides: isFade ? totalSlides : Math.max(Math.ceil(visibleSlides), Math.min(totalSlides, 10))
+	        };
+	    } else {
+	        loopConfig = { loop: false, rewind: !!loop };
+	    }
   	    
-  	    new Swiper($slider[0], {
-  	        loop: loop,
+	    var swiper = new Swiper($slider[0], {
+	        ...loopConfig,
   	        speed: speed,
   	        effect: effect,
+	        normalizeSlideIndex: true,
+	        preventInteractionOnTransition: true,
   	        simulateTouch: true,    
   	        touchRatio: 1, 
   	        grabCursor: true,
@@ -103,13 +132,13 @@
 	            forceToAxis: false,
 	            eventsTarget: 'container'
 	        } : false,
-  	        autoplay: autoplay ? {
+	        autoplay: autoplay ? {
   	            delay: autoplayDelay,
-  	            disableOnInteraction: false,
+	            disableOnInteraction: isFade ? true : false,
   	        } : false,
-  	        slidesPerView: slidesPerView,
-  	        spaceBetween: spaceBetween,
-  	        centeredSlides: centeredSlides,
+	        slidesPerView: visibleSlides,
+	        spaceBetween: isFade ? 0 : spaceBetween,
+	        centeredSlides: isFade ? false : centeredSlides,
   	        freeMode: freeMode,            
   	        pagination: paginationType && $pagination.length ? {
 				el: $pagination[0],
@@ -127,23 +156,66 @@
             type: 'progressbar',
         } : false,			
 			
-  	        navigation: navigation && ($nextButton.length || $prevButton.length) ? {
+	        navigation: (!isFade) && navigation && ($nextButton.length || $prevButton.length) ? {
   	            nextEl: $nextButton.length ? $nextButton[0] : null,
   	            prevEl: $prevButton.length ? $prevButton[0] : null,
   	        } : false,
   	        breakpoints: {
   	            0: {
-  	                slidesPerView: slidesPerViewMobile,
+	                slidesPerView: isFade ? 1 : slidesPerViewMobile,
   	            },
   	            768: {
-  	                slidesPerView: slidesPerViewTablet,
+	                slidesPerView: isFade ? 1 : slidesPerViewTablet,
   	            },
   	            1024: {
-  	                slidesPerView: slidesPerView,
+	                slidesPerView: isFade ? 1 : slidesPerView,
   	            },
   	        },
   	        ...effectOptions,
-  	    });
+	    });
+	    
+	    // Fade: attach custom navigation so Next/Prev work
+	    if (isFade && ($nextButton.length || $prevButton.length)) {
+	        var isTransitioning = false;
+	        swiper.on('transitionStart', function () { isTransitioning = true; });
+	        swiper.on('transitionEnd', function () { isTransitioning = false; });
+	        if ($nextButton.length) {
+	            $nextButton.off('click.easyFadeNav').on('click.easyFadeNav', function (e) {
+	                e.preventDefault();
+	                e.stopPropagation();
+	                if (swiper && swiper.autoplay && swiper.autoplay.stop) { swiper.autoplay.stop(); }
+	                if (isTransitioning || (swiper && swiper.animating)) return;
+	                swiper.slideNext();
+	            });
+	        }
+	        if ($prevButton.length) {
+	            $prevButton.off('click.easyFadeNav').on('click.easyFadeNav', function (e) {
+	                e.preventDefault();
+	                e.stopPropagation();
+	                if (swiper && swiper.autoplay && swiper.autoplay.stop) { swiper.autoplay.stop(); }
+	                if (isTransitioning || (swiper && swiper.animating)) return;
+	                swiper.slidePrev();
+	            });
+	        }
+	    }
+
+	    // Non-fade: if loop+autoplay, stop autoplay on manual nav to avoid double-advance
+	    if (!isFade && loop && autoplay) {
+	        if ($nextButton.length) {
+	            $nextButton.on('click.easyStopAuto', function () {
+	                if (swiper && swiper.autoplay && swiper.autoplay.stop) {
+	                    swiper.autoplay.stop();
+	                }
+	            });
+	        }
+	        if ($prevButton.length) {
+	            $prevButton.on('click.easyStopAuto', function () {
+	                if (swiper && swiper.autoplay && swiper.autoplay.stop) {
+	                    swiper.autoplay.stop();
+	                }
+	            });
+	        }
+	    }
   	}
 
     function addWidgetTypeToBody($scope) {
