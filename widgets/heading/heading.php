@@ -220,7 +220,6 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		    [
 		        'label' => esc_html__( 'Sub Heading', 'easy-elements' ),
 		        'type' => \Elementor\Controls_Manager::TEXTAREA,
-		        'default' => esc_html__( '', 'easy-elements' ),
 		        'label_block' => true,
 		    ]
 		);
