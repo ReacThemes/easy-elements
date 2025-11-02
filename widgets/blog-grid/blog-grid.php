@@ -63,11 +63,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easy-elements-icon';
+        return 'easyicon easy-elements-icon';
     }
 
     public function get_categories() {
-        return [ 'easyelements_category' ];
+        return [ 'easyicon easyelements_category' ];
     }
 
     public function get_keywords() {

@@ -28,6 +28,9 @@ define( 'EASYELEMENTS_DOMAIN', trailingslashit( 'http://themewant.com' ) );
 define( 'EASYELEMENTS_URL_ADMIN', plugin_dir_url( __FILE__ ) );
 define( 'EASYELEMENTS_ASSETS_ADMIN', trailingslashit( EASYELEMENTS_URL_ADMIN ) );
 
+if ( ! defined( 'EASY_EXTENSION_BADGE' ) ) {
+	define( 'EASY_EXTENSION_BADGE', '<span class="easy-extension-badge"></span>' );
+}
 
 require_once EASYELEMENTS_DIR_PATH  . 'inc/class-loader.php';
 

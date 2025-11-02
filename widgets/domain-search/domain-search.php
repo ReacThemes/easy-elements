@@ -54,7 +54,7 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
      * @return string Widget icon.
      */
     public function get_icon() {
-        return 'easy-elements-icon';
+        return 'easyicon easy-elements-icon';
     }
 
 

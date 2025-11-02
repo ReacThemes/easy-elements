@@ -927,6 +927,14 @@ h1,h2 { color: #0073aa; }
 .easyel-toggle-switch-extension input:checked ~ .slider:before {
     transform: translateX(20px);
 }
+
+.toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img {
+    width: 22px !important;
+    height: 22px !important;
+    padding: 6px !important;
+}
+
+
 /****************************/
    /* End Extention Area  */
 /****************************/
@@ -954,18 +962,7 @@ h1,h2 { color: #0073aa; }
         font-size: 16px;
     }
 }
+
+
 @media only screen and (max-width: 768px) {
-    /* .easyel-widgets-grid {
-        grid-template-columns: 1fr;
-    }
-    .easyel-addon-search {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .easyel-addon-search input[type="text"] {
-        max-width: none;
-    }
-    .easyel-widget-item {
-        padding: 15px;
-    } */
 }

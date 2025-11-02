@@ -51,7 +51,7 @@ class Easyel_Elements {
             'manage_options',
             'easy-elements-dashboard',
             array( $this, 'easyel_elements_settings_callback' ),
-            'dashicons-layout',
+            EASYELEMENTS_DIR_URL . 'assets/img/easy-dashicon.png',
             59
         );
 
