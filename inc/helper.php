@@ -32,6 +32,7 @@ if ( ! function_exists( 'easyel_handle_sideload_svg' ) ) {
         }
         return $file;
     }
+
     add_filter( 'wp_handle_sideload_prefilter', 'easyel_handle_sideload_svg' );
 }
 
@@ -75,7 +76,6 @@ add_action('template_redirect', function(){
 	}
 });
 
-
 function easyel_get_extension_fields() {
     $fields = [
         'enable_cursor' => [
@@ -86,7 +86,7 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_sticky_elements' => [
-            'label'   => __('Sticky Header', 'easy-elements'),
+            'label'   => __('Sticky Elements', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',

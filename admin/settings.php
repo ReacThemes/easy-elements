@@ -603,14 +603,6 @@ class Easyel_Elements {
                 'is_pro'      => false,
                 'tab' => 'widget',
             ],
-            'typewriter' => [
-                'icon'        => 'easyelIcon-typewriter',
-                'title'       => 'Typewriter',
-                'description' => 'Typewriter.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => false,
-                'tab' => 'widget',
-            ],
             'breadcrumb' => [
                 'icon'        => 'easyelIcon-breadcumb',
                 'title'       => 'Breadcrumb',
@@ -828,7 +820,7 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
-            'easytypewriter' => [
+            'typewriter' => [
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Typewriter',
                 'description' => 'Animated typewriter text effect.',
@@ -843,15 +835,6 @@ class Easyel_Elements {
                 'description' => 'Animated title text effect.',
                 'demo_url'    => 'https://wpeasyelements.com/animated-title/',
                 'is_pro'      => true,
-                'group'       => 'Animations',
-                'tab' => 'widget',
-            ],
-            'animated_heading' => [
-                'icon'        => 'easyelIcon-heading',
-                'title'       => 'Animated Heading',
-                'description' => 'Animated heading text effect.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => false,
                 'group'       => 'Animations',
                 'tab' => 'widget',
             ],
