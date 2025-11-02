@@ -122,16 +122,9 @@ final class Easy_Duplicator {
 
 		$meta = get_post_meta( $post_id );
 		foreach ( $meta as $key => $values ) {
-			foreach ( $meta as $key => $values ) {
-				if ( in_array( $key, [ '_wp_old_slug', '_elementor_data', '_elementor_edit_mode' ], true ) ) {
-					continue;
-				}
-
-				foreach ( $values as $value ) {
-					add_post_meta( $new_post_id, $key, maybe_unserialize( $value ) );
-				}
+			if ( '_wp_old_slug' === $key ) {
+				continue;
 			}
-
 			foreach ( $values as $value ) {
 				add_post_meta( $new_post_id, $key, maybe_unserialize( $value ) );
 			}
