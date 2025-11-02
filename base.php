@@ -31,6 +31,56 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'easy_header', [ $this, 'easyel_before_content_container_hfe'], 20 );
 		add_action( 'easy_footer', [ $this, 'easyel_after_content_container_hfe' ], 5 );
 
+		add_action( 'admin_notices', [ $this, 'easyelements_admin_notice_missing_elementor' ] );
+
+	}
+
+	public function easyelements_admin_notice_missing_elementor() {
+
+		if ( isset( $_GET['activate'] ) ) {
+			unset( $_GET['activate'] );
+		}
+
+		if ( ! current_user_can( 'install_plugins' ) ) {
+			return;
+		}
+
+		$elementor = 'elementor/elementor.php';
+		$elementor_path = WP_PLUGIN_DIR . '/' . $elementor;
+
+		$is_installed = file_exists( $elementor_path );
+		$is_active    = function_exists( 'is_plugin_active' ) && is_plugin_active( $elementor );
+
+		if ( $is_active ) {
+			return;
+		}
+
+		if ( $is_installed ) {
+			$action_url = wp_nonce_url(
+				self_admin_url( 'plugins.php?action=activate&plugin=' . $elementor ),
+				'activate-plugin_' . $elementor
+			);
+
+			$button_label = esc_html__( 'Activate Elementor', 'easy-elements' );
+			$notice_text  = esc_html__( 'Easy Elements is not working because the Elementor plugin is inactive.', 'easy-elements' );
+
+		} else {
+			$action_url = wp_nonce_url(
+				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
+				'install-plugin_elementor'
+			);
+
+			$button_label = esc_html__( 'Install Elementor', 'easy-elements' );
+			$notice_text  = esc_html__( 'Easy Elements requires the Elementor plugin to be installed.', 'easy-elements' );
+		}
+
+		$message  = '<p>' . $notice_text . '</p>';
+		$message .= '<p><a href="' . esc_url( $action_url ) . '" class="button-primary">' . $button_label . '</a></p>';
+
+		printf(
+			'<div class="notice notice-error is-dismissible">%s</div>',
+			wp_kses_post( $message )
+		);
 	}
 
 	// Container Full site
