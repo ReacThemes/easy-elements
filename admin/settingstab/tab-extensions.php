@@ -44,6 +44,7 @@ foreach ($fields as $key => $data) {
             <div class="easyel-extension-wrapper" data-group="<?php echo esc_attr($group_slug); ?>">
                 <?php foreach($group_fields as $key => $data) : 
                     $is_pro_enable = $data['is_pro'];
+                    $is_upcoming_enable = isset( $data['upcoming'] ) ? $data['upcoming'] : '';
                     $is_pro        = $is_pro_enable && ! class_exists('Easy_Elements_Pro');
                     $pro_class     = $is_pro ? ' easyel-pro-enable' : '';
                     $pro_widget    = $is_pro_enable ? ' easyel-pro-widget' : '';
@@ -51,12 +52,20 @@ foreach ($fields as $key => $data) {
                     <div class="easyel-extension-item easyel-widget-card easyel-dflex easyel-justify-between easyel-align-center <?php echo esc_attr( $pro_class . $pro_widget ); ?>" style="padding-right:20px;">
                         <div class="easyel-widget-card-content easyel-dflex easyel-align-center">
                              <div class="easyel-widget-icon">
-                                <?php if( $is_pro_enable ) : ?>
+
+                                <?php 
+                                    if( $is_upcoming_enable ) { ?>
+                                    <div class="easyel-pro-badge">
+                                        <i class="easyelIcon-crown"></i>
+                                        <?php esc_html_e( 'Upcoming', 'easy-elements' )?>
+                                    </div>
+                                   
+                                    <?php } elseif( $is_pro_enable ) { ?>
                                     <div class="easyel-pro-badge">
                                         <i class="easyelIcon-crown"></i>
                                         <?php esc_html_e( 'Pro', 'easy-elements' )?>
                                     </div>
-                                <?php endif; ?>
+                                <?php } ?>
                                 <i class="dashicons <?php echo esc_attr($data['icon']); ?>"></i>
                             </div>
                             <div class="easyel-widget-text">
