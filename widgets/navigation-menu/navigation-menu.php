@@ -1924,9 +1924,28 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'easy-elements' ); ?></span>
 					<div class="eel-nav-menu-icon">
 						<?php
-						$menu_close_icons[0] = str_replace( 'tabindex="0"', '', $menu_close_icons[0] );
-						$menu_close_icon_output = isset( $menu_close_icons[0] ) ? $menu_close_icons[0] : '';
-						echo wp_kses_post( $menu_close_icon_output );
+							if ( isset( $menu_close_icons[0] ) ) {
+								$menu_close_icon = str_replace( 'tabindex="0"', '', $menu_close_icons[0] );
+								$allowed_svg = [
+									'svg'   => [
+										'class'       => true,
+										'xmlns'       => true,
+										'width'       => true,
+										'height'      => true,
+										'viewbox'     => true,
+										'aria-hidden' => true,
+										'role'        => true,
+										'focusable'   => true,
+									],
+									'path'  => [
+										'd'    => true,
+										'fill' => true,
+									],
+									'g'     => [ 'fill' => true ],
+									'title' => [],
+								];
+								echo wp_kses( $menu_close_icon, $allowed_svg );
+							}
 						?>
 					</div>
 				</div>
