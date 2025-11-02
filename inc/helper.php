@@ -78,29 +78,15 @@ add_action('template_redirect', function(){
 
 function easyel_get_extension_fields() {
     $fields = [
-        'enable_js_animation' => [
-            'label'   => __('Enable Easy Animation', 'easy-elements'),
-            'icon'        => 'dashicons-format-gallery',
-            'is_pro'  => true,
-            'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
-        ],
         'enable_cursor' => [
-            'label'   => __('Enable Magic Cursor', 'easy-elements'),
+            'label'   => __('Magic Cursor', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_sticky_elements' => [
-            'label'   => __('Sticky Elements', 'easy-elements'),
-            'icon'        => 'dashicons-format-gallery',
-            'is_pro'  => true,
-            'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
-        ],
-        'enable_image_animation' => [
-            'label'   => __('Image Animation', 'easy-elements'),
+            'label'   => __('Sticky Header', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
@@ -120,22 +106,15 @@ function easyel_get_extension_fields() {
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
+        'enable_scroll_trigger' => [
+            'label'   => __('ScrollTrigger', 'easy-elements'),
+            'icon'        => 'dashicons-format-gallery',
+            'is_pro'  => true,
+            'group' => 'GSAP Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/',
+        ],
         'enable_parallax_image' => [
-            'label'   => __('Parallax  Image', 'easy-elements'),
-            'icon'        => 'dashicons-format-gallery',
-            'is_pro'  => true,
-            'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
-        ],
-        'enable_horizontal_scroll_trigger' => [
-            'label'   => __('Horizontal ScrollTrigger', 'easy-elements'),
-            'icon'        => 'dashicons-format-gallery',
-            'is_pro'  => true,
-            'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
-        ],
-        'enable_vertical_scroll_trigger' => [
-            'label'   => __('Vertical ScrollTrigger', 'easy-elements'),
+            'label'   => __('Image Parallax', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
@@ -145,6 +124,7 @@ function easyel_get_extension_fields() {
             'label'   => __('DrawSVG', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
+            'upcoming' => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
@@ -152,6 +132,7 @@ function easyel_get_extension_fields() {
             'label'   => __('Image 3D Effect', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
+            'upcoming' => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
@@ -295,3 +276,24 @@ class Easy_Widget_Injection {
 
 // Initialize the class
 Easy_Widget_Injection::init();
+
+
+/**
+ * Check if a specific Easy Element extension setting is enabled.
+ *
+ * @param string $setting_key The key of the setting to check (e.g. 'enable_sticky_elements').
+ * @return bool True if enabled, false otherwise.
+ */
+function easy_element_is_enabled( $setting_key ) {
+    if ( empty( $setting_key ) ) {
+        return false;
+    }
+
+    $tab_slug = 'extensions';
+    $settings = get_option( 'easy_element_' . $tab_slug, [] );
+
+    // Sanitize and check
+    $value = isset( $settings[ $setting_key ] ) ? (int) $settings[ $setting_key ] : 0;
+
+    return ( $value === 1 );
+}

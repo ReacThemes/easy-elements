@@ -3,14 +3,13 @@
  * Plugin Name: Easy Elements
  * Plugin URI:  http://themewant.com/
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
- * Version:     1.0.2
+ * Version:     1.0.3
  * Author:      Themewant
  * Author URI:  http://themewant.com/
  * Text Domain: easy-elements
  * Domain Path: /languages
  * License:     GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Requires Plugins: elementor
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -18,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define constants
-define( 'EASYELEMENTS_VER', '1.0.2' );
+define( 'EASYELEMENTS_VER', '1.0.3' );
 define( 'EASYELEMENTS_FILE', __FILE__ );
 define( 'EASYELEMENTS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EASYELEMENTS_DIR_URL', plugin_dir_url( __FILE__ ) );
