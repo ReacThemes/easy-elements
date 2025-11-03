@@ -37,7 +37,7 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easy-elements-icon';
+		return 'easyicon easy-elements-icon';
 	}
 
 	public function get_categories() {

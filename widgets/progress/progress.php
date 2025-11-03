@@ -25,7 +25,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'rt-e-icon';
+		return 'easyicon rt-e-icon';
 	}
 
 	public function get_categories() {

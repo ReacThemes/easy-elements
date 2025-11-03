@@ -74,7 +74,7 @@ final class EasyEl_Wrapper_Link {
         $element_data->start_controls_section(
             'easyel_wrapper_link_section',
             [
-                'label' => __( 'Easy Wrapper Link', 'easy-elements' ),
+                'label' => EASY_EXTENSION_BADGE . __( 'Wrapper Link', 'easy-elements' ),
                 'tab'   => $wrapper_position,
             ]
         );

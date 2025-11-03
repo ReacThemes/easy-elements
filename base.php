@@ -37,8 +37,15 @@ final class Easyel_Elements_Elementor_Extension {
 
 	public function easyelements_admin_notice_missing_elementor() {
 
-		if ( isset( $_GET['activate'] ) ) {
-			unset( $_GET['activate'] );
+		$elementor = 'elementor/elementor.php';
+
+		if ( current_user_can( 'activate_plugins' ) && isset( $_GET['activate'], $_GET['_wpnonce'] ) ) {
+
+			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+
+			if ( wp_verify_nonce( $nonce, 'activate-plugin_' . $elementor ) ) {
+				unset( $_GET['activate'] );
+			}
 		}
 
 		if ( ! current_user_can( 'install_plugins' ) ) {
@@ -231,11 +238,6 @@ final class Easyel_Elements_Elementor_Extension {
 			'social_share' => [
 				'class' => '\Easyel_Social_Share_Widget',
 				'file'  => __DIR__ . '/widgets/social-share/social-share.php',
-				'tab'   => 'widget',
-			],
-			'typewriter' => [
-				'class' => '\Easyel_Typewriter_Widget',
-				'file'  => __DIR__ . '/widgets/typewriter/typewriter.php',
 				'tab'   => 'widget',
 			],
 			'social_icon' => [

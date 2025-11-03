@@ -16,10 +16,6 @@ class Easy_Elements_Custom_CSS_Module {
 
         $enable_easy_custom_css = isset( $extensions_settings['enable_easy_custom_css'] ) ? $extensions_settings['enable_easy_custom_css'] : 0;
 
-        if(  (int) $enable_easy_custom_css !== 1 ) {
-            return;
-        }
-
 		add_action( 'elementor/element/after_section_end', [ __CLASS__, 'register_controls' ], 10, 2 );
         add_action( 'elementor/editor/after_enqueue_styles', [ __CLASS__,"easy_custom_css" ] );    
 	}
@@ -41,7 +37,10 @@ class Easy_Elements_Custom_CSS_Module {
 		if ( ! class_exists( 'Easy_Elements_Pro' ) ) {
 			self::easy_add_free_promo_section( $element );
 		} else {
-            Easy_Elements_Custom_CSS_Module_Pro::easy_add_custom_css_section( $element );
+            if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_easy_custom_css' ) ) {
+                Easy_Elements_Custom_CSS_Module_Pro::easy_add_custom_css_section( $element );
+            }
+            
 		}
 	}
 
@@ -49,7 +48,7 @@ class Easy_Elements_Custom_CSS_Module {
 		$element->start_controls_section(
 			'section_easy_custom_css_free',
 			[
-				'label' => __( 'Custom CSS', 'easy-elements' ),
+				'label' => EASY_EXTENSION_BADGE . __( 'Custom CSS', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_ADVANCED,
 			]
 		);
@@ -69,7 +68,7 @@ class Easy_Elements_Custom_CSS_Module {
                 <a href="%s" target="_blank" class="easy-elements-pro-btn">%s</a>
             </div>',
             esc_url( 'https://wpeasyelements.com' ),
-            esc_html__( 'Get Pro', 'easy-elements' )
+            esc_html__( 'Upgrade Easy Elements', 'easy-elements' )
         );
 
 		$element->add_control(
