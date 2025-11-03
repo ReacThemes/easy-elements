@@ -114,8 +114,6 @@
 					
 					_toggleClick( id );
 				}else{
-
-					_toggleHover( id );
 				}
 			}
 		});
