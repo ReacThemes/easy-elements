@@ -66,7 +66,7 @@ foreach ($fields as $key => $data) {
                                         <?php esc_html_e( 'Pro', 'easy-elements' )?>
                                     </div>
                                 <?php } ?>
-                                <i class="dashicons <?php echo esc_attr($data['icon']); ?>"></i>
+                                <img src="<?php echo esc_url( $data['icon'] ); ?>" alt="">
                             </div>
                             <div class="easyel-widget-text">
                                 <div class="widget-header">
