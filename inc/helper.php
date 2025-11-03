@@ -86,7 +86,7 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_sticky_elements' => [
-            'label'   => __('Pin Elements', 'easy-elements'),
+            'label'   => __('Sticky Elements', 'easy-elements'),
             'icon'        => 'dashicons-format-gallery',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
