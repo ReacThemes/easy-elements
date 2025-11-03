@@ -763,7 +763,7 @@ class Easyel_Pricing_Table_List_Widget extends \Elementor\Widget_Base {
 		    \Elementor\Group_Control_Typography::get_type(),
 		    [
 		        'name' => 'price_typography',
-		        'selector' => '{{WRAPPER}} .eel-price .eel-amount',
+		        'selector' => '{{WRAPPER}} .eel-price .eel-amount, {{WRAPPER}} .eel-price',
 		    ]
 		);
 
