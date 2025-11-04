@@ -32,4 +32,3 @@ class Easy_Visibility_Section {
 		
 	}
 }
-
