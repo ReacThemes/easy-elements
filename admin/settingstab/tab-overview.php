@@ -33,7 +33,7 @@ if (!defined('ABSPATH')) {
         </div>
         <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL .'admin/img/overview/banner-shape-1.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-start-0 easyel-shape-1" alt="logo">
         <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL.'admin/img/overview/banner-shape-2.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-start-0  easyel-shape-2" alt="logo">
-        <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL .'admin/img/overview/banner-shape-3.png' ); ?>" class="easyel-position-ab easyel-top-0 easyel-end-0  easyel-shape-3" alt="logo">
+        <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL .'admin/img/overview/easy-right-gallery-overview.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-end-0  easyel-shape-3" alt="logo">
     </div>
     <!-- End Banner Area  -->
 
