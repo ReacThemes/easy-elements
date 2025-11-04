@@ -466,6 +466,9 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'testimonials_skin' => 'default'
+                ]
             ]
         );
 
@@ -497,6 +500,17 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'name' => 'name_typography',
                 'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap .eel-name',
+            ]
+        );
+         $this->add_responsive_control(
+            'name_margin',
+            [
+                'label' => __('Margin', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-author-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
             ]
         );
 

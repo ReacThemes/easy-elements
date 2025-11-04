@@ -6,15 +6,17 @@
 
 .ee--icon-box {
     width: 100%;
-
+    overflow: hidden;
+    transition: all 0.4s;
     svg {
         height: 1em;
+        transition: all 0.4s;
     }
 
     .icon-box-title {
         color: var(--e-global-color-secondary);
         margin-bottom: 14px;
-
+        transition: all 0.4s;
         a {
             color: currentColor;
         }
@@ -29,7 +31,7 @@
         border-radius: 16px;
         font-size: 20px;
         place-content: center;
-        transition: all 0.4s ease-in;
+        transition: all 0.4s;
         &.eel-icon-image{
             min-width: auto;
             height: auto;
@@ -41,9 +43,10 @@
     .icon-box-description {
         font-size: 18px;
         color: var(--e-global-color-text);
+        transition: all 0.4s;
         a {
             color: currentColor;
-            transition: all 0.4s ease-in;
+            transition: all 0.4s;
         }
     }
     .eel-read-more{
@@ -59,7 +62,7 @@
             overflow: hidden;
             border: solid 1px var(--e-global-color-text);
             color: var(--e-global-color-text);
-            transition: .5s;
+            transition: all 0.4s;
             .eel-text{
                 opacity: 0;
                 display: inline-block;
@@ -69,7 +72,7 @@
                 padding-right: 15px;
                 text-overflow: ellipsis;
                 white-space: nowrap;
-                transition: .5s;
+                transition: all 0.4s;
             }
             .eel-read-more-text-icon{
                 position: absolute;
@@ -109,7 +112,7 @@
 .eel-read-more-text svg path,
 .eel-read-more-text svg,
 .eel-read-more-text{
-    transition: all .4s ease-in;
+    transition: all .4s;
     display: inline-block;
 }
 
