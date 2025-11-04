@@ -932,6 +932,7 @@ h1,h2 { color: #0073aa; }
     width: 22px !important;
     height: 22px !important;
     padding: 6px !important;
+    max-width: 100% !important;
 }
 
 .easyel-extension-main-wrapper .easyel-widget-icon img {
