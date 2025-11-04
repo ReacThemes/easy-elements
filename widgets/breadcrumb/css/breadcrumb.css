@@ -20,4 +20,8 @@
 .breadcrumb-home-icon {
   position: relative;
   top: 1px;
+}
+
+.eel-breadcrumb {
+  display: inline-block;
 }/*# sourceMappingURL=breadcrumb.css.map */

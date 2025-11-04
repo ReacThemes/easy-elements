@@ -22,7 +22,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Icon Box', 'easy-elements' );
+        return esc_html__( 'Info Box', 'easy-elements' );
     }
 
     public function get_icon() {
@@ -119,6 +119,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
                 'condition' => [
                     'number_gradeint' => '',
+                    'number_title!' => ''
                 ],
             ]
         );
@@ -132,6 +133,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .eel-pro-number',
                 'condition' => [
                     'number_gradeint' => 'yes',
+                    'number_title!' => ''
                 ],
             ]
         );
@@ -142,8 +144,22 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'name' => 'number_title_typography',
                 'label' => esc_html__( 'Number Title Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .eel-pro-number',
+                'condition' => [
+                    'number_title!' => ''
+                ],
             ]
         );   
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Text_Stroke::get_type(),
+			[
+				'name' => 'number_title_text_stroke',
+				'selector' => '{{WRAPPER}} .eel-pro-number',
+                'condition' => [
+                    'number_title!' => ''
+                ],
+			]
+		);
 
         $this->add_control(
             'number_gradeint',
@@ -154,8 +170,11 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'label_off' => esc_html__('Hide', 'easy-elements'),
                 'return_value' => 'yes',
                 'default' => '',
+                'condition' => [
+                    'number_title!' => ''
+                ],
             ]
-        );
+        );        
 
         $this->add_control(
             'procs_title',
@@ -290,6 +309,123 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_section();  
+
+        $this->start_controls_section(
+            'section_styles_item',
+            [
+                'label' => esc_html__( 'Item', 'easy-elements' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->start_controls_tabs('item_background_tabs');
+
+        $this->start_controls_tab('item_background_normal', [
+            'label' => __('Normal', 'easy-elements'),
+        ]);
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'item_normal_bg',
+                'label' => __('Background', 'easy-elements'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .ee--icon-box',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'item_normal_border',
+                'label' => __('Border', 'easy-elements'),
+                'selector' => '{{WRAPPER}} .ee--icon-box',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'item_normal_box_shadow',
+                'label' => __('Box Shadow', 'easy-elements'),
+                'selector' => '{{WRAPPER}} .ee--icon-box',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'item_normal_border_radius',
+            [
+                'label' => __('Border Radius', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'item_normal_padding',
+            [
+                'label' => __('Padding', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'item_normal_margin',
+            [
+                'label' => __('Margin', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab('item_background_hover', [
+            'label' => __('Hover', 'easy-elements'),
+        ]);
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'item_hover_bg',
+                'label' => __('Background', 'easy-elements'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover',
+            ]
+        );
+
+        
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'item_border_hover',
+                'label' => __('Border', 'easy-elements'),
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'item_shadow_hover',
+                'label' => __('Box Shadow', 'easy-elements'),
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover',
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();   
         
         $this->start_controls_section(
             'section_style_image',
@@ -502,6 +638,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        // gradient border color
         $this->add_control(
             'gradient_border',
             [
@@ -513,8 +650,6 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'default' => 'no',
             ]
         );
-
-        // gradient border color
 
         $this->add_responsive_control(
             'icon_margin',
@@ -686,6 +821,15 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'icon_hover_bg_gradient',
+				'types' => [ 'classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .ee--icon-box:hover .eel-icon',
+			]
+		);
         $this->end_controls_tab();
 
         $this->end_controls_tabs();
@@ -836,127 +980,276 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ]
             ]
         );
+
+        $this->start_controls_tabs('button_tabs_style');
         
-        $this->add_control(
-            'read_more_icon_color',
-            [
-                'label' => esc_html__('Icon Color', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-icon svg' => 'fill: {{VALUE}};',
-                    '{{WRAPPER}} .eel-read-more-icon svg path' => 'fill: {{VALUE}};',
-                    '{{WRAPPER}} .eel-read-more-icon i' => 'color: {{VALUE}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => 'read_icon',
-                ],
-            ]
-        );
+        $this->start_controls_tab('button_normal_tab_style', [
+            'label' => __('Normal', 'easy-elements'),
+        ]);
 
         $this->add_control(
-            'read_more_icon_bg_color',
-            [
-                'label' => esc_html__('Icon Background Color', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'background-color: {{VALUE}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => 'read_icon',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'read_more_icon_padding',
-            [
-                'label' => esc_html__('Padding', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => 'read_icon',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'border_radius_icon',
-            [
-                'label' => __('Border Radius', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', '%', 'em'],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => 'read_icon',
-                ],
-            ]
-        );
-        
-        $this->add_responsive_control(
-            'read_more_icon_size',
-            [
-                'label' => esc_html__('Icon Size', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 100,
+                'read_more_icon_color',
+                [
+                    'label' => esc_html__('Icon Color', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-icon svg' => 'fill: {{VALUE}};',
+                        '{{WRAPPER}} .eel-read-more-icon svg path' => 'fill: {{VALUE}};',
+                        '{{WRAPPER}} .eel-read-more-icon i' => 'color: {{VALUE}};',
                     ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .eel-read-more-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => 'read_icon',
-                ],
-            ]
-        );
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => 'read_icon',
+                    ],
+                ]
+            );
+
+            $this->add_control(
+                'read_more_icon_bg_color',
+                [
+                    'label' => esc_html__('Icon Background Color', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'background-color: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => 'read_icon',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'read_more_icon_padding',
+                [
+                    'label' => esc_html__('Padding', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => 'read_icon',
+                    ],
+                ]
+            );
+
+            $this->add_control(
+                'border_radius_icon',
+                [
+                    'label' => __('Border Radius', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', '%', 'em'],
+                    'selectors' => [
+                        '{{WRAPPER}} .ee--icon-box .eel-read-more-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => 'read_icon',
+                    ],
+                ]
+            );
+            
+            $this->add_responsive_control(
+                'read_more_icon_size',
+                [
+                    'label' => esc_html__('Icon Size', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'range' => [
+                        'px' => [
+                            'min' => 10,
+                            'max' => 100,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-read-more-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => 'read_icon',
+                    ],
+                ]
+            );
 
 
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'read_m_read_mr_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements' ),
-                'selector' => '{{WRAPPER}} .eel-read-more-text',
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                ],
-            ]
-        ); 
+            $this->add_group_control(
+                \Elementor\Group_Control_Typography::get_type(),
+                [
+                    'name' => 'read_m_read_mr_typography',
+                    'label' => esc_html__( 'Typography', 'easy-elements' ),
+                    'selector' => '{{WRAPPER}} .eel-read-more-text',
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                    ],
+                ]
+            ); 
 
-        $this->add_control(
-            'read_more_text_color',
-            [
-                'label' => esc_html__('Text Color', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text' => 'color: {{VALUE}};',
-                    '{{WRAPPER}} .eel-read-more-text svg' => 'fill: {{VALUE}};',
-                    '{{WRAPPER}} .eel-read-more-text svg path' => 'fill: {{VALUE}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                ],
-            ]
-        );
+            $this->add_control(
+                'read_more_text_color',
+                [
+                    'label' => esc_html__('Text Color', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-read-more-text svg' => 'fill: {{VALUE}};',
+                        '{{WRAPPER}} .eel-read-more-text svg path' => 'fill: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                    ],
+                ]
+            );
+
+            $this->add_control(
+                'read_more_text_bg_color',
+                [
+                    'label' => esc_html__('Background Color', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text' => 'background-color: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                    ],
+                ]
+            );
+
+            $this->add_group_control(
+                \Elementor\Group_Control_Border::get_type(),
+                [
+                    'name' => 'read_more_text_border',
+                    'label' => esc_html__('Border', 'easy-elements'),
+                    'selector' => '{{WRAPPER}} .eel-read-more-text, {{WRAPPER}} .eel-read-more-icon',
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'top_btm',
+                [
+                    'label' => esc_html__( 'Top/Bottom', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', '%' ],
+                    'range' => [
+                        'px' => [
+                            'min' => -100,
+                            'max' => 100,
+                        ],
+                        '%' => [
+                            'min' => -100,
+                            'max' => 100,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text-icon' => 'top: {{SIZE}}{{UNIT}}; position: relative;',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                        'read_more_text_icon_show' => 'yes',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'icon_left_right',
+                [
+                    'label' => esc_html__( 'Left/Right', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'size_units' => [ 'px', '%' ],
+                    'range' => [
+                        'px' => [
+                            'min' => -100,
+                            'max' => 100,
+                        ],
+                        '%' => [
+                            'min' => -100,
+                            'max' => 100,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text-icon' => 'left: {{SIZE}}{{UNIT}}; position: relative;',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                        'read_more_text_icon_show' => 'yes',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'read_more_text_icon_size',
+                [
+                    'label' => esc_html__('Button Icon Size', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::SLIDER,
+                    'range' => [
+                        'px' => [
+                            'min' => 10,
+                            'max' => 100,
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-read-more-text-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                        'read_more_text_icon_show' => 'yes',
+                    ],
+                ]
+            );        
+
+            $this->add_responsive_control(
+                'read_more_text_border_radius',
+                [
+                    'label' => esc_html__('Border Radius', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'read_more_text_padding',
+                [
+                    'label' => esc_html__('Padding', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-read-more-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; display: inline-block;',
+                    ],
+                    'condition' => [
+                        'show_read_more' => 'yes',
+                        'read_more_type' => ['read_text','read_icon_to_text'],
+                    ],
+                ]
+            );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab( 'button_hover_tab_style', [
+            'label' => __('Hover', 'easy-elements'),
+        ]);
+    
         $this->add_control(
             'read_more_text_color_hover',
             [
-                'label' => esc_html__('Text Hover Color', 'easy-elements'),
+                'label' => esc_html__('Hover Color', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-read-more-text:hover' => 'color: {{VALUE}};',
@@ -973,7 +1266,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'read_more_text_color_item_hover',
             [
-                'label' => esc_html__('Text Hover Color For Item', 'easy-elements'),
+                'label' => esc_html__('Hover Color For Item', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .elementor-widget-container:hover .eel-read-more-text' => 'color: {{VALUE}};',
@@ -985,141 +1278,11 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                     'read_more_type' => ['read_text','read_icon_to_text'],
                 ],
             ]
-        );
+        );    
 
-        $this->add_control(
-            'read_more_text_bg_color',
-            [
-                'label' => esc_html__('Background Color', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text' => 'background-color: {{VALUE}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'read_more_text_border_radius',
-            [
-                'label' => esc_html__('Border Radius', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                ],
-            ]
-        );
-        $this->add_responsive_control(
-            'read_more_text_padding',
-            [
-                'label' => esc_html__('Padding', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; display: inline-block;',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                ],
-            ]
-        );
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'read_more_text_border',
-                'label' => esc_html__('Border', 'easy-elements'),
-                'selector' => '{{WRAPPER}} .eel-read-more-text, {{WRAPPER}} .eel-read-more-icon',
-                'condition' => [
-                    'show_read_more' => 'yes',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'top_btm',
-            [
-                'label' => esc_html__( 'Top/Bottom', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text-icon' => 'top: {{SIZE}}{{UNIT}}; position: relative;',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                    'read_more_text_icon_show' => 'yes',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'icon_left_right',
-            [
-                'label' => esc_html__( 'Left/Right', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                    '%' => [
-                        'min' => -100,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text-icon' => 'left: {{SIZE}}{{UNIT}}; position: relative;',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                    'read_more_text_icon_show' => 'yes',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'read_more_text_icon_size',
-            [
-                'label' => esc_html__('Text Button Icon Size', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 10,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-read-more-text-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .eel-read-more-text-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
-                ],
-                'condition' => [
-                    'show_read_more' => 'yes',
-                    'read_more_type' => ['read_text','read_icon_to_text'],
-                    'read_more_text_icon_show' => 'yes',
-                ],
-            ]
-        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();        
+            
         $this->end_controls_section();
     }
 

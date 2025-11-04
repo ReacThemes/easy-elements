@@ -201,19 +201,31 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'text_padding',
             [
-                'label' => esc_html__( 'Padding (Text)', 'easy-elements' ),
+                'label' => esc_html__( 'Padding Normal', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
                     '{{WRAPPER}} .eel-breadcrumb .breadcrumb-path a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
-        );       
+        ); 
+        
+        $this->add_responsive_control(
+            'text_padding_active',
+            [
+                'label' => esc_html__( 'Padding Active', 'easy-elements' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-breadcrumb .breadcrumb-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->add_control(
             'text_bg_color',
             [
-                'label' => esc_html__( 'Background Color (Text)', 'easy-elements' ),
+                'label' => esc_html__( 'Background Color Normal', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-breadcrumb .breadcrumb-path a' => 'background-color: {{VALUE}};',
@@ -221,14 +233,37 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'text_bg_color_active',
+            [
+                'label' => esc_html__( 'Background Color Active', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-breadcrumb .breadcrumb-text' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->add_responsive_control(
             'text_border_radius',
             [
-                'label' => esc_html__( 'Border Radius (Text)', 'easy-elements' ),
+                'label' => esc_html__( 'Border Radius Normal', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors' => [
                     '{{WRAPPER}} .eel-breadcrumb .breadcrumb-path a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'text_border_radius_active',
+            [
+                'label' => esc_html__( 'Border Radius Active', 'easy-elements' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-breadcrumb .breadcrumb-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -546,7 +581,7 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
             ]);
             $home_icon_html = ob_get_clean();
 
-            // 🩶 Fix: uploaded SVG/image doesn't include class
+       
             if (strpos($home_icon_html, 'breadcrumb-home-icon') === false) {
                 $home_icon_html = preg_replace(
                     '/<svg\b(?![^>]*class=)/',
@@ -565,9 +600,7 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         $home_icon_picker = $home_icon_html;
 
 
-        // =========================
-        // Separator Icon (Condition + SVG Fix)
-        // =========================
+       
         $separator_html = '';
         if ( !empty($settings['show_separator_icon']) && $settings['show_separator_icon'] === 'yes' && !empty($settings['separator_icon']['value']) ) {
             ob_start();
@@ -576,8 +609,6 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
                 'class'       => 'breadcrumb-separator',
             ]);
             $separator_html = ob_get_clean();
-
-            // 🩶 Fix for uploaded SVG or <img>
             if (strpos($separator_html, 'breadcrumb-separator') === false) {
                 $separator_html = preg_replace(
                     '/<svg\b(?![^>]*class=)/',
@@ -594,19 +625,11 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
             }
         }
 
-        // ❌ If separator off, send empty string (no default span or slash)
+
         $custom_separator = !empty($separator_html) ? $separator_html : '';
 
-
-        // =========================
-        // Enqueue Styles
-        // =========================
         $this->easy_enqueue_styles();
 
-
-        // =========================
-        // Render Breadcrumb Output
-        // =========================
         if (function_exists('get_easyel_breadcrumb')) {
             echo get_easyel_breadcrumb(
                 '', '', $custom_separator, $settings['home_title'] ?? '', '', '', $show_category_path, '', $home_icon_picker
