@@ -14,7 +14,6 @@ class Easy_Live_Copy_Paste {
      */
     private function __construct() {
 
-
         add_action( 'init', [ $this, 'easy_init' ] );
     }
 
@@ -63,9 +62,9 @@ class Easy_Live_Copy_Paste {
                     'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
                 ]
             );
-        }
        
-		$element->end_controls_section();
+		    $element->end_controls_section();
+        }
 	}
 
     /**
