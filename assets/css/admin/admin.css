@@ -934,7 +934,7 @@ h1,h2 { color: #0073aa; }
     padding: 6px !important;
 }
 
-.easyel-widget-icon img {
+.easyel-extension-main-wrapper .easyel-widget-icon img {
     width: 28px;
     height: 28px;
 }
