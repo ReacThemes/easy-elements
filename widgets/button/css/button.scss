@@ -252,3 +252,35 @@
     }
   }
 }
+
+
+// gradient border button
+.eel-button {  
+  &.eel-button-border-gradient {
+    z-index: 1;
+    transition: all 0.4s ease;
+    position: relative;
+    background: #fff;
+    color: currentColor;
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 2px; /* border width */
+      background: linear-gradient(90deg, #A53E1B 0%, #173998 100%);
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      z-index: -1;
+      transition: background 0.5s ease;
+    }
+
+
+    &:hover {
+      color: #fff;
+      background: linear-gradient(90deg, #A53E1B, #173998);
+    }
+  }
+}

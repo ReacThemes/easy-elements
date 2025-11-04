@@ -1,5 +1,43 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+/**
+ * Define SVG allowed HTML tags for wp_kses
+ *
+ * @return array Array of allowed tags and attributes for SVG
+ */
+if (!function_exists('helper_svg_allowed_html')) {
+    function helper_svg_allowed_html() {
+        return array(
+            'svg' => array(
+                'xmlns' => true,
+                'fill' => true,
+                'viewbox' => true,
+                'role' => true,
+                'aria-hidden' => true,
+                'focusable' => true,
+                'class' => true,
+                'width' => true,
+                'height' => true,
+            ),
+            'path' => array(
+                'd' => true,
+                'fill' => true,
+            ),
+            'polygon' => array(
+                'fill' => true,
+                'points' => true,
+            ),
+            'circle' => array(
+                'cx' => true,
+                'cy' => true,
+                'r' => true,
+                'fill' => true,
+            ),
+        );
+    }
+}
+
 if (!function_exists('get_easyel_breadcrumb')) {
     function get_easyel_breadcrumb($custom_title='', $custom_path='', $custom_separator='', $custom_home_title='', $search_custom_title='', $search_result_title='', $show_category_path = true, $home_icon_url = '', $home_icon_picker = ''){    
         global $post;
@@ -7,38 +45,20 @@ if (!function_exists('get_easyel_breadcrumb')) {
         $object_id = get_queried_object_id();
         $home_title = !empty($custom_home_title) ? $custom_home_title : 'Home';
 
+        // Separator - if not empty, it's already rendered HTML from Elementor's render_icon
         $separator = '<span class="breadcrumb-separator">/</span>';
-        if (!empty($custom_separator['value'])) {
-            $icon_class = is_array($custom_separator['value']) ? $custom_separator['value']['value'] : $custom_separator['value'];
-            $home_icon = '<span class="breadcrumb-separator"><i class="' . esc_attr($icon_class) . '"></i></span>';
-            $separator = $home_icon;
+        if (!empty($custom_separator)) {
+            $separator = $custom_separator;
         }
 
-        // Icon handle
-        $home_icon = '<span class="breadcrumb-home-icon"><i class="unicon-home"></i></span>';
-        if (!empty($home_icon_url)) {
-            $home_icon = '<span class="breadcrumb-home-icon"><img src="' . esc_url($home_icon_url) . '" alt="Home" style="width:16px;height:16px;vertical-align:middle;object-fit:contain;" /></span>';
-        } elseif (!empty($home_icon_picker)) {
-            if (is_array($home_icon_picker)) {
-                // SVG Icon
-                if (!empty($home_icon_picker['library']) && $home_icon_picker['library'] === 'svg') {
-                    if (!empty($home_icon_picker['value']['svg'])) {
-                        $home_icon = '<span class="breadcrumb-home-icon">' . $home_icon_picker['value']['svg'] . '</span>';
-                    } elseif (!empty($home_icon_picker['value']['url'])) {
-                        $home_icon = '<span class="breadcrumb-home-icon"><img src="' . esc_url($home_icon_picker['value']['url']) . '" alt="Home" style="width:16px;height:16px;vertical-align:middle;" /></span>';
-                    }
-                }
-                // FontAwesome Class
-                elseif (!empty($home_icon_picker['value'])) {
-                    $icon_class = is_array($home_icon_picker['value']) ? $home_icon_picker['value']['value'] : $home_icon_picker['value'];
-                    $home_icon = '<span class="breadcrumb-home-icon"><i class="' . esc_attr($icon_class) . '"></i></span>';
-                }
-            } elseif (is_string($home_icon_picker)) {
-                $home_icon = '<span class="breadcrumb-home-icon"><i class="' . esc_attr($home_icon_picker) . '"></i></span>';
-            }
+        // Home icon - if not empty, it's already rendered HTML from Elementor's render_icon
+        $home_icon = '';
+        if (!empty($home_icon_picker)) {
+            $home_icon = $home_icon_picker;
         }
 
-        $home_link = '<a href="' . esc_url(home_url('/')) . '">' . wp_kses_post( $home_icon ) . ' <span class="breadcrumb-home-text">' . esc_html($home_title) . '</span></a>';
+        // Add space after icon only if icon exists
+        $home_link = '<a href="' . esc_url(home_url('/')) . '">' . $home_icon . (!empty($home_icon) ? ' ' : '') . '<span class="breadcrumb-home-text">' . esc_html($home_title) . '</span></a>';
         $output = $home_link;
 
         if (is_single()) {
@@ -46,7 +66,7 @@ if (!function_exists('get_easyel_breadcrumb')) {
             if ($post_type != 'post') {
                 $post_type_object = get_post_type_object($post_type);
                 if ($post_type_object && $post_type_object->has_archive) {
-                    $output .= $separator . '<a href="' . esc_url(get_post_type_archive_link($post_type)) . '">' . $post_type_object->labels->name . '</a>';
+                    $output .= $separator . '<a href="' . esc_url(get_post_type_archive_link($post_type)) . '">' . esc_html($post_type_object->labels->name) . '</a>';
                 }
                 if ($show_category_path) {
                     $taxonomies = get_object_taxonomies($post_type, 'objects');
@@ -76,18 +96,18 @@ if (!function_exists('get_easyel_breadcrumb')) {
                     $output .= $separator . get_category_parents($category, true, $separator);
                 }
             } else if (!$show_category_path) {
-                $output .= $separator . get_the_title();
+                $output .= $separator . esc_html(get_the_title());
             }
-            $output .= get_the_title();
+            $output .= esc_html(get_the_title());
         } elseif (is_page()) {
             if ($post->post_parent) {
                 $ancestors = get_post_ancestors($post->ID);
                 $ancestors = array_reverse($ancestors);
                 foreach ($ancestors as $ancestor) {
-                    $output .= $separator . '<a href="' . esc_url(get_permalink($ancestor)) . '">' . get_the_title($ancestor) . '</a>';
+                    $output .= $separator . '<a href="' . esc_url(get_permalink($ancestor)) . '">' . esc_html(get_the_title($ancestor)) . '</a>';
                 }
             }
-            $output .= $separator . get_the_title();
+            $output .= $separator . esc_html(get_the_title());
         } elseif (is_category() || is_tag() || is_tax()) {
             $term = get_queried_object();
             if ($term && !is_wp_error($term)) {
@@ -102,17 +122,21 @@ if (!function_exists('get_easyel_breadcrumb')) {
                 $output .= $separator . esc_html(single_term_title('', false));
             }
         } elseif (is_post_type_archive()) {
-            $output .= $separator . post_type_archive_title('', false);
+            $output .= $separator . esc_html(post_type_archive_title('', false));
         } elseif (is_home() && !is_front_page()) {
             $blog_title = get_the_title(get_option('page_for_posts', true));
             $output .= $separator . esc_html($blog_title);
         } elseif (is_search()) {
-            $output .= $separator . esc_html__('Search Results for:', 'easy-elements') . ' ' . get_search_query();
+            $output .= $separator . esc_html__('Search Results for:', 'easy-elements') . ' ' . esc_html(get_search_query());
         } elseif (is_404()) {
             $output .= $separator . esc_html__('404 Not Found', 'easy-elements');
         }
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, $output contains trusted HTML
-        echo '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses_post( $output ) . '</div></div>';
+        // Combine wp_kses_post allowed tags with SVG tags
+        $allowed_tags = wp_kses_allowed_html( 'post' );
+        $allowed_tags = array_merge( $allowed_tags, helper_svg_allowed_html() );
+        
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, $output contains trusted HTML that is properly sanitized
+        echo '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses( $output, $allowed_tags ) . '</div></div>';
 
     }
 }
