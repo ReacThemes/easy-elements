@@ -936,7 +936,7 @@ body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img 
     top: -4px;
 }
 
-.easyel-widget-icon img {
+.easyel-extension-main-wrapper .easyel-widget-icon img {
     width: 28px;
     height: 28px;
 }
