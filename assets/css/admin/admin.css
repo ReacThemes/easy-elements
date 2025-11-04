@@ -928,12 +928,13 @@ h1,h2 { color: #0073aa; }
     transform: translateX(20px);
 }
 
-
-body #toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img,
-body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img {
-    height: 28px !important;
-    position: relative;
-    top: -4px;
+#toplevel_page_easy-elements-dashboard .wp-menu-image {
+   background: url('../../img/easy-dashicon.svg') no-repeat center center !important;
+    background-size: 20px 20px !important;
+}
+/* Remove default dashicon */
+#toplevel_page_easy-elements-dashboard .wp-menu-image:before {
+    content: none !important;
 }
 
 .easyel-extension-main-wrapper .easyel-widget-icon img {
