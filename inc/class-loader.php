@@ -32,6 +32,7 @@ class Easy_Elements_Loader {
                 'inc/class-assets.php',
                 'inc/helper.php',
                 'inc/canvas-content.php',
+               // 'inc/extension/class-easy-promo-helper.php',
                 'inc/extension/class-wrapper-link.php',
                 'inc/extension/custom-css/easy-custom-css.php',
                 'inc/jaralax-control.php',
@@ -40,6 +41,7 @@ class Easy_Elements_Loader {
                 'inc/extension/duplicator/easy-duplicator.php',
                 'inc/extension/visibility-control/class-easy-visibility-module.php',
                 'inc/extension/live-copy-paste/live-copy-paste.php',
+                //'inc/extension/sticky-elements/sticky-elements.php',
             ],
             'admin' => [
                 'admin/settings.php',
