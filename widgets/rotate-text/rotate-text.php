@@ -67,6 +67,27 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 		]
 	);
 
+	$this->add_control(
+		'need_video',[
+			'label' => esc_html__( 'Need Video?', 'easy-elements' ),
+			'type' => \Elementor\Controls_Manager::SWITCHER,
+			'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+			'label_off' => esc_html__( 'No', 'easy-elements' ),
+			'default' => 'no',
+			'return_value' => 'yes',
+		]	
+	);
+
+	$this->add_control(
+		'video_url',[
+			'label' => esc_html__( 'Video URL', 'easy-elements' ),
+			'type' => \Elementor\Controls_Manager::URL,
+			'condition' => [
+				'need_video' => 'yes',
+			],
+		]	
+	);
+
 	$this->end_controls_section();
 
 	/*--------------------------------------*/
@@ -222,11 +243,23 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 			],
 		]
 	);
+
+	$this->add_group_control(
+		\Elementor\Group_Control_Border::get_type(),
+		[
+			'name' => 'content_area_border',
+			'selector' => '{{WRAPPER}} .rts_rotate_text',
+			'separator' => 'before', 
+		]	
+	);
+
 	$this->end_controls_section();
 	
 }
 	protected function render() {
 		$settings = $this->get_settings_for_display();
+		$need_video = $settings['need_video'] ?? 'no';
+    	$video_url  = ! empty( $settings['video_url']['url'] ) ? esc_url( $settings['video_url']['url'] ) : '';
 		?>
 		<div class="rts_rotate_text" aria-label="Rotating Text Circle">
 			<svg class="spinner" viewBox="0 0 100 100" role="img" focusable="false">
@@ -242,6 +275,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 
 			<span class="rts__icon" aria-hidden="true">
 				<?php 
+				ob_start();
 				if ( ! empty( $settings['icon'] ) && ! empty( $settings['icon']['value'] ) ) {
 					\Elementor\Icons_Manager::render_icon(
 						$settings['icon'],
@@ -251,17 +285,27 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 							'loading'     => 'lazy',
 						]
 					);
-				} else {
+				} 
+				
+				else {
 					// lightweight fallback SVG icon
 					echo '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" focusable="false">
 							<path d="M13 16.17L18.36 10.81L19.78 12.22L12 20L4.22 12.22L5.64 10.81L11 16.17V4H13V16.17Z"/>
 						</svg>';
 				}
+				$icon_html = ob_get_clean();
+
+				if ( $need_video === 'yes' && ! empty( $video_url ) ) {
+					echo '<a href="' . esc_url( $video_url ) . '" class="entro-all-video-popup" data-video-src="' . esc_url( $video_url ) . '">';
+					echo $icon_html;
+					echo '</a>';
+				} else {
+					echo $icon_html;
+				}
+
 				?>
 			</span>
 		</div>
-
-
 	<?php
 	}
 }

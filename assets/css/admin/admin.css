@@ -928,10 +928,12 @@ h1,h2 { color: #0073aa; }
     transform: translateX(20px);
 }
 
-.toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img {
-    width: 22px !important;
-    height: 22px !important;
-    padding: 6px !important;
+
+body #toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img,
+body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img {
+    height: 28px !important;
+    position: relative;
+    top: -4px;
 }
 
 .easyel-widget-icon img {

@@ -324,10 +324,21 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'button_background_color',
+			[
+				'label' => esc_html__('Background Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-button' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 		\Elementor\Group_Control_Background::get_type(),
 			[
-				'name' => 'button_background',
+				'name' => 'button_background_gradient',
 				'label' => esc_html__('Background', 'easy-elements'),
 				'types' => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .eel-button',
@@ -409,10 +420,22 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'button_hover_background_color',
+			[
+				'label' => esc_html__('Background Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .eel-button:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
 			[
-				'name' => 'button_hover_background',
+				'name' => 'button_hover_background_gradient',
 				'label' => esc_html__('Hover Background', 'easy-elements'),
 				'types' => ['classic', 'gradient'], 
 				'selector' => '{{WRAPPER}} .eel-button:hover',
@@ -471,6 +494,18 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 								'{{WRAPPER}} .eel-button .eel-button-icon-after i' => 'color: {{VALUE}};',
 								'{{WRAPPER}} .eel-button .elementor-icon-wrapper' => 'color: {{VALUE}};',
 								'{{WRAPPER}} .eel-button .elementor-icon-wrapper svg' => 'fill: {{VALUE}};',
+							],
+						]
+					);
+
+					$this->add_control(
+						'icon_bg',
+						[
+							'label' => esc_html__('Background', 'easy-elements'),
+							'type' => Controls_Manager::COLOR,
+							'default' => '',
+							'selectors' => [
+								'{{WRAPPER}} .eel-button .eel-button-icon-before, {{WRAPPER}} .eel-button .eel-button-icon-after' => 'background-color: {{VALUE}};',
 							],
 						]
 					);
@@ -604,6 +639,18 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 								'{{WRAPPER}} .eel-button .eel-button-icon-after i' => 'color: {{VALUE}};',
 								'{{WRAPPER}} .eel-button .elementor-icon-wrapper' => 'color: {{VALUE}};',
 								'{{WRAPPER}} .eel-button .elementor-icon-wrapper svg' => 'fill: {{VALUE}};',
+							],
+						]
+					);
+
+					$this->add_control(
+						'icon_hover_bg',
+						[
+							'label' => esc_html__('Background', 'easy-elements'),
+							'type' => Controls_Manager::COLOR,
+							'default' => '',
+							'selectors' => [
+								'{{WRAPPER}} .eel-button:hover .eel-button-icon-before, {{WRAPPER}} .eel-button:hover .eel-button-icon-after' => 'background-color: {{VALUE}};',
 							],
 						]
 					);

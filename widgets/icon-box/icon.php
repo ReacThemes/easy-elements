@@ -22,7 +22,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Icon Box', 'easy-elements' );
+        return esc_html__( 'Info Box', 'easy-elements' );
     }
 
     public function get_icon() {
@@ -119,6 +119,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
                 'condition' => [
                     'number_gradeint' => '',
+                    'number_title!' => ''
                 ],
             ]
         );
@@ -132,6 +133,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .eel-pro-number',
                 'condition' => [
                     'number_gradeint' => 'yes',
+                    'number_title!' => ''
                 ],
             ]
         );
@@ -142,8 +144,22 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'name' => 'number_title_typography',
                 'label' => esc_html__( 'Number Title Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .eel-pro-number',
+                'condition' => [
+                    'number_title!' => ''
+                ],
             ]
         );   
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Text_Stroke::get_type(),
+			[
+				'name' => 'number_title_text_stroke',
+				'selector' => '{{WRAPPER}} .eel-pro-number',
+                'condition' => [
+                    'number_title!' => ''
+                ],
+			]
+		);
 
         $this->add_control(
             'number_gradeint',
@@ -154,8 +170,11 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'label_off' => esc_html__('Hide', 'easy-elements'),
                 'return_value' => 'yes',
                 'default' => '',
+                'condition' => [
+                    'number_title!' => ''
+                ],
             ]
-        );
+        );        
 
         $this->add_control(
             'procs_title',
@@ -619,6 +638,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        // gradient border color
         $this->add_control(
             'gradient_border',
             [
@@ -630,8 +650,6 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'default' => 'no',
             ]
         );
-
-        // gradient border color
 
         $this->add_responsive_control(
             'icon_margin',
@@ -803,6 +821,15 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'icon_hover_bg_gradient',
+				'types' => [ 'classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .ee--icon-box:hover .eel-icon',
+			]
+		);
         $this->end_controls_tab();
 
         $this->end_controls_tabs();
