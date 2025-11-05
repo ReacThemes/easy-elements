@@ -428,7 +428,7 @@ class Easyel_Elements {
             ],
             'icon_box' => [
                 'icon'        => 'easyelIcon-iconbox',
-                'title'       => 'Icon Box',
+                'title'       => 'Info Box',
                 'description' => 'Display content with an icon.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
