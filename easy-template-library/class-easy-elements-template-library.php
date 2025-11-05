@@ -13,7 +13,7 @@ class Easy_Elements_Templates_Library {
 	public function __construct() {
 
 		// get current module's url.
-		$this->assets_url = EASYELEMENTS_DIR_URL . 'elementor-template-library/assets/';
+		$this->assets_url = EASYELEMENTS_DIR_URL . 'easy-template-library/assets/';
 
         // get current module's url.
 		$this->rest_url = self::SITE_URL . '/wp-json/rtTemplates/v1/templates';
@@ -61,9 +61,9 @@ class Easy_Elements_Templates_Library {
             var rtElementsTemplatesManager = {
                 "activeTab": "sections",
                 "nonce": "<?php echo esc_attr(wp_create_nonce( 'wp_rest' )); ?>",
-                "buttonIcon": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.webp' ); ?>",
+                "buttonIcon": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.png' ); ?>",
                 "logoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo-sm.webp' ); ?>",
-                "headerLogoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.webp' ); ?>",
+                "headerLogoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.png' ); ?>",
                 "bannerAdUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-templates-banner-ad.webp' ); ?>",
                 "apiUrl": "<?php echo esc_url( $this->rest_url); ?>",
                 "thumbnailPlaceholderUrl": "<?php echo  esc_url( $this->assets_url . 'img/about-img.jpg' ); ?>",

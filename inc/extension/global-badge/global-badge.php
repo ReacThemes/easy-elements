@@ -14,23 +14,61 @@ class Easy_Global_Badge {
 
 	private static $instance = null;
 
+     const VERSION = EASYELEMENTS_VER;
+
 	public static function instance() {
-			if ( self::$instance === null ) {
-				self::$instance = new self();
-			}
-			return self::$instance;
-		}
+        if ( self::$instance === null ) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
 
 	public function __construct() {
+
+        add_action( 'elementor/preview/enqueue_scripts', array( $this, 'easyel_enqueue_scripts' ) );
+		//add_action( 'elementor/preview/enqueue_styles', array( $this, 'easyel_enqueue_styles' ) );
 
 		add_action( 'elementor/element/section/section_layout/after_section_end', [ $this, 'register_controls' ], 10 );
 		add_action( 'elementor/element/column/section_advanced/after_section_end', [ $this, 'register_controls' ], 10 );
 		add_action( 'elementor/element/common/_section_style/after_section_end', [ $this, 'register_controls' ], 10 );
 
+        add_action( 'elementor/frontend/section/before_render', array( $this, 'easy_before_render' ) );
+		add_action( 'elementor/frontend/column/before_render', array( $this, 'easy_before_render' ) );
+		add_action( 'elementor/widget/before_render_content', array( $this, 'easy_before_render' ), 10, 1 );
+
+        add_action( 'elementor/section/print_template', [ $this, 'easy_print_template' ], 10, 2 );
+		add_action( 'elementor/column/print_template', [ $this, 'easy_print_template' ], 10, 2 );
+		add_action( 'elementor/widget/print_template', [ $this, 'easy_print_template' ], 10, 2 );
+
 
 		add_action( 'elementor/element/container/section_layout/after_section_end', array( $this, 'register_controls' ), 10 );
+        add_action( 'elementor/container/print_template', array( $this, 'easy_print_template' ), 10, 2 );
+        add_action( 'elementor/frontend/container/before_render', array( $this, 'easy_before_render' ) );
 			
 	}
+
+    public function easyel_enqueue_scripts() {
+
+        $dir = EASYELEMENTS_DIR_URL;
+        wp_enqueue_script(
+			'lottie-js',
+			$dir . 'inc/extension/global-badge/assets/js/lottie.min.js',
+			null,
+			self::VERSION,
+			true
+		);
+
+        wp_enqueue_script( 'anime' );
+
+		wp_enqueue_script(
+			'easy-global-badge-js',
+			$dir . 'inc/extension/global-badge/assets/js/global-badge.js',
+			['jquery'],
+			self::VERSION,
+			true
+		);
+
+    }
 
     public function register_controls( $element ) {
         $tab = Controls_Manager::TAB_LAYOUT;
@@ -751,9 +789,296 @@ class Easy_Global_Badge {
 
         $element->end_popover();
 
+        $element->add_control(
+			'easy_disable_effect_switcher',
+			[
+				'label' => esc_html__( 'Disable Effects On Safari', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'easy-elements' ),
+				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'no',
+                'condition'      => 
+                [
+                    'easy_global_badge_switcher' => 'yes',
+                ],
+			]
+		);
+
+        
+
         $element->end_controls_section();
 
     }
+
+    public function easy_print_template( $template, $element ) {
+
+        if ( ! $template && 'widget' === $element->get_type() ) {
+            return;
+        }
+
+        $before_template = $template;
+        ob_start();
+        ?>
+    <#
+        var isEnabled = ( 'yes' === settings.easy_global_badge_switcher ) ? true : false;
+
+        if ( isEnabled ) {
+
+            var text = settings.badge_text,
+                iconEnabled = ( 'none' !== settings.easy_icon_type ),
+                floatingEnabled = ( 'yes' === settings.easy_floting_effect_switcher ),
+                badgeSettings = {
+                    text: text,
+                    style: settings.easy_global_badge_style || 'stripe'
+                };
+
+            // Handle icon/image/lottie
+            if ( iconEnabled ) {
+                var type = settings.easy_icon_type,
+                    icon = {};
+
+                badgeSettings.iconType = type;
+
+                switch ( type ) {
+                    case 'icon':
+                        icon = settings.easy_global_badge_icon;
+                        break;
+
+                    case 'image':
+                        icon.url = settings.easy_global_badge_image.url;
+                        break;
+
+                    case 'lottie':
+                        icon.url = settings.easy_global_badge_lottie_url;
+                        icon.loop = true;
+                        break;
+
+                    default:
+                        icon = false;
+                }
+            } else {
+                icon = false;
+            }
+
+            badgeSettings.icon = icon;
+
+            // Floating Effects
+            if ( floatingEnabled ) {
+                var floatingSettings = {};
+
+                // Opacity
+                if ( 'yes' === settings.easyel_opacity_toggle ) {
+                    floatingSettings.opacity = {
+                        from: ( settings.easyel_opacity_value.sizes.start || 0 ) / 100,
+                        to: ( settings.easyel_opacity_value.sizes.end || 100 ) / 100,
+                        speed: ( settings.easyel_opacity_speed.size || 1 ) * 1000
+                    };
+                }
+
+                // Blur
+                if ( 'yes' === settings.easyel_blur_toggle ) {
+                    floatingSettings.blur = {
+                        from: 'blur(' + ( settings.easyel_blur_value.sizes.start || 0 ) + 'px)',
+                        to: 'blur(' + ( settings.easyel_blur_value.sizes.end || 0 ) + 'px)',
+                        speed: ( settings.easyel_blur_speed.size || 1 ) * 1000
+                    };
+                }
+
+                // Grayscale
+                if ( 'yes' === settings.easyel_grayscale_toggle ) {
+                    floatingSettings.grayscale = {
+                        from: ( settings.easyel_grayscale_value.sizes.start || 0 ) + '%',
+                        to: ( settings.easyel_grayscale_value.sizes.end || 100 ) + '%',
+                        speed: ( settings.easyel_grayscale_speed.size || 1 ) * 1000
+                    };
+                }
+
+                // Scale
+                if ( 'yes' === settings.easyel_scale_toggle ) {
+                    floatingSettings.scale = {
+                        x_from: settings.easyel_scale_x.sizes.from || 1,
+                        x_to: settings.easyel_scale_x.sizes.to || 1.2,
+                        y_from: settings.easyel_scale_y.sizes.from || 1,
+                        y_to: settings.easyel_scale_y.sizes.to || 1.2,
+                        speed: ( settings.easyel_scale_speed.size || 1 ) * 1000
+                    };
+                }
+
+                // Rotate
+                if ( 'yes' === settings.easyel_badge_rotate_toggle ) {
+                    floatingSettings.rotate = {
+                        x_from: settings.easyel_badge_rotatex.sizes.start || 0,
+                        x_to: settings.easyel_badge_rotatex.sizes.end || 0,
+                        y_from: settings.easyel_badge_rotatey.sizes.start || 0,
+                        y_to: settings.easyel_badge_rotatey.sizes.end || 0,
+                        z_from: settings.easyel_badge_rotatez.sizes.start || 0,
+                        z_to: settings.easyel_badge_rotatez.sizes.end || 0,
+                        speed: ( settings.easyel_badge_rotate_speed.size || 1 ) * 1000
+                    };
+                }
+
+                // Translate
+                if ( 'yes' === settings.easyel_global_translate_toggle ) {
+                    floatingSettings.translate = {
+                        x_from: settings.easyel_badge_translatex.sizes.start || 0,
+                        x_to: settings.easyel_badge_translatex.sizes.end || 0,
+                        y_from: settings.easyel_badge_translatey.sizes.start || 0,
+                        y_to: settings.easyel_badge_translatey.sizes.end || 0,
+                        speed: ( settings.easyel_badge_translate_speed.size || 1 ) * 1000
+                    };
+                }
+
+                badgeSettings.floating = floatingSettings;
+            }
+
+            // Attach badge data to wrapper
+            view.addRenderAttribute( 'badge_data', {
+                'id': 'easy-easygbadge-data-wrap-' + view.getID(),
+                'class': 'easy-gb-wrap-wrapper ' + view.container.type,
+                'data-easygbadge': JSON.stringify( badgeSettings )
+            } );
+    #>
+        <div {{{ view.getRenderAttributeString( 'badge_data' ) }}}></div>
+    <#
+        }
+    #>
+        <?php
+
+        $slider_content = ob_get_clean();
+        $template = $slider_content . $before_template;
+
+        return $template;
+    }
+
+
+    public function easy_before_render( $element ) {
+
+        $id         = $element->get_id();
+        $settings   = $element->get_settings_for_display();
+        $element_type = $element->get_type();
+
+        // Enable switch
+        if ( empty( $settings['easy_global_badge_switcher'] ) || 'yes' !== $settings['easy_global_badge_switcher'] ) {
+            return;
+        }
+
+        // Basic badge data
+        $badge_settings = [
+            'text' => esc_html( $settings['badge_text'] ?? '' ),
+            'style' => $settings['easy_global_badge_style'] ?? 'stripe',
+        ];
+
+        // Handle icon/image/lottie
+        $icon_type = $settings['easy_icon_type'] ?? 'none';
+        $icon_data = false;
+
+        switch ( $icon_type ) {
+            case 'icon':
+                if ( ! empty( $settings['easy_global_badge_icon']['value'] ) ) {
+                    $icon_data = $settings['easy_global_badge_icon'];
+                }
+                break;
+
+            case 'image':
+                if ( ! empty( $settings['easy_global_badge_image']['url'] ) ) {
+                    $icon_data = [
+                        'url' => esc_url( $settings['easy_global_badge_image']['url'] ),
+                        'alt' => Control_Media::get_image_alt( $settings['easy_global_badge_image'] ),
+                    ];
+                }
+                break;
+
+            case 'lottie':
+                if ( ! empty( $settings['easy_global_badge_lottie_url'] ) ) {
+                    $icon_data = [
+                        'url'  => esc_url( $settings['easy_global_badge_lottie_url'] ),
+                        'loop' => true, 
+                    ];
+                }
+                break;
+        }
+
+        $badge_settings['iconType'] = $icon_type;
+        $badge_settings['icon']     = $icon_data;
+
+        // Floating effect
+        if ( isset( $settings['easy_floting_effect_switcher'] ) && 'yes' === $settings['easy_floting_effect_switcher'] ) {
+
+            $floating_settings = [];
+
+            // Opacity animation
+            if ( ! empty( $settings['easyel_opacity_toggle'] ) && 'yes' === $settings['easyel_opacity_toggle'] ) {
+                $floating_settings['opacity'] = [
+                    'from'  => ( $settings['easyel_opacity_value']['sizes']['start'] ?? 0 ) / 100,
+                    'to'    => ( $settings['easyel_opacity_value']['sizes']['end'] ?? 100 ) / 100,
+                    'speed' => ( $settings['easyel_opacity_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            // Blur effect
+            if ( ! empty( $settings['easyel_blur_toggle'] ) && 'yes' === $settings['easyel_blur_toggle'] ) {
+                $floating_settings['blur'] = [
+                    'from'  => 'blur(' . ( $settings['easyel_blur_value']['sizes']['start'] ?? 0 ) . 'px)',
+                    'to'    => 'blur(' . ( $settings['easyel_blur_value']['sizes']['end'] ?? 0 ) . 'px)',
+                    'speed' => ( $settings['easyel_blur_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            // Grayscale effect
+            if ( ! empty( $settings['easyel_grayscale_toggle'] ) && 'yes' === $settings['easyel_grayscale_toggle'] ) {
+                $floating_settings['grayscale'] = [
+                    'from'  => ( $settings['easyel_grayscale_value']['sizes']['start'] ?? 0 ) . '%',
+                    'to'    => ( $settings['easyel_grayscale_value']['sizes']['end'] ?? 100 ) . '%',
+                    'speed' => ( $settings['easyel_grayscale_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            // Scale animation
+            if ( ! empty( $settings['easyel_scale_toggle'] ) && 'yes' === $settings['easyel_scale_toggle'] ) {
+                $floating_settings['scale'] = [
+                    'x_from' => $settings['easyel_scale_x']['sizes']['from'] ?? 1,
+                    'x_to'   => $settings['easyel_scale_x']['sizes']['to'] ?? 1.2,
+                    'y_from' => $settings['easyel_scale_y']['sizes']['from'] ?? 1,
+                    'y_to'   => $settings['easyel_scale_y']['sizes']['to'] ?? 1.2,
+                    'speed'  => ( $settings['easyel_scale_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            // Rotate animation
+            if ( ! empty( $settings['easyel_badge_rotate_toggle'] ) && 'yes' === $settings['easyel_badge_rotate_toggle'] ) {
+                $floating_settings['rotate'] = [
+                    'x_from' => $settings['easyel_badge_rotatex']['sizes']['start'] ?? 0,
+                    'x_to'   => $settings['easyel_badge_rotatex']['sizes']['end'] ?? 0,
+                    'y_from' => $settings['easyel_badge_rotatey']['sizes']['start'] ?? 0,
+                    'y_to'   => $settings['easyel_badge_rotatey']['sizes']['end'] ?? 0,
+                    'z_from' => $settings['easyel_badge_rotatez']['sizes']['start'] ?? 0,
+                    'z_to'   => $settings['easyel_badge_rotatez']['sizes']['end'] ?? 0,
+                    'speed'  => ( $settings['easyel_badge_rotate_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            // Translate animation
+            if ( ! empty( $settings['easyel_global_translate_toggle'] ) && 'yes' === $settings['easyel_global_translate_toggle'] ) {
+                $floating_settings['translate'] = [
+                    'x_from' => $settings['easyel_badge_translatex']['sizes']['start'] ?? 0,
+                    'x_to'   => $settings['easyel_badge_translatex']['sizes']['end'] ?? 0,
+                    'y_from' => $settings['easyel_badge_translatey']['sizes']['start'] ?? 0,
+                    'y_to'   => $settings['easyel_badge_translatey']['sizes']['end'] ?? 0,
+                    'speed'  => ( $settings['easyel_badge_translate_speed']['size'] ?? 1 ) * 1000,
+                ];
+            }
+
+            $badge_settings['floating'] = $floating_settings;
+        }
+
+        $element->add_render_attribute( '_wrapper', 'data-easygbadge', wp_json_encode( $badge_settings ) );
+
+        if ( 'widget' === $element_type && \Elementor\Plugin::instance()->editor->is_edit_mode() ) {
+            echo '<div id="easy-easygbadge-data-wrap-' . esc_attr( $id ) . '" data-easygbadge="' . esc_attr( wp_json_encode( $badge_settings ) ) . '"></div>';
+        }
+    }
+
 
 }
 
