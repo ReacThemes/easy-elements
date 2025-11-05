@@ -15,6 +15,8 @@ final class Easy_PostPageExport {
 
 	private function __construct() {
 
+        enable_postpage_export
+
 
 		add_action( 'admin_bar_menu', [ $this, 'easyel_add_export_button' ], 100 );
 

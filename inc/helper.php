@@ -153,6 +153,14 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
 
+        'enable_postpage_export' => [
+            'label'   => __('Easy Export', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/duplicator.svg',
+            'is_pro'  => false,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/',
+        ],
+
         'enable_visibility_control' => [
             'label'   => __('Visibility Control', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/visibility-control.svg',

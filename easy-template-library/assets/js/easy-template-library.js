@@ -479,7 +479,7 @@
         },
         addButton: function () {
             let elementorBtn = window.elementor.$previewContents.find(".elementor-add-template-button"),
-                rtBtn = $('<div class="easy-elements-add-template-button" title="Add RT Elements Template"><img src="'+rtElementsTemplatesManager.buttonIcon+'" alt=""></div>');
+                rtBtn = $('<div class="easy-elements-add-template-button" title="Add Easy Elements Template"><img src="'+rtElementsTemplatesManager.buttonIcon+'" alt=""></div>');
                 elementorBtn.after(rtBtn);
         },
         addBackButton: function (buttonText = 'Back to templates') {

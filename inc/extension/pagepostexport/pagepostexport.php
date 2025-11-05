@@ -15,6 +15,9 @@ final class Easy_PostPageExport {
 
 	private function __construct() {
 
+        if ( function_exists( 'easy_element_is_enabled' ) &&  ! easy_element_is_enabled( 'enable_postpage_export' ) ) {
+            return;
+        }
 
 		add_action( 'admin_bar_menu', [ $this, 'easyel_add_export_button' ], 100 );
 
@@ -37,7 +40,10 @@ final class Easy_PostPageExport {
             return $actions;
         }
 
-    
+        if ( 'elementor_library' === $post->post_type ) {
+			return $actions;
+		}
+
         $elementor_data = get_post_meta( $post->ID, '_elementor_data', true );
         if ( empty( $elementor_data ) ) {
             return $actions;
