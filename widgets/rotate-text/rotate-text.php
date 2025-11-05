@@ -26,7 +26,7 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
     }
 
 	public function get_icon() {
-      return 'easyicon easy-elements-icon';
+      return 'easyicon easyelIcon-heading';
    }
 
 	public function get_categories() {
