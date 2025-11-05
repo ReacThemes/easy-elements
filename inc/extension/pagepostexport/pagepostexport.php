@@ -15,10 +15,9 @@ final class Easy_PostPageExport {
 
 	private function __construct() {
 
-		// Add "Easy Export" button on admin bar
+
 		add_action( 'admin_bar_menu', [ $this, 'easyel_add_export_button' ], 100 );
 
-		// Handle export action
 		add_action( 'admin_action_easyel_export_elementor', [ $this, 'easyel_export_elementor_json' ] );
 
         add_filter( 'post_row_actions', [ $this, 'easyel_add_export_link'], 10, 2 );
@@ -32,39 +31,33 @@ final class Easy_PostPageExport {
 		return self::$instance;
 	}
 
-   
+    function easyel_add_export_link( $actions, $post ) {
 
-function easyel_add_export_link( $actions, $post ) {
+        if ( ! did_action( 'elementor/loaded' ) ) {
+            return $actions;
+        }
 
-   
-    if ( ! did_action( 'elementor/loaded' ) ) {
+    
+        $elementor_data = get_post_meta( $post->ID, '_elementor_data', true );
+        if ( empty( $elementor_data ) ) {
+            return $actions;
+        }
+
+        $export_url = wp_nonce_url(
+            add_query_arg(
+                [
+                    'action' => 'easyel_export_elementor',
+                    'post'   => $post->ID,
+                ],
+                admin_url( 'admin.php' )
+            ),
+            'easyel_export_nonce_' . $post->ID
+        );
+
+        $actions['easy_export'] = '<a href="' . esc_url( $export_url ) . '">' . __( 'Easy Export', 'easy-elements' ) . '</a>';
+
         return $actions;
     }
-
-   
-    $elementor_data = get_post_meta( $post->ID, '_elementor_data', true );
-    if ( empty( $elementor_data ) ) {
-        return $actions;
-    }
-
-    // Nonce এবং export URL তৈরি
-    $export_url = wp_nonce_url(
-        add_query_arg(
-            [
-                'action' => 'easyel_export_elementor',
-                'post'   => $post->ID,
-            ],
-            admin_url( 'admin.php' )
-        ),
-        'easyel_export_nonce_' . $post->ID
-    );
-
-    // “Easy Export” link যোগ করো
-    $actions['easy_export'] = '<a href="' . esc_url( $export_url ) . '">' . __( 'Easy Export', 'easy-elements' ) . '</a>';
-
-    return $actions;
-}
-
 
 	/**
 	 * Add Easy Export button on the admin bar if Elementor data exists
@@ -123,13 +116,19 @@ function easyel_add_export_link( $actions, $post ) {
             wp_die( esc_html__( 'No Elementor data found for this post.', 'easy-elements' ) );
         }
 
-        $elements = json_encode( $elementor_data, true );
+        $elements =  $elementor_data;
+
+        $elements = json_decode( $elementor_data, true ); 
+        if ( ! is_array( $elements ) ) {
+            wp_die( 'Invalid Elementor data format.' );
+        }
+
         $export_array = [
             'content'       => $elements, 
             'type'          => 'container', 
             'title'         => get_the_title( $post_id ),
             'version'       => '1.0',
-            'page_settings' => [], 
+            'page_settings' => [],
         ];
 
         $json_data = wp_json_encode( $export_array, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
@@ -137,7 +136,7 @@ function easyel_add_export_link( $actions, $post ) {
         $filename = sanitize_title( get_the_title( $post_id ) ) . '-easy-export.json';
 
         header( 'Content-Type: application/json; charset=utf-8' );
-       header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+        header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 
         echo $json_data;
         exit;
