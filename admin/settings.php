@@ -51,7 +51,7 @@ class Easyel_Elements {
             'manage_options',
             'easy-elements-dashboard',
             array( $this, 'easyel_elements_settings_callback' ),
-            EASYELEMENTS_DIR_URL . 'assets/img/easy-dashicon.png',
+            'dashicons-admin-generic',
             59
         );
 
@@ -428,7 +428,7 @@ class Easyel_Elements {
             ],
             'icon_box' => [
                 'icon'        => 'easyelIcon-iconbox',
-                'title'       => 'Icon Box',
+                'title'       => 'Info Box',
                 'description' => 'Display content with an icon.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,

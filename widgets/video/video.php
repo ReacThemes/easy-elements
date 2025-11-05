@@ -29,7 +29,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-video';
 	}
 
 	public function get_categories() {

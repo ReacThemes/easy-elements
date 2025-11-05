@@ -44,7 +44,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-canvas';
 	}
 
 	public function get_categories() {

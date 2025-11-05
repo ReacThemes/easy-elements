@@ -928,17 +928,19 @@ h1,h2 { color: #0073aa; }
     transform: translateX(20px);
 }
 
-
-body #toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img,
-body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img {
-    height: 28px !important;
-    position: relative;
-    top: -4px;
+#toplevel_page_easy-elements-dashboard .wp-menu-image {
+   background: url('../../img/easy-dashicon.svg') no-repeat center center !important;
+    background-size: 20px 20px !important;
+}
+/* Remove default dashicon */
+#toplevel_page_easy-elements-dashboard .wp-menu-image:before {
+    content: none !important;
 }
 
 .easyel-extension-main-wrapper .easyel-widget-icon img {
     width: 28px;
     height: 28px;
+    max-width: 100%;
 }
 
 
@@ -949,6 +951,20 @@ body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img 
 /****************************/
    /* Start Responsive Area  */
 /****************************/
+@media only screen and (min-width: 1600px) and (max-width: 1700px) {
+    .easyel-banner-section .easyel-shape-3 {
+        width: 45%;
+        height: 100%;
+    }
+}
+
+@media only screen and (min-width: 1367px) and (max-width: 1599px) {
+    .easyel-banner-section .easyel-shape-3 {
+        width: 40%;
+        height: 100%;
+    }
+}
+
 
 @media only screen and (max-width: 1400px) {
    .easyel-nav-tab-item {
@@ -961,6 +977,12 @@ body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img 
         padding: 80px 10px;
     }
 }
+
+@media only screen and (max-width: 1366px) {
+    .easyel-banner-section .easyel-shape-3 {
+        display: none;
+    }
+}
 @media only screen and (max-width: 1250px) {
     .easyel-section-heading .easyel-title{
         font-size: 28px;
@@ -968,6 +990,7 @@ body .toplevel_page_easy-elements-dashboard .wp-menu-image.dashicons-before img 
     .easyel-section-heading .easyel-desc{
         font-size: 16px;
     }
+
 }
 
 

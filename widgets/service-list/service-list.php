@@ -30,7 +30,7 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon eicon-post-list';
+		return 'easyicon easyelIcon-service-list';
 	}
 
 	public function get_categories() {

@@ -458,7 +458,7 @@
                 window.elementor.$previewContents.find(".elementor-add-new-section").length && (rtElementsTemplatesLibrary.addButton(), clearInterval(interval));
             }, 100);
 
-            window.elementor.$previewContents.on("click.rtElementsTemplatesLibrary", ".rt-elements-add-template-button", rtElementsTemplatesLibrary.showTemplatesModal);
+            window.elementor.$previewContents.on("click.rtElementsTemplatesLibrary", ".easy-elements-add-template-button", rtElementsTemplatesLibrary.showTemplatesModal);
 
             $( document )
             .on( 'click.rtElementsTemplatesLibrary', '#rtElementsTemplatesLibrary .elementor-template-library-menu-item', this.switchTab )
@@ -479,7 +479,7 @@
         },
         addButton: function () {
             let elementorBtn = window.elementor.$previewContents.find(".elementor-add-template-button"),
-                rtBtn = $('<div class="rt-elements-add-template-button" title="Add RT Elements Template"><img src="'+rtElementsTemplatesManager.buttonIcon+'" alt=""></div>');
+                rtBtn = $('<div class="easy-elements-add-template-button" title="Add Easy Elements Template"><img src="'+rtElementsTemplatesManager.buttonIcon+'" alt=""></div>');
                 elementorBtn.after(rtBtn);
         },
         addBackButton: function (buttonText = 'Back to templates') {

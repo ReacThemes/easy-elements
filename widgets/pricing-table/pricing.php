@@ -29,7 +29,7 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-pricing-table';
 	}
 
 	public function get_categories() {

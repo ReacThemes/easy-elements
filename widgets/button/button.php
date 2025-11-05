@@ -27,7 +27,7 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-button';
 	}
 
 	public function get_categories() {

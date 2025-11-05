@@ -39,9 +39,11 @@ class Easy_Elements_Loader {
                 'inc/custom-code/easy-custom-code.php',
                 'easy-template-library/class-easy-elements-template-library.php',
                 'inc/extension/duplicator/easy-duplicator.php',
+                'inc/extension/pagepostexport/pagepostexport.php',
                 'inc/extension/visibility-control/class-easy-visibility-module.php',
                 'inc/extension/live-copy-paste/live-copy-paste.php',
                 'inc/extension/extension-hook/class-extension-hook.php',
+                'inc/extension/global-badge/global-badge.php',
             ],
             'admin' => [
                 'admin/settings.php',

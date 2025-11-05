@@ -26,7 +26,7 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easyicon easy-elements-icon';
+        return 'easyicon easyelIcon-contact-box';
     }
 
     public function get_categories() {
