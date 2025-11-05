@@ -31,7 +31,7 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-social-share';
 	}
 
 	public function get_categories() {

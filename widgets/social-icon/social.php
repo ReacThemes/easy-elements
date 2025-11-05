@@ -65,7 +65,7 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon
 	 */
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-social-icons';
 	}
 
 	/**

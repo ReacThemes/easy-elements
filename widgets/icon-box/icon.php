@@ -26,7 +26,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easyicon easy-elements-icon';
+        return 'easyicon easyelIcon-iconbox';
     }
 
     public function get_categories() {

@@ -242,7 +242,10 @@ class Easy_Global_Badge {
                 'type'               => \Elementor\Controls_Manager::POPOVER_TOGGLE,
                 'return_value'       => 'yes',
                 'frontend_available' => true,
-                'condition' => ['easy_floting_effect_switcher' => 'yes']
+                'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
+                    'easy_floting_effect_switcher' => 'yes'
+                ]
             ]
         );
 
@@ -270,7 +273,10 @@ class Easy_Global_Badge {
                     'easyel_opacity_toggle' => 'yes',
                 ],
                 'style_transfer' => true,
-                'condition' => ['easy_floting_effect_switcher' => 'yes']
+                'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
+                    'easy_floting_effect_switcher' => 'yes'
+                ]
             ]
         );
 
@@ -289,11 +295,12 @@ class Easy_Global_Badge {
 				'default'        => [
 					'size' => 1,
 				],
-                'condition' => [
-                    'easyel_opacity_toggle' => 'yes',
-                ],
                 'style_transfer' => true,
-                'condition' => ['easy_floting_effect_switcher' => 'yes']
+                'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
+                    'easyel_opacity_toggle' => 'yes',
+                    'easy_floting_effect_switcher' => 'yes'
+                ],
             ]
         );
 
@@ -308,7 +315,10 @@ class Easy_Global_Badge {
                 'type'               => \Elementor\Controls_Manager::POPOVER_TOGGLE,
                 'return_value'       => 'yes',
                 'frontend_available' => true,
-                'condition' => ['easy_floting_effect_switcher' => 'yes']
+                'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
+                    'easy_floting_effect_switcher' => 'yes'
+                ]
             ]
         );
 
@@ -340,6 +350,7 @@ class Easy_Global_Badge {
 				'scales'    => 1,
 				'handles'   => 'range',
                 'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
                     'easyel_blur_toggle' => 'yes',
                 ],
             ]
@@ -361,6 +372,7 @@ class Easy_Global_Badge {
 					'size' => 1,
 				],
                 'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
                     'easyel_blur_toggle' => 'yes',
                 ],
             ]
@@ -376,7 +388,10 @@ class Easy_Global_Badge {
                 'type'               => \Elementor\Controls_Manager::POPOVER_TOGGLE,
                 'return_value'       => 'yes',
                 'frontend_available' => true,
-                'condition' => ['easy_floting_effect_switcher' => 'yes']
+                'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
+                    'easy_floting_effect_switcher' => 'yes'
+                ]
             ],
            
         );
@@ -402,6 +417,7 @@ class Easy_Global_Badge {
                     'scales'    => 1,
                     'handles'   => 'range',
                 'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
                     'easyel_grayscale_toggle' => 'yes',
                 ],
             ]
@@ -423,6 +439,7 @@ class Easy_Global_Badge {
 					'size' => 1,
 				],
                 'condition' => [
+                    'easy_global_badge_switcher' => 'yes',
                     'easyel_grayscale_toggle' => 'yes',
                 ],
             ]

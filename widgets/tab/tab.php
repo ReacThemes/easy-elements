@@ -35,7 +35,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easyicon easy-elements-icon';
+        return 'easyicon easyelIcon-tab';
     }
 
     public function get_categories() {
