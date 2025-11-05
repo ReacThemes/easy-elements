@@ -11,6 +11,7 @@ class Easy_Wrapper_Link_Controls {
                 'label'       => __( 'Link', 'easy-elements' ),
                 'type'        => \Elementor\Controls_Manager::URL,
                 'placeholder' => __( 'https://your-link.com', 'easy-elements' ),
+                'dynamic'     => [ 'active' => true ],
                 'default'     => [
                     'url'         => '',
                     'is_external' => false,

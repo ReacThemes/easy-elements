@@ -106,6 +106,84 @@ class Easy_Global_Badge {
 		);
 
         $element->add_control(
+			'easy_global_badge_icon',
+			[
+				'label'     => __( 'Choose Icon', 'easy-elements' ),
+				'type'      => Controls_Manager::ICONS,
+				'default'   => [
+					'value'   => 'fas fa-rocket',
+					'library' => 'fa-solid',
+				],
+				'condition' => [
+					'easy_global_badge_switcher'  => 'yes',
+					'easy_icon_type' => 'icon',
+				],
+			]
+		);
+
+		$element->add_control(
+			'easy_global_badge_image',
+			[
+				'label'     => __( 'Choose Image', 'easy-elements' ),
+				'type'      => Controls_Manager::MEDIA,
+				'condition' => [
+					'easy_global_badge_switcher'  => 'yes',
+					'easy_icon_type' => 'image',
+
+				],
+			]
+		);
+
+		$element->add_control(
+			'easy_global_badge_lottie_url',
+			[
+				'label'       => __( 'Animation JSON URL', 'easy-elements' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'description' => 'Use a JSON link from <a href="https://lottiefiles.com/" target="_blank">this site</a>.',
+				'label_block' => true,
+				'condition'   => [
+					'easy_global_badge_switcher'  => 'yes',
+					'easy_icon_type' => 'lottie',
+
+				],
+			]
+		);
+
+        $element->add_control(
+			'easy_enable_clip_path',
+			[
+				'label'       => __( 'Enable Clip Path', 'easy-elements' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'render_type' => 'template',
+				'condition'   => [
+					'easy_global_badge_switcher' => 'yes',
+					'easy_global_badge_style'     => 'custom',
+				],
+			]
+		);
+
+        $element->add_control(
+			'easy_dynamic_clip_path',
+			[
+				'label'          => __( 'Clip Path Value', 'easy-elements' ),
+				'type'           => Controls_Manager::TEXTAREA,
+				'description'    => 'Enter a CSS clip-path value. You can use any online clip-path generator for help.',
+				'placeholder'    => __( 'Paste your Path code here. EX: polygon(50% 0%, 0% 10%, 100% 100%)', 'easy-elements' ),
+				'label_block'    => true,
+				'condition'      => [
+					'easy_global_badge_switcher'     => 'yes',
+					'easy_global_badge_style'         => 'custom',
+					'easy_enable_clip_path' => 'yes',
+				],
+				'selectors'      => [
+					'{{WRAPPER}}.easy-global-badge > .easy-global-badge-wrap-{{ID}}' => 'filter:blur(.25px); clip-path: {{VALUE}}; -webkit-clip-path: {{VALUE}}; -ms-clip-path: {{VALUE}};',
+				],
+				'style_transfer' => true,
+			]
+		); 
+
+        $element->add_control(
 			'easy_floting_effect_switcher',
 			[
 				'label' => esc_html__( 'Floating Effect', 'easy-elements' ),
@@ -252,7 +330,6 @@ class Easy_Global_Badge {
 
         $element->end_popover();
 
-
         // === Grayscale ===
         $element->add_control(
             'easyel_grayscale_toggle',
@@ -326,7 +403,10 @@ class Easy_Global_Badge {
                 'return_value'       => 'yes',
                 'frontend_available' => true,
                 'style_transfer'     => true,
-                'easy_global_badge_style!' => 'stripe',
+                'condition' => [
+                    'easy_global_badge_style!'           => 'stripe',
+                ],
+                
             ]
         );
 
