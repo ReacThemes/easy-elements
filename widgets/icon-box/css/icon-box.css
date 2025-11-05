@@ -7,16 +7,55 @@
 .ee--icon-box {
   width: 100%;
   overflow: hidden;
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
+  position: relative;
+  z-index: 1;
+}
+.ee--icon-box::before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: all 0.4s ease-in-out;
+  z-index: -1;
+}
+.ee--icon-box.eel-bf-left::before, .ee--icon-box.eel-bf-right::before {
+  width: 0%;
+}
+.ee--icon-box.eel-bf-right::before {
+  left: inherit;
+  right: 0;
+}
+.ee--icon-box.eel-bf-top::before, .ee--icon-box.eel-bf-bottom::before {
+  height: 0%;
+}
+.ee--icon-box.eel-bf-bottom::before {
+  top: inherit;
+  bottom: 0;
+}
+.ee--icon-box.eel-bf-middle::before {
+  transform: scale(0);
+}
+.ee--icon-box:hover.eel-bf-left::before, .ee--icon-box:hover.eel-bf-right::before {
+  width: 100%;
+}
+.ee--icon-box:hover.eel-bf-top::before, .ee--icon-box:hover.eel-bf-bottom::before {
+  height: 100%;
+}
+.ee--icon-box:hover.eel-bf-middle::before {
+  transform: scale(1);
 }
 .ee--icon-box svg {
   height: 1em;
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .icon-box-title {
   color: var(--e-global-color-secondary);
   margin-bottom: 14px;
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .icon-box-title a {
   color: currentColor;
@@ -41,11 +80,11 @@
 .ee--icon-box .icon-box-description {
   font-size: 18px;
   color: var(--e-global-color-text);
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .icon-box-description a {
   color: currentColor;
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .eel-read-more .eel-icon-to-text {
   font-size: 15px;
@@ -59,7 +98,7 @@
   overflow: hidden;
   border: solid 1px var(--e-global-color-text);
   color: var(--e-global-color-text);
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .eel-read-more .eel-icon-to-text .eel-text {
   opacity: 0;
@@ -70,7 +109,7 @@
   padding-right: 15px;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: all 0.4s;
+  transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .eel-read-more .eel-icon-to-text .eel-read-more-text-icon {
   position: absolute;
@@ -86,6 +125,9 @@
 .ee--icon-box .eel-read-more .eel-icon-to-text:hover .eel-text {
   opacity: 1;
 }
+.ee--icon-box .eel-pro-number {
+  display: inline-block;
+}
 .ee--icon-box.right, .ee--icon-box.left {
   display: flex;
   gap: 20px;
@@ -94,6 +136,7 @@
   margin-bottom: 0;
   margin-top: 4px;
 }
+.ee--icon-box.right .eel-pro-number,
 .ee--icon-box.right .eel-icon {
   order: 2;
 }
@@ -144,7 +187,7 @@
 }
 
 .hover-jelly .elementor-image-box-img img {
-  transition: all 0.3s ease;
+  transition: all 0.4s ease-in-out;
 }
 
 .hover-jelly:hover .elementor-image-box-img img {

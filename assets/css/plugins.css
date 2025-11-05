@@ -2124,3 +2124,21 @@ body{
 .swiper-pagination span{
     font-size: 0;
 }
+
+body::-webkit-scrollbar,
+#de_modal::-webkit-scrollbar {
+  	width: 3px;
+}
+
+body::-webkit-scrollbar-track,
+#de_modal::-webkit-scrollbar-track {
+  	background: #dddddd;
+}
+
+body::-webkit-scrollbar-thumb,
+#de_modal::-webkit-scrollbar-thumb {
+	background-color: var(--e-global-color-primary);
+	border-radius: 16px;
+	-moz-border-radius: 16px;
+	-webkit-border-radius: 16px;
+}

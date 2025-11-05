@@ -22,11 +22,11 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
     }
 
     public function get_title() {
-        return esc_html__( 'Easy Rotate Text', 'easy-elements' );
+        return esc_html__( 'Rotate', 'easy-elements' );
     }
 
 	public function get_icon() {
-      return 'easyicon easy-elements-icon';
+      return 'easyicon easyelIcon-heading';
    }
 
 	public function get_categories() {
@@ -257,55 +257,58 @@ class Easyel_Rotate_Text__Widget extends \Elementor\Widget_Base
 	
 }
 	protected function render() {
-		$settings = $this->get_settings_for_display();
-		$need_video = $settings['need_video'] ?? 'no';
-    	$video_url  = ! empty( $settings['video_url']['url'] ) ? esc_url( $settings['video_url']['url'] ) : '';
-		?>
-		<div class="rts_rotate_text" aria-label="Rotating Text Circle">
-			<svg class="spinner" viewBox="0 0 100 100" role="img" focusable="false">
-				<defs>
-					<path id="circlePath" d="M50,50 m-37,0a37,37 0 1,1 74,0a37,37 0 1,1 -74,0"></path>
-				</defs>
-				<text>
-					<textPath href="#circlePath">
-						<?php echo esc_html( $settings['text'] ?? 'Creative Design Studio' ); ?>
-					</textPath>
-				</text>
-			</svg>
+    $settings = $this->get_settings_for_display();
+    $need_video = $settings['need_video'] ?? 'no';
+    $video_url  = ! empty( $settings['video_url']['url'] ) ? esc_url( $settings['video_url']['url'] ) : '';
 
-			<span class="rts__icon" aria-hidden="true">
-				<?php 
-				ob_start();
-				if ( ! empty( $settings['icon'] ) && ! empty( $settings['icon']['value'] ) ) {
-					\Elementor\Icons_Manager::render_icon(
-						$settings['icon'],
-						[
-							'aria-hidden' => 'true',
-							'class'       => 'rts-icon optimized-icon',
-							'loading'     => 'lazy',
-						]
-					);
-				} 
-				
-				else {
-					// lightweight fallback SVG icon
-					echo '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" focusable="false">
-							<path d="M13 16.17L18.36 10.81L19.78 12.22L12 20L4.22 12.22L5.64 10.81L11 16.17V4H13V16.17Z"/>
-						</svg>';
-				}
-				$icon_html = ob_get_clean();
+    ?>
+    <div class="rts_rotate_text" aria-label="Rotating Text Circle">
+        <svg class="spinner" viewBox="0 0 100 100" role="img" focusable="false">
+            <defs>
+                <path id="circlePath" d="M50,50 m-37,0a37,37 0 1,1 74,0a37,37 0 1,1 -74,0"></path>
+            </defs>
+            <text>
+                <textPath href="#circlePath">
+                    <?php echo esc_html( $settings['text'] ?? 'Creative Design Studio' ); ?>
+                </textPath>
+            </text>
+        </svg>
 
-				if ( $need_video === 'yes' && ! empty( $video_url ) ) {
-					echo '<a href="' . esc_url( $video_url ) . '" class="entro-all-video-popup" data-video-src="' . esc_url( $video_url ) . '">';
-					echo $icon_html;
-					echo '</a>';
-				} else {
-					echo $icon_html;
-				}
+        <span class="rts__icon" aria-hidden="true">
+            <?php 
+            ob_start();
+            if ( ! empty( $settings['icon'] ) && ! empty( $settings['icon']['value'] ) ) {
+                \Elementor\Icons_Manager::render_icon(
+                    $settings['icon'],
+                    [
+                        'aria-hidden' => 'true',
+                        'class'       => 'rts-icon optimized-icon',
+                        'loading'     => 'lazy',
+                    ]
+                );
+            } else {
+                echo '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" focusable="false">
+                        <path d="M13 16.17L18.36 10.81L19.78 12.22L12 20L4.22 12.22L5.64 10.81L11 16.17V4H13V16.17Z"/>
+                      </svg>';
+            }
+            $icon_html = ob_get_clean();
 
-				?>
-			</span>
-		</div>
-	<?php
-	}
+            if ( $need_video === 'yes' && ! empty( $video_url ) ) {
+                ?>
+                <a class="entro-all-video-popup" 
+                        data-video-src="<?php echo esc_url($video_url); ?>" 
+                        data-video-type="youtube" 
+                        aria-label="<?php echo esc_attr__('Play Video', 'text-domain'); ?>">
+                    <?php echo $icon_html; ?>
+			</a>
+                <?php
+            } else {
+                echo $icon_html;
+            }
+            ?>
+        </span>
+    </div>
+    <?php
+}
+
 }

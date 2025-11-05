@@ -43,7 +43,7 @@
   border-top: 1px solid rgba(238, 238, 238, 0.8509803922);
 }
 
-.eel-button {
+.eel-btn-part .eel-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,7 +54,7 @@
   border-radius: 6px;
   transition: all 0.3s ease;
 }
-.eel-button.eel--full-btn {
+.eel-btn-part .eel-button.eel--full-btn {
   display: block;
 }
 

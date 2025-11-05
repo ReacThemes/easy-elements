@@ -26,7 +26,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easyicon easy-elements-icon';
+        return 'easyicon easyelIcon-iconbox';
     }
 
     public function get_categories() {
@@ -101,7 +101,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'number_title',
             [
-                'label' => esc_html__( 'Number Title', 'easy-elements' ),
+                'label' => esc_html__( 'Number', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::TEXT,
                 'default' =>  '',
                 'label_block' => true,
@@ -109,62 +109,9 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
-            'number_title_color',
-            [
-                'label' => esc_html__( 'Number Title Color', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .eel-pro-number' => 'color: {{VALUE}};',
-
-                ],
-                'condition' => [
-                    'number_gradeint' => '',
-                    'number_title!' => ''
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
-            [
-                'name' => 'number_title_background',
-                'label' => esc_html__( 'Number Title Background', 'easy-elements' ),
-                'types' => [ 'classic', 'gradient' ],
-                'selector' => '{{WRAPPER}} .eel-pro-number',
-                'condition' => [
-                    'number_gradeint' => 'yes',
-                    'number_title!' => ''
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'number_title_typography',
-                'label' => esc_html__( 'Number Title Typography', 'easy-elements' ),
-                'selector' => '{{WRAPPER}} .eel-pro-number',
-                'condition' => [
-                    'number_title!' => ''
-                ],
-            ]
-        );   
-
-        $this->add_group_control(
-			\Elementor\Group_Control_Text_Stroke::get_type(),
-			[
-				'name' => 'number_title_text_stroke',
-				'selector' => '{{WRAPPER}} .eel-pro-number',
-                'condition' => [
-                    'number_title!' => ''
-                ],
-			]
-		);
-
-        $this->add_control(
             'number_gradeint',
             [
-                'label' => esc_html__('Show Gradient', 'easy-elements'),
+                'label' => esc_html__('Number Show Gradient', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
                 'label_on' => esc_html__('Show', 'easy-elements'),
                 'label_off' => esc_html__('Hide', 'easy-elements'),
@@ -318,6 +265,86 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'icon_direction',
+            [
+                'label' => esc_html__( 'Direction', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'default' => 'top',
+                'options' => [                    
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'top' => [
+                        'title' => esc_html__( 'Top', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                ],
+                'toggle' => false,
+            ]
+        );
+
+        // Vertical Alignment Control
+        $this->add_responsive_control(
+            'icon_vertical_alignment',
+            [
+                'label' => esc_html__( 'Vertical Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'default' => 'center',
+                'options' => [
+                    'flex-start' => [
+                        'title' => esc_html__( 'Top', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Middle', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-middle',
+                    ],
+                    'flex-end' => [
+                        'title' => esc_html__( 'Bottom', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box.right, {{WRAPPER}} .ee--icon-box.left' => 'align-items: {{VALUE}};',
+                ],
+                'condition' => [
+                    'icon_direction' => ['left', 'right'],
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            '_text_align',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box, {{WRAPPER}} .eel-pro-number' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->start_controls_tabs('item_background_tabs');
 
         $this->start_controls_tab('item_background_normal', [
@@ -360,6 +387,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .ee--icon-box::before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -394,16 +422,32 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             'label' => __('Hover', 'easy-elements'),
         ]);
 
+        $this->add_control(
+			'item_bg_hover_styles',
+			[
+				'label' => esc_html__( 'Background Direction', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'default',
+				'options' => [
+					'default'   => esc_html__( 'Default', 'easy-elements' ),
+					'left'      => esc_html__( 'Left', 'easy-elements' ),
+					'right'     => esc_html__( 'Right', 'easy-elements' ),
+					'top'       => esc_html__( 'Top', 'easy-elements' ),
+					'bottom'    => esc_html__( 'Bottom', 'easy-elements' ),
+					'middle'    => esc_html__( 'Middle', 'easy-elements' ),
+				],
+			]
+		);
+
         $this->add_group_control(
             \Elementor\Group_Control_Background::get_type(),
             [
                 'name' => 'item_hover_bg',
                 'label' => __('Background', 'easy-elements'),
                 'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .ee--icon-box:hover',
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover::before',
             ]
         );
-
         
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
@@ -453,7 +497,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
-        );        
+        );       
 
         $this->add_responsive_control(
             'image_margin',
@@ -707,92 +751,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-
-
-        $this->add_control(
-            'icon_direction',
-            [
-                'label' => esc_html__( 'Direction', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'default' => 'top',
-                'options' => [                    
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'easy-elements' ),
-                        'icon'  => 'eicon-h-align-left',
-                    ],
-                    'top' => [
-                        'title' => esc_html__( 'Top', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-top',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'easy-elements' ),
-                        'icon'  => 'eicon-h-align-right',
-                    ],
-                ],
-                'toggle' => false,
-            ]
-        );
-
-        // Vertical Alignment Control
-        $this->add_responsive_control(
-            'icon_vertical_alignment',
-            [
-                'label' => esc_html__( 'Vertical Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'default' => 'center',
-                'options' => [
-                    'flex-start' => [
-                        'title' => esc_html__( 'Top', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-top',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Middle', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-middle',
-                    ],
-                    'flex-end' => [
-                        'title' => esc_html__( 'Bottom', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-bottom',
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box.right, {{WRAPPER}} .ee--icon-box.left' => 'align-items: {{VALUE}};',
-                ],
-                'condition' => [
-                    'icon_direction' => ['left', 'right'],
-                ],
-            ]
-        );
-
-
-        $this->add_responsive_control(
-            '_text_align',
-            [
-                'label' => esc_html__( 'Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box, {{WRAPPER}} .eel-pro-number' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
-
-
         $this->end_controls_tab();
-
 
         $this->start_controls_tab('background_hover', [
             'label' => __('Hover', 'easy-elements'),
@@ -836,6 +795,136 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            'section_style_number',
+            [
+                'label' => esc_html__( 'Number', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'number_title!' => '',
+                ],
+            ]
+        );   
+
+        $this->add_control(
+            'number_title_color',
+            [
+                'label' => esc_html__( 'Color', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'number_gradeint' => '',
+                ],
+            ]
+        );        
+
+        $this->add_control(
+            'number_bg_color',
+            [
+                'label' => esc_html__( 'Background', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'background: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'number_title_background',
+                'label' => esc_html__( 'Background Color', 'easy-elements' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .eel-pro-number',
+                'condition' => [
+                    'number_gradeint' => 'yes',
+                    'number_title!' => ''
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'number_title_typography',
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel-pro-number',
+            ]
+        );   
+
+        $this->add_group_control(
+			\Elementor\Group_Control_Text_Stroke::get_type(),
+			[
+				'name' => 'number_title_text_stroke',
+				'selector' => '{{WRAPPER}} .eel-pro-number',
+			]
+		);   
+        
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'number_border',
+                'selector' => '{{WRAPPER}} .eel-pro-number',
+            ]
+        );
+
+        $this->add_control(
+            'number_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_padding',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_margin',
+            [
+                'label' => esc_html__( 'Margin', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'box_size',
+            [
+                'label'      => esc_html__( 'Size', 'easy-elements' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 150,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eel-pro-number, {{WRAPPER}} .eel-pro-number *' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+        
         $this->start_controls_section(
             'section_style_title',
             [
@@ -1249,7 +1338,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'read_more_text_color_hover',
             [
-                'label' => esc_html__('Hover Color', 'easy-elements'),
+                'label' => esc_html__('Color', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-read-more-text:hover' => 'color: {{VALUE}};',
@@ -1279,6 +1368,51 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );    
+        
+        $this->add_control(
+            'read_more_bg_hover',
+            [
+                'label' => esc_html__('Background', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-read-more-text:hover' => 'background: {{VALUE}};',                
+                ],
+                'condition' => [
+                    'show_read_more' => 'yes',
+                    'read_more_type' => ['read_text','read_icon_to_text'],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'read_more_text_bg_item_hover',
+            [
+                'label' => esc_html__('Background Color For Item', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .elementor-widget-container:hover .eel-read-more-text' => 'background-color: {{VALUE}}; border-color: {{VALUE}};',            
+                ],
+                'condition' => [
+                    'show_read_more' => 'yes',
+                    'read_more_type' => ['read_text','read_icon_to_text'],
+                ],
+            ]
+        );  
+
+        $this->add_control(
+            'read_more_hover_border_color',
+            [
+                'label' => esc_html__('Border Color', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-read-more-text:hover' => 'border-color: {{VALUE}};',                
+                ],
+                'condition' => [
+                    'show_read_more' => 'yes',
+                    'read_more_type' => ['read_text','read_icon_to_text'],
+                ],
+            ]
+        );
 
         $this->end_controls_tab();
         $this->end_controls_tabs();        
@@ -1287,20 +1421,20 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     }
 
     protected function render() {
-        $settings = $this->get_settings_for_display();
-        $gradient_border = ( isset( $settings['gradient_border'] ) && $settings['gradient_border'] === 'yes' ) 
-        ? 'ee--gradient-border' 
-        : '';
+        $settings        = $this->get_settings_for_display();
+        $gradient_border = ( isset( $settings['gradient_border'] ) && $settings['gradient_border'] === 'yes' ) ? 'ee--gradient-border' : '';
 
         ?>
         <div class="eel-icon-box-wraps">
             <?php 
-                $icon_direction = isset($settings['icon_direction']) ? esc_attr($settings['icon_direction']) : '';
-                $link = isset($settings['link']['url']) ? esc_url($settings['link']['url']) : '';
-                $target = ! empty( $settings['link']['is_external'] ) ? ' target="_blank"' : '';
-                $nofollow = ! empty( $settings['link']['nofollow'] ) ? ' rel="nofollow"' : '';
+                $icon_direction     = isset($settings['icon_direction']) ? esc_attr($settings['icon_direction']) : '';
+                $link               = isset($settings['link']['url']) ? esc_url($settings['link']['url']) : '';
+                $target             = ! empty( $settings['link']['is_external'] ) ? ' target="_blank"' : '';
+                $nofollow           = ! empty( $settings['link']['nofollow'] ) ? ' rel="nofollow"' : '';
+                $item_hover_styles  = !empty( $settings['item_bg_hover_styles'] ) ? $settings['item_bg_hover_styles'] : '';
+
             ?>
-            <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?>">
+            <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?>">
                 <?php if ( $link ) : ?>
                     <a href="<?php echo esc_url($link); ?>"<?php echo esc_attr($target) . esc_attr($nofollow); ?>>
                 <?php endif; ?>
@@ -1328,9 +1462,8 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                     </span>
                 <?php endif; ?>
 
-
                 <?php if ( ! empty( $settings['number_title'] ) ) : ?>
-                    <h6 class="eel-pro-number  easyel-gradeint-<?php echo esc_attr($settings['number_gradeint']) ?>"><?php echo esc_html( $settings['number_title'] ); ?></h6>
+                    <div class="eel-pro-number  easyel-gradeint-<?php echo esc_attr($settings['number_gradeint']) ?>"><?php echo esc_html( $settings['number_title'] ); ?></div>
                 <?php endif; ?>
 
                 <?php if ( $settings['icon_direction'] === 'left' || $settings['icon_direction'] === 'right' ) : ?>
