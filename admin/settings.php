@@ -32,7 +32,26 @@ class Easyel_Elements {
         
         add_action('admin_enqueue_scripts', array( $this, 'easyel_elements_enqueue_admin_assets') );
         add_action( 'admin_head', array( $this, 'easyel_hide_admin_notices' ) );
+
+        add_action('wp_ajax_easyel_save_user_data', array( $this, 'easyel_save_user_data_callback') );
     }
+
+    function easyel_save_user_data_callback() {
+
+        //check_ajax_referer('easyel_settings_nonce', 'security');
+
+        // if (!current_user_can('manage_options')) {
+        //     wp_send_json_error(['message' => 'Unauthorized']);
+        // }
+
+        $posted = $_POST['settings'] ?? [];
+        $settings = map_deep( wp_unslash( $posted ), 'sanitize_text_field' );
+
+        update_option( 'easy_element_user_data', $settings );
+
+        wp_send_json_success(['message' => 'Saved successfully!']);
+    }
+
 
     // Singleton get_instance
     public static function get_instance() {
@@ -223,6 +242,7 @@ class Easyel_Elements {
             'widget'     => __('All Widgets', 'easy-elements'),
             'extensions' => __('All Extensions', 'easy-elements'),
             'advsettings' => __('Advanced Settings', 'easy-elements'),
+            'userData' => __('User Data', 'easy-elements'),
         ];
 
         $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
@@ -238,6 +258,7 @@ class Easyel_Elements {
                     <a href="#overview" class="easyel-nav-tab easyel-nav-tab-active" data-tab="overview"><i class="easyelIcon-home"></i> <?php esc_html_e ('Overview','easy-elements'); ?></a>
                     <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                     <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
+                    <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-crown"></i><?php esc_html_e('User Data','easy-elements'); ?></a>
                     <div class="easyel-tab-pro-link">
                         <a href="#" class="easyel-nav-tab">
                             <i class="easyelIcon-crown"></i>
@@ -897,6 +918,15 @@ class Easyel_Elements {
                 'icon'        => 'easyelIcon-marquee-logo',
                 'title'       => 'Advanced Search',
                 'description' => 'This Widget is advanced search',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
+            'facebook_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Facebook Feed',
+                'description' => 'This Widget is facebook feeds',
                 'demo_url'    => 'https://wpeasyelements.comprotected-content/',
                 'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
                 'is_pro'      => true,
