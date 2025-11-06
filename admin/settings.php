@@ -673,7 +673,7 @@ class Easyel_Elements {
             ],
             'search' => [
                 'icon'        => 'easyelIcon-search',
-                'title'       => 'Search',
+                'title'       => 'Simple Search',
                 'description' => 'Search All Content.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,

@@ -2121,7 +2121,7 @@ body{
 }
 
 
-.swiper-pagination span{
+.swiper-pagination:not(.swiper-pagination-fraction) span{
     font-size: 0;
 }
 
