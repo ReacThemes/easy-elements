@@ -450,14 +450,7 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
-            'gallery_filter' => [
-                'icon'        => 'easyelIcon-controls-repeat',
-                'title'       => 'Gallery Filter ',
-                'description' => 'Gallery fiter widget enable.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => true,
-                'tab' => 'widget',
-            ],
+
             'team_grid' => [
                 'icon'        => 'easyelIcon-team-grid',
                 'title'       => 'Team Grid',
@@ -499,7 +492,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],      
             'faq' => [
-                'icon'        => 'easyelIcon-faq',
+                'icon'        => 'easyelIcon-faq-1',
                 'title'       => 'FAQ',
                 'description' => 'FAQ.',
                 'demo_url'    => 'https://wpeasyelements.com/',
@@ -523,7 +516,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],  
             'easy_cf7' => [
-                'icon'        => 'easyelIcon-format-image',
+                'icon'        => 'easyelIcon-contact-form',
                 'title'       => 'Contact Form 7',
                 'description' => 'Contact form 7.',
                 'demo_url'    => 'https://wpeasyelements.com/',
@@ -688,7 +681,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'navigation_menu' => [
-                'icon'        => 'easyelIcon-search',
+                'icon'        => 'easyelIcon-navigation',
                 'title'       => 'Navigation Menu',
                 'description' => 'Navigation Menu.',
                 'demo_url'    => 'https://wpeasyelements.com/',
@@ -796,9 +789,9 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'easy_scroll_to_top' => [
-                'icon'        => 'easyelIcon-format-image',
-                'title'       => 'Scroll To Top',
-                'description' => 'Scroll To Top.',
+                'icon'        => 'easyelIcon-scroll-top',
+                'title'       => 'Scroll Top',
+                'description' => 'Scroll Top.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
@@ -830,7 +823,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'animated_title' => [
-                'icon'        => 'easyelIcon-heading',
+                'icon'        => 'easyelIcon-animated-title',
                 'title'       => 'Animated Title',
                 'description' => 'Animated title text effect.',
                 'demo_url'    => 'https://wpeasyelements.com/animated-title/',
@@ -867,7 +860,7 @@ class Easyel_Elements {
             ],
 
             'image_gallery_filter' => [
-                'icon'        => 'easyelIcon-marquee-logo',
+                'icon'        => 'easyelIcon-filterable-gallery',
                 'title'       => 'Filterable Gallery',
                 'description' => 'filterable Gallery',
                 'demo_url'    => 'https://wpeasyelements.comsimple-gallery/',
@@ -885,7 +878,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'protected_content' => [
-                'icon'        => 'easyelIcon-marquee-logo',
+                'icon'        => 'easyelIcon-protected-content',
                 'title'       => 'Protected Content',
                 'description' => 'This Widget is protected content',
                 'demo_url'    => 'https://wpeasyelements.comprotected-content/',
@@ -894,7 +887,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'advanced_search' => [
-                'icon'        => 'easyelIcon-marquee-logo',
+                'icon'        => 'easyelIcon-advance-search',
                 'title'       => 'Advanced Search',
                 'description' => 'This Widget is advanced search',
                 'demo_url'    => 'https://wpeasyelements.comprotected-content/',

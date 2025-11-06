@@ -63,7 +63,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_icon() {
-        return 'easyicon easy-elements-icon';
+        return 'easyicon easyelIcon-post-grid';
     }
 
     public function get_categories() {
