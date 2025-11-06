@@ -21,6 +21,8 @@ class EasyEa_Common_Extension_Module {
 			10,
 			2
 		);
+
+		 add_action( 'elementor/frontend/container/before_render', array( $this, 'easy_before_render' ) );
 	}
 
 	/**
