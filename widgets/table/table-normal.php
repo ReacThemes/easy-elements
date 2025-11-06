@@ -63,7 +63,7 @@ class Easyel_Table_Elementor_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-clients-logo-grid';
 	}
 
 	/**

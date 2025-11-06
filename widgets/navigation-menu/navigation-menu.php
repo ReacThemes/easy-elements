@@ -71,7 +71,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'Easy Navigation Menu', 'easy-elements' );
+		return esc_html__( 'Navigation Menu', 'easy-elements' );
 	}
 
 	/**
@@ -84,7 +84,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon.
 	 */
 	public function get_icon() {
-        return 'easyicon easyelIcon-search';
+        return 'easyicon easyelIcon-navigation';
     }
 
 	/**

@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'easy-icons';
-  src: url('../font/easy-icons.eot?17631257');
-  src: url('../font/easy-icons.eot?17631257#iefix') format('embedded-opentype'),
-       url('../font/easy-icons.woff2?17631257') format('woff2'),
-       url('../font/easy-icons.woff?17631257') format('woff'),
-       url('../font/easy-icons.ttf?17631257') format('truetype'),
-       url('../font/easy-icons.svg?17631257#easy-icons') format('svg');
+  src: url('../font/easy-icons.eot?51302911');
+  src: url('../font/easy-icons.eot?51302911#iefix') format('embedded-opentype'),
+       url('../font/easy-icons.woff2?51302911') format('woff2'),
+       url('../font/easy-icons.woff?51302911') format('woff'),
+       url('../font/easy-icons.ttf?51302911') format('truetype'),
+       url('../font/easy-icons.svg?51302911#easy-icons') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -15,7 +15,7 @@
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
     font-family: 'easy-icons';
-    src: url('../font/easy-icons.svg?17631257#easy-icons') format('svg');
+    src: url('../font/easy-icons.svg?51302911#easy-icons') format('svg');
   }
 }
 */
@@ -24,9 +24,11 @@
   font-style: normal;
   font-weight: normal;
   speak: never;
+
   display: inline-block;
   text-decoration: inherit;
   width: 1em;
+  margin-right: .2em;
   text-align: center;
   /* opacity: .8; */
 
@@ -36,6 +38,10 @@
 
   /* fix buttons height, for twitter bootstrap */
   line-height: 1em;
+
+  /* Animation center compensation - margins should be symmetric */
+  /* remove if not needed */
+  margin-left: .2em;
 
   /* you can be more comfortable with increased icons size */
   /* font-size: 120%; */
@@ -106,3 +112,11 @@
 .easyelIcon-video-tick:before { content: '\e837'; } /* '' */
 .easyelIcon-crown:before { content: '\e838'; } /* '' */
 .easyelIcon-tick-square:before { content: '\e839'; } /* '' */
+.easyelIcon-navigation:before { content: '\e83a'; } /* '' */
+.easyelIcon-filterable-gallery:before { content: '\e83b'; } /* '' */
+.easyelIcon-scroll-top:before { content: '\e83c'; } /* '' */
+.easyelIcon-advance-search:before { content: '\e83d'; } /* '' */
+.easyelIcon-protected-content:before { content: '\e83e'; } /* '' */
+.easyelIcon-contact-form:before { content: '\e83f'; } /* '' */
+.easyelIcon-faq-1:before { content: '\e840'; } /* '' */
+.easyelIcon-animated-title:before { content: '\e841'; } /* '' */

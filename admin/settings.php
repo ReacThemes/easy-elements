@@ -688,7 +688,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'navigation_menu' => [
-                'icon'        => 'easyelIcon-search',
+                'icon'        => 'easyelIcon-navigation',
                 'title'       => 'Navigation Menu',
                 'description' => 'Navigation Menu.',
                 'demo_url'    => 'https://wpeasyelements.com/',
