@@ -27,7 +27,7 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Social Share', 'easy-elements' );
+		return __( 'Social Share', 'easy-elements' );
 	}
 
 	public function get_icon() {

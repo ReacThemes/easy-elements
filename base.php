@@ -210,11 +210,6 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/pricing-table/pricing.php',
 				'tab'   => 'widget',
 			],
-			'pricing_list' => [
-				'class' => '\Easyel_Pricing_Table_List_Widget',
-				'file'  => __DIR__ . '/widgets/pricing-list/pricing-list.php',
-				'tab'   => 'widget',
-			],
 			'service_list' => [
 				'class' => '\Easyel_Service_List_Widget',
 				'file'  => __DIR__ . '/widgets/service-list/service-list.php',
@@ -265,11 +260,6 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/scroll-to-top/scroll.php',
 				'tab'   => 'widget',
 			],
-			'easy_table' => [
-				'class' => '\Easyel_Table_Elementor_Widget',
-				'file'  => __DIR__ . '/widgets/table/table-normal.php',
-				'tab'   => 'widget',
-			],
 			'easy_cf7' => [
 				'class' => '\easyel__CF7_Widget',
 				'file'  => __DIR__ . '/widgets/cf7/contact-cf7.php',
@@ -278,16 +268,6 @@ final class Easyel_Elements_Elementor_Extension {
 			'easy_gallery' => [
 				'class' => '\Easyel__Gallery_Widget',
 				'file'  => __DIR__ . '/widgets/gallery/gallery.php',
-				'tab'   => 'widget',
-			],
-			'image_reveal' => [
-				'class' => '\Easyel_Image_Reveal__Widget',
-				'file'  => __DIR__ . '/widgets/reveal/reveal.php',
-				'tab'   => 'widget',
-			],
-			'rotate_text' => [
-				'class' => '\Easyel_Rotate_Text__Widget',
-				'file'  => __DIR__ . '/widgets/rotate-text/rotate-text.php',
 				'tab'   => 'widget',
 			],
 
