@@ -551,7 +551,7 @@ class Easyel_Elements {
                 'title'       => 'Pricing List',
                 'description' => 'Pricing List.',
                 'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => false,
+                'is_pro'      => true,
                 'tab' => 'widget',
             ],        
             'service_list' => [
@@ -640,7 +640,7 @@ class Easyel_Elements {
                 'title'       => 'Custom Projects',
                 'description' => 'Custom Projects.',
                 'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => false,
+                'is_pro'      => true,
                 'tab' => 'widget',
             ],
             'advance_button' => [
@@ -716,8 +716,8 @@ class Easyel_Elements {
             ],
             'post_author' => [
                 'icon'        => 'easyelIcon-author',    
-                'title'       => 'Current Post Author',
-                'description' => 'Current Post Author.',
+                'title'       => 'Post Author Info',
+                'description' => 'Post Author Info.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => true,
                 'group'       => 'Theme Builder Widget',
@@ -800,7 +800,7 @@ class Easyel_Elements {
                 'title'       => 'Scroll To Top',
                 'description' => 'Scroll To Top.',
                 'demo_url'    => 'https://wpeasyelements.com/',
-                'is_pro'      => true,
+                'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
             ], 
@@ -840,7 +840,7 @@ class Easyel_Elements {
             ],
             'easytext_animation' => [
                 'icon'        => 'easyelIcon-heading',
-                'title'       => 'Text Animation',
+                'title'       => 'Animated Text',
                 'description' => 'Animated text animation effect.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
@@ -902,6 +902,36 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+
+            'enable_image_hover_effect' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Image Hover Effect',
+                'description' => 'This Widget is image hover effect',
+                'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
+            'hr_image_scroll' => [
+                'icon'        => 'easyelIcon-image-horizontal-scroll',
+                'title'       => 'Horizontal ScrollTrigger',
+                'description' => 'This Widget is image hover effect',
+                'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
+            'archive_post' => [
+                'icon'        => 'easyelIcon-post-grid',
+                'title'       => 'Archive Post',
+                'description' => 'This Widget is archive post widget',
+                'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
+
+            
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );

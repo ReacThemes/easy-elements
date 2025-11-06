@@ -270,16 +270,6 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/gallery/gallery.php',
 				'tab'   => 'widget',
 			],
-			'image_reveal' => [
-				'class' => '\Easyel_Image_Reveal__Widget',
-				'file'  => __DIR__ . '/widgets/reveal/reveal.php',
-				'tab'   => 'widget',
-			],
-			'rotate_text' => [
-				'class' => '\Easyel_Rotate_Text__Widget',
-				'file'  => __DIR__ . '/widgets/rotate-text/rotate-text.php',
-				'tab'   => 'widget',
-			],
 
 			'easy_progress' => [
 				'class' => '\Easyel_Progress_Widget',
