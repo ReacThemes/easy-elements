@@ -44,11 +44,11 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Scroll to Top', 'easy-elements' );
+		return __( 'Scroll Top', 'easy-elements' );
 	}
 
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-scroll-top';
 	}
 
 	public function get_categories() {

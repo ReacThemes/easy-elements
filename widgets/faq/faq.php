@@ -39,7 +39,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon easyelIcon-faq';
+		return 'easyicon easyelIcon-faq-1';
 	}
 
 	public function get_categories() {
