@@ -2101,6 +2101,7 @@ body{
 .service__menu .menu-item.current_page_item span.vertical_menu_active_icon {
   display: none;
 }
+
 .eel-cursor-hover {
     position: fixed;
     top: 0; left: 0;
@@ -2121,7 +2122,7 @@ body{
 }
 
 
-.swiper-pagination span{
+.swiper-pagination:not(.swiper-pagination-fraction) span{
     font-size: 0;
 }
 

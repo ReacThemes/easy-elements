@@ -182,3 +182,16 @@
   transform-origin: 50% 100%;
   will-change: transform, opacity;
 }
+
+
+.e-e-heading .e-e-title.e-e-image-fill div,
+.e-e-heading .e-e-title.e-e-image-fill {
+	color: transparent;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	display: inline-block;
+}

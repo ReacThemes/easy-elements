@@ -25,7 +25,7 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Pricing Table', 'easy-elements' );
+		return __( 'Pricing Table', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -34,6 +34,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 
 	public function get_categories() {
 		return [ 'easyelements_category' ];
+	}
+	public function get_keywords() {
+		return [ 'pricing', 'pricing-table', 'table' ];
 	}
 
 	protected function register_controls() {
@@ -61,12 +64,18 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Title', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => 'Basic Plan',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 
 		$this->add_control('description', [
 			'label' => __('Description', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 
 		// On Sale Switcher
@@ -84,6 +93,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Regular Price', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '59',
+			'dynamic' => [
+				'active' => true,
+			],
 			'condition' => [
 				'on_sale' => 'yes',
 			],
@@ -94,6 +106,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Sale Price', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '49',
+			'dynamic' => [
+				'active' => true,
+			],
 			'condition' => [
 				'on_sale' => 'yes',
 			],
@@ -104,6 +119,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Price', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '59',
+			'dynamic' => [
+				'active' => true,
+			],
 			'condition' => [
 				'on_sale!' => 'yes',
 			],
@@ -113,6 +131,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Currency', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '$',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 		$this->add_control('currency_placement', [
 		    'label' => __('Currency Position', 'easy-elements'),
@@ -134,11 +155,17 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Period', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => 'month',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 		$this->add_control('period_separator', [
 			'label' => __('Separator', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => '/',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 
 		$this->add_responsive_control('header_alignment', [
@@ -185,6 +212,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		            'label' => __('Text', 'easy-elements'),
 		            'type' => Controls_Manager::TEXT,
 		            'default' => '99.9% Uptime Guarantee',
+					'dynamic' => [
+						'active' => true,
+					],
 		        ],
 		    ],
 		    'default' => [
@@ -351,6 +381,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Featured Text', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => 'Featured',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 		$this->add_control('ribbon_alignment', [
 			'label' => __('Alignment', 'easy-elements'),
@@ -438,6 +471,9 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 			'label' => __('Text', 'easy-elements'),
 			'type' => Controls_Manager::TEXT,
 			'default' => 'Choose Plan',
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 
 		$this->add_control('button_subtext', [
@@ -445,12 +481,18 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    'type' => Controls_Manager::TEXT,
 		    'default' => 'No credit card required!',
 		    'placeholder' => __('Enter subtext below button', 'easy-elements'),
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 
 		$this->add_control('button_link', [
 			'label' => __('Link', 'easy-elements'),
 			'type' => Controls_Manager::URL,
 			'default' => [ 'url' => '#' ],
+			'dynamic' => [
+				'active' => true,
+			],
 		]);
 		$this->add_control('button_icon', [
 			'label' => __('Icon', 'easy-elements'),

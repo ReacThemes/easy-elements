@@ -450,7 +450,6 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
-
             'team_grid' => [
                 'icon'        => 'easyelIcon-team-grid',
                 'title'       => 'Team Grid',
@@ -538,7 +537,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
                 'tab' => 'widget',
-            ],        
+            ],                               
             'pricing_list' => [
                 'icon'        => 'easyelIcon-pricing-list',
                 'title'       => 'Pricing List',
@@ -546,7 +545,15 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => true,
                 'tab' => 'widget',
-            ],        
+            ],
+            'pricing_tab' => [
+                'icon'        => 'easyelIcon-pricing-table',
+                'title'       => 'Pricing Tab',
+                'description' => 'Pricing Tab.',
+                'demo_url'    => 'https://wpeasyelements.com/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],         
             'service_list' => [
                 'icon'        => 'easyelIcon-service-list',
                 'title'       => 'Service List',
@@ -578,8 +585,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
                 'tab' => 'widget',
-            ],        
-           
+            ],       
             'social_share' => [
                 'icon'        => 'easyelIcon-social-share',
                 'title'       => 'Social Share',
@@ -652,7 +658,6 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ], 
-
             'easy_offcanvas' => [
                 'icon'        => 'easyelIcon-canvas',    
                 'title'       => 'Offcanvas',
@@ -673,7 +678,7 @@ class Easyel_Elements {
             ],
             'search' => [
                 'icon'        => 'easyelIcon-search',
-                'title'       => 'Search',
+                'title'       => 'Simple Search',
                 'description' => 'Search All Content.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'is_pro'      => false,
@@ -847,8 +852,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/hover-image-box/',
                 'is_pro'      => true,
                 'tab' => 'widget',
-            ],          
-            
+            ],        
             'easy_gallery' => [
                 'icon'        => 'easyelIcon-marquee-logo',
                 'title'       => 'Simple Gallery',
@@ -858,7 +862,6 @@ class Easyel_Elements {
                 'is_pro'      => false,
                 'tab' => 'widget',
             ],
-
             'image_gallery_filter' => [
                 'icon'        => 'easyelIcon-filterable-gallery',
                 'title'       => 'Filterable Gallery',
@@ -895,7 +898,6 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
-
             'enable_image_hover_effect' => [
                 'icon'        => 'easyelIcon-marquee-logo',
                 'title'       => 'Image Hover Effect',
@@ -922,9 +924,7 @@ class Easyel_Elements {
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
                 'is_pro'      => true,
                 'tab' => 'widget',
-            ],
-
-            
+            ],            
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );

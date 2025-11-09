@@ -337,6 +337,34 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
 
 
         $this->start_controls_section(
+            '_section_textarea_style',
+            [
+                'label' => esc_html__( 'Form Texarea', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'texarea_height',
+            [
+                'label' => esc_html__( 'Height', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 30,
+                        'max' => 600,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .wpcf7-form-control.wpcf7-textarea:not(.wpcf7-submit)' => 'height: {{SIZE}}{{UNIT}}; min-height:auto;',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
             'cf7-form-label',
             [
                 'label' => esc_html__( 'Form Fields Label', 'easy-elements' ),
