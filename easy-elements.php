@@ -41,5 +41,7 @@ function easy_elements_activate() {
 }
 
 add_action( 'plugins_loaded', function() {
-   Easy_Header_Footer_Elementor::instance();
+	if ( class_exists( 'Easy_Header_Footer_Elementor' ) ) {
+   		Easy_Header_Footer_Elementor::instance();
+	}
 });

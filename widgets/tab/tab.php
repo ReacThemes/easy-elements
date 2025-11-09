@@ -119,7 +119,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             'content_description',
             [
                 'label' => esc_html__( 'Description', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::TEXTAREA,
+                'type' => \Elementor\Controls_Manager::WYSIWYG,
                 'default' => esc_html__( 'Your description here.', 'easy-elements' ),
             ]
         );
@@ -411,7 +411,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Text Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active .ee-tab-title-text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .ee-tab-titles li.active .ee-tab-title-text, {{WRAPPER}} .ee-tab-titles li:hover .ee-tab-title-text' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -422,7 +422,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Background Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -433,7 +433,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Border Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active' => 'border-color: {{VALUE}}',
+                    '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'border-color: {{VALUE}}',
                 ],
                 'condition' => [
                     'tab_title_border_border!' => '',
@@ -742,6 +742,36 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'description_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                    'justify' => [
+                        'title' => esc_html__( 'Justify', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
+                ],
+                'default' => 'left',
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-contents, {{WRAPPER}} .ee-content-description' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -788,9 +818,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                     }
 
                     if ( ! empty( $item['content_description'] ) ) {
-                        echo '<p class="ee-content-description">' . esc_html( $item['content_description'] ) . '</p>';
+                        echo '<div class="ee-content-description">' . wp_kses_post( $item['content_description'] ) . '</div>';
                     }
-
+                    
                     if ( ! empty( $item['read_more_text'] ) && ! empty( $item['read_more_link']['url'] ) ) {
                         $target = ! empty( $item['read_more_link']['is_external'] ) ? '_blank' : '_self';
                         echo '<a class="ee-read-more" href="' . esc_url( $item['read_more_link']['url'] ) . '" target="' . esc_attr( $target ) . '">' . esc_html( $item['read_more_text'] ) . ' <i class="unicon-chevron-right"> </i> </a>';
