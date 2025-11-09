@@ -43,7 +43,6 @@ class Easy_Elements_Loader {
                 'inc/extension/visibility-control/class-easy-visibility-module.php',
                 'inc/extension/live-copy-paste/live-copy-paste.php',
                 'inc/extension/extension-hook/class-extension-hook.php',
-                'inc/extension/global-badge/global-badge.php',
             ],
             'admin' => [
                 'admin/settings.php',

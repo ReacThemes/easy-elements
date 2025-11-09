@@ -144,6 +144,7 @@ final class Easy_PostPageExport {
         header( 'Content-Type: application/json; charset=utf-8' );
         header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $json_data;
         exit;
     }

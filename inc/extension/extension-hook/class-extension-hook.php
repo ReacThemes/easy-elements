@@ -22,7 +22,7 @@ class EasyEa_Common_Extension_Module {
 			2
 		);
 
-		 add_action( 'elementor/frontend/container/before_render', array( $this, 'easy_before_render' ) );
+		 
 	}
 
 	/**
@@ -32,31 +32,31 @@ class EasyEa_Common_Extension_Module {
 
 		$sections = [
 			'scroll_trigger' => [
-				'label'       => __('ScrollTrigger', 'easy-elements-pro'),
+				'label'       => __('ScrollTrigger', 'easy-elements'),
 				'promo_key'   => 'scroll_trigger_html_promo',
 				'pro_check'   => 'enable_scroll_trigger',
 				'pro_func'    => 'easyel_scroll_trigger',
 			],
 			'cursor_move' => [
-				'label'       => __('Cursor Move Effect', 'easy-elements-pro'),
+				'label'       => __('Cursor Move Effect', 'easy-elements'),
 				'promo_key'   => 'scroll_cursor_move_html_promo',
 				'pro_check'   => 'enable_cursor_move_effect',
 				'pro_func'    => 'easyel_cursor_move_effect',
 			],
 			'sticky_elements' => [
-				'label'       => __('Sticky Elements', 'easy-elements-pro'),
+				'label'       => __('Sticky Elements', 'easy-elements'),
 				'promo_key'   => 'sticky_elements_html_promo',
 				'pro_check'   => 'enable_sticky_elements',
 				'pro_func'    => 'easyea_sticky_elements',
 			],
 			'background_parallax' => [
-				'label'       => __('Background Parallax', 'easy-elements-pro'),
+				'label'       => __('Background Parallax', 'easy-elements'),
 				'promo_key'   => 'background_parallax_html_promo',
 				'pro_check'   => 'enable_parallax_image',
 				'pro_func'    => 'easyea_background_parallax_ex',
 			],
 			'cursor_hover' => [
-				'label'       => __('Cursor Hover Effect', 'easy-elements-pro'),
+				'label'       => __('Cursor Hover Effect', 'easy-elements'),
 				'promo_key'   => 'cursor_move_hover_html_promo',
 				'pro_check'   => 'enable_cursor_hover_effect',
 				'pro_func'    => 'easyel_cursor_move_hover_effect',
@@ -64,6 +64,10 @@ class EasyEa_Common_Extension_Module {
 		];
 
 		foreach( $sections as $id => $section ) {
+
+			if ( $id === 'cursor_hover' &&  class_exists( 'Easy_Elements_Pro' ) ) {
+				continue; 
+			}
 
 			$element->start_controls_section(
 				"id_{$id}_section",
@@ -77,6 +81,7 @@ class EasyEa_Common_Extension_Module {
 				require_once EASYELEMENTS_DIR_PATH . 'inc/extension/extension-hook/hook-control.php';
 				Easy_Extension_Hook_Section::register_controls( $element, $section['promo_key'] );
 			} else {
+				
 				if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( $section['pro_check'] ) ) {
 					call_user_func( $section['pro_func'], $element, $args );
 				}
