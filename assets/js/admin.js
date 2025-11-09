@@ -14,14 +14,27 @@
             this.easyelFaq();
         },
 
-        initWidgetToggles: function() {
+       initWidgetToggles: function() {
+           
+            $('.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox').each(function() {
+                $(this).prop('checked', false).prop('disabled', true);
+            });
+
             $('.widget-toggle-checkbox').on('change', function() {
                 var checkbox = $(this);
+                var widgetItem = checkbox.closest('.easy-widget-item');
+
+                if (widgetItem.hasClass('easyel-pro-enable')) {
+                   
+                    checkbox.prop('checked', false).prop('disabled', true);
+                    return false; 
+                }
+
                 var widgetKey = checkbox.data('widget-key');
                 var status = checkbox.is(':checked') ? '1' : '0';
-                
+
                 if (!widgetKey) return;
-                
+
                 $.post(ajaxurl, {
                     action: 'easy_elements_save_widget_setting',
                     widget_key: widgetKey,
@@ -30,11 +43,11 @@
                 })
                 .done(function(response) {
                     if (!response.success) {
-                        checkbox.prop('checked', !checkbox.is(':checked')); // revert checkbox
+                        checkbox.prop('checked', !checkbox.is(':checked')); 
                     }
                 })
                 .fail(function() {
-                    checkbox.prop('checked', !checkbox.is(':checked')); // revert checkbox
+                    checkbox.prop('checked', !checkbox.is(':checked')); 
                 });
             });
         },
