@@ -210,6 +210,8 @@
   top: 22px;
   right: -60px;
   z-index: 10;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
   transform: rotate(45deg);
   width: 200px;
   padding: 4px 0;
@@ -218,6 +220,8 @@
 }
 .featured.style2 .eel-ribbon.eel-left {
   left: -60px;
+  -webkit-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
   transform: rotate(-45deg);
   right: auto;
 }

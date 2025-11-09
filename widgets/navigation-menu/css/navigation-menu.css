@@ -33,12 +33,26 @@ ul.eel-nav-menu,
 div.eel-nav-menu,
 .elementor-widget-eel-nav-menu .elementor-widget-container {
   -js-display: flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -moz-box-orient: vertical;
+  -moz-box-direction: normal;
+  -ms-flex-direction: column;
   flex-direction: column;
 }
 
 .eel-nav-menu__layout-horizontal,
-.eel-nav-menu__layout-horizontal .eel-nav-menu { /* Old Safari, iOS */ /* Old Firefox */ /* IE 10 */ /* Newer Safari, Chrome */
+.eel-nav-menu__layout-horizontal .eel-nav-menu {
+  display: -webkit-box; /* Old Safari, iOS */
+  display: -moz-box; /* Old Firefox */
+  display: -ms-flexbox; /* IE 10 */
+  display: -webkit-flex; /* Newer Safari, Chrome */
   display: flex; /* Standard syntax */
   flex-wrap: wrap;
 }
@@ -56,6 +70,7 @@ div.eel-nav-menu,
   visibility: hidden;
   opacity: 0;
   text-align: left;
+  -webkit-transition: all 300ms ease-in;
   transition: all 300ms ease-in;
 }
 
@@ -94,6 +109,7 @@ div.eel-nav-menu,
 .eel-nav-menu__layout-horizontal .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
   visibility: visible;
   opacity: 1;
+  -webkit-transition: all 300ms ease-out;
   transition: all 300ms ease-out;
 }
 
@@ -107,27 +123,47 @@ div.eel-nav-menu,
 /* Alignemnt CSS */
 .eel-nav-menu__align-right .eel-nav-menu {
   margin-left: auto;
+  -webkit-box-pack: end;
+  -ms-flex-pack: end;
+  -webkit-justify-content: flex-end;
+  -moz-box-pack: end;
   justify-content: flex-end;
 }
 
 .eel-nav-menu__align-left .eel-nav-menu {
   margin-right: auto;
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  -webkit-justify-content: flex-start;
+  -moz-box-pack: start;
   justify-content: flex-start;
 }
 
 .eel-nav-menu__align-left .eel-nav-menu__layout-vertical li a.eel-menu-item,
 .eel-nav-menu__align-left .eel-nav-menu__layout-vertical li a.eel-sub-menu-item {
+  -webkit-box-pack: start;
+  -ms-flex-pack: start;
+  -webkit-justify-content: flex-start;
+  -moz-box-pack: start;
   justify-content: flex-start;
 }
 
 .eel-nav-menu__align-center .eel-nav-menu {
   margin-left: auto;
   margin-right: auto;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  -moz-box-pack: center;
   justify-content: center;
 }
 
 .eel-nav-menu__align-center .eel-nav-menu__layout-vertical li a.eel-menu-item,
 .eel-nav-menu__align-center .eel-nav-menu__layout-vertical li a.eel-sub-menu-item {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  -moz-box-pack: center;
   justify-content: center;
 }
 
@@ -136,10 +172,18 @@ div.eel-nav-menu,
 }
 
 .eel-nav-menu__align-justify .eel-nav-menu__layout-horizontal .eel-nav-menu li.menu-item {
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  -webkit-flex-grow: 1;
+  -moz-box-flex: 1;
   flex-grow: 1;
 }
 
 .eel-nav-menu__align-justify .eel-nav-menu__layout-horizontal .eel-nav-menu li a.eel-menu-item {
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
+  -moz-box-pack: center;
   justify-content: center;
 }
 
@@ -155,12 +199,22 @@ div.eel-nav-menu,
   line-height: 1;
   text-decoration: none;
   -js-display: flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
   display: flex;
   -webkit-box-pack: justify;
   -moz-box-pack: justify;
   -ms-flex-pack: justify;
+  -webkit-box-shadow: none;
   box-shadow: none;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -moz-box-align: center;
+  -ms-flex-align: center;
   align-items: center;
+  -webkit-justify-content: space-between;
   justify-content: space-between;
 }
 
@@ -185,6 +239,7 @@ div.eel-nav-menu,
 }
 
 .eel-nav-menu__layout-horizontal .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu) {
+  -webkit-box-shadow: 0 10px 10px -2px rgba(0, 0, 0, 0.0588235294);
   box-shadow: 0 10px 10px -2px rgba(0, 0, 0, 0.0588235294);
 }
 
@@ -315,8 +370,11 @@ div.eel-nav-menu,
 }
 
 .eel-nav-menu__layout-expandible {
+  -webkit-transition-property: display;
   transition-property: display;
+  -webkit-transition-duration: 0.5s;
   transition-duration: 0.5s;
+  -webkit-transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
   transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
 }
 
@@ -360,10 +418,15 @@ div.eel-nav-menu,
 
 .eel-nav-menu__toggle {
   -js-display: flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
   display: flex;
   font-size: 22px;
   cursor: pointer;
   border: 0 solid;
+  -webkit-border-radius: 3px;
   border-radius: 3px;
   color: #494c4f;
   position: relative;
@@ -386,6 +449,10 @@ div.eel-nav-menu,
   font-size: 20px;
   line-height: 1;
   -js-display: flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -moz-box;
+  display: -ms-flexbox;
   display: flex;
   cursor: pointer;
   margin-top: -10px;
@@ -490,7 +557,9 @@ div.eel-nav-menu,
 .eel-nav-menu .menu-item a:after {
   display: block;
   position: absolute;
+  -webkit-transition: 0.3s;
   transition: 0.3s;
+  -webkit-transition-timing-function: cubic-bezier(0.58, 0.3, 0.005, 1);
   transition-timing-function: cubic-bezier(0.58, 0.3, 0.005, 1);
 }
 
@@ -506,6 +575,8 @@ div.eel-nav-menu,
 .eel-nav-menu .menu-item a.eel-menu-item.highlighted:after,
 .eel-nav-menu .current-menu-item:before,
 .eel-nav-menu .current-menu-item:after {
+  -webkit-transform: scale(1);
+  -ms-transform: scale(1);
   transform: scale(1);
 }
 
@@ -541,10 +612,12 @@ div.eel-nav-menu,
 }
 
 .eel-pointer__double-line.eel-animation__none, .eel-pointer__double-line.eel-animation__none .menu-item.parent a.eel-menu-item, .eel-pointer__underline.eel-animation__none, .eel-pointer__underline.eel-animation__none .menu-item.parent a.eel-menu-item, .eel-pointer__overline.eel-animation__none, .eel-pointer__overline.eel-animation__none .menu-item.parent a.eel-menu-item {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 .eel-pointer__double-line.eel-animation__none:before, .eel-pointer__double-line.eel-animation__none:after, .eel-pointer__double-line.eel-animation__none:hover, .eel-pointer__double-line.eel-animation__none:focus, .eel-pointer__double-line.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__double-line.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__double-line.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__double-line.eel-animation__none .menu-item.parent a.eel-menu-item:focus, .eel-pointer__underline.eel-animation__none:before, .eel-pointer__underline.eel-animation__none:after, .eel-pointer__underline.eel-animation__none:hover, .eel-pointer__underline.eel-animation__none:focus, .eel-pointer__underline.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__underline.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__underline.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__underline.eel-animation__none .menu-item.parent a.eel-menu-item:focus, .eel-pointer__overline.eel-animation__none:before, .eel-pointer__overline.eel-animation__none:after, .eel-pointer__overline.eel-animation__none:hover, .eel-pointer__overline.eel-animation__none:focus, .eel-pointer__overline.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__overline.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__overline.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__overline.eel-animation__none .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
@@ -565,6 +638,7 @@ div.eel-nav-menu,
 
 .eel-pointer__double-line.eel-animation__slide .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):after, .eel-pointer__underline.eel-animation__slide .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):after {
   width: 10px;
+  left: -webkit-calc( 100% + 20px);
   left: calc(100% + 20px);
 }
 
@@ -583,15 +657,22 @@ div.eel-nav-menu,
 }
 
 .eel-pointer__framed.eel-animation__grow .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before {
+  -webkit-transform: scale(0.75);
+  -ms-transform: scale(0.75);
   transform: scale(0.75);
 }
 
 .eel-pointer__framed.eel-animation__shrink .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before {
+  -webkit-transform: scale(1.25);
+  -ms-transform: scale(1.25);
   transform: scale(1.25);
 }
 
 .eel-pointer__framed.eel-animation__grow .menu-item.parent a.eel-menu-item:before, .eel-pointer__framed.eel-animation__shrink .menu-item.parent a.eel-menu-item:before {
+  -webkit-transition: opacity 0.2s, -webkit-transform 0.4s;
+  transition: opacity 0.2s, -webkit-transform 0.4s;
   transition: opacity 0.2s, transform 0.4s;
+  transition: opacity 0.2s, transform 0.4s, -webkit-transform 0.4s;
 }
 
 .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:before, .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:after {
@@ -601,6 +682,7 @@ div.eel-nav-menu,
 
 .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:before {
   border-width: 0 0 3px 3px;
+  -webkit-transition: width 0.1s 0.2s, height 0.1s 0.3s, opacity 0.12s 0.22s;
   transition: width 0.1s 0.2s, height 0.1s 0.3s, opacity 0.12s 0.22s;
 }
 
@@ -611,6 +693,7 @@ div.eel-nav-menu,
   left: initial;
   right: 0;
   border-width: 3px 3px 0 0;
+  -webkit-transition: width 0.1s, height 0.1s 0.1s, opacity 0.02s 0.18s;
   transition: width 0.1s, height 0.1s 0.1s, opacity 0.02s 0.18s;
 }
 
@@ -620,10 +703,12 @@ div.eel-nav-menu,
 }
 
 .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:hover:before, .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:focus:before, .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item.highlighted:before, .eel-pointer__framed.eel-animation__draw .current-menu-item:before {
+  -webkit-transition: opacity 0.02s, height 0.1s, width 0.1s 0.1s;
   transition: opacity 0.02s, height 0.1s, width 0.1s 0.1s;
 }
 
 .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:hover:after, .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item:focus:after, .eel-pointer__framed.eel-animation__draw .menu-item.parent a.eel-menu-item.highlighted:after, .eel-pointer__framed.eel-animation__draw .current-menu-item:after {
+  -webkit-transition: opacity 0.02s 0.2s, height 0.1s 0.2s, width 0.1s 0.3s;
   transition: opacity 0.02s 0.2s, height 0.1s 0.2s, width 0.1s 0.3s;
 }
 
@@ -648,20 +733,24 @@ div.eel-nav-menu,
 .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item:hover:before, .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item:hover:after, .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item:focus:before, .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item:focus:after, .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item.highlighted:before, .eel-pointer__framed.eel-animation__corners .menu-item.parent a.eel-menu-item.highlighted:after, .eel-pointer__framed.eel-animation__corners .current-menu-item:before, .eel-pointer__framed.eel-animation__corners .current-menu-item:after {
   width: 100%;
   height: 100%;
+  -webkit-transition: opacity 0.002s, width 0.4s, height 0.4s;
   transition: opacity 0.002s, width 0.4s, height 0.4s;
 }
 
 .eel-pointer__framed.eel-animation__none, .eel-pointer__framed.eel-animation__none .menu-item.parent a.eel-menu-item {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 .eel-pointer__framed.eel-animation__none:before, .eel-pointer__framed.eel-animation__none:after, .eel-pointer__framed.eel-animation__none:hover, .eel-pointer__framed.eel-animation__none:focus, .eel-pointer__framed.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__framed.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__framed.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__framed.eel-animation__none .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 /* Background Style */
 .eel-pointer__background .menu-item.parent a.eel-menu-item:before, .eel-pointer__background .menu-item.parent a.eel-menu-item:after {
   content: "";
+  -webkit-transition: 0.3s;
   transition: 0.3s;
 }
 
@@ -679,21 +768,31 @@ div.eel-nav-menu,
 }
 
 .eel-pointer__background.eel-animation__grow .menu-item.parent a.eel-menu-item:before {
+  -webkit-transform: scale(0.5);
+  -ms-transform: scale(0.5);
   transform: scale(0.5);
 }
 
 .eel-pointer__background.eel-animation__grow .menu-item.parent a.eel-menu-item:hover:before, .eel-pointer__background.eel-animation__grow .menu-item.parent a.eel-menu-item:focus:before, .eel-pointer__background.eel-animation__grow .menu-item.parent a.eel-menu-item.highlighted:before, .eel-pointer__background.eel-animation__grow .current-menu-item:before {
+  -webkit-transform: scale(1);
+  -ms-transform: scale(1);
   transform: scale(1);
   opacity: 1;
 }
 
 .eel-pointer__background.eel-animation__shrink .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before {
+  -webkit-transform: scale(1.2);
+  -ms-transform: scale(1.2);
   transform: scale(1.2);
+  -webkit-transition: 0.3s;
   transition: 0.3s;
 }
 
 .eel-pointer__background.eel-animation__shrink .menu-item.parent a.eel-menu-item:hover:before, .eel-pointer__background.eel-animation__shrink .menu-item.parent a.eel-menu-item:focus:before, .eel-pointer__background.eel-animation__shrink .menu-item.parent a.eel-menu-item.highlighted:before, .eel-pointer__background.eel-animation__shrink .current-menu-item:before {
+  -webkit-transition: opacity 0.15s, -webkit-transform 0.4s;
+  transition: opacity 0.15s, -webkit-transform 0.4s;
   transition: opacity 0.15s, transform 0.4s;
+  transition: opacity 0.15s, transform 0.4s, -webkit-transform 0.4s;
 }
 
 .eel-pointer__background.eel-animation__sweep-left .menu-item.parent a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before {
@@ -768,43 +867,59 @@ div.eel-nav-menu,
 }
 
 .eel-pointer__background.eel-animation__none, .eel-pointer__background.eel-animation__none .menu-item.parent a.eel-menu-item {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 .eel-pointer__background.eel-animation__none:before, .eel-pointer__background.eel-animation__none:after, .eel-pointer__background.eel-animation__none:hover, .eel-pointer__background.eel-animation__none:focus, .eel-pointer__background.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__background.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__background.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__background.eel-animation__none .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 /* Text Style */
 .eel-pointer__text.eel-animation__skew .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__skew .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: skew(-8deg);
+  -ms-transform: skew(-8deg);
   transform: skew(-8deg);
 }
 
 .eel-pointer__text.eel-animation__grow .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__grow .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: scale(1.2);
+  -ms-transform: scale(1.2);
   transform: scale(1.2);
 }
 
 .eel-pointer__text.eel-animation__shrink .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__shrink .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: scale(0.8);
+  -ms-transform: scale(0.8);
   transform: scale(0.8);
 }
 
 .eel-pointer__text.eel-animation__float .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__float .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: translateY(-8px);
+  -ms-transform: translateY(-8px);
   transform: translateY(-8px);
 }
 
 .eel-pointer__text.eel-animation__sink .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__sink .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: translateY(8px);
+  -ms-transform: translateY(8px);
   transform: translateY(8px);
 }
 
 .eel-pointer__text.eel-animation__rotate .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__rotate .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transform: rotate(6deg);
+  -ms-transform: rotate(6deg);
   transform: rotate(6deg);
 }
 
 .eel-pointer__text.eel-animation__none, .eel-pointer__text.eel-animation__none .menu-item.parent a.eel-menu-item {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
 .eel-pointer__text.eel-animation__none:before, .eel-pointer__text.eel-animation__none:after, .eel-pointer__text.eel-animation__none:hover, .eel-pointer__text.eel-animation__none:focus, .eel-pointer__text.eel-animation__none .menu-item.parent a.eel-menu-item:before, .eel-pointer__text.eel-animation__none .menu-item.parent a.eel-menu-item:after, .eel-pointer__text.eel-animation__none .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text.eel-animation__none .menu-item.parent a.eel-menu-item:focus {
+  -webkit-transition-duration: 0s;
   transition-duration: 0s;
 }
 
@@ -1031,6 +1146,7 @@ div.eel-nav-menu,
 
 .eel-pointer__text.eel-animation__grow .menu-item.parent a.eel-menu-item.elementor-button:hover,
 .eel-pointer__text.eel-animation__grow .menu-item.parent a.eel-menu-item.elementor-button:focus {
+  -webkit-transform: none;
   transform: none;
 }
 
@@ -1144,6 +1260,7 @@ div.eel-nav-menu,
 /* iOS fix */
 @media (max-width: 1024px) {
   .eel-flyout-content {
+    -webkit-transform: translateZ(0);
     transform: translateZ(0);
   }
 }
@@ -1157,26 +1274,36 @@ div.eel-nav-menu,
 
 /* Dropdown animation CSS */
 .eel-submenu-animation-slide_up .eel-layout-horizontal .menu-item-has-children > ul.sub-menu {
+  -webkit-transform: translateY(20%);
+  -ms-transform: translateY(20%);
   transform: translateY(20%);
   opacity: 0;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+  -webkit-transition: all 0.1s;
   transition: all 0.1s;
 }
 
 .eel-submenu-animation-slide_up .eel-layout-horizontal .menu-item-has-children:hover > ul.sub-menu {
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
   transform: translateY(0);
   opacity: 1;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
 }
 
 .eel-submenu-animation-slide_down .eel-layout-horizontal .menu-item-has-children > ul.sub-menu {
+  -webkit-transform: translateY(-20%);
+  -ms-transform: translateY(-20%);
   transform: translateY(-20%);
   opacity: 0;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+  -webkit-transition: all 0.1s;
   transition: all 0.1s;
 }
 
 .eel-submenu-animation-slide_down .eel-layout-horizontal .menu-item-has-children:hover > ul.sub-menu {
+  -webkit-transform: translateY(0);
+  -ms-transform: translateY(0);
   transform: translateY(0);
   opacity: 1;
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
@@ -1285,6 +1412,7 @@ div.eel-nav-menu,
   .eel-nav-menu__breakpoint-none .eel-nav-menu__layout-horizontal .eel-nav-menu .menu-item-has-children:hover > .sub-menu {
     visibility: hidden !important;
     opacity: 0 !important;
+    -webkit-transition: none !important;
     transition: none !important;
   }
   .eel-nav-menu__breakpoint-tablet .eel-nav-menu__layout-horizontal .eel-nav-menu .menu-item-has-children.submenu-open > .sub-menu,
@@ -1292,6 +1420,7 @@ div.eel-nav-menu,
   .eel-nav-menu__breakpoint-none .eel-nav-menu__layout-horizontal .eel-nav-menu .menu-item-has-children.submenu-open > .sub-menu {
     visibility: visible !important;
     opacity: 1 !important;
+    -webkit-transition: none !important;
     transition: none !important;
   }
   .eel-nav-menu__breakpoint-tablet .eel-menu-toggle:hover {
@@ -1349,6 +1478,7 @@ div.eel-nav-menu,
     content: "-";
   }
   .eel-nav-menu__breakpoint-tablet .eel-nav-menu .sub-menu {
+    -webkit-box-shadow: none;
     box-shadow: none;
     display: none;
   }
@@ -1373,6 +1503,8 @@ div.eel-nav-menu,
   .eel-submenu-animation-slide_up .eel-layout-horizontal .menu-item-has-children:hover ul.sub-menu,
   .eel-submenu-animation-slide_down .eel-layout-horizontal .menu-item-has-children ul.sub-menu,
   .eel-submenu-animation-slide_down .eel-layout-horizontal .menu-item-has-children:hover ul.sub-menu {
+    -webkit-transform: none;
+    -ms-transform: none;
     transform: none;
   }
   .elementor-widget-eel-nav-menu.eel-nav-menu__breakpoint-tablet .eel-nav-menu-layout:not(.eel-pointer__framed) .menu-item.parent a.eel-menu-item:after,
@@ -1383,11 +1515,17 @@ div.eel-nav-menu,
     border: 0px !important;
   }
   .elementor-widget-eel-nav-menu.eel-nav-menu__breakpoint-tablet .eel-pointer__text .menu-item.parent a.eel-menu-item:hover, .eel-pointer__text .menu-item.parent a.eel-menu-item:focus {
+    -webkit-transform: none !important;
+    -ms-transform: none !important;
     transform: none !important;
   }
   .eel-nav-menu__breakpoint-tablet.eel-nav-menu__align-justify .eel-nav-menu__layout-horizontal .eel-nav-menu li a.eel-menu-item,
   .eel-nav-menu__breakpoint-tablet.eel-nav-menu__align-justify .eel-nav-menu__layout-horizontal .eel-nav-menu li a.eel-sub-menu-item,
   .eel-nav-menu__breakpoint-tablet.eel-nav-menu__align-justify .eel-nav-menu__layout-horizontal .eel-nav-menu li.eel-button-wrapper {
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -moz-box-pack: justify;
+    -ms-flex-pack: justify;
     justify-content: space-between;
   }
   .eel-pointer__double-line .menu-item.parent a.eel-menu-item::before, .eel-pointer__double-line .menu-item.parent a.eel-menu-item::after, .eel-pointer__underline .menu-item.parent a.eel-menu-item::before, .eel-pointer__underline .menu-item.parent a.eel-menu-item::after, .eel-pointer__overline .menu-item.parent a.eel-menu-item::before, .eel-pointer__overline .menu-item.parent a.eel-menu-item::after {
@@ -1516,7 +1654,11 @@ div.eel-nav-menu,
   color: #818a91;
   border: 1px solid;
   border-color: inherit;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
   display: inline-flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
   align-items: center;
 }
 
@@ -1526,6 +1668,8 @@ div.eel-nav-menu,
 
 .eel-menu-cart__toggle .elementor-button-icon {
   position: relative;
+  -webkit-transition: color 0.1s;
+  -o-transition: color 0.1s;
   transition: color 0.1s;
 }
 
@@ -1557,6 +1701,9 @@ div.eel-nav-menu,
 }
 
 .eel-menu-cart__toggle .elementor-button-icon {
+  -webkit-box-ordinal-group: 16;
+  -webkit-order: 15;
+  -ms-flex-order: 15;
   order: 15;
 }
 
@@ -1647,9 +1794,7 @@ a.eel-menu-item {
   top: 0;
   padding: 0 8px;
   font-style: normal;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
   cursor: pointer;
   bottom: 0;
   margin-right: 10px;
@@ -1670,9 +1815,7 @@ a.eel-menu-item {
   padding: 0 8px;
   font-style: normal;
   font-size: 1.2em;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
   cursor: pointer;
   bottom: 0;
   background-color: transparent;
@@ -1741,6 +1884,8 @@ a.eel-menu-item {
 
 .eel-pointer__framed.eel-animation__grow .menu-item.parent.current-menu-item a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before, .eel-pointer__framed.eel-animation__shrink .menu-item.parent.current-menu-item a.eel-menu-item:not(:hover):not(:focus):not(.current-menu-item):not(.highlighted):before {
   opacity: 1;
+  -webkit-transform: scale(1);
+  -ms-transform: scale(1);
   transform: scale(1);
 }
 
@@ -1773,9 +1918,17 @@ a.eel-menu-item {
   right: 15px;
   bottom: 15px;
   z-index: 9999;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
   align-items: center;
   -ms-flex-align: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
   justify-content: center;
   width: 50px;
   height: 50px;
@@ -1785,6 +1938,7 @@ a.eel-menu-item {
   text-align: center;
   opacity: 1;
   cursor: pointer;
+  -webkit-transition: all 0.3s;
   transition: all 0.3s;
 }
 
@@ -1818,6 +1972,7 @@ ul.eel-breadcrumbs li span.eel-breadcrumbs-text {
 }
 
 ul.eel-breadcrumbs li span.eel-breadcrumbs-text {
+  -webkit-transition: all 0.4s;
   transition: all 0.4s;
 }
 
@@ -1852,20 +2007,41 @@ ul.eel-post-info-items {
 }
 
 ul.eel-post-info-inline.eel-post-info-items {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
   flex-wrap: wrap;
 }
 
 li.eel-post-info-item {
+  -webkit-align-content: center;
+  -ms-flex-line-pack: center;
   align-content: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: row;
+  -ms-flex-direction: row;
   flex-direction: row;
+  -webkit-flex-wrap: nowrap;
+  -ms-flex-wrap: nowrap;
   flex-wrap: nowrap;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  -webkit-justify-content: center;
   justify-content: center;
 }
 
 li.eel-post-info-item,
 li.eel-post-info-item > a {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
   display: flex;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
   align-items: center;
   -ms-flex-align: center;
 }
@@ -2040,9 +2216,12 @@ header.eel-up-scroll {
     visibility: hidden;
     overflow: hidden;
     transition: all 0.5s ease;
+    -webkit-transform: translateY(20%);
+    -ms-transform: translateY(20%);
     transform: translateY(20%);
     opacity: 0;
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
+    -webkit-transition: all 0.1s;
     transition: all 0.1s;
     width: 100% !important;
     left: 0;
@@ -2053,13 +2232,18 @@ header.eel-up-scroll {
   .eel-nav-menu.horizontal ul li.easyel-mega--current-active:hover .easyel--elementor-template-mega-menu {
     visibility: visible;
     overflow: visible;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
     transform: translateY(0);
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=100)";
     opacity: 1;
     opacity: 1;
+    -webkit-transition: all 300ms ease-out;
     transition: all 300ms ease-out;
   }
   .eel-submenu-animation-none .easyel--elementor-template-mega-menu {
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
     transform: translateY(0);
   }
   .easyel-mega--current-active .unicon-chevron-down {

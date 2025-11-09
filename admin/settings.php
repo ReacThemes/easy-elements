@@ -932,6 +932,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'instagram_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Instagram Feed',
+                'description' => 'This Widget is instagram feeds',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );
