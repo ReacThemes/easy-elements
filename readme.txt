@@ -50,7 +50,10 @@ Absolutely not. Easy Elements is optimized for speed and only loads what's neces
 
 = 1.0.4 =
 * New: Easy Export.
-* New: Settings Page Update.
+* Improved: Admin Text update.
+* Improved: Icon Changes.
+* Improved: Dashicon Changes.
+* Fixed: Admin css fixed.
 
 = 1.0.3 =
 * Fix: Menu Fix.
