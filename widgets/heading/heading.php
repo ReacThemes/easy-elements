@@ -429,98 +429,6 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		        'toggle' => false,
 		    ]
 		);
-
-		$this->add_group_control(
-		    \Elementor\Group_Control_Border::get_type(),
-		    [
-		        'name' => 'subtext_border',
-		        'label' => esc_html__( 'Border', 'easy-elements' ),
-		        'selector' => '{{WRAPPER}} .eel-sub-heading',
-		    ]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'background_subtext',
-				'types' => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .eel-sub-heading.top',
-				'condition' => [
-		            'icon_direction' => 'top',
-		        ],
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'background_subtext_top',
-				'types' => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .eel-sub-heading',
-				'condition' => [
-		            'icon_direction' => ['left', 'right'],
-		        ],
-			]
-		);
-
-		$this->add_responsive_control(
-		    'subtext_border_radius',
-		    [
-		        'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
-		        'size_units' => [ 'px', '%', 'em' ],
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-sub-heading' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-		        ],
-		    ]
-		);
-
-		$this->add_responsive_control(
-		    'subtext_padding',
-		    [
-		        'label' => esc_html__( 'Padding', 'easy-elements' ),
-		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
-		        'size_units' => [ 'px', '%', 'em' ],
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-sub-heading' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-		        ],
-		    ]
-		);
-
-		$this->add_control(
-		    'subtext_icon_size',
-		    [
-		        'label' => esc_html__( 'Icon Size', 'easy-elements' ),
-		        'type' => \Elementor\Controls_Manager::SLIDER,
-		        'range' => [
-		            'px' => [
-		                'min' => 6,
-		                'max' => 100,
-		            ],
-		        ],
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-sub-heading i, {{WRAPPER}} .eel-sub-heading svg' => 'font-size: {{SIZE}}{{UNIT}};',
-		        ],
-		        'description' => esc_html__( 'Adjust the icon size in pixels for the subheading icon.', 'easy-elements' ),
-		        'condition' => [
-		            'sub_heading_type' => 'icon',
-		        ],
-		    ]
-		);
-
-
-		$this->add_control(
-		    'sub_heading_margin',
-		    [
-		        'label' => esc_html__( 'Margin', 'easy-elements' ),
-		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
-		        'size_units' => [ 'px', '%', 'em' ],
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-sub-heading' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-		        ],
-		    ]
-		);
-		
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -817,7 +725,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__('Title Typography', 'easy-elements'),
+				'label'    => esc_html__('Typography', 'easy-elements'),
 				'selector' => '{{WRAPPER}} .e-e-heading .e-e-title',
 			]
 		);
@@ -925,10 +833,62 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+
+		$this->add_control(
+			'title_image_fill_heading',
+			[
+				'label'     => esc_html__('Image Fill (Text Mask)', 'easy-elements'),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'enable_title_image_fill',
+			[
+				'label' => esc_html__('Enable Image Fill', 'easy-elements'),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__('Yes', 'easy-elements'),
+				'label_off' => esc_html__('No', 'easy-elements'),
+				'return_value' => 'yes',
+				'default' => '',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name'      => 'title_image_fill_bg',
+				'label'     => esc_html__('Image Fill', 'easy-elements'),
+				'types'     => [ 'classic' ],
+				'selector'  => '{{WRAPPER}} .e-e-heading .e-e-title.e-e-image-fill, {{WRAPPER}} .e-e-heading .e-e-title.e-e-image-fill div',
+				'fields_options' => [
+					'background' => [
+						'default' => 'classic',
+					],
+					'classic' => [
+						'types' => [ 'image' ],
+					],
+				],
+				'condition' => [
+					'enable_title_image_fill' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'title_image_fill_note',
+			[
+				'type' => Controls_Manager::RAW_HTML,
+				'raw'  => __('Tip: Apply this only when you want the text to be filled with an image (the image will appear inside the text).', 'easy-elements'),
+				'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+			]
+		);
+
 		$this->end_controls_section();
 
 		//Sub Heading
-
 		$this->start_controls_section(
 			'section_sub_heading_style',
 			[
@@ -949,6 +909,30 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'background_subtext',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-sub-heading.top',
+				'condition' => [
+		            'icon_direction' => 'top',
+		        ],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'background_subtext_top',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-sub-heading',
+				'condition' => [
+		            'icon_direction' => ['left', 'right'],
+		        ],
+			]
+		);
+
+		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'sub_heading_typography',
@@ -956,6 +940,73 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .e-e-heading .eel-sub-heading span',
 			]
 		);
+
+		$this->add_group_control(
+		    \Elementor\Group_Control_Border::get_type(),
+		    [
+		        'name' => 'subtext_border',
+		        'label' => esc_html__( 'Border', 'easy-elements' ),
+		        'selector' => '{{WRAPPER}} .eel-sub-heading',
+		    ]
+		);
+
+		$this->add_control(
+		    'subtext_icon_size',
+		    [
+		        'label' => esc_html__( 'Icon Size', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'range' => [
+		            'px' => [
+		                'min' => 6,
+		                'max' => 100,
+		            ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading i, {{WRAPPER}} .eel-sub-heading svg' => 'font-size: {{SIZE}}{{UNIT}};',
+		        ],
+		        'description' => esc_html__( 'Adjust the icon size in pixels for the subheading icon.', 'easy-elements' ),
+		        'condition' => [
+		            'sub_heading_type' => 'icon',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'subtext_border_radius',
+		    [
+		        'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'subtext_padding',
+		    [
+		        'label' => esc_html__( 'Padding', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);	
+
+		$this->add_control(
+		    'sub_heading_margin',
+		    [
+		        'label' => esc_html__( 'Margin', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
 		$this->end_controls_section();
 
 
@@ -977,6 +1028,16 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'background_highlight',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .e-e-heading .e-e-title span',
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
@@ -985,6 +1046,43 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .e-e-heading .e-e-title span',
 			]
 		);	
+
+		$this->add_responsive_control(
+		    'highlight_padding',
+		    [
+		        'label' => esc_html__( 'Padding', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .e-e-heading .e-e-title span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);	
+
+		$this->add_control(
+		    'highlight_margin',
+		    [
+		        'label' => esc_html__( 'Margin', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .e-e-heading .e-e-title span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'hithlight_border_radius',
+		    [
+		        'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .e-e-heading .e-e-title span' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
 		$this->end_controls_section();
 
 		// Description
@@ -1063,7 +1161,6 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 	    $settings = $this->get_settings_for_display();
-		
 
 	    $tag = isset($settings['title_tag']) ? $settings['title_tag'] : 'h2';
 	    $title = preg_replace_callback( '/\{\{(.*?)\}\}/', function( $matches ) {
@@ -1133,7 +1230,8 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 
 			if ( ! empty( $title ) ) {
 				$gradient_class = ! empty( $settings['show_gradient_title'] ) ? ' e-e-gradient-title' : '';
-				$tag_class = 'e-e-title' . $gradient_class;
+				$image_fill_class = ( ! empty( $settings['enable_title_image_fill'] ) ) ? ' e-e-image-fill' : '';
+				$tag_class = 'e-e-title' . $gradient_class . $image_fill_class;
 
 				printf(
 					'<%1$s class="%2$s" %3$s>%4$s</%1$s>',
