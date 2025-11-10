@@ -941,6 +941,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'x_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'X Feed',
+                'description' => 'This Widget is X (twitter) feeds',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );

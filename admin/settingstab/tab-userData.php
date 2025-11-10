@@ -12,9 +12,6 @@ $fm = new Easyel_FieldManager($fields_dir);
 
 
 $settings = get_option('easy_element_user_data', []);
-echo '<pre>';
-print_r($settings);
-echo '</pre>';
 $settings_sections = [
     [
         'id' => 'social_feeds',
@@ -42,19 +39,32 @@ $settings_fields = [
         'label' => 'Instgram',
         'type' => 'fields_group',
         'options' => [
-            [ 'id' => 'page_id', 'name' => 'page_id', 'type' => 'text', 'default' => '', 'placeholder' => 'Page ID' ],
-            [ 'id' => 'page_access_token', 'name' => 'page_access_token', 'type' => 'text', 'default' => '', 'class' => 'w-100', 'placeholder' => 'Page Access Token' ],
+            [ 'id' => 'username', 'name' => 'username', 'type' => 'text', 'default' => '', 'placeholder' => 'easy_elements' ],
+            [ 'id' => 'page_access_token', 'name' => 'page_access_token', 'type' => 'text', 'default' => '', 'class' => 'w-100', 'placeholder' => 'Access Token' ],
         ],
         'value' => !empty($settings['insta_config']) ? $settings['insta_config'] : [],
         'default' => '',
     ],
+    // [   
+    //     'section_id' => 'social_feeds',
+    //     'id' => 'test',
+    //     'name' => 'test',
+    //     'label' => 'Test',
+    //     'type' => 'text',
+    //     'value' => !empty($settings['test']) ? $settings['test'] : '',
+    //     'default' => '',
+    // ],
     [   
         'section_id' => 'social_feeds',
-        'id' => 'test',
-        'name' => 'test',
-        'label' => 'Test',
-        'type' => 'text',
-        'value' => !empty($settings['test']) ? $settings['test'] : '',
+        'id' => 'x_config',
+        'name' => 'x_config',
+        'label' => 'X (Twitter)',
+        'type' => 'fields_group',
+        'options' => [
+            [ 'id' => 'username', 'name' => 'username', 'type' => 'text', 'default' => '', 'placeholder' => 'elonmusk' ],
+            [ 'id' => 'access_token', 'name' => 'access_token', 'type' => 'text', 'default' => '', 'class' => 'w-100', 'placeholder' => 'AAAAAAAAAAAAAAAAAAAAABiE5QEAAAAA8OGKgMLHfk4uFEoMIpkthsM9NWIOz0tN6heNenImqTtgBA' ],
+        ],
+        'value' => !empty($settings['x_config']) ? $settings['x_config'] : [],
         'default' => '',
     ],
 ];
