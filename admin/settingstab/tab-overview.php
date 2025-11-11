@@ -24,7 +24,7 @@ if (!defined('ABSPATH')) {
                             <span><?php esc_html_e('502 reviews','easy-elements' )?></span>
                         </div>
                     </div>
-                    <a href="#" class="easyel-btn easyel-decoration-none">
+                    <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none">
                         <i class="easyelIcon-crown"></i>
                         <?php esc_html_e('Upgrade to pro','easy-elements' )?>
                     </a>
@@ -48,7 +48,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Read Easy Documentation','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. Build awesome websites for you or your clients with ease.', 'easy-elements'); ?></p>
                 </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/docs/" class="easyel-btn easyel-decoration-none">
                     <i class="easyelIcon-tick-square"></i>
                     <?php esc_html_e('Get started','easy-elements' )?>
                 </a>
@@ -195,9 +195,9 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Support & Feedback','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Feeling like to consult with an expert? Take live Chat support immediately from Easy Elements. We are always ready to help you 24/7.', 'easy-elements'); ?></p>
                 </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://themewant.com/support/" class="easyel-btn easyel-decoration-none">
                     <i class="easyelIcon-messages"></i>
-                    <?php esc_html_e('Get Support','easy-elements' )?>
+                    <?php esc_html_e('Get Support','easy-elements' ); ?>
                 </a>
             </div>
             <div class="easyel-support-item easyel-border-radius-20 easyel-support-item-right">
@@ -206,7 +206,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('News Letter Subscription','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('To get updated news, current offers, deals, and tips please subscribe to our Newsletters.', 'easy-elements'); ?></p>
                </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none">
                     <i class="easyelIcon-notification"></i>
                     <?php esc_html_e('Subscribe Now','easy-elements' )?>
                 </a>
