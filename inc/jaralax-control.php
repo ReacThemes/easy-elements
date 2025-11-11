@@ -64,7 +64,7 @@ class Easyel_custom_class {
                     '%' => [ 'min' => 0, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax' => 'height: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
                     '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .has-jarallax-img .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
             ]

@@ -2349,7 +2349,7 @@ header.eel-up-scroll {
     position: fixed;
     top: 0;
     right: 0;
-    width: 370px;
+    width: 420px;
     height: 100%;
     background: #fff;
     transform: translateX(100%);
@@ -2394,7 +2394,7 @@ body.logged-in{
     }    
 }
 
-.sidebar-on-mobile li.menu-item:not(.easyel-mega--current-active) a {
+.sidebar-on-mobile li.menu-item a {
     display: block;
     padding: 12px 0;
     max-width: 100%;
@@ -2405,6 +2405,10 @@ body.logged-in{
 
 .sidebar-on-mobile li+li a {
     border-top: 1px solid #00000017;
+}
+
+.sidebar-on-mobile ul.easyel-mega--current li+li a {
+    border-top: none;
 }
 
 .sidebar-on-mobile .eel-nav-menu .menu-item-has-children .sub-menu {
@@ -2448,3 +2452,5 @@ body.sidebar-on-mobile-active::before {
     background: rgba(0,0,0,0.4);
     z-index: 9998;
 }
+
+
