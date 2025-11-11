@@ -392,74 +392,67 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 		$content_template = ! empty( $settings['content_template'] ) ? $settings['content_template'] : '';
 		$blur = ( isset( $settings['need_blur_effect'] ) && $settings['need_blur_effect'] === 'yes' ) ? 'eel-blur-effect' : '';
 		$unique_id = 'eel-offcanvas-' . $this->get_id();
-		?>
-		
-		<div class="eel-offcanvas-wrapper <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
-			<div class="eel-offcanvas-toggle">
+		?>		
+
+		<div class="eel-offcanvas-wrapper <?php echo esc_attr($settings['offcanvas_layout']); ?>">
+			<div class="eel-offcanvas-toggle" data-target="#<?php echo esc_attr($unique_id); ?>">
 				<span class="eel-offcanvas-toggle-text">
-					<?php if( !empty($btn_text) ):?> 
-						<em class="eel-icon-text"><?php echo esc_html( $btn_text ); ?></em>
+					<?php if (!empty($btn_text)) : ?> 
+						<em class="eel-icon-text"><?php echo esc_html($btn_text); ?></em>
 					<?php endif; ?>
-					<?php 
-					if ( ! empty($settings['offcanvas_layout'] == 'classic') ) {					
-						if ( ! empty( $settings['btn_icon']['value'] ) ) {
-							\Elementor\Icons_Manager::render_icon( $settings['btn_icon'], [ 'aria-hidden' => 'true' ] );
-						} else {
-							?>
+
+					<?php if ($settings['offcanvas_layout'] === 'classic') : ?>
+						<?php
+						if (!empty($settings['btn_icon']['value'])) {
+							\Elementor\Icons_Manager::render_icon($settings['btn_icon'], ['aria-hidden' => 'true']);
+						} else { ?>
 							<div class="eel-icon-menu-wrap">
 								<em class="eel-icon-menu"></em>
 								<em class="eel-icon-menu"></em>
 							</div>
-							<?php
-						}
-					} else {
-					?>
-					<label>						
-						<span></span>
-						<span></span>
-						<span></span>
-					</label>
-					<?php } ?>
+						<?php } ?>
+					<?php else : ?>
+						<label>						
+							<span></span><span></span><span></span>
+						</label>
+					<?php endif; ?>
 				</span>
 			</div>			
+
 			<?php
-			if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			add_action( 'wp_footer', function() use ($settings, $unique_id, $blur) { ?>
-				<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($blur); ?> <?php echo esc_attr($settings['position_offcanvas']); ?> <?php echo esc_attr ($settings['offcanvas_layout']); ?>">
-					<div class="eel-offcanvas-overlay"></div>
-					<div class="eel-offcanvas-panel">
-						<?php if( $settings['offcanvas_layout'] == 'classic' ){ ?>
-						<span class="eel-offcanvas-close eel-offcanvas-toggle">
-							<?php
-								if ( ! empty( $settings['close_icon']['value'] ) ) {
-									\Elementor\Icons_Manager::render_icon( $settings['close_icon'], [ 'aria-hidden' => 'true' ] );
-								}else{
-									$unicon_icon = '<i class="unicon-close"></i>';
-									echo wp_kses_post( $unicon_icon );
+			if (!\Elementor\Plugin::$instance->editor->is_edit_mode()) {
+				add_action('wp_footer', function() use ($settings, $unique_id, $blur) { ?>
+					<div id="<?php echo esc_attr($unique_id); ?>" class="eel-offcanvas <?php echo esc_attr($blur . ' ' . $settings['position_offcanvas'] . ' ' . $settings['offcanvas_layout']); ?>">
+						<div class="eel-offcanvas-overlay"></div>
+						<div class="eel-offcanvas-panel">
+							<?php if ($settings['offcanvas_layout'] === 'classic') { ?>
+								<span class="eel-offcanvas-close eel-offcanvas-toggle" data-target="#<?php echo esc_attr($unique_id); ?>">
+									<?php
+									if (!empty($settings['close_icon']['value'])) {
+										\Elementor\Icons_Manager::render_icon($settings['close_icon'], ['aria-hidden' => 'true']);
+									} else {
+										echo '<i class="unicon-close"></i>';
+									}
+									?>
+								</span>
+							<?php } else { ?>
+								<span class="eel-offcanvas-close eel-offcanvas-toggle eel-modern-close" data-target="#<?php echo esc_attr($unique_id); ?>">
+									<label class="eel-modern-close-toggle">						
+										<span></span><span></span><span></span>
+									</label>
+								</span>
+							<?php } ?>
+
+							<div class="eel-offcanvas-content">
+								<?php
+								if (!empty($settings['content_template'])) {
+									echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display($settings['content_template']);
 								}
-							?>
-						</span>
-						<?php } else { ?>
-						<span class="eel-offcanvas-close eel-offcanvas-toggle eel-modern-close">
-							<label class="eel-modern-close-toggle">						
-								<span></span>
-								<span></span>
-								<span></span>
-							</label>
-						</span>
-						<?php } ?>
-						<div class="eel-offcanvas-content">
-							<?php
-							if ( ! empty( $settings['content_template'] ) ) {
-								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, Elementor outputs prepared HTML.
-								echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $settings['content_template'] );
-							} else {								
-							}
-							?>
+								?>
+							</div>
 						</div>
 					</div>
-				</div>
-			<?php } );
+				<?php });
 			}
 			?>
 		</div>

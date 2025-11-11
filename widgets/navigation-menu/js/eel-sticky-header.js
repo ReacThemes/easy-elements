@@ -1,6 +1,6 @@
 (function($) {
 	function initStickyHeaderScript($scope) {
-		var header = $('header');
+		var header = $('header.easy-site-header');
 		var page = $('#page');
 		var topbar = $('.entro-topbar-sticky-hide-yes');
 		var isFixedHeader = $('body').hasClass('easyel-fixed-header');

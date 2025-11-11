@@ -1853,23 +1853,24 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 		$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
 
-		if ( $settings['enable_sticky_header'] === 'yes' ) {
+		if ( ! empty( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
 			wp_enqueue_script(
 				'eel-sticky-header',
-				plugin_dir_url(__FILE__) . 'js/eel-sticky-header.js',
-				array('jquery'),
-				'1.0',
+				plugin_dir_url( __FILE__ ) . 'js/eel-sticky-header.js',
+				array( 'jquery' ),
+				filemtime( plugin_dir_path( __FILE__ ) . 'js/eel-sticky-header.js' ),
 				true
 			);
 		}	
 
 
-		if ( 'yes' === $settings['fixed_top_sticky'] ) {
-			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
+		if ( ! empty( $settings['fixed_top_sticky'] ) && 'yes' === $settings['fixed_top_sticky'] ) {
+			
+			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );		
 
 			$inline_js = "
 				document.addEventListener('DOMContentLoaded', function() {
-					var header = document.querySelector('header');
+					var header = document.querySelector('header.easy-site-header');
 					if (header) {
 						header.classList.add('eel-fixed-top-sticky');
 					}
