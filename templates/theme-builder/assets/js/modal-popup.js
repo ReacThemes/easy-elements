@@ -84,14 +84,14 @@
       const $row = $wrapper.find(".easyel-condition-row").first().clone();
 
       $row.find("select.easyel-include-type").val("include");
-      $row.find("select.easyel-condition-main").val("entire-site");
+    //  $row.find("select.easyel-condition-main").val("entire-site");
       $row.find("select.easyel-condition-sub").empty();
 
-      if ($row.find("select.easyel-condition-main").val() === "entire-site") {
-          $row.find("select.easyel-condition-sub").hide();
-      } else {
+      // if ($row.find("select.easyel-condition-main").val() === "entire-site") {
+      //     $row.find("select.easyel-condition-sub").hide();
+      // } else {
           $row.find("select.easyel-condition-sub").show();
-      }
+     // }
 
       // Append to wrapper
       $wrapper.append($row);
@@ -203,9 +203,10 @@
       var mainValue = $mainSelect.val();
       $subSelect.empty();
 
-      if (mainValue === "entire-site") {
-        $subSelect.hide();
-      } else if (mainValue === "archives") {
+      // if (mainValue === "entire-site") {
+      //   $subSelect.hide();
+      //} else if (mainValue === "archives") {
+      if (mainValue === "archives") {
         $subSelect.show();
 
         $.ajax({
@@ -396,7 +397,7 @@
 
     function easyel_render_condition_row(cond = {}) {
       let include = cond.include || "include";
-      let main = cond.main || "entire-site";
+      let main = cond.main || "";
 
       return `
         <div class="easyel-condition-row-edit">
@@ -409,9 +410,6 @@
                 }>Exclude</option>
             </select>
             <select class="easyel-condition-main">
-                <option value="entire-site" ${
-                  main == "entire-site" ? "selected" : ""
-                }>Entire Site</option>
                 <option value="archives" ${
                   main == "archives" ? "selected" : ""
                 }>Archives</option>

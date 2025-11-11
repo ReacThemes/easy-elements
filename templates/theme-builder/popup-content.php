@@ -32,7 +32,6 @@ if (!defined('ABSPATH')) {
                     <option value="exclude">Exclude</option>
                 </select>
                 <select class="easyel-condition-main">
-                    <option value="entire-site">Entire Site</option>
                     <option value="archives">Archives</option>
                     <option value="singular">Singular</option>
                 </select>
