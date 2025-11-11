@@ -1970,6 +1970,7 @@ header.eel-sticky-header-on.eel-up-scroll .elementor-2364 .elementor-element.ele
   background: none;
 }
 
+header.eel-sticky-header-on.eel--fixed-top-sticky,
 header.eel-sticky-header-on.eel-up-scroll {
   box-shadow: 0 2px 7px rgba(0, 0, 0, 0.0509803922);
 }
@@ -2126,7 +2127,7 @@ body.logged-in .sidebar-on-mobile .eel-nav-menu-icon {
   top: 50px;
 }
 
-.sidebar-on-mobile li.menu-item a {
+.sidebar-on-mobile li.menu-item:not(.easyel-mega--current-active) a {
   display: block;
   padding: 12px 0;
   max-width: 100%;

@@ -2213,6 +2213,7 @@ header.eel-sticky-header-on.eel-up-scroll{
     }
 }
 
+header.eel-sticky-header-on.eel--fixed-top-sticky,
 header.eel-sticky-header-on.eel-up-scroll{
     box-shadow: 0 2px 7px #0000000d;
 }
@@ -2393,7 +2394,7 @@ body.logged-in{
     }    
 }
 
-.sidebar-on-mobile li.menu-item a {
+.sidebar-on-mobile li.menu-item:not(.easyel-mega--current-active) a {
     display: block;
     padding: 12px 0;
     max-width: 100%;
