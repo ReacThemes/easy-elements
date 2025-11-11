@@ -19,7 +19,6 @@
                                         <div class="rt-elements-preloader-rt-shape"><img src="${rtElementsTemplatesManager.logoUrl}" alt="RtElements"></div>
                                     </div>
                                 </div>
-                               
                                 <div id="elementor-template-library-toolbar">
                                     <div id="elementor-template-library-filter-toolbar-remote" class="elementor-template-library-filter-toolbar">
                                         <div id="elementor-template-library-cat-filter">
@@ -48,11 +47,18 @@
                         onShow: function () {
 
                             e.modal.getElements("widget").addClass("elementor-templates-modal");
-                            e.modal.getElements("header").html('<div class="elementor-templates-modal__header"><div class="elementor-templates-modal__header__logo-area rt-elements-layout-library--logo-area"><div class="elementor-templates-modal__header__logo"><span class="elementor-templates-modal__header__logo__icon-wrapper e-logo-wrapper"><img src="'+rtElementsTemplatesManager.headerLogoUrl+'" alt="RtElements"></span><span class="elementor-templates-modal__header__logo__title">RT Elements</span></div></div><div class="elementor-templates-modal__header__menu-area" data-disabled="false"><div id="elementor-template-library-header-menu"><div class="elementor-template-library-menu-item" data-tab="templates">Templates</div><div class="elementor-template-library-menu-item " data-tab="pages">Pages</div><div class="elementor-template-library-menu-item elementor-active" data-tab="sections">Sections</div></div></div><div class="elementor-templates-modal__header__items-area"><div class="elementor-templates-modal__header__close elementor-templates-modal__header__close--normal elementor-templates-modal__header__item"><i class="eicon-close" aria-hidden="true" title="Close"></i><span class="elementor-screen-only">Close</span></div></div></div>')
+                            e.modal.getElements("header").html('<div class="elementor-templates-modal__header"><div class="elementor-templates-modal__header__logo-area rt-elements-layout-library--logo-area"><div class="elementor-templates-modal__header__logo"><span class="elementor-templates-modal__header__logo__icon-wrapper e-logo-wrapper"><img src="'+rtElementsTemplatesManager.headerLogoUrl+'" alt="RtElements"></span><span class="elementor-templates-modal__header__logo__title">Easy Elements</span></div></div><div class="elementor-templates-modal__header__menu-area" data-disabled="false"><div id="elementor-template-library-header-menu"><div class="elementor-template-library-menu-item" data-tab="templates">Templates</div><div class="elementor-template-library-menu-item " data-tab="pages">Pages</div><div class="elementor-template-library-menu-item elementor-active" data-tab="sections">Sections</div></div></div><div class="elementor-templates-modal__header__items-area"><div class="elementor-templates-modal__header__close elementor-templates-modal__header__close--normal elementor-templates-modal__header__item"><i class="eicon-close" aria-hidden="true" title="Close"></i><span class="elementor-screen-only">Close</span></div></div></div>')
                            
                             let activeTab = $('#rtElementsTemplatesLibrary .elementor-template-library-menu-item.elementor-active').data('tab'),
                                 templatesContainer = $('#rtElementsTemplatesLibrary #elementor-template-library-templates-container'),
                                 page = 1;
+
+                            let catFilterDiv = $('#elementor-template-library-cat-filter');
+                            $('#elementor-template-library-cat-filter').hide();
+
+                            if (activeTab === 'sections') {
+                                $('#elementor-template-library-cat-filter').show();
+                            }
 
                             
                             rtElementsTemplatesManager.templatesContainer = templatesContainer;
@@ -61,19 +67,29 @@
                             .then((templates) => {
                                 if (templates) {
 
+                                    console.log("Templates JSON:", JSON.stringify( templates, null, 2 ) );
+
                                     window.rtElementsTemplatesManager.templates = templates;
                                     rtElementsTemplatesLibrary.pushTemplatesHtml(templates, activeTab, 'html');
 
-                                    // load taxonomies in filter Selection
-                                    let taxonomies = templates.taxonomies.categories,
-                                        catSelectEl = $('#rt-elements-template-library-filter-cat'), // Assuming it's an ID selector
-                                        optsEl = '<option value="">All</option>';
+                                    if(activeTab === 'sections'){
+                                       
+                                        let optsEl = '<option value="">All</option>';
+                                        const categorySet = new Set();
 
-                                    taxonomies.forEach(taxonomy => {
-                                        optsEl += `<option value="${taxonomy.slug}">${taxonomy.name}</option>`;
-                                    });
+                                        templates.layouts.forEach(template => {
+                                            if (template.categories) {
+                                                Object.values(template.categories).forEach(cat => {
+                                                    if (!categorySet.has(cat.slug)) {
+                                                        categorySet.add(cat.slug);
+                                                        optsEl += `<option value="${cat.slug}">${cat.title}</option>`;
+                                                    }
+                                                });
+                                            }
+                                        });
 
-                                    catSelectEl.html(optsEl); // Append all options at once
+                                        $('#rt-elements-template-library-filter-cat').html(optsEl);
+                                    }
 
                                     rtElementsTemplatesLibrary.loadMoreTemplates();
                                 } else {
@@ -83,7 +99,7 @@
                             .catch((error) => {
                                 console.error('Error in template fetching:', error);
                             });
-                            
+
                         },
                         onHide: function () {
                             "currentRequest" in window.rtElementsTemplatesLibraryModal && window.rtElementsTemplatesLibraryModal.currentRequest.reject();
@@ -115,9 +131,6 @@
             rtElementsTemplatesLibrary.getTemplates(activeTab, 1)
             .then((templates) => {
                 if (templates) {
-
-                    console.log("update templates here... ", JSON.stringify(templates, null, 2));
-
                     
                     rtElementsTemplatesLibrary.pushTemplatesHtml( templates, activeTab, 'html' );
                 } else {

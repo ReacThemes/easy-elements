@@ -150,7 +150,8 @@
             }
         }
     }
-    &[data-templates-tab="templates"] {
+    &[data-templates-tab="templates"],
+    &[data-templates-tab="pages"] {
         .elementor-template-library-filter-toolbar {
             visibility: hidden;
         }
