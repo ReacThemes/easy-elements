@@ -115,8 +115,11 @@
             rtElementsTemplatesLibrary.getTemplates(activeTab, 1)
             .then((templates) => {
                 if (templates) {
+
+                    console.log("update templates here... ", JSON.stringify(templates, null, 2));
+
                     
-                    rtElementsTemplatesLibrary.pushTemplatesHtml(templates, activeTab, 'html');
+                    rtElementsTemplatesLibrary.pushTemplatesHtml( templates, activeTab, 'html' );
                 } else {
                     console.error('No templates returned');
                 }
@@ -207,9 +210,10 @@
         pushTemplatesHtml: function (templates, activeTab = 'pages', insertCallback = 'append') {
             const rtElementsTemplatesLibraryEl = $('#rtElementsTemplatesLibrary');
             const templatesContainer = rtElementsTemplatesManager.templatesContainer;
-        
             // Determine the items to render based on activeTab
             const items = activeTab === 'templates' ? templates.taxonomies.groups : templates.layouts;
+
+            console.log( activeTab );
         
             // Update the active tab data attribute
             rtElementsTemplatesLibraryEl.attr('data-templates-tab', activeTab);

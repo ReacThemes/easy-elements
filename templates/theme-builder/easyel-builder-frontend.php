@@ -107,7 +107,7 @@ class Easyel_Theme_Builder_Front {
             if ( ($cond['include'] ?? 'include') !== 'include' ) continue;
 
             // Only allow "all archive" and "all singular"
-            if ( ( $type === 'archive' && $sub === 'index' ) || ( $type === 'archive' && $sub === 'entire-site' ) ) {
+            if ( ( $type === 'archive' && $sub === 'index' ) ) {
 
                 if ( class_exists('WooCommerce') && ( is_shop() || is_product_category() || is_product_tag() || is_product_taxonomy() ) ) {
                     return false;
@@ -118,7 +118,7 @@ class Easyel_Theme_Builder_Front {
                 }
             }
 
-            if ( ( $type === 'single' && $sub === 'all' ) || ( $type === 'single' && $sub === 'entire-site' ) ) {
+            if ( ( $type === 'single' && $sub === 'all' ) ) {
                 if ( class_exists('WooCommerce') && (
                     is_singular('product') || 
                     is_cart() || 
