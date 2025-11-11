@@ -65,8 +65,8 @@ class EasyEa_Common_Extension_Module {
 
 		foreach( $sections as $id => $section ) {
 
-			if ( $id === 'cursor_hover' &&  class_exists( 'Easy_Elements_Pro' ) ) {
-				continue; 
+			if ( in_array( $id, [ 'cursor_hover', 'cursor_move','scroll_trigger' ], true ) && class_exists( 'Easy_Elements_Pro' ) ) {
+				continue;
 			}
 
 			$element->start_controls_section(

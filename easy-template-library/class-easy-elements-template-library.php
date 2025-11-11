@@ -6,7 +6,7 @@ class Easy_Elements_Templates_Library {
 	private $assets_url;
 	private $rest_url;
 
-	const SITE_URL  = 'https://wpeasyelements.com';
+	const SITE_URL  = 'https://wpeasyelements.com/demotemplate';
 
 	protected static $instance = null;
 
