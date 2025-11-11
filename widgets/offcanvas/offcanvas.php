@@ -133,7 +133,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 					'.eel-offcanvas' => 'width: {{SIZE}}{{UNIT}} !important;',
 				],
 				'condition' => [
-					'offcanvas_layout' => 'classic',
+					'offcanvas_layout' => ['classic', 'modern'],
 				],
 			]
 		);

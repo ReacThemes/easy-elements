@@ -344,6 +344,16 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+        $this->add_responsive_control('item_spacing', [
+            'label' => __('Item Spacing', 'easy-elements'),
+            'type' => \Elementor\Controls_Manager::SLIDER,
+            'condition' => [
+                'icon_direction' => ['left', 'right'],
+            ],
+            'selectors' => [
+                '{{WRAPPER}} .ee--icon-box.right, {{WRAPPER}} .ee--icon-box.left' => 'gap: {{SIZE}}px;',
+            ],
+        ]);
 
         $this->start_controls_tabs('item_background_tabs');
 
@@ -1434,11 +1444,10 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 $item_hover_styles  = !empty( $settings['item_bg_hover_styles'] ) ? $settings['item_bg_hover_styles'] : '';
 
             ?>
+            <?php if ( $link ) : ?>
+                <a href="<?php echo esc_url($link); ?>"<?php echo esc_attr($target) . esc_attr($nofollow); ?>>
+            <?php endif; ?>
             <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?>">
-                <?php if ( $link ) : ?>
-                    <a href="<?php echo esc_url($link); ?>"<?php echo esc_attr($target) . esc_attr($nofollow); ?>>
-                <?php endif; ?>
-
                 <?php if ( isset( $settings['icon']['value'] ) && $settings['icon']['value'] ) : ?>
                     <span class="eel-icon">
                         <?php 
@@ -1535,12 +1544,11 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
 
                 <?php if ( $settings['icon_direction'] === 'left' || $settings['icon_direction'] === 'right' ) : ?>
                     </div>
-                <?php endif; ?>
-
-                <?php if ( $link ) : ?>
-                    </a>
-                <?php endif; ?>
-            </div>                         
+                <?php endif; ?>                
+            </div>
+            <?php if ( $link ) : ?>
+                </a>
+            <?php endif; ?>                         
         </div>
     <?php
     }
