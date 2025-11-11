@@ -24,7 +24,7 @@ if (!defined('ABSPATH')) {
                             <span><?php esc_html_e('502 reviews','easy-elements' )?></span>
                         </div>
                     </div>
-                    <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none">
+                    <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none" target="_blank">
                         <i class="easyelIcon-crown"></i>
                         <?php esc_html_e('Upgrade to pro','easy-elements' )?>
                     </a>
@@ -48,7 +48,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Read Easy Documentation','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. Build awesome websites for you or your clients with ease.', 'easy-elements'); ?></p>
                 </div>
-                <a href="https://wpeasyelements.com/docs/" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/docs/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-tick-square"></i>
                     <?php esc_html_e('Get started','easy-elements' )?>
                 </a>
@@ -97,7 +97,7 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
             <div class="easyel-video-btn">
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="#" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-video-tick"></i>
                     <?php esc_html_e('Watch more videos','easy-elements' )?>
                 </a>
@@ -175,9 +175,9 @@ if (!defined('ABSPATH')) {
         <div class="easyel-requestFeature-heading easyel-section-heading">
             <h2 class="easyel-title"><?php esc_html_e('Missing Any Feature','easy-elements');?></h2>
             <p class="easyel-desc"><?php esc_html_e('Flex is a Small SaaS Business. Flex isn’t a traditional company. We believe a diverse team, approaches to work and transparency are key to our success.', 'easy-elements'); ?></p>
-            <a href="#" class="easyel-btn easyel-decoration-none">
+            <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
                 <i class="easyelIcon-sms-tracking"></i>
-                <?php esc_html_e('Request Feature','easy-elements' )?>
+                <?php esc_html_e('Request Feature','easy-elements' ); ?>
             </a>
         </div>
         <div class="easyel-requestFeature-image">
@@ -195,7 +195,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Support & Feedback','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Feeling like to consult with an expert? Take live Chat support immediately from Easy Elements. We are always ready to help you 24/7.', 'easy-elements'); ?></p>
                 </div>
-                <a href="https://themewant.com/support/" class="easyel-btn easyel-decoration-none">
+                <a href="https://themewant.com/support/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-messages"></i>
                     <?php esc_html_e('Get Support','easy-elements' ); ?>
                 </a>
@@ -206,7 +206,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('News Letter Subscription','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('To get updated news, current offers, deals, and tips please subscribe to our Newsletters.', 'easy-elements'); ?></p>
                </div>
-                <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-notification"></i>
                     <?php esc_html_e('Subscribe Now','easy-elements' )?>
                 </a>
