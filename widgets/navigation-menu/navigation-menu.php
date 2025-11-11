@@ -488,7 +488,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,		
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, .sidebar-on-mobile li.menu-item:not(.easyel-mega--current-active) a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, .sidebar-on-mobile li.menu-item a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
 				],
 			]
 		);
@@ -497,7 +497,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'color_menu_item_m_typography',
 				'label' => esc_html__('Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} body .eel-mobile .menu-item a.eel-menu-item, body .sidebar-on-mobile li.menu-item:not(.easyel-mega--current-active) a',
+				'selector' => '{{WRAPPER}} body .eel-mobile .menu-item a.eel-menu-item, body .sidebar-on-mobile li.menu-item a',
 			]
 		); 
 
@@ -1825,7 +1825,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		'fallback_cb' => '__return_empty_string',
 		'container'   => '',
 		'walker'      => new Easyel_Menu_Walker(),
-		'menu_last_item' => $settings['menu_last_item'], // Pass the menu_last_item setting to the walker
+		'menu_last_item' => $settings['menu_last_item'],
 	];
 
 	if ( 'yes' === $settings['schema_support'] ) {
@@ -1853,12 +1853,12 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 		$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
 
-		if ( $settings['enable_sticky_header'] === 'yes' ) {
+		if ( ! empty( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
 			wp_enqueue_script(
 				'eel-sticky-header',
-				plugin_dir_url(__FILE__) . 'js/eel-sticky-header.js',
-				array('jquery'),
-				'1.0',
+				plugin_dir_url( __FILE__ ) . 'js/eel-sticky-header.js',
+				array( 'jquery' ),
+				filemtime( plugin_dir_path( __FILE__ ) . 'js/eel-sticky-header.js' ), 
 				true
 			);
 		}	
@@ -1869,7 +1869,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 			$inline_js = "
 				document.addEventListener('DOMContentLoaded', function() {
-					var header = document.querySelector('header');
+					var header = document.querySelector('header.easy-site-header');
 					if (header) {
 						header.classList.add('eel-fixed-top-sticky');
 					}
@@ -1878,6 +1878,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 			wp_add_inline_script( 'eel-sticky-header', $inline_js );
 		}
+		
 		if ( 'cta' === $settings['menu_last_item'] ) {
 
 			$this->add_render_attribute( 'eel-main-menu', 'data-last-item', $settings['menu_last_item'] );
@@ -1951,34 +1952,31 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 			<?php
 				$show_mobile_on_sidebar = isset( $settings['show_mobile_on_sidebar'] ) && 'yes' === $settings['show_mobile_on_sidebar'];
-
 				if ( $show_mobile_on_sidebar ) {
-					$this->add_render_attribute( 'eel-nav-menu-mobile', 'class', 'sidebar-on-mobile' );
-
-					
+					$this->add_render_attribute( 'eel-nav-menu-mobile', 'class', 'sidebar-on-mobile' );					
 					$widget_instance = $this;
-
 					add_action( 'wp_footer', function() use ( $args, $widget_instance ) {
 						?>
 						<nav <?php $widget_instance->print_render_attribute_string( 'eel-nav-menu-mobile' ); ?>>
 							<span class="eel-nav-menu-icon">
 							<i class="unicon-close"></i>
 							</span>
-							<?php
-							echo wp_kses_post(
-								wp_nav_menu(
-									array_merge(
-										$args,
-										[ 'echo' => false ]
+							<?php							
+							printf(
+									'%s',
+									wp_nav_menu(
+										array_merge(
+											$args,
+											[ 'echo' => false ]
+										)
 									)
-								)
-							);
+								);
 							?>
 						</nav>
 						<?php
 					});
 				}
-				?>
+			?>
 
 			<nav <?php $this->print_render_attribute_string( 'eel-nav-menu' ); ?>>
 				<?php echo wp_nav_menu( $args ); ?> 

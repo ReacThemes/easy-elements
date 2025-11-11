@@ -376,14 +376,14 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 					'color_mode' => 'global',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .eel-social-button:hover i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .eel-social-button:hover svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .eel-social-button:hover i'   => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-social-button:hover svg' => 'fill: {{VALUE}} !important;',
 				],
 			]
 		);
 
 		// Icon Size Control
-		$this->add_control(
+		$this->add_responsive_control(
 			'icon_size',
 			[
 				'label'      => esc_html__( 'Icon Size', 'easy-elements' ),
@@ -450,6 +450,7 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 				$rel = 'nofollow';
 			}
 
+			
 			$unique_class = 'eel-social-custom-' . $index;
 
 			$hover_bg = '#166fe5';

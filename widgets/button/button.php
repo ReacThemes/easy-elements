@@ -105,7 +105,7 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 				[
 					'label' => esc_html__('Icon Position', 'easy-elements'),
 					'type' => Controls_Manager::SELECT,
-					'default' => 'before',
+					'default' => 'after',
 					'options' => [
 						'before' => esc_html__('Before Text', 'easy-elements'),
 						'after' => esc_html__('After Text', 'easy-elements'),

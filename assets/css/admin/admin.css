@@ -454,10 +454,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 .easyel-overview-area .easyel-docx-area{
     gap: 40px;
 }
-/* .easyel-overview-area .easyel-docx-image-area,
-.easyel-overview-area .easyel-docx-content-area{
-    width: 50%;
-} */
 .easyel-overview-area .easyel-docx-image-area{
     background: #F9FAFD;
     padding: 50px;
@@ -993,9 +989,4 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     .easyel-section-heading .easyel-desc{
         font-size: 16px;
     }
-
-}
-
-
-@media only screen and (max-width: 768px) {
 }
