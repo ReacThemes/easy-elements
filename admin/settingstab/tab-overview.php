@@ -24,7 +24,7 @@ if (!defined('ABSPATH')) {
                             <span><?php esc_html_e('502 reviews','easy-elements' )?></span>
                         </div>
                     </div>
-                    <a href="#" class="easyel-btn easyel-decoration-none">
+                    <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none" target="_blank">
                         <i class="easyelIcon-crown"></i>
                         <?php esc_html_e('Upgrade to pro','easy-elements' )?>
                     </a>
@@ -48,7 +48,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Read Easy Documentation','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. Build awesome websites for you or your clients with ease.', 'easy-elements'); ?></p>
                 </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/docs/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-tick-square"></i>
                     <?php esc_html_e('Get started','easy-elements' )?>
                 </a>
@@ -62,7 +62,7 @@ if (!defined('ABSPATH')) {
         <div class="easyel-video-area">
             <div class="easyel-video-heading easyel-section-heading">
                 <h2 class="easyel-title"><?php esc_html_e('Video Tutorials','easy-elements');?></h2>
-                <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. ', 'easy-elements'); ?></p>
+                <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with Easy Elements. ', 'easy-elements'); ?></p>
             </div>
             <div class="easyel-video-items easyel-dflex easyel-align-center easyel-justify-between">
                 <div class="easyel-video-item">
@@ -97,9 +97,9 @@ if (!defined('ABSPATH')) {
                 </div>
             </div>
             <div class="easyel-video-btn">
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="#" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-video-tick"></i>
-                    <?php esc_html_e('Watch more videos','easy-elements' )?>
+                    <?php esc_html_e('Watch more videos','easy-elements' ); ?>
                 </a>
             </div>
         </div>
@@ -118,7 +118,7 @@ if (!defined('ABSPATH')) {
         <div class="easyel-faq-area easyel-dflex easyel-justify-between">
             <div class="easyel-faq-content-area">
                 <div class="easyel-faq-heading easyel-section-heading">
-                    <h2 class="easyel-title"><?php esc_html_e('Frequently Asked Questions','easy-elements');?></h2>
+                    <h2 class="easyel-title"><?php esc_html_e('Frequently Asked Questions','easy-elements'); ?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. ', 'easy-elements'); ?></p>
                 </div>
             </div>
@@ -126,42 +126,42 @@ if (!defined('ABSPATH')) {
                 <div class="easyel-faq-items">
                     <div class="easyel-faq-item active">
                         <button class="easyel-faq-item-heading">
-                            <span> <?php esc_html_e( 'How long does it take to ship my order?', 'easy-elements')?></span>					
+                            <span> <?php esc_html_e( 'How long does it take to ship my order?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements')?>				
+                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span><?php esc_html_e( 'What payment methods do you accept?', 'easy-elements')?></span>				
+                           <span><?php esc_html_e( 'What payment methods do you accept?', 'easy-elements'); ?></span>				
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements')?>
+                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                          <span> <?php esc_html_e( 'What shipping options do you have?', 'easy-elements')?></span>					
+                          <span> <?php esc_html_e( 'What shipping options do you have?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements')?>				
+                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span> <?php esc_html_e( 'How do I make changes to an existing order?', 'easy-elements')?></span>					
+                           <span> <?php esc_html_e( 'How do I make changes to an existing order?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements')?>					
+                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>					
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span> <?php esc_html_e( 'When will my order arrive?', 'easy-elements')?>	</span>					
+                           <span> <?php esc_html_e( 'When will my order arrive?', 'easy-elements'); ?>	</span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements')?>				
+                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
                         </div>
                     </div>
 				</div>
@@ -175,13 +175,13 @@ if (!defined('ABSPATH')) {
         <div class="easyel-requestFeature-heading easyel-section-heading">
             <h2 class="easyel-title"><?php esc_html_e('Missing Any Feature','easy-elements');?></h2>
             <p class="easyel-desc"><?php esc_html_e('Flex is a Small SaaS Business. Flex isn’t a traditional company. We believe a diverse team, approaches to work and transparency are key to our success.', 'easy-elements'); ?></p>
-            <a href="#" class="easyel-btn easyel-decoration-none">
+            <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
                 <i class="easyelIcon-sms-tracking"></i>
-                <?php esc_html_e('Request Feature','easy-elements' )?>
+                <?php esc_html_e('Request Feature','easy-elements' ); ?>
             </a>
         </div>
         <div class="easyel-requestFeature-image">
-            <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL.'admin/img/overview/question.png') ;?>" alt="Request Image">
+            <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL.'admin/img/overview/question.png');?>" alt="Request Image">
         </div>
      </div>
     <!-- End Request Feature Area  -->
@@ -195,9 +195,9 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('Support & Feedback','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('Feeling like to consult with an expert? Take live Chat support immediately from Easy Elements. We are always ready to help you 24/7.', 'easy-elements'); ?></p>
                 </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://themewant.com/support/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-messages"></i>
-                    <?php esc_html_e('Get Support','easy-elements' )?>
+                    <?php esc_html_e('Get Support','easy-elements' ); ?>
                 </a>
             </div>
             <div class="easyel-support-item easyel-border-radius-20 easyel-support-item-right">
@@ -206,9 +206,9 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('News Letter Subscription','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('To get updated news, current offers, deals, and tips please subscribe to our Newsletters.', 'easy-elements'); ?></p>
                </div>
-                <a href="#" class="easyel-btn easyel-decoration-none">
+                <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-notification"></i>
-                    <?php esc_html_e('Subscribe Now','easy-elements' )?>
+                    <?php esc_html_e('Subscribe Now','easy-elements' ); ?>
                 </a>
             </div>
         </div>

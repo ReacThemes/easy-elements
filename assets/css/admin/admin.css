@@ -938,6 +938,10 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     max-width: 100%;
 }
 
+.easyel-video-section {
+    display: none;
+}
+
 
 /****************************/
    /* End Extention Area  */

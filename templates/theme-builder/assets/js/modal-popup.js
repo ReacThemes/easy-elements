@@ -84,14 +84,11 @@
       const $row = $wrapper.find(".easyel-condition-row").first().clone();
 
       $row.find("select.easyel-include-type").val("include");
-    //  $row.find("select.easyel-condition-main").val("entire-site");
       $row.find("select.easyel-condition-sub").empty();
 
-      // if ($row.find("select.easyel-condition-main").val() === "entire-site") {
-      //     $row.find("select.easyel-condition-sub").hide();
-      // } else {
-          $row.find("select.easyel-condition-sub").show();
-     // }
+     
+      $row.find("select.easyel-condition-sub").show();
+   
 
       // Append to wrapper
       $wrapper.append($row);
@@ -203,9 +200,6 @@
       var mainValue = $mainSelect.val();
       $subSelect.empty();
 
-      // if (mainValue === "entire-site") {
-      //   $subSelect.hide();
-      //} else if (mainValue === "archives") {
       if (mainValue === "archives") {
         $subSelect.show();
 

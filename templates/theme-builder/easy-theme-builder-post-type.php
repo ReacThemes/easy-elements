@@ -478,6 +478,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             wp_send_json_success($archives);
         }
 
+
         public function easyel_get_singulars_func() {
             $singulars = [];
 

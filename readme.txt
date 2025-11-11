@@ -31,11 +31,11 @@ Ideal for developers and designers who want to save time and stay in control.
 == External services ==
 
 This plugin connects to the wpeasyelements API to fetch ready-made templates.
-It sends a request to https://wpeasyelements.com
+It sends a request to https://wpeasyelements.com/demotemplate/
 to retrieve template data.
 
 No user personal data is sent to this service.
-This service is provided by: Themewant (https://wpeasyelements.com)
+This service is provided by: Themewant (https://wpeasyelements.com/demotemplate/)
 
 
 == Frequently Asked Questions ==

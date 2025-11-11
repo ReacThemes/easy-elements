@@ -6,7 +6,7 @@ class Easy_Elements_Templates_Library {
 	private $assets_url;
 	private $rest_url;
 
-	const SITE_URL  = 'https://wpeasyelements.com/demotemplate';
+	const SITE_URL  = 'https://wpeasyelements.com/demotemplate/';
 
 	protected static $instance = null;
 
@@ -62,9 +62,9 @@ class Easy_Elements_Templates_Library {
                 "activeTab": "sections",
                 "nonce": "<?php echo esc_attr(wp_create_nonce( 'wp_rest' )); ?>",
                 "buttonIcon": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.png' ); ?>",
-                "logoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo-sm.webp' ); ?>",
+                "logoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo-sm2.webp' ); ?>",
                 "headerLogoUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-template-logo.png' ); ?>",
-                "bannerAdUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-templates-banner-ad.webp' ); ?>",
+                "bannerAdUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-templates-banner-ad2.webp' ); ?>",
                 "apiUrl": "<?php echo esc_url( $this->rest_url); ?>",
                 "thumbnailPlaceholderUrl": "<?php echo  esc_url( $this->assets_url . 'img/about-img.jpg' ); ?>",
                 "templatesContainer": document.querySelector('#rtElementsTemplatesLibrary #elementor-template-library-templates-container')

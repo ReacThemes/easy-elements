@@ -144,6 +144,6 @@
   width: 100%;
   max-width: 100%;
 }
-#rtElementsTemplatesLibrary[data-templates-tab=templates] .elementor-template-library-filter-toolbar {
+#rtElementsTemplatesLibrary[data-templates-tab=templates] .elementor-template-library-filter-toolbar, #rtElementsTemplatesLibrary[data-templates-tab=pages] .elementor-template-library-filter-toolbar {
   visibility: hidden;
 }/*# sourceMappingURL=easy-elements-template-library.css.map */
