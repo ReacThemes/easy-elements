@@ -4,11 +4,10 @@
 }
 
 .eel-site-logo {
-  display: inline-block;
+  display: grid;
   height: auto;
 }
-
-.eel-site-logo-added {
+.eel-site-logo img {
   width: 120px;
 }
 

@@ -198,7 +198,7 @@ class Easyel_Typewriter_Widget extends \Elementor\Widget_Base {
 		);
 		
 		// 🔹 Cursor Size
-		$this->add_control(
+		$this->add_responsive_control(
 			'cursor_size',
 			[
 				'label' => esc_html__( 'Font Size', 'easy-elements' ),
