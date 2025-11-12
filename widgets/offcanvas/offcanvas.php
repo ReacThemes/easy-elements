@@ -446,6 +446,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 							<div class="eel-offcanvas-content">
 								<?php
 								if (!empty($settings['content_template'])) {
+									// phpcs:ignore WordPress.Security.EscapeOutput
 									echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display($settings['content_template']);
 								}
 								?>

@@ -46,7 +46,7 @@ if (!defined('ABSPATH')) {
             <div class="easyel-docx-content-area">
                 <div class="easyel-docx-content easyel-section-heading">
                     <h2 class="easyel-title"><?php esc_html_e('Read Easy Documentation','easy-elements');?></h2>
-                    <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. Build awesome websites for you or your clients with ease.', 'easy-elements'); ?></p>
+                    <p class="easyel-desc"><?php esc_html_e('Get started with Easy Elements by reading the quick documentation guide. Build awesome websites for you or your clients with ease.', 'easy-elements'); ?></p>
                 </div>
                 <a href="https://wpeasyelements.com/docs/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-tick-square"></i>
@@ -62,7 +62,7 @@ if (!defined('ABSPATH')) {
         <div class="easyel-video-area">
             <div class="easyel-video-heading easyel-section-heading">
                 <h2 class="easyel-title"><?php esc_html_e('Video Tutorials','easy-elements');?></h2>
-                <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with Easy Elements. ', 'easy-elements'); ?></p>
+                <p class="easyel-desc"><?php esc_html_e('Get started with Easy Elements by reading the quick documentation guide.', 'easy-elements'); ?></p>
             </div>
             <div class="easyel-video-items easyel-dflex easyel-align-center easyel-justify-between">
                 <div class="easyel-video-item">
@@ -119,7 +119,7 @@ if (!defined('ABSPATH')) {
             <div class="easyel-faq-content-area">
                 <div class="easyel-faq-heading easyel-section-heading">
                     <h2 class="easyel-title"><?php esc_html_e('Frequently Asked Questions','easy-elements'); ?></h2>
-                    <p class="easyel-desc"><?php esc_html_e('Get started by spending some time with the documentation to get familiar with ElementsKit. ', 'easy-elements'); ?></p>
+                    <p class="easyel-desc"><?php esc_html_e('Get started with Easy Elements by reading the quick documentation guide.', 'easy-elements'); ?></p>
                 </div>
             </div>
             <div class="easyel-faq-item-area">
@@ -175,7 +175,7 @@ if (!defined('ABSPATH')) {
         <div class="easyel-requestFeature-heading easyel-section-heading">
             <h2 class="easyel-title"><?php esc_html_e('Missing Any Feature','easy-elements');?></h2>
             <p class="easyel-desc"><?php esc_html_e('Flex is a Small SaaS Business. Flex isn’t a traditional company. We believe a diverse team, approaches to work and transparency are key to our success.', 'easy-elements'); ?></p>
-            <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
+            <a href="https://wpeasyelements.com/contact/" class="easyel-btn easyel-decoration-none" target="_blank">
                 <i class="easyelIcon-sms-tracking"></i>
                 <?php esc_html_e('Request Feature','easy-elements' ); ?>
             </a>
