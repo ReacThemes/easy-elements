@@ -226,10 +226,14 @@
             // Determine the items to render based on activeTab
             const items = activeTab === 'templates' ? templates.taxonomies.groups : templates.layouts;
 
-            console.log( activeTab );
+            console.log("Template object:", JSON.stringify(items, null, 2));
+
+           
         
             // Update the active tab data attribute
             rtElementsTemplatesLibraryEl.attr('data-templates-tab', activeTab);
+
+             
         
             // Generate HTML for templates
             const templatesHtml = items.map(template => {
@@ -243,6 +247,10 @@
                     ? `data-template-group="${template.slug}"`
                     : `data-template-id="${template.id}" data-preview="${preview}"`;
                 const title = isTemplateTab ? template.name : template.title;
+
+               
+
+                
         
                 return `
                     <div ${attr}
@@ -308,6 +316,8 @@
                         rtElementsTemplatesLibrary.getTemplates(activeTab, page)
                             .then((templates) => {
                                 if (templates) {
+
+                                    console.log(templates);
 
                                     if(templates.layouts.length > 0){
                                         // Save to the window object rtElementsTemplatesManager
