@@ -272,6 +272,12 @@
                     insertBtnHtml = `<a data-template-id="${template.id}" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-primary"><i class="eicon-file-download" aria-hidden="true"></i><span class="elementor-button-title">Insert</span></a>`;
                 }
 
+                let easyelProActive = '';
+
+                if (isPro) {
+                    easyelProActive = 'easyel-pro';
+                }
+
                 // Sync isPro with proActive
         
                 const attr = isTemplateTab
@@ -283,7 +289,7 @@
                     <div ${attr}
                         style="--elementor-template-library-subscription-plan-label: &quot;Pro&quot;--elementor-template-library-subscription-plan-color: #92003B;" 
                         class="easyel-template-library-item elementor-template-library-template elementor-template-library-template-remote elementor-template-library-template-${activeTab} elementor-template-library-free-template">
-                        <div class="elementor-template-library-template-body easyel-template-library-body" data-template-id="${template.id}">
+                        <div class="elementor-template-library-template-body easyel-template-library-body ${easyelProActive}" data-template-id="${template.id}">
                             <img src="${thumbnail}" alt="Template Thumbnail">
                             <div class="elementor-template-library-template-preview">
                                 <i class="eicon-zoom-in-bold" aria-hidden="true"></i>

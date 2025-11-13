@@ -170,4 +170,22 @@
   width: 100%;
   height: 100%;
   border: none;
+}
+
+.easyel-template-library-body.easyel-pro {
+  position: relative !important;
+}
+
+.easyel-template-library-body.easyel-pro:before {
+  background-color: #7455FF;
+  border-radius: 2px;
+  color: #fff;
+  content: "PRO";
+  font-size: 8px;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  line-height: 1;
+  padding: 3px 5px;
+  position: absolute;
+  text-transform: uppercase;
 }/*# sourceMappingURL=easy-elements-template-library.css.map */
