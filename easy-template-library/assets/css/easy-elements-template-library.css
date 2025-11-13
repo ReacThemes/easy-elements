@@ -146,4 +146,28 @@
 }
 #rtElementsTemplatesLibrary[data-templates-tab=templates] .elementor-template-library-filter-toolbar, #rtElementsTemplatesLibrary[data-templates-tab=pages] .elementor-template-library-filter-toolbar {
   visibility: hidden;
+}
+
+.easyel-template-library-item:hover .elementor-template-library-template-name {
+  display: none !important;
+}
+
+.rt-elements-template-library-templates-preview {
+  display: none;
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px);
+  background: #fff;
+}
+
+.rt-preview-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.rt-preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
 }/*# sourceMappingURL=easy-elements-template-library.css.map */

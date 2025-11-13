@@ -82,7 +82,6 @@ class Easyel_Elements {
             'easyel-custom-fonts',
             array( $this, 'easyel_custom_fonts_page_html' )
         );
-
     }
 
     public function easyel_elements_register_settings() {

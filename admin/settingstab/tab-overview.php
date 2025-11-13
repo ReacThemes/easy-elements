@@ -206,7 +206,7 @@ if (!defined('ABSPATH')) {
                     <h2 class="easyel-title"><?php esc_html_e('News Letter Subscription','easy-elements');?></h2>
                     <p class="easyel-desc"><?php esc_html_e('To get updated news, current offers, deals, and tips please subscribe to our Newsletters.', 'easy-elements'); ?></p>
                </div>
-                <a href="https://wpeasyelements.com/" class="easyel-btn easyel-decoration-none" target="_blank">
+                <a href="https://wpeasyelements.com/subscribe-now/" class="easyel-btn easyel-decoration-none" target="_blank">
                     <i class="easyelIcon-notification"></i>
                     <?php esc_html_e('Subscribe Now','easy-elements' ); ?>
                 </a>
