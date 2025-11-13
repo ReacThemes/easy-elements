@@ -90,8 +90,11 @@
                     text-align: left;
                     color: #000;
                 }
-                .eel-team-grid-social:not(.posi_left,.posi_right){
+                .eel-team-grid-social.default{
                     border-top: 1px solid #D9D9D9;
+                    ul{
+                        justify-content: flex-start;
+                    }
                 }
             }
         }
@@ -114,11 +117,15 @@
     }
     .eel-team-social-hover a,
     ul li a{
-        color: #C2B4FF;
+        background: var(--e-global-color-primary);
+        color: #fff;
         transition: all .5s ease;
         display: inline-flex;
         align-items: center;
         justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 100%;
         svg{
             fill: currentColor;
             height: 1em;
@@ -127,9 +134,10 @@
             fill: currentColor;  
         }
         &:hover{
-            color: var(--e-global-color-primary);
+            background: #000;
             transform: translateY(-5px);
         }
+
     }
     ul{
         list-style: none;
@@ -168,17 +176,6 @@
         ul{
             flex-direction: column;
             gap: 10px;
-        }
-        .eel-team-social-hover a,
-        ul  li a{
-            background: var(--e-global-color-primary);
-            color: #fff;
-            width: 32px;
-            height: 32px;
-            border-radius: 100%;
-            &:hover{
-                background: #000;
-            }
         }
     }
     &.posi_left,

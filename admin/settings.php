@@ -83,6 +83,14 @@ class Easyel_Elements {
             array( $this, 'easyel_custom_fonts_page_html' )
         );
 
+        // Off Canvas Submenu
+        add_submenu_page(
+            'easy-elements-dashboard',                 
+            __('Off Canvas', 'easy-elements'),         
+            __('Off Canvas', 'easy-elements'),         
+            'manage_options',                          
+            'edit.php?post_type=easy-offcanvas'
+        );
     }
 
     public function easyel_elements_register_settings() {
@@ -938,7 +946,7 @@ class Easyel_Elements {
 
         if ( ! defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) || ! EASY_ELEMENTS_PRO_ACTIVE ) {
             echo '<div class="wrap"><h1>' . esc_html__( 'Upload Custom Fonts', 'easy-elements' ) . '</h1>';
-            echo '<p style="font-size:16px;color:#cc0000;">' . esc_html__( 'This feature is available in Easy Elements Pro. Please install and activate the Pro version to use it.', 'easy-elements' ) . '</p>';
+            echo '<p>' . esc_html__( 'This feature is available in Easy Elements Pro. Please install and activate the Pro version to use it.', 'easy-elements' ) . '</p>';
             echo '</div>';
             return;
         }

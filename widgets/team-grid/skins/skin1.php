@@ -43,8 +43,15 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
                 <?php endif; ?>                   
             </div>
-            <?php if ( $settings['social_links'] ): ?>
-                <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'] )?>">
+            <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' ): ?>
+                <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show']) ?>">
+                    <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                        <div class="eel-team-social-hover">
+                            <a href="#">
+                                <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                            </a>
+                        </div>
+                    <?php endif;?>
                     <ul>
                         <?php foreach (  $settings['social_links'] as $item ):?>
                             <li>

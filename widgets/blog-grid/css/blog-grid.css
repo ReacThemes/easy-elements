@@ -237,6 +237,22 @@
 .grid-item-inner {
   position: relative;
 }
+.grid-item-inner.eel--transparent-post {
+  position: relative;
+}
+.grid-item-inner.eel--transparent-post .ee--blog-content-wrap {
+  position: absolute;
+  bottom: 0;
+  padding: 30px;
+}
+.grid-item-inner.eel--transparent-post .eel--overlay-all {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.3);
+}
 
 .eel--blog-date-top {
   position: absolute;
@@ -256,4 +272,17 @@
   color: #fff;
   font-size: 36px;
   line-height: 1;
+}
+
+.eel-read-more--eel--transparent-post,
+.eel-content--eel--transparent-post * {
+  color: #fff;
+}
+
+.eel--transparent-post .eel--blog-img img {
+  height: 400px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  object-fit: cover;
+  width: 100%;
 }/*# sourceMappingURL=blog-grid.css.map */

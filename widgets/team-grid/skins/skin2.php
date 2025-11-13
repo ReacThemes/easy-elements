@@ -34,7 +34,27 @@ if ( ! defined( 'ABSPATH' ) ) {
                         endif; ?>
                         <?php if ( ! empty( $designation ) ) : ?>
                             <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
-                        <?php endif; ?>                   
+                        <?php endif; ?>
+                        <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default' ): ?>
+                            <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
+                                <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                                    <div class="eel-team-social-hover">
+                                        <a href="#">
+                                            <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                        </a>
+                                    </div>
+                                <?php endif;?>
+                                <ul>
+                                    <?php foreach (  $settings['social_links'] as $item ):?>
+                                        <li>
+                                            <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
+                                                <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        <?php endif; ?>                
                     </div>
                 <?php endif; ?> 
             </div>
@@ -46,14 +66,41 @@ if ( ! defined( 'ABSPATH' ) ) {
                 endif; ?>
                 <?php if ( ! empty( $designation ) ) : ?>
                     <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
-                <?php endif; ?>                   
+                <?php endif; ?>  
+                <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default' ): ?>
+                    <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
+                        <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                            <div class="eel-team-social-hover">
+                                <a href="#">
+                                    <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                </a>
+                            </div>
+                        <?php endif;?>
+                        <ul>
+                            <?php foreach (  $settings['social_links'] as $item ):?>
+                                <li>
+                                    <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
+                                        <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>                 
             </div>
         <?php endif; ?>  
         <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
             </a>
         <?php endif; ?>
-        <?php if ( $settings['social_links'] ): ?>
-            <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'] )?>">
+        <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] != 'default' ): ?>
+            <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
+                <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                    <div class="eel-team-social-hover">
+                        <a href="#">
+                            <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                        </a>
+                    </div>
+                <?php endif;?>
                 <ul>
                     <?php foreach (  $settings['social_links'] as $item ):?>
                         <li>

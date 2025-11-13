@@ -90,8 +90,11 @@
   text-align: left;
   color: #000;
 }
-.eel-team-grid.skin1 .ee--team-img .eel-team-right .eel-team-grid-social:not(.posi_left, .posi_right) {
+.eel-team-grid.skin1 .ee--team-img .eel-team-right .eel-team-grid-social.default {
   border-top: 1px solid #D9D9D9;
+}
+.eel-team-grid.skin1 .ee--team-img .eel-team-right .eel-team-grid-social.default ul {
+  justify-content: flex-start;
 }
 .eel-team-grid.skin2 .eel-team-img-area {
   padding: 20px 20px 0;
@@ -109,11 +112,15 @@
 }
 .eel-team-grid-social .eel-team-social-hover a,
 .eel-team-grid-social ul li a {
-  color: #C2B4FF;
+  background: var(--e-global-color-primary);
+  color: #fff;
   transition: all 0.5s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
 }
 .eel-team-grid-social .eel-team-social-hover a svg,
 .eel-team-grid-social ul li a svg {
@@ -126,7 +133,7 @@
 }
 .eel-team-grid-social .eel-team-social-hover a:hover,
 .eel-team-grid-social ul li a:hover {
-  color: var(--e-global-color-primary);
+  background: #000;
   transform: translateY(-5px);
 }
 .eel-team-grid-social ul {
@@ -160,24 +167,6 @@
 .eel-team-grid-social.posi_left ul, .eel-team-grid-social.posi_right ul, .eel-team-grid-social.posi_botttom_left ul, .eel-team-grid-social.posi_botttom_right ul {
   flex-direction: column;
   gap: 10px;
-}
-.eel-team-grid-social.posi_left .eel-team-social-hover a,
-.eel-team-grid-social.posi_left ul li a, .eel-team-grid-social.posi_right .eel-team-social-hover a,
-.eel-team-grid-social.posi_right ul li a, .eel-team-grid-social.posi_botttom_left .eel-team-social-hover a,
-.eel-team-grid-social.posi_botttom_left ul li a, .eel-team-grid-social.posi_botttom_right .eel-team-social-hover a,
-.eel-team-grid-social.posi_botttom_right ul li a {
-  background: var(--e-global-color-primary);
-  color: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 100%;
-}
-.eel-team-grid-social.posi_left .eel-team-social-hover a:hover,
-.eel-team-grid-social.posi_left ul li a:hover, .eel-team-grid-social.posi_right .eel-team-social-hover a:hover,
-.eel-team-grid-social.posi_right ul li a:hover, .eel-team-grid-social.posi_botttom_left .eel-team-social-hover a:hover,
-.eel-team-grid-social.posi_botttom_left ul li a:hover, .eel-team-grid-social.posi_botttom_right .eel-team-social-hover a:hover,
-.eel-team-grid-social.posi_botttom_right ul li a:hover {
-  background: #000;
 }
 .eel-team-grid-social.posi_left, .eel-team-grid-social.posi_right {
   top: 16px;

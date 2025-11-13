@@ -36,7 +36,7 @@ if ( ! class_exists( __NAMESPACE__ . '\EasyelOffcanvas_PostType' ) ) {
                 ],
                 'public'             => true,
                 'show_ui'            => true,
-                'show_in_menu'       => true,
+                'show_in_menu'       => false,
                 'query_var'          => true,
                 'rewrite'            => [ 'slug' => $this->slug ],
                 'capability_type'    => 'post',

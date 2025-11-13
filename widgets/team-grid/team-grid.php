@@ -260,7 +260,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 [
                     'label' => esc_html__('Icon Show', 'easy-elements'),
                     'type' => \Elementor\Controls_Manager::SELECT,
-                    'default' => 'dafault',
+                    'default' => 'dafault_show',
                     'options' => [
                         'dafault_show' => esc_html__('Dafault Show', 'easy-elements'),
                         'hover_show' => esc_html__('Icon Hover Show', 'easy-elements'),
@@ -752,6 +752,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a' => 'color: {{VALUE}};',
                     ],
                 ]
             );
@@ -762,6 +763,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a:hover' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a:hover' => 'color: {{VALUE}};',
                     ],
                 ]
             );
@@ -773,6 +775,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a' => 'background: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a' => 'background: {{VALUE}};',
                     ],
                 ]
             );
@@ -783,6 +786,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'type' => Controls_Manager::COLOR,
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a:hover' => 'background: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a:hover' => 'background: {{VALUE}};',
                     ],
                 ]
             );
@@ -792,7 +796,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 [
                     'name' => 's_icon_typography',
                     'label' => esc_html__( 'Typography', 'easy-elements' ),
-                    'selector' => '{{WRAPPER}} .eel-team-grid-social ul li a',
+                    'selector' => '{{WRAPPER}} .eel-team-grid-social ul li a, {{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a',
                 ]
             );
             $this->add_responsive_control(
@@ -814,6 +818,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'size_units' => [ 'px', 'em'],
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                     ],
                 ]
             );
@@ -825,6 +830,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'size_units' => [ 'px', '%' ],
                     'selectors' => [
                         '{{WRAPPER}} .eel-team-grid-social ul li a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                        '{{WRAPPER}} .eel-team-grid-social .eel-team-social-hover a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                     ],
                 ]
             );
@@ -843,8 +849,22 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                 \Elementor\Group_Control_Border::get_type(),
                 [
                     'name' => 'social_item_border',
-                    'selector' => '{{WRAPPER}} .eel-team-grid .eel-team-grid-social:not(.posi_left,.posi_right)',
-                    'description' => 'When social icon position is default then working it',
+                    'label' => esc_html__( 'Area Border', 'easy-elements' ),
+                    'selector' => '{{WRAPPER}} .eel-team-grid .eel-team-grid-social.default',
+                     'condition' => [
+                        'social_icon_position' => 'default',
+                    ]
+                ]
+            );
+            $this->add_control(
+                'social_item_border_note',
+                [
+                    'type' => \Elementor\Controls_Manager::RAW_HTML,
+                    'raw' => '<strong>Note:</strong>Social Area Border',
+                    'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+                    'condition' => [
+                        'social_icon_position' => 'default',
+                    ]
                 ]
             );
             $this->add_responsive_control(
@@ -867,8 +887,11 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         ],
                     ],
                     'selectors' => [
-                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-grid-social ul' => 'justify-content: {{VALUE}};',
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-team-grid-social.default ul' => 'justify-content: {{VALUE}};',
                     ],
+                    'condition' => [
+                        'social_icon_position' => 'default',
+                    ]
                 ]
             );
 
@@ -1032,6 +1055,26 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                             endif; ?>
                                             <?php if ( ! empty( $designation ) ) : ?>
                                                 <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
+                                                <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default'): ?>
+                                                    <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
+                                                        <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                                                            <div class="eel-team-social-hover">
+                                                                <a href="#">
+                                                                    <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                                                </a>
+                                                            </div>
+                                                        <?php endif;?>
+                                                        <ul>
+                                                            <?php foreach (  $settings['social_links'] as $item ):?>
+                                                                <li>
+                                                                    <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
+                                                                        <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                                                    </a>
+                                                                </li>
+                                                            <?php endforeach; ?>
+                                                        </ul>
+                                                    </div>
+                                                <?php endif; ?>
                                             <?php endif; ?>                   
                                         </div>
                                     <?php endif; ?> 
@@ -1044,16 +1087,35 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                                     endif; ?>
                                     <?php if ( ! empty( $designation ) ) : ?>
                                         <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
-                                    <?php endif; ?>                   
+                                    <?php endif; ?>  
+                                    <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default'): ?>
+                                        <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
+                                            <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
+                                                <div class="eel-team-social-hover">
+                                                    <a href="#">
+                                                        <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                                    </a>
+                                                </div>
+                                            <?php endif;?>
+                                            <ul>
+                                                <?php foreach (  $settings['social_links'] as $item ):?>
+                                                    <li>
+                                                        <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
+                                                            <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                                        </a>
+                                                    </li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </div>
+                                    <?php endif; ?>                 
                                 </div>
                             <?php endif; ?>  
                             <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
                                 </a>
-                            <?php endif; ?>
-                            
-                            <?php if ( $settings['social_links'] ): ?>
+                            <?php endif; ?>                            
+                            <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] != 'default'): ?>
                                 <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
-                                    <?php if( !empty( $settings['social_hover_icon']['value']) ): ?>
+                                    <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
                                         <div class="eel-team-social-hover">
                                             <a href="#">
                                                 <?php \Elementor\Icons_Manager::render_icon( $settings['social_hover_icon'], [ 'aria-hidden' => 'true' ] ); ?>
