@@ -3,13 +3,13 @@
     display: block;
 }
 .eel-site-logo {
-    display: inline-block;
-    
+    display: grid;
     height: auto;
+    img{
+        width: 120px;
+    }
 }
-.eel-site-logo-added{
-    width: 120px;
-}
+
 .eel-site-logo svg {
     width: 100%;
     height: auto;

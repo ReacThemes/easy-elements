@@ -87,8 +87,7 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		            'size' => '',
 		        ],
 		        'selectors' => [
-		            '{{WRAPPER}} .eel-site-logo a img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
-					'{{WRAPPER}} .eel-site-logo-added' => 'width: {{SIZE}}{{UNIT}};',
+		            '{{WRAPPER}} .eel-site-logo a img, {{WRAPPER}} .eel-site-logo img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
 		        ],
 		    ]
 		);
@@ -102,7 +101,7 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 			],
 			'default'   => 'left',
 			'selectors' => [
-				'{{WRAPPER}} .eel-site-logo' => 'text-align: {{VALUE}};',
+				'{{WRAPPER}} .eel-site-logo' => 'justify-content: {{VALUE}};',
 			],
 		] );
 		$this->add_control( 'caption_source', [
