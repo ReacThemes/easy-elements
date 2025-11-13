@@ -67,8 +67,6 @@
                             .then((templates) => {
                                 if (templates) {
 
-                                    console.log("Templates JSON:", JSON.stringify( templates, null, 2 ) );
-
                                     window.rtElementsTemplatesManager.templates = templates;
                                     rtElementsTemplatesLibrary.pushTemplatesHtml(templates, activeTab, 'html');
 
@@ -223,42 +221,82 @@
         pushTemplatesHtml: function (templates, activeTab = 'pages', insertCallback = 'append') {
             const rtElementsTemplatesLibraryEl = $('#rtElementsTemplatesLibrary');
             const templatesContainer = rtElementsTemplatesManager.templatesContainer;
-            // Determine the items to render based on activeTab
-            const items = activeTab === 'templates' ? templates.taxonomies.groups : templates.layouts;
 
-            console.log( activeTab );
+           console.log(JSON.stringify(templates, null, 2));
+            //console.log(JSON.stringify(templates.taxonomies.groups, null, 2));
+           
+
+            const items = activeTab === 'templates' ? templates.taxonomies.groups : templates.layouts;
         
-            // Update the active tab data attribute
-            rtElementsTemplatesLibraryEl.attr('data-templates-tab', activeTab);
-        
-            // Generate HTML for templates
+            rtElementsTemplatesLibraryEl.attr('data-templates-tab', activeTab );
+
             const templatesHtml = items.map(template => {
                 const isTemplateTab = activeTab === 'templates';
+
+                 //console.log(JSON.stringify(template, null, 2));
+
                 const preview = isTemplateTab
                     ? ''
                     : template.preview?.url || rtElementsTemplatesManager.thumbnailPlaceholderUrl;
+
+                const easyPermalinkCustom =  isTemplateTab
+                    ? ''
+                    : template.preview?.custom_permalink || '';
+
+                var thumbnail = rtElementsTemplatesManager.thumbnailPlaceholderUrl;
+
+                if( activeTab === 'templates' ) {
+                    var thumbnail = template.image;
+                } else {
+                    thumbnail = template.thumbnail || rtElementsTemplatesManager.thumbnailPlaceholderUrl;
+                }
+
+                let isPro = template.is_pro === "yes";
+
+                if (isPro) {
+                    if (rtElementsTemplatesManager.proActive ) {
+                        if (rtElementsTemplatesManager.licenseStatus === 'valid') {
+                            insertBtnHtml = `<a data-template-id="${template.id}" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-primary"><i class="eicon-file-download" aria-hidden="true"></i>
+                            <span class="elementor-button-title">Insert</span></a>`;
+                        } else {
+                            insertBtnHtml = `<a href="${rtElementsTemplatesManager.licensePageUrl}" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-disabled" title="Activate License to insert" target="_blank">
+                            <i class="eicon-lock" aria-hidden="true"></i>
+                                <span class="elementor-button-title">Activate License</span>
+                            </a>`;
+                        }
+                    } else {
+                        insertBtnHtml = `<a href="https://wpeasyelements.com/pricing/" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-disabled" title="Upgrade to Pro" target="_blank"><i class="eicon-lock" aria-hidden="true"></i>
+                        <span class="elementor-button-title">Go Pro</span></a>`;
+                    }
+                } else {
+                    insertBtnHtml = `<a data-template-id="${template.id}" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-primary"><i class="eicon-file-download" aria-hidden="true"></i><span class="elementor-button-title">Insert</span></a>`;
+                }
+
+                let easyelProActive = '';
+
+                if (isPro) {
+                    easyelProActive = 'easyel-pro';
+                }
+
+                // Sync isPro with proActive
         
-                const thumbnail = template.thumbnail || rtElementsTemplatesManager.thumbnailPlaceholderUrl;
                 const attr = isTemplateTab
                     ? `data-template-group="${template.slug}"`
-                    : `data-template-id="${template.id}" data-preview="${preview}"`;
+                    : `data-template-id="${template.id}" data-preview="${preview}" data-demo="${easyPermalinkCustom}"`;
                 const title = isTemplateTab ? template.name : template.title;
-        
+
                 return `
                     <div ${attr}
                         style="--elementor-template-library-subscription-plan-label: &quot;Pro&quot;--elementor-template-library-subscription-plan-color: #92003B;" 
-                        class="elementor-template-library-template elementor-template-library-template-remote elementor-template-library-template-${activeTab} elementor-template-library-free-template">
-                        <div class="elementor-template-library-template-body">
+                        class="easyel-template-library-item elementor-template-library-template elementor-template-library-template-remote elementor-template-library-template-${activeTab} elementor-template-library-free-template">
+                        <div class="elementor-template-library-template-body easyel-template-library-body ${easyelProActive}" data-template-id="${template.id}">
                             <img src="${thumbnail}" alt="Template Thumbnail">
                             <div class="elementor-template-library-template-preview">
                                 <i class="eicon-zoom-in-bold" aria-hidden="true"></i>
                             </div>
                         </div>
                         <div class="elementor-template-library-template-footer">
-                            <a data-template-id="${template.id}" class="elementor-template-library-template-action rt-elements-template-insert elementor-button e-primary">
-                                <i class="eicon-file-download" aria-hidden="true"></i>
-                                <span class="elementor-button-title">Insert</span>
-                            </a>
+                            ${insertBtnHtml}
                             <div class="elementor-template-library-template-name">${title}</div>
                         </div>
                     </div>
@@ -303,8 +341,6 @@
 
                         let activeTab = $('#rtElementsTemplatesLibrary .elementor-template-library-menu-item.elementor-active').data('tab');
 
-        
-                        // Fetch templates based on the current tab and page
                         rtElementsTemplatesLibrary.getTemplates(activeTab, page)
                             .then((templates) => {
                                 if (templates) {
@@ -432,24 +468,49 @@
             rtElementsTemplatesLibrary.hidePreview();
             
         },
-        previewTemplate: function(){
 
-            let previewSrc = $(this).parent().data('preview'),
-                activeTab = rtElementsTemplatesManager.activeTab;
+        previewTemplate: function() {
+
+            let $parent = $(this).parent();
+            let previewSrc = $parent.data('preview');
+            let demoUrl = "https://wpeasyelements.com/demotemplate/";
+            let activeTab = rtElementsTemplatesManager.activeTab;
+            let templateId = $(this).data('template-id');
+
+            let demoFinalUrl = '';
+
+            if (demoUrl && demoUrl !== '') {
+                demoFinalUrl = demoUrl + (demoUrl.includes('?') ? '&' : '?') + 'rt_template=' + templateId;
+            } else {
+                demoFinalUrl = previewSrc;
+            }
+
+
             $('.rt-elements-template-library-templates-container').hide();
-            $('.rt-elements-template-library-templates-preview').html(`<img src="${previewSrc}" alt="template-preview" class="preview-image"/>`).show();
+
+            if (demoUrl && demoUrl !== '') {
+
+                $('.rt-elements-template-library-templates-preview').html(`
+                    <div class="rt-preview-wrapper">
+                        <iframe src="${demoFinalUrl}" frameborder="0" class="rt-preview-iframe"></iframe>
+                    </div>
+                `).show();
+            } else {
+                $('.rt-elements-template-library-templates-preview').html(`<img src="${previewSrc}" alt="template-preview" class="preview-image"/>`).show();
+            }
 
             const tabTextMap = {
                 pages: 'Back to pages',
                 sections: 'Back to sections',
             };
 
-            btnText = tabTextMap[activeTab] || 'Back to templates';
-
+            let btnText = tabTextMap[activeTab] || 'Back to templates';
             rtElementsTemplatesLibrary.hideHeaderLogo();
             rtElementsTemplatesLibrary.addBackButton(btnText);
-
         },
+
+
+      
         hideModal: function () { 
             window.rtElementsTemplatesLibraryModal.hide();
         },
@@ -514,5 +575,7 @@
         },
     }),
     $(window).on("elementor:init", rtElementsTemplatesLibrary.init);
+
+
     
 })(jQuery);

@@ -44,6 +44,12 @@ class Easy_Elements_Templates_Library {
 
 	public function easy_editor_scripts() {
 		wp_enqueue_script( 'easy-elements-template-library-script', $this->assets_url . 'js/easy-template-library.js', array( 'jquery', 'wp-element' ), EASYELEMENTS_VER, true );
+
+		wp_localize_script('easy-elements-template-library-script', 'rtElementsTemplatesajax', [
+			'previewBaseUrl' => "https://wpeasyelements.com/demotemplate/", 
+			'ajaxUrl' => admin_url('admin-ajax.php'),
+		]);
+
 		wp_enqueue_script( 'easy-elements-template-library-isotope-script', $this->assets_url . 'js/isotope.pkgd.min.js', array( 'jquery', 'wp-element' ), EASYELEMENTS_VER, true );
     }
 
@@ -55,7 +61,18 @@ class Easy_Elements_Templates_Library {
 		wp_enqueue_style( 'easy-elements-template-library-preview-style', $this->assets_url . 'css/preview.css', array(), time() );
 	}
 
-	public function easy_editor_footer_script() { ?>
+	public function easy_editor_footer_script() { 
+
+		if ( class_exists('Easyel_License_Manager') ) {
+			$license_manager = new Easyel_License_Manager();
+			$status = $license_manager->check_license_validity();
+		} else {
+			$status = 'invalid';
+		}
+		$is_pro = class_exists('Easy_Elements_Pro');
+		$license_page_url = admin_url('admin.php?page=easy-elements-license');
+		
+		?>
 		<script type="text/javascript">
 
             var rtElementsTemplatesManager = {
@@ -67,7 +84,10 @@ class Easy_Elements_Templates_Library {
                 "bannerAdUrl": "<?php echo  esc_url( $this->assets_url . 'img/easy-templates-banner-ad2.webp' ); ?>",
                 "apiUrl": "<?php echo esc_url( $this->rest_url); ?>",
                 "thumbnailPlaceholderUrl": "<?php echo  esc_url( $this->assets_url . 'img/about-img.jpg' ); ?>",
-                "templatesContainer": document.querySelector('#rtElementsTemplatesLibrary #elementor-template-library-templates-container')
+                "templatesContainer": document.querySelector('#rtElementsTemplatesLibrary #elementor-template-library-templates-container'),
+				"licenseStatus": "<?php echo esc_js($status); ?>",
+				"proActive": "<?php echo $is_pro ? true : false; ?>",
+				"licensePageUrl": "<?php echo esc_url($license_page_url); ?>" 
             };
 
 		</script> 
