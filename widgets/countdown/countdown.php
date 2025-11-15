@@ -40,6 +40,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				  'label' => esc_html__('Settings', 'easy-elements'),
 			 ]
 		);
+
 		$this->add_control(
 			'day_label',
 			[
@@ -48,7 +49,8 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Days', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your days here', 'easy-elements' ),
 			]
-		);  
+		); 
+
 		$this->add_control(
 			'hours_label',
 			[
@@ -58,6 +60,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				'placeholder' => esc_html__( 'Type your hours here', 'easy-elements' ),
 			]
 		);  
+
 		$this->add_control(
 			'minute_label',
 			[
@@ -67,6 +70,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				'placeholder' => esc_html__( 'Type your minute here', 'easy-elements' ),
 			]
 		); 
+
 		$this->add_control(
 			'seconds_label',
 			[
@@ -76,6 +80,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				'placeholder' => esc_html__( 'Type your seconds here', 'easy-elements' ),
 			]
 		);
+
 		$this->add_control(
 			 'target_date',
 			 [
@@ -94,8 +99,8 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'label_style',
 			[
-					'label' => esc_html__('Label', 'easy-elements'),
-					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'label' => esc_html__('Label', 'easy-elements'),
+				'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 		);
 	
@@ -103,9 +108,9 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
-					'name' => 'label_typography',
-					'label' => esc_html__('Typography', 'easy-elements'),
-					'selector' => '{{WRAPPER}} .eel-countdown li',
+				'name' => 'label_typography',
+				'label' => esc_html__('Typography', 'easy-elements'),
+				'selector' => '{{WRAPPER}} .eel-cnt-dwn .eel-cnt-dwn-item',
 			]
 		);
 	
@@ -116,18 +121,19 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 					'label' => esc_html__('Label Color', 'easy-elements'),
 					'type' => \Elementor\Controls_Manager::COLOR,
 					'selectors' => [
-						'{{WRAPPER}} .eel-countdown li' => 'color: {{VALUE}};',
+						'{{WRAPPER}} .eel-cnt-dwn .eel-cnt-dwn-item' => 'color: {{VALUE}};',
 					],
 			]
 		);
+
 		$this->add_responsive_control(
-			'label_spacing_margin',
+			'label_margin',
 			[
 				'label' => esc_html__( 'Margin', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-countdown li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-cnt-dwn .eel-cnt-dwn-item' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -140,117 +146,124 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				 'label' => esc_html__('Days', 'easy-elements'),
 				 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
-	  ); 
-	  $this->add_group_control(
+	  	); 
+
+	  	$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				 'name' => 'days_typography',
 				 'label' => esc_html__('Typography', 'easy-elements'),
-				 'selector' => '{{WRAPPER}} #days',
+				 'selector' => '{{WRAPPER}} #eel-cnt-dwn-days',
 			]
-	  ); 
-	  $this->add_control(
+	  	); 
+
+	 	$this->add_control(
 			'days_color',
 			[
 				 'label' => esc_html__('Color', 'easy-elements'),
 				 'type' => \Elementor\Controls_Manager::COLOR,
 				 'selectors' => [
-					  '{{WRAPPER}} #days' => 'color: {{VALUE}};',
+					  '{{WRAPPER}} #eel-cnt-dwn-days' => 'color: {{VALUE}};',
 				 ],
 			]
 	  ); 
-	$this->add_responsive_control(
-		'days_spacing_margin',
-		[
-			'label' => esc_html__( 'Margin', 'easy-elements' ),
-			'type' => \Elementor\Controls_Manager::DIMENSIONS,
-			'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-			'selectors' => [
-				'{{WRAPPER}} #days' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-			],
-		]
-	); 
-	$this->end_controls_section();
- 
-	  // Hours Style
-	  $this->start_controls_section(
-			'hours_style',
-			[
-				 'label' => esc_html__('Hours', 'easy-elements'),
-				 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-			]
-	  );
- 
-	  $this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				 'name' => 'hours_typography',
-				 'label' => esc_html__('Typography', 'easy-elements'),
-				 'selector' => '{{WRAPPER}} #hours',
-			]
-	  ); 
-	  $this->add_control(
-			'hours__color',
-			[
-				 'label' => esc_html__('Color', 'easy-elements'),
-				 'type' => \Elementor\Controls_Manager::COLOR,
-				 'selectors' => [
-					  '{{WRAPPER}} #hours' => 'color: {{VALUE}} !important;',
-				 ],
-			]
-	  );
-	  $this->add_responsive_control(
-			'hours_spacing_margin',
+
+		$this->add_responsive_control(
+			'days_margin',
 			[
 				'label' => esc_html__( 'Margin', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} #hours' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} #eel-cnt-dwn-days' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		); 
-	  $this->end_controls_section();
- 
-	  // Minutes Style
-	  $this->start_controls_section(
-			'minutes_style',
+		$this->end_controls_section();
+	
+		// Hours Style
+		$this->start_controls_section(
+			'hours_style',
 			[
-				 'label' => esc_html__('Minutes', 'easy-elements'),
-				 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+					'label' => esc_html__('Hours', 'easy-elements'),
+					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
-	  );
- 
-	  $this->add_group_control(
+		);
+
+		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
-				 'name' => 'minutes_typography',
-				 'label' => esc_html__('Typography', 'easy-elements'),
-				 'selector' => '{{WRAPPER}} #minutes',
+				'name' => 'hours_typography',
+				'label' => esc_html__('Typography', 'easy-elements'),
+				'selector' => '{{WRAPPER}} #eel-cnt-dwn-hours',
 			]
-	  ); 
-	  $this->add_control(
-		'minutes__color',
-		[
-			 'label' => esc_html__('Color', 'easy-elements'),
-			 'type' => \Elementor\Controls_Manager::COLOR,
-			 'selectors' => [
-				  '{{WRAPPER}} #minutes' => 'color: {{VALUE}};',
-			 ],
-		]
-  );
-	  $this->add_responsive_control(
-		'minutes_spacing_margin',
-		[
-			'label' => esc_html__( 'Margin', 'easy-elements' ),
-			'type' => \Elementor\Controls_Manager::DIMENSIONS,
-			'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-			'selectors' => [
-				'{{WRAPPER}} #minutes' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-			],
-		]
-	); 
-	  $this->end_controls_section();
+		);
+		
+		$this->add_control(
+			'hours_color',
+			[
+					'label' => esc_html__('Color', 'easy-elements'),
+					'type' => \Elementor\Controls_Manager::COLOR,
+					'selectors' => [
+						'{{WRAPPER}} #eel-cnt-dwn-hours' => 'color: {{VALUE}} !important;',
+					],
+			]
+		);
+
+		$this->add_responsive_control(
+			'hours_margin',
+			[
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} #eel-cnt-dwn-hours' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		); 
+		$this->end_controls_section();
+	
+		// Minutes Style
+		$this->start_controls_section(
+			'minutes_style',
+			[
+					'label' => esc_html__('Minutes', 'easy-elements'),
+					'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+					'name' => 'minutes_typography',
+					'label' => esc_html__('Typography', 'easy-elements'),
+					'selector' => '{{WRAPPER}} #eel-cnt-dwn-minutes',
+			]
+		); 
+		
+		$this->add_control(
+			'minutes_color',
+			[
+				'label' => esc_html__('Color', 'easy-elements'),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} #eel-cnt-dwn-minutes' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'minutes_margin',
+			[
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} #eel-cnt-dwn-minutes' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		); 
+		$this->end_controls_section();
  
 	  // Seconds Style
 	  $this->start_controls_section(
@@ -260,81 +273,64 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 				 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
 			]
 	  ); 
+
 	  $this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				 'name' => 'seconds_typography',
 				 'label' => esc_html__('Typography', 'easy-elements'),
-				 'selector' => '{{WRAPPER}} #seconds',
+				 'selector' => '{{WRAPPER}} #eel-cnt-dwn-seconds',
 			]
 	  ); 
+
 	  $this->add_control(
-		'seconds__color',
+		'seconds_color',
 		[
 			'label' => esc_html__('Color', 'easy-elements'),
 			'type' => \Elementor\Controls_Manager::COLOR,
 			'selectors' => [
-				'{{WRAPPER}} #seconds' => 'color: {{VALUE}};',
+				'{{WRAPPER}} #eel-cnt-dwn-seconds' => 'color: {{VALUE}};',
 			],
 		]
   	);
-	  $this->add_responsive_control(
+
+	$this->add_responsive_control(
 		'second_spacing_margin',
 			[
 				'label' => esc_html__( 'Margin', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} #seconds' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} #eel-cnt-dwn-seconds' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		); 
 	  $this->end_controls_section();
-  }
+  	}
   
-  protected function render() {
-		$settings = $this->get_settings_for_display();
-  
-		// Get the target date set by the user
-		$target_date = isset($settings['target_date']) ? $settings['target_date'] : date('Y-m-d H:i:s', strtotime('+1 day'));
-		?>
-		<div id="eel-countdown">
-			 <ul class="eel-cnt-dwn">
-				  <li><span id="eel-cnt-dwn-days" class="eel-cnt-dwn-days"></span> <?php echo wp_kses_post($settings['day_label']); ?></li>
-				  <li><span id="eel-cnt-dwn-hours" class="eel-cnt-dwn-hours"></span> <?php echo wp_kses_post($settings['hours_label']); ?></li>
-				  <li><span id="eel-cnt-dwn-minutes" class="eel-cnt-dwn-minutes"></span> <?php echo wp_kses_post($settings['minute_label']); ?></li>
-				  <li><span id="eel-cnt-dwn-seconds" class="eel-cnt-dwn-seconds"></span> <?php echo wp_kses_post($settings['seconds_label']); ?></li>
-			 </ul>
-		</div>
-  
-		<script>
-			 document.addEventListener('DOMContentLoaded', function () {
-				  const second = 1000,
-						minute = second * 60,
-						hour = minute * 60,
-						day = hour * 24;
-  
-				  // Set the target date from PHP
-				  const countDownDate = new Date("<?php echo esc_js($target_date); ?>").getTime();
-  
-				  // Countdown function
-				  const x = setInterval(function () {
-						const now = new Date().getTime(),
-							 distance = countDownDate - now;
-  
-						document.getElementById("eel-cnt-dwn-days").innerText = Math.floor(distance / day);
-						document.getElementById("eel-cnt-dwn-hours").innerText = Math.floor((distance % day) / hour);
-						document.getElementById("eel-cnt-dwn-minutes").innerText = Math.floor((distance % hour) / minute);
-						document.getElementById("eel-cnt-dwn-seconds").innerText = Math.floor((distance % minute) / second);
-  
-						if (distance < 0) {
-							 document.getElementById("eel-countdown").innerHTML = "Countdown Finished!";
-							 clearInterval(x);
-						}
-				  }, 1000);
-			 });
-		</script>
+	protected function render() {
+    $settings = $this->get_settings_for_display();
 
-		<?php 
+    // Get target date from settings or default to 1 day from now
+    $target_date = !empty($settings['target_date'])
+        ? date('Y-m-d H:i:s', strtotime($settings['target_date']))
+        : date('Y-m-d H:i:s', strtotime('+1 day'));
+
+    // Escape labels
+    $day_label     = !empty($settings['day_label']) ? wp_kses_post($settings['day_label']) : 'Days';
+    $hours_label   = !empty($settings['hours_label']) ? wp_kses_post($settings['hours_label']) : 'Hours';
+    $minute_label  = !empty($settings['minute_label']) ? wp_kses_post($settings['minute_label']) : 'Minutes';
+    $seconds_label = !empty($settings['seconds_label']) ? wp_kses_post($settings['seconds_label']) : 'Seconds';
+    ?>
+    <div id="eel-countdowns" data-target="<?php echo esc_attr($target_date); ?>">
+        <ul class="eel-cnt-dwn">
+            <li class="eel-cnt-dwn-item"><span class="eel-cnt-dwn-days"></span> <?php echo $day_label; ?></li>
+            <li class="eel-cnt-dwn-item"><span class="eel-cnt-dwn-hours"></span> <?php echo $hours_label; ?></li>
+            <li class="eel-cnt-dwn-item"><span class="eel-cnt-dwn-minutes"></span> <?php echo $minute_label; ?></li>
+            <li class="eel-cnt-dwn-item"><span class="eel-cnt-dwn-seconds"></span> <?php echo $seconds_label; ?></li>
+        </ul>
+    </div>
+    <?php
+	 
 	}
 }

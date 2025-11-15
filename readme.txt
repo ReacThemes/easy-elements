@@ -94,11 +94,11 @@ Extensions (Free):
 11. [Post Slider](https://wpeasyelements.com/post-slider/) - Create engaging post Slider layouts in WordPress to showcase your latest articles, portfolio items, or news.
 12. [Pricing List](https://wpeasyelements.com/pricing-list/) - Showcase your services and prices in a clean, modern layout.
 13. [Pricing Tab](https://wpeasyelements.com/pricing-tab/) - Let users compare pricing plans with a seamless tab switch.
-14. [Dynamic Gallery](https://essential-addons.com/dynamic-gallery/) - Add filterable gallery for any content
-15. [Smart Post List](https://essential-addons.com/post-list/) - Design your blog page with modern post list
-16. [Mailchimp](https://essential-addons.com/mailchimp/) - Design your Mailchimp form with ease
-17. [Toggle](https://essential-addons.com/content-toggle/) - Share any content in less space with a toggle
-18. [One Page Navigation](https://essential-addons.com/one-page-nav/) - Create one page websites in Elementor
+14. [Marquee](https://wpeasyelements.com/marquee/) - Create eye-catching scrolling text for announcements, highlights, and promotions.
+15. [Slider](https://wpeasyelements.com/slider/) - The Hero Slider highlights key content through dynamic, full-width slides with smooth transitions.
+16. [Image Accordion](https://wpeasyelements.com/image-accordion/) - Showcase images with an engaging hover-to-reveal accordion effect.
+17. [Advance Button](https://wpeasyelements.com/advance-button/) - The Elementor Advance Button Widget helps you create visually appealing buttons.
+18. [Horizontal Scroll](https://wpeasyelements.com/horizontal-scroll/) - The Image Horizontal Scroll effect showcases multiple images side by side with smooth horizontal movement.
 19. [Price Menu](https://essential-addons.com/price-menu/) - Make a beautiful pricing menu for your brands
 20. [Image Hotspots](https://essential-addons.com/image-hotspots/) - Add hotspot icons with tooltips in an image
 21. [Divider](https://essential-addons.com/divider/) - Separate your section with fancy divider
