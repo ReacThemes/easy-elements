@@ -272,11 +272,67 @@
 		}
 	}
 
-   	$(window).on('elementor/frontend/init', function () {
+	function initCounterUp() {
+		const counters = document.querySelectorAll('.countervalue');
+
+		if (!counters.length) return;
+
+		counters.forEach(counter => {
+			const target = parseInt(counter.dataset.count, 10) || 0;
+			const duration = parseInt(counter.dataset.duration, 10) || 1000;
+			const format = counter.dataset.format || 'default';
+
+			let current = 0;
+			const increment = Math.ceil(target / (duration / 16)); // ~60fps
+
+			function formatNumber(num) {
+					if (num < 1000) return num;
+
+					switch (format) {
+						case 'comma':       // 1,000
+							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+						case 'dot':         // 1.000
+							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+						case 'space':       // 1 000
+							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+						case 'underline':   // 1_000
+							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '_');
+						default:            // default: plain number
+							return num;
+					}
+			}
+
+			function update() {
+					current += increment;
+					if (current > target) current = target;
+
+					counter.textContent = formatNumber(current);
+
+					if (current < target) {
+						requestAnimationFrame(update);
+					}
+			}
+
+			// Lazy-load animation when visible
+			function onScroll() {
+					const rect = counter.getBoundingClientRect();
+					if (rect.top < window.innerHeight && rect.bottom >= 0) {
+						update();
+						window.removeEventListener('scroll', onScroll);
+					}
+			}
+
+			window.addEventListener('scroll', onScroll);
+			onScroll(); // trigger if already visible
+		});
+	}
+
+   $(window).on('elementor/frontend/init', function () {
       elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
       elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
-   	});
+		elementorFrontend.hooks.addAction('frontend/element_ready/global', initCounterUp);
+   });
 
 	document.addEventListener('DOMContentLoaded', function () {
 		// Remove motion effects inline styles

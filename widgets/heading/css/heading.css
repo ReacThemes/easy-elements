@@ -23,11 +23,6 @@
   line-height: 150%;
 }
 
-.eel-sub-heading {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
 .eel-sub-heading img,
 .eel-sub-heading svg {
   height: 1em;
@@ -38,6 +33,11 @@
 }
 .eel-sub-heading.top span {
   display: block;
+}
+.eel-sub-heading.left, .eel-sub-heading.right {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
 }
 .eel-sub-heading.right {
   flex-direction: row-reverse;

@@ -230,6 +230,16 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/button/button.php',
 				'tab'   => 'widget',
 			],
+			'process_grid' => [
+				'class' => '\Easyel_Process_Widget',
+				'file'  => __DIR__ . '/widgets/process-grid/process-grid.php',
+				'tab'   => 'widget',
+			],
+			'process_list' => [
+				'class' => '\Easyel_Process_list_Widget',
+				'file'  => __DIR__ . '/widgets/process-list/process-list.php',
+				'tab'   => 'widget',
+			],
 			'social_share' => [
 				'class' => '\Easyel_Social_Share_Widget',
 				'file'  => __DIR__ . '/widgets/social-share/social-share.php',
@@ -255,6 +265,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/offcanvas/offcanvas.php',
 				'tab'   => 'widget',
 			],
+			'easy_table' => [
+				'class' => '\Easyel_Table_Elementor_Widget',
+				'file'  => __DIR__ . '/widgets/table/table-normal.php',
+				'tab'   => 'widget',
+			],
 			'easy_scroll_to_top' => [
 				'class' => '\Easyel_Scroll_To_Top_Widget',
 				'file'  => __DIR__ . '/widgets/scroll-to-top/scroll.php',
@@ -270,15 +285,19 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/gallery/gallery.php',
 				'tab'   => 'widget',
 			],
-
 			'easy_progress' => [
 				'class' => '\Easyel_Progress_Widget',
 				'file'  => __DIR__ . '/widgets/progress/progress.php',
 				'tab'   => 'widget',
+			],			
+			'counter' => [
+				'class' => '\Easyel_Counter_Widget',
+				'file'  => __DIR__ . '/widgets/counter/counter.php',
+				'tab'   => 'widget',
 			],
-			'typewriter' => [
-				'class' => '\Easyel_Typewriter_Widget',
-				'file'  => __DIR__ . '/widgets/typewriter/typewriter.php',
+			'countdown' => [
+				'class' => '\Easyel_Count_Down_Widget',
+				'file'  => __DIR__ . '/widgets/countdown/countdown.php',
 				'tab'   => 'widget',
 			],
 		];

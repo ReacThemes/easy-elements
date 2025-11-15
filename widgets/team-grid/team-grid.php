@@ -1140,7 +1140,6 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                   include plugin_dir_path(__FILE__) . 'skins/' . $team_skin . '.php';
                  endif;
                 ?>
-
                 <?php if ( $action_type === 'popup' ) : ?>
                     <div id="<?php echo esc_attr($unique_id); ?>" class="eel-popup-modal" style="display:none;">
                         <div class="eel-popup-content">
@@ -1168,3 +1167,4 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
         <?php
     }
 }
+?>

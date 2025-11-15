@@ -1,0 +1,18 @@
+:root {
+  --e-global-color-primary: #FFD012;
+  --e-global-color-secondary: #0B3665;
+}
+
+.eel-cnt-wrap {
+  text-align: center;
+}
+.eel-cnt-wrap .eel-cnt-number {
+  font-size: 70px;
+  font-weight: 600;
+  line-height: 1;
+}
+.eel-cnt-wrap .eel-cnt-label {
+  font-size: 16px;
+  font-weight: 400;
+  display: inline-block;
+}/*# sourceMappingURL=counter.css.map */

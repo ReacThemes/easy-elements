@@ -142,7 +142,8 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/wrapper-link.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/wrapper-link/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/wrapper-link/',
         ],
 
         'enable_post_duplicator' => [
@@ -150,7 +151,8 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/duplicator.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/docs/post-page-duplicate/',
+            'docx_url'    => 'https://wpeasyelements.com/docs/post-page-duplicate/',
         ],
 
         'enable_postpage_export' => [
@@ -158,7 +160,8 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/duplicator.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
         ],
 
         'enable_visibility_control' => [

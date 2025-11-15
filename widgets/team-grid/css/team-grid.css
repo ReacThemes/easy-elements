@@ -111,7 +111,7 @@
   transition: all 0.3s ease;
 }
 .eel-team-grid-social .eel-team-social-hover a,
-.eel-team-grid-social ul li a {
+.eel-team-grid-social ul li a:not(.eel-popup-trigger) {
   background: var(--e-global-color-primary);
   color: #fff;
   transition: all 0.5s ease;
@@ -123,16 +123,16 @@
   border-radius: 100%;
 }
 .eel-team-grid-social .eel-team-social-hover a svg,
-.eel-team-grid-social ul li a svg {
+.eel-team-grid-social ul li a:not(.eel-popup-trigger) svg {
   fill: currentColor;
   height: 1em;
 }
 .eel-team-grid-social .eel-team-social-hover a path,
-.eel-team-grid-social ul li a path {
+.eel-team-grid-social ul li a:not(.eel-popup-trigger) path {
   fill: currentColor;
 }
 .eel-team-grid-social .eel-team-social-hover a:hover,
-.eel-team-grid-social ul li a:hover {
+.eel-team-grid-social ul li a:not(.eel-popup-trigger):hover {
   background: #000;
   transform: translateY(-5px);
 }

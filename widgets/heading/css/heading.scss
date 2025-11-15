@@ -24,24 +24,23 @@
 }
 
 .eel-sub-heading {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-
     img,
     svg {
         height: 1em;
         width: auto;
     }
-
     &.top {
-        display: inline-block;
-
+        display: inline-block ;
         span {
             display: block;
         }
     }
-
+    &.left,
+    &.right {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 8px;
+    }
     &.right {
         flex-direction: row-reverse;
     }
