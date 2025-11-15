@@ -116,7 +116,7 @@
         transition: all 0.3s ease;
     }
     .eel-team-social-hover a,
-    ul li a{
+    ul li a:not(.eel-popup-trigger){
         background: var(--e-global-color-primary);
         color: #fff;
         transition: all .5s ease;
@@ -137,7 +137,6 @@
             background: #000;
             transform: translateY(-5px);
         }
-
     }
     ul{
         list-style: none;

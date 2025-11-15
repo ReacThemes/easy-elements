@@ -42,14 +42,18 @@ foreach ( $available_elements as $key => $widget ) {
                                 <strong><?php echo esc_html($widget['title']); ?></strong>
                             </div>
                             <div class="easyel-demo-link easyel-dflex easyel-align-center">
-                                <a href="<?php echo esc_url($widget['demo_url']); ?>" target="_blank" rel="noopener noreferrer">
-                                    <i class="easyelIcon-monitor"></i>
-                                    <?php esc_html_e('Demo', 'easy-elements'); ?>
-                                </a>
-                                <a href="<?php echo esc_url($widget['demo_url']); ?>" target="_blank" rel="noopener noreferrer">
+                                <?php if ( ! empty( $widget['demo_url'] ) ) : ?>
+                                    <a href="<?php echo esc_url($widget['demo_url']); ?>" target="_blank" rel="noopener noreferrer">
+                                        <i class="easyelIcon-monitor"></i>
+                                        <?php esc_html_e('Demo', 'easy-elements'); ?>
+                                    </a>
+                                <?php endif; ?>
+                                <?php if ( ! empty( $widget['docx_url'] ) ) : ?>
+                                <a href="<?php echo esc_url($widget['docx_url']); ?>" target="_blank" rel="noopener noreferrer">
                                     <i class="easyelIcon-document"></i>
-                                    <?php esc_html_e('Doc', 'easy-elements'); ?>
+                                    <?php esc_html_e('Docs', 'easy-elements'); ?>
                                 </a>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
