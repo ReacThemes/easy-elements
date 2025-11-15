@@ -17,7 +17,7 @@
     gap: 20px;
   }
 }
-.eel-cnt-dwn li {
+.eel-cnt-dwn .eel-cnt-dwn-item {
   list-style: none;
   color: var(--e-global-color-secondary);
   justify-content: center;
@@ -29,16 +29,16 @@
   flex-direction: row;
 }
 @media (max-width: 767px) {
-  .eel-cnt-dwn li {
+  .eel-cnt-dwn .eel-cnt-dwn-item {
     font-size: 16px;
   }
 }
 @media (max-width: 525px) {
-  .eel-cnt-dwn li {
+  .eel-cnt-dwn .eel-cnt-dwn-item {
     font-size: 10px;
   }
 }
-.eel-cnt-dwn li span {
+.eel-cnt-dwn .eel-cnt-dwn-item span {
   text-align: center;
   display: inline-block;
   font-size: 44px;
@@ -47,14 +47,14 @@
   color: var(--e-global-color-primary);
 }
 @media (max-width: 767px) {
-  .eel-cnt-dwn li span {
+  .eel-cnt-dwn .eel-cnt-dwn-item span {
     font-size: 22px;
   }
 }
-.eel-cnt-dwn li:last-child span {
+.eel-cnt-dwn .eel-cnt-dwn-item:last-child span {
   color: var(--e-global-color-primary);
   border-color: var(--e-global-color-primary);
 }
-.eel-cnt-dwn li:last-child::after {
+.eel-cnt-dwn .eel-cnt-dwn-item:last-child::after {
   display: none;
 }/*# sourceMappingURL=countdown.css.map */

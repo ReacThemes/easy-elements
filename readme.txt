@@ -99,41 +99,22 @@ Extensions (Free):
 16. [Image Accordion](https://wpeasyelements.com/image-accordion/) - Showcase images with an engaging hover-to-reveal accordion effect.
 17. [Advance Button](https://wpeasyelements.com/advance-button/) - The Elementor Advance Button Widget helps you create visually appealing buttons.
 18. [Horizontal Scroll](https://wpeasyelements.com/horizontal-scroll/) - The Image Horizontal Scroll effect showcases multiple images side by side with smooth horizontal movement.
-19. [Price Menu](https://essential-addons.com/price-menu/) - Make a beautiful pricing menu for your brands
-20. [Image Hotspots](https://essential-addons.com/image-hotspots/) - Add hotspot icons with tooltips in an image
-21. [Divider](https://essential-addons.com/divider/) - Separate your section with fancy divider
-22. [Counter](https://essential-addons.com/counter/) - Highlight important data using the Counter element
-23. [Team Member Carousel](https://essential-addons.com/team-members-carousel/) - Display team members in a carousel
-24. [Post Carousel](https://essential-addons.com/post-carousel/) - Use a carousel to display multiple posts
-25. [Logo Carousel](https://essential-addons.com/logo-carousel/) - Highlight brands or product logos in a carousel
-26. [Protected Content](https://essential-addons.com/protected-content/) -  Lock your content with password protection
-27. [Offcanvas](https://essential-addons.com/offcanvas-content/) - Display content in offcanvas with one click
-28. [Image Scroller](https://essential-addons.com/image-scroller/) - Show long height images with image scroller
-29. [Woo Product Slider](https://essential-addons.com/woo-product-slider/) - Showcase your products in a stunning slider
-30. [Woo Product Collections](https://essential-addons.com/woocommerce-product-collections/)- Show product collections beautifully
-31. [LearnDash Course List](https://essential-addons.com/learndash-course-list/)- Share LearnDash course list on website
-32. [Advanced Search](https://essential-addons.com/advanced-search/)- Add a customizable, dynamic search bar
-33. [Woo Thank You](https://essential-addons.com/woo-thank-you)- Design a personalized thank you message on the WooCommerce order confirmation page
-34. [Woo Cross Sells](https://essential-addons.com/woo-cross-sells/)- Customize the display of cross-sell products to boost your sales potential
-35. [Woo Account Dashboard](https://essential-addons.com/woo-account-dashboard/)- Design a personalized WooCommerce Customer Account Dashboard
-36. [Fancy Chart](https://essential-addons.com/fancy-chart/)- Visualize important data with interactive charts and graphs on your website
-37. [Stacked Cards](https://essential-addons.com/stacked-cards/)- Showcase your website content in a distinctive and engaging way
-38. [360 Degree Photo Viewer](https://essential-addons.com/360-degree-photo-viewer)- Make your website image visible from every angle with adjustable controls
-39. [Multicolumn Pricing Table](https://essential-addons.com/multicolumn-pricing-table/)- Display pricing plans in multiple columns to compare features and choose the right option
-40. [Figma to Elementor Converter](https://essential-addons.com/figma-to-elementor-converter/)- Turn Figma designs into fully customizable Elementor Pages
+19. [Advance Image](https://wpeasyelements.com/advance-image/) - Build your Advance Image With Easy Elements
+20. [Hover Image Box](https://wpeasyelements.com/hover-image-box/) - Showcase your WordPress images beautifully with the Image Hover Effect widget.
 
 
 Extensions (Pro):
 
-1. [Magic Cursor](https://essential-addons.com/parallax-scrolling/) - Add creative parallax effects to your content
-2. [Sticky Elements](https://essential-addons.com/particle-effect/) - Add animated particle effects to your content
-3. [Cursor Hover Effect](https://essential-addons.com/advanced-tooltip/) - Make any widget more informative with tooltip
-4. [Cursor Move Effect](https://essential-addons.com/content-protection/) - Hide your content with password protection
-5. [ScrollTrigger](https://essential-addons.com/conditional-display/)- Display your preferred content based on the logic conditions you have set
-6. [Background Parallax](https://essential-addons.com/dynamic-tags/)- Display content dynamically on your preferred section of the website
-7. [Visibility Control](https://essential-addons.com/interactive-animations/)- Create stunning animations & build a fully dynamic web page
-8. [Live Copy Paste](https://essential-addons.com/custom-cursor/)-  Transform the default mouse pointer into a fully personalized design
-9. [Custom CSS](https://essential-addons.com/custom-cursor/)-  Transform the default mouse pointer into a fully personalized design
+1. [Magic Cursor](https://wpeasyelements.com/parallax-scrolling/) - Add creative parallax effects to your content
+2. [Sticky Elements](https://wpeasyelements.com/sticky-elements/) - Add animated particle effects to your content
+3. [Cursor Hover Effect](https://wpeasyelements.com/cursor-hover-effect/) 
+4. [Cursor Move Effect](https://wpeasyelements.com/extensions/cursor-move-effect/)
+5. [ScrollTrigger](https://wpeasyelements.com/extensions/scroll-trigger/)- Animate on Scroll Like a Pro
+6. [Background Parallax](https://wpeasyelements.com/extensions/background-parallax/)
+7. [Visibility Control](https://wpeasyelements.com/extensions/visibility-control/)- Display Elements Intelligently with Custom Rules
+8. [Live Copy Paste](https://wpeasyelements.com/extensions/live-copy/)-  Copy any design from the Easy Elements demo site directly into your Elementor editor with one click.
+9. [Custom CSS](https://wpeasyelements.com/docs/custom-css/)-  You can add custom css to your element from Elementor
+10. [Daynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
 
 
 == Installation ==

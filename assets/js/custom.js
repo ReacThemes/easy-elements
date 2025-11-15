@@ -328,60 +328,11 @@
 		});
 	}
 
-	// countdown 
-	function initCountdown() {
-    document.addEventListener('DOMContentLoaded', function () {
-        const countdownWrapper = document.getElementById('eel-countdowns');
-        if (!countdownWrapper) return;
-
-        const targetDateStr = countdownWrapper.dataset.target;
-        const countDownDate = new Date(targetDateStr).getTime();
-
-        if (isNaN(countDownDate)) return; // Invalid date fallback
-
-        const second = 1000,
-              minute = second * 60,
-              hour = minute * 60,
-              day = hour * 24;
-
-        // Cache DOM elements
-        const daysEl    = countdownWrapper.querySelector('.eel-cnt-dwn-days');
-        const hoursEl   = countdownWrapper.querySelector('.eel-cnt-dwn-hours');
-        const minutesEl = countdownWrapper.querySelector('.eel-cnt-dwn-minutes');
-        const secondsEl = countdownWrapper.querySelector('.eel-cnt-dwn-seconds');
-
-        if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-        function updateCountdown() {
-            const now = new Date().getTime();
-            const distance = countDownDate - now;
-
-            if (distance <= 0) {
-                countdownWrapper.innerHTML = "Countdown Finished!";
-                clearInterval(intervalId);
-                return;
-            }
-
-            daysEl.textContent    = Math.floor(distance / day);
-            hoursEl.textContent   = Math.floor((distance % day) / hour);
-            minutesEl.textContent = Math.floor((distance % hour) / minute);
-            secondsEl.textContent = Math.floor((distance % minute) / second);
-        }
-
-        // Initial update
-        updateCountdown();
-
-        // Update every second
-        const intervalId = setInterval(updateCountdown, 1000);
-    });
-	}	
-
    $(window).on('elementor/frontend/init', function () {
       elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
       elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initCounterUp);
-		elementorFrontend.hooks.addAction('frontend/element_ready/global', initCountdown);
    });
 
 	document.addEventListener('DOMContentLoaded', function () {
@@ -397,6 +348,58 @@
 		document.querySelectorAll('link').forEach(function (link) {
 			if (link.href.includes('animations') || link.href.includes('motion')) {
 				link.parentNode.removeChild(link);
+			}
+		});
+	});
+
+	
+	// countdown 
+	window.initCountdown = function($scope, $) {
+		// Use $scope to find element inside editor iframe
+		const countdownWrapper = $scope.find('#eel-countdowns')[0] || document.getElementById('eel-countdowns');
+		if (!countdownWrapper) return;
+
+		const targetDateStr = countdownWrapper.dataset.target;
+		const countDownDate = new Date(targetDateStr).getTime();
+		if (isNaN(countDownDate)) return;
+
+		const second = 1000,
+				minute = second * 60,
+				hour = minute * 60,
+				day = hour * 24;
+
+		const daysEl    = countdownWrapper.querySelector('.eel-cnt-dwn-days');
+		const hoursEl   = countdownWrapper.querySelector('.eel-cnt-dwn-hours');
+		const minutesEl = countdownWrapper.querySelector('.eel-cnt-dwn-minutes');
+		const secondsEl = countdownWrapper.querySelector('.eel-cnt-dwn-seconds');
+
+		if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+		function updateCountdown() {
+			const now = new Date().getTime();
+			const distance = countDownDate - now;
+
+			if (distance <= 0) {
+					countdownWrapper.innerHTML = "Countdown Finished!";
+					clearInterval(intervalId);
+					return;
+			}
+
+			daysEl.textContent    = Math.floor(distance / day);
+			hoursEl.textContent   = Math.floor((distance % day) / hour);
+			minutesEl.textContent = Math.floor((distance % hour) / minute);
+			secondsEl.textContent = Math.floor((distance % minute) / second);
+		}
+
+		updateCountdown();
+		const intervalId = setInterval(updateCountdown, 1000);
+	};
+
+	// Elementor hook (editor + frontend)
+	jQuery(window).on('elementor/frontend/init', function () {
+		elementorFrontend.hooks.addAction('frontend/element_ready/global', function($scope, $){
+			if (typeof window.initCountdown === 'function') {
+					window.initCountdown($scope, $);
 			}
 		});
 	});

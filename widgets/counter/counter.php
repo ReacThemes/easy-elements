@@ -147,19 +147,19 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__('Select Title Tag', 'rtelements'),
+				'label'   => esc_html__('Select Title Tag', 'easy-elements'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'span',
 				'options' => [
-					'h1' => esc_html__('H1', 'rtelements'),
-					'h2' => esc_html__('H2', 'rtelements'),
-					'h3' => esc_html__('H3', 'rtelements'),
-					'h4' => esc_html__('H4', 'rtelements'),
-					'h5' => esc_html__('H5', 'rtelements'),
-					'h6' => esc_html__('H6', 'rtelements'),
-					'p' => esc_html__('P', 'rtelements'),
-					'div' => esc_html__('div', 'rtelements'),
-					'span' => esc_html__('span', 'rtelements'),
+					'h1' => esc_html__('H1', 'easy-elements'),
+					'h2' => esc_html__('H2', 'easy-elements'),
+					'h3' => esc_html__('H3', 'easy-elements'),
+					'h4' => esc_html__('H4', 'easy-elements'),
+					'h5' => esc_html__('H5', 'easy-elements'),
+					'h6' => esc_html__('H6', 'easy-elements'),
+					'p' => esc_html__('P', 'easy-elements'),
+					'div' => esc_html__('div', 'easy-elements'),
+					'span' => esc_html__('span', 'easy-elements'),
 				],
 			]
 		);

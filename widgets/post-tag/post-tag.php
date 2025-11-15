@@ -34,7 +34,7 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Current Post Tags', 'easy-elements-pro' );
+		return __( 'Current Post Tags', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -54,7 +54,7 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'tags_content',
 			[
-				'label' => __( 'Tags', 'easy-elements-pro' ),
+				'label' => __( 'Tags', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -62,10 +62,10 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'show_label',
 			[
-				'label'        => __( 'Show Label', 'easy-elements-pro' ),
+				'label'        => __( 'Show Label', 'easy-elements' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'easy-elements-pro' ),
-				'label_off'    => __( 'No', 'easy-elements-pro' ),
+				'label_on'     => __( 'Yes', 'easy-elements' ),
+				'label_off'    => __( 'No', 'easy-elements' ),
 				'default'      => 'yes',
 			]
 		);
@@ -73,9 +73,9 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'label_text',
 			[
-				'label'       => __( 'Label Text', 'easy-elements-pro' ),
+				'label'       => __( 'Label Text', 'easy-elements' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => __( 'Tags:', 'easy-elements-pro' ),
+				'default'     => __( 'Tags:', 'easy-elements' ),
 				'condition'   => [
 					'show_label' => 'yes',
 				],
