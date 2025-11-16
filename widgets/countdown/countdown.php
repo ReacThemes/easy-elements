@@ -94,7 +94,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 						'enableTime' => true,
 						'time_24hr' => true,
 				  ],
-				  'default' => date('Y-m-d H:i:s', strtotime('+1 day')), 
+				  'default' => gmdate( 'Y-m-d H:i:s', strtotime( '+1 day', current_time( 'timestamp', 1 ) ) ),
 			 ]
 		);  
 
@@ -378,13 +378,18 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 		
 		$settings = $this->get_settings_for_display();
 
-		$target_date = !empty($settings['target_date']) ? date('Y-m-d H:i:s', strtotime($settings['target_date'])) : date('Y-m-d H:i:s', strtotime('+1 day'));
+		//$target_date = !empty($settings['target_date']) ? date('Y-m-d H:i:s', strtotime($settings['target_date'])) : date('Y-m-d H:i:s', strtotime('+1 day'));
+
+		$target_date = !empty($settings['target_date']) 
+			? gmdate( 'Y-m-d H:i:s', strtotime( $settings['target_date'] ) )
+			: gmdate( 'Y-m-d H:i:s', strtotime( '+1 day', current_time( 'timestamp', 1 ) ) );
+
 
 		// labels
-		$day_label     = !empty($settings['day_label']) ? wp_kses_post($settings['day_label']) : 'Days';
-		$hours_label   = !empty($settings['hours_label']) ? wp_kses_post($settings['hours_label']) : 'Hours';
-		$minute_label  = !empty($settings['minute_label']) ? wp_kses_post($settings['minute_label']) : 'Minutes';
-		$seconds_label = !empty($settings['seconds_label']) ? wp_kses_post($settings['seconds_label']) : 'Seconds';
+		$day_label     = !empty($settings['day_label']) ? $settings['day_label'] : 'Days';
+		$hours_label   = !empty($settings['hours_label']) ? $settings['hours_label'] : 'Hours';
+		$minute_label  = !empty($settings['minute_label']) ? $settings['minute_label'] : 'Minutes';
+		$seconds_label = !empty($settings['seconds_label']) ? $settings['seconds_label'] : 'Seconds';
 
 		$separator	= !empty($settings['cntdwn_sepeartor']) ? $settings['cntdwn_sepeartor'] : 'default';
     ?>
