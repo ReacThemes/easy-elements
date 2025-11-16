@@ -244,6 +244,8 @@ class Easyel_Post_Author_Info_Widget extends Widget_Base {
 		$author_id = $post->post_author;
 		$settings = $this->get_settings_for_display();
 
+		$author_name = get_the_author_meta( 'display_name', $author_id );
+
 		echo '<div class="eel-author-info">';
 
 		echo '<div class="eel-author-image">';
@@ -254,7 +256,7 @@ class Easyel_Post_Author_Info_Widget extends Widget_Base {
 		echo '</div>';
 		echo '<div class="eel-author-description">';
 		// Name
-		echo '<h4 class="eel-author-name">' . get_the_author_meta('display_name', $author_id) . '</h4>';
+		echo '<h4 class="eel-author-name">' . esc_html( $author_name ) . '</h4>';
 
 		// Bio
 		if ( 'yes' === $settings['show_bio'] ) {
@@ -266,9 +268,14 @@ class Easyel_Post_Author_Info_Widget extends Widget_Base {
 
 		// Total Posts
 		if ( 'yes' === $settings['show_post_count'] ) {
-			$post_count = count_user_posts( $author_id, 'post' );
-			echo '<span class="eel-author-post-count">' . sprintf( esc_html__( '%d posts', 'easy-elements' ), $post_count ) . '</span>';
+			$post_count = (int) count_user_posts( $author_id, 'post' );
+
+			echo '<span class="eel-author-post-count">' .
+				/* translators: %d: Number of posts written by the author */
+				esc_html( sprintf( _n( '%d post', '%d posts', $post_count, 'easy-elements' ), $post_count ) ) .
+				'</span>';
 		}
+
 		echo '</div>';
 		echo '</div>';
 	}

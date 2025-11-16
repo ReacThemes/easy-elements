@@ -321,6 +321,7 @@ class Easyel_Post_Meta_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Custom Text', 'easy-elements' ),
 				'type' => Controls_Manager::TEXT,
 				'default' => 'Comment',
+				/* translators: %s: Number of comments */
 				'description' => esc_html__( 'Use %s for the number', 'easy-elements' ),
 				'condition' => [
 					'comments_text' => 'custom',
@@ -834,7 +835,7 @@ class Easyel_Post_Meta_Widget extends \Elementor\Widget_Base {
                         foreach ( $categories as $cat ) {
                             $cat_links[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
                         }
-                        echo implode( $separator, $cat_links );
+                        echo implode( $separator, $cat_links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     }
                     ?>
                 </li>

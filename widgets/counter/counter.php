@@ -233,9 +233,9 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
-			'wrapper_virtical_lr_alignment',
+			'wrapper_vertical_lr_alignment',
 			[
-				'label' => esc_html__( 'Virtical Alignment', 'easy-elements' ),
+				'label' => esc_html__( 'Vertical Alignment', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
 				'options' => [
 					'Start' => [

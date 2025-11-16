@@ -115,7 +115,7 @@ class Easyel_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
             'button_padding',
             [
-                'label' => esc_html__('Padding', 'easy-elements-pro'),
+                'label' => esc_html__('Padding', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -141,7 +141,8 @@ class Easyel_Post_Comments_Widget extends \Elementor\Widget_Base {
 				ob_start();
 				comments_template();
 				$output = ob_get_clean();
-				if ( trim( strip_tags( $output ) ) ) {
+				if ( trim( wp_strip_all_tags( $output ) ) ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo $output;
 					$has_comments_form = true;
 				}

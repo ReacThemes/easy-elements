@@ -84,7 +84,7 @@ protected function render() {
     }
 
     echo '<div class="eel-post-content">';
-        echo $content; 
+        echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
     echo '</div>';
 }
 

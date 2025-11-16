@@ -567,7 +567,7 @@ if ( ! class_exists( 'Easyel_Process_Widget' ) ) {
                         <div class="eel-icon-item">
                             <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?>">
                                 <?php if ( $link ) : ?>
-                                    <a href="<?php echo esc_url( $link ); ?>"<?php echo $target . $nofollow; ?>>
+                                    <a href="<?php echo esc_url( $link ); ?>" <?php echo esc_attr( $target ); ?> <?php echo esc_attr( $nofollow ); ?>>
                                 <?php endif; ?>
 
                                 <?php
