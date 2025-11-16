@@ -67,7 +67,7 @@ Get access to 70+ beautifully designed, high-impact widgets that elevate your El
 22. [Progcess Grid](https://wpeasyelements.com/process-grid/) - Create clean and modern process grid with titles, descriptions and button. 
 22. [Progcess List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
 24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can show your scroll to top
-25. [Table] (https://wpeasyelements.com/table) - Create clean and modern table with titles, descriptions, and prices.
+25. [Table](https://wpeasyelements.com/table/) - Create clean and modern table with titles, descriptions, and prices.
 
 👉 [Check All the Widgets](https://wpeasyelements.com/widgets/)
 
