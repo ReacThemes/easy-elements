@@ -79,7 +79,7 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
      * @return array Widget keywords.
      */
     public function get_keywords() {
-        return [ 'counter' ];
+        return [ 'contact', 'form', 'input', 'text' ];
     }
 	protected function register_controls() {
 		$this->start_controls_section(

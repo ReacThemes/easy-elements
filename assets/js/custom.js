@@ -274,58 +274,95 @@
 
 	// counterup 
 	function initCounterUp() {
-		const counters = document.querySelectorAll('.countervalue');
+		// ---------- Format mapping for Odometer ----------
+		const formatMap = {
+			default: '(ddd)',
+			comma: '(,ddd)',
+			dot: '(.ddd)',
+			space: '( ddd)',
+			underline: '(_ddd)'
+		};
 
-		if (!counters.length) return;
+		// ---------- Vanilla JS counters (exclude odometer) ----------
+		const counters = document.querySelectorAll('.countervalue:not(.eel-cnt-odometer)');
+			if (counters.length) {
+				counters.forEach(counter => {
+						const target = parseInt(counter.dataset.count, 10) || 0;
+						const duration = parseInt(counter.dataset.duration, 10) || 1000;
+						const format = counter.dataset.format || 'default';
+						const prefix = counter.dataset.prefix || '';
+						const suffix = counter.dataset.suffix || '';
+						let current = 0;
+						const increment = Math.ceil(target / (duration / 16)); // ~60fps
 
-		counters.forEach(counter => {
-			const target = parseInt(counter.dataset.count, 10) || 0;
-			const duration = parseInt(counter.dataset.duration, 10) || 1000;
-			const format = counter.dataset.format || 'default';
+						function formatNumber(num) {
+							if (num < 1000) return num;
+							switch (format) {
+								case 'comma': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+								case 'dot': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+								case 'space': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+								case 'underline': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '_');
+								default: return num;
+							}
+						}
 
-			let current = 0;
-			const increment = Math.ceil(target / (duration / 16)); // ~60fps
+						function update() {
+							current += increment;
+							if (current > target) current = target;
+							counter.textContent = prefix + formatNumber(current) + suffix;
+							if (current < target) requestAnimationFrame(update);
+						}
 
-			function formatNumber(num) {
-					if (num < 1000) return num;
+						function onScroll() {
+							const rect = counter.getBoundingClientRect();
+							if (rect.top < window.innerHeight && rect.bottom >= 0) {
+								update();
+								window.removeEventListener('scroll', onScroll);
+							}
+						}
 
-					switch (format) {
-						case 'comma':       // 1,000
-							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-						case 'dot':         // 1.000
-							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-						case 'space':       // 1 000
-							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-						case 'underline':   // 1_000
-							return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '_');
-						default:            // default: plain number
-							return num;
-					}
+						window.addEventListener('scroll', onScroll);
+						onScroll();
+				});
 			}
 
-			function update() {
-					current += increment;
-					if (current > target) current = target;
+			// ---------- Odometer counters ----------
+			const $odometers = $('.eel-cnt-odometer');
+			if ($odometers.length && typeof Odometer !== "undefined") {
+				// Initialize Odometer instances with mapped format
+				$odometers.each(function () {
+						const $el = $(this);
+						const formatKey = $el.data('format') || 'default';
+						const odometerFormat = formatMap[formatKey] || '(ddd)';
 
-					counter.textContent = formatNumber(current);
+						this.odometer = new Odometer({
+							el: this,
+							value: 0,
+							format: odometerFormat,
+							theme: 'default'
+						});
+				});
 
-					if (current < target) {
-						requestAnimationFrame(update);
-					}
-			}
+				// Lazy-load Odometer when visible
+				const isInView = el => {
+						const rect = el.getBoundingClientRect();
+						return rect.top < window.innerHeight && rect.bottom > 0;
+				};
 
-			// Lazy-load animation when visible
-			function onScroll() {
-					const rect = counter.getBoundingClientRect();
-					if (rect.top < window.innerHeight && rect.bottom >= 0) {
-						update();
-						window.removeEventListener('scroll', onScroll);
-					}
-			}
+				const triggerOdometer = () => {
+						$odometers.each(function () {
+							const $el = $(this);
+							if (isInView(this) && !$el.hasClass('odometer-triggered')) {
+								const count = parseInt($el.attr('data-count'), 10) || 0;
+								$el.addClass('odometer-triggered');
+								this.odometer.update(count);
+							}
+						});
+				};
 
-			window.addEventListener('scroll', onScroll);
-			onScroll(); // trigger if already visible
-		});
+			triggerOdometer();
+			$(window).on('scroll', () => requestAnimationFrame(triggerOdometer));
+		}
 	}
 
    $(window).on('elementor/frontend/init', function () {
@@ -352,7 +389,6 @@
 		});
 	});
 
-	
 	// countdown 
 	window.initCountdown = function($scope, $) {
 		// Use $scope to find element inside editor iframe
@@ -364,14 +400,14 @@
 		if (isNaN(countDownDate)) return;
 
 		const second = 1000,
-				minute = second * 60,
-				hour = minute * 60,
-				day = hour * 24;
+			minute = second * 60,
+			hour = minute * 60,
+			day = hour * 24;
 
-		const daysEl    = countdownWrapper.querySelector('.eel-cnt-dwn-days');
-		const hoursEl   = countdownWrapper.querySelector('.eel-cnt-dwn-hours');
-		const minutesEl = countdownWrapper.querySelector('.eel-cnt-dwn-minutes');
-		const secondsEl = countdownWrapper.querySelector('.eel-cnt-dwn-seconds');
+			const daysEl    = countdownWrapper.querySelector('.eel-cntdwn-days');
+			const hoursEl   = countdownWrapper.querySelector('.eel-cntdwn-hours');
+			const minutesEl = countdownWrapper.querySelector('.eel-cntdwn-minutes');
+			const secondsEl = countdownWrapper.querySelector('.eel-cntdwn-seconds');
 
 		if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 

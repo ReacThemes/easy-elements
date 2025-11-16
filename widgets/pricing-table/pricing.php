@@ -36,7 +36,7 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 	public function get_keywords() {
-		return [ 'pricing', 'pricing-table', 'table' ];
+		return [ 'pricing', 'pricing-table', 'table', 'text' ];
 	}
 
 	protected function register_controls() {

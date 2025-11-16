@@ -51,6 +51,9 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'offcanvas', 'text', 'link', 'image' ];
+    }
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_offcanvas',

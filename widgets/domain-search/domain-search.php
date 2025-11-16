@@ -62,6 +62,10 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
         return [ 'easyelements_category' ];
     }
 
+    public function get_keywords() {
+        return [ 'search', 'domain', 'input', 'click', 'text' ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             'domain_section',

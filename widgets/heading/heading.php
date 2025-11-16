@@ -35,6 +35,9 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	public function get_categories() {
 		return [ 'easyelements_category' ];
 	}
+	public function get_keywords() {
+        return [ 'heading', 'title', 'link', 'click', 'text' ];
+    }
 
 	protected function register_controls() {
 

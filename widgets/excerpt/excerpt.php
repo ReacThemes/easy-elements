@@ -39,6 +39,10 @@ class Easyel_Excerpt_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category_pro' ];
 	}
 
+	public function get_keywords() {
+        return [ 'excerpt', 'content', 'link', 'text' ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

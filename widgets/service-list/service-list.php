@@ -37,6 +37,10 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'service', 'image', 'link', 'click', 'text' ];
+    }
+
 	protected function register_controls() {
 
 		$this->start_controls_section(

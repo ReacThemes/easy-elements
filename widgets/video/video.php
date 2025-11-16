@@ -36,6 +36,9 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'video', 'popup', 'link', 'click' ];
+    }
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_video',

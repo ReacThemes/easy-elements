@@ -47,7 +47,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-		return [ 'faq', 'accordion', 'question', 'answer' ];
+		return [ 'faq', 'accordion', 'question', 'answer', 'text' ];
 	}
 
 	protected function register_controls() {

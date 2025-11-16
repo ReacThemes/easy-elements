@@ -160,6 +160,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 * @access protected
 	 * @return void
 	 */
+
+	public function get_keywords() {
+        return [ 'navigation', 'menu', 'nav', 'text' ];
+    }
 	protected function register_controls() {
 
 		$this->register_general_content_controls();
@@ -174,6 +178,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 * @access protected
 	 * @return void
 	 */
+
 	protected function register_general_content_controls() {
 
 		$this->start_controls_section(

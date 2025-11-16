@@ -38,6 +38,10 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_header_footer_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'site', 'logo', 'link', 'image', 'text' ];
+    }
+    
 	protected function register_controls() {
 		$this->start_controls_section( 'section_logo', [
 			'label' => __( 'Site Logo Settings', 'easy-elements' ),

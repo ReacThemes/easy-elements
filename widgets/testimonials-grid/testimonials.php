@@ -48,7 +48,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_keywords() {
-        return [ 'testimonials', 'clients', 'feedback', 'partner' ];
+        return [ 'testimonials', 'clients', 'feedback', 'partner', 'text' ];
     }
 
     protected function register_controls() {

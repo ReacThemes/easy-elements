@@ -45,7 +45,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_keywords() {
-        return [ 'member', 'team', 'brand', 'partner', 'image' ];
+        return [ 'member', 'team', 'brand', 'partner', 'image', 'text' ];
     }
 
     protected function register_controls() {

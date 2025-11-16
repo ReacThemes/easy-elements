@@ -38,6 +38,9 @@ class Easyel_Post_Title_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category_pro' ];
 	}
 
+	public function get_keywords() {
+        return [ 'post', 'title', 'link', 'click', 'text', 'heading' ];
+    }
 	protected function register_controls() {
 
 	    $this->start_controls_section(

@@ -82,6 +82,10 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 	 * 
 	 * Defines all the controls for the widget
 	 */
+
+	public function get_keywords() {
+        return [ 'social', 'icon', 'link', 'click', 'share' ];
+    }
 	protected function register_controls() {
 		// ========================================
 		// CONTENT SECTION - Social Settings
