@@ -233,7 +233,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
-			'wrapper_t_b_alignment',
+			'wrapper_virtical_lr_alignment',
 			[
 				'label' => esc_html__( 'Virtical Alignment', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
@@ -262,7 +262,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		);
 				
 		$this->add_responsive_control(
-			'wrapper_t_b_alignment',
+			'wrapper_horiz_tb_alignment',
 			[
 				'label' => esc_html__( 'Horizontal Alignment', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
@@ -291,7 +291,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
-			'wrapper_l_r_alignment',
+			'wrapper_horiz_lr_alignment',
 			[
 				'label' => esc_html__( 'Horizontal Alignment', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
