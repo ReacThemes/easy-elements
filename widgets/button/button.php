@@ -34,6 +34,10 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'button', 'link', 'click', 'text' ];
+	}
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

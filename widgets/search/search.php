@@ -44,6 +44,10 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_header_footer_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'search', 'input', 'field', 'click', 'text' ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

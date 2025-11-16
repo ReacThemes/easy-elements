@@ -37,6 +37,10 @@ class Easyel_Post_content_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category_pro' ];
 	}
 
+	public function get_keywords() {
+        return [ 'post', 'content', 'link', 'click', 'text' ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

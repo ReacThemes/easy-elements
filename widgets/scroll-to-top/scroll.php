@@ -55,6 +55,10 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'scroll', 'top', 'back', 'to', 'text' ];
+    }
+
 	protected function register_controls() {
 		// Example: Style section for button
 		$this->start_controls_section(

@@ -45,7 +45,7 @@ class Easyel_Post_Author_Info_Widget extends Widget_Base {
 	}
 
 	public function get_keywords() {
-		return [ 'author', 'meta', 'post', 'blog' ];
+		return [ 'author', 'meta', 'post', 'blog', 'text' ];
 	}
 
 	protected function register_controls() {

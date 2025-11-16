@@ -37,7 +37,9 @@ class Easyel_Featured_Image_Widget extends \Elementor\Widget_Base {
 	public function get_categories() {
 		return [ 'easyelements_category_pro' ];
 	}
-
+	public function get_keywords() {
+        return [ 'image', 'thumbnail', 'link', 'featured' ];
+    }
 	protected function register_controls() {
 
 	    $this->start_controls_section(

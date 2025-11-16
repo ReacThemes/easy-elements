@@ -22,7 +22,7 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Easy Contact Box', 'easy-elements' );
+        return esc_html__( 'Contact Box', 'easy-elements' );
     }
 
     public function get_icon() {
@@ -34,7 +34,7 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_keywords() {
-        return [ 'contact' ];
+        return [ 'contact', 'text', 'info', 'address' ];
     }
 
     protected function register_controls() {

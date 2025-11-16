@@ -66,9 +66,12 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         return 'easyicon easyelIcon-breadcumb';
     }
 
-
     public function get_categories() {
         return [ 'easyelements_category' ];
+    }
+
+    public function get_keywords() {
+        return [ 'breadcrumb', 'text', 'link', 'click' ];
     }
 
     protected function register_controls() {

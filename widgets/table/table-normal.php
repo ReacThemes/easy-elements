@@ -89,6 +89,11 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 		 * @since 1.0.0
 		 * @access protected
 		 */
+
+		public function get_keywords() {
+	        return [ 'table', 'simple', 'data', 'click', 'text' ];
+	    }
+	    
 		protected function register_controls() {
 
 			$this->start_controls_section(

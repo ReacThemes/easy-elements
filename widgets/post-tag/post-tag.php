@@ -46,7 +46,7 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-		return [ 'tags', 'post tags', 'meta', 'taxonomy', 'blog' ];
+		return [ 'tags', 'post tags', 'meta', 'taxonomy', 'blog', 'text' ];
 	}
 
 	protected function register_controls() {

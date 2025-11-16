@@ -23,7 +23,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Page Title', 'easy-elements' );
+		return __( 'Page Title', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -34,6 +34,9 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_header_footer_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'page', 'link', 'title', 'text' ];
+    }
 	protected function register_controls() {
 
 	    $this->start_controls_section(

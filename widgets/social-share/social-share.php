@@ -38,6 +38,10 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'social', 'icon', 'link', 'click', 'share' ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

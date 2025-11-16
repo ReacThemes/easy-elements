@@ -3,8 +3,6 @@
     --e-global-color-secondary: #0B3665;
 }
 
-
-/* Default - top */
 .eel-cnt-wrap {
     display: flex;
     flex-direction: column;
@@ -26,7 +24,7 @@
    margin-top: 15px;
 } 
 
-/* LEFT */
+/* left */
 .eel-icon-pos-left .eel-cnt-wrap {
     flex-direction: row;
     text-align: left;
@@ -36,7 +34,7 @@
     margin-right: 12px;
 }
 
-/* RIGHT */
+/* right */
 .eel-icon-pos-right .eel-cnt-wrap {
     flex-direction: row-reverse;
     text-align: right;
@@ -46,7 +44,7 @@
     margin-left: 12px;
 }
 
-/* TOP */
+/* top */
 .eel-icon-pos-top .eel-cnt-wrap {
     flex-direction: column;
     text-align: center;
@@ -55,7 +53,7 @@
     margin-bottom: 12px;
 }
 
-/* BOTTOM */
+/* bottom */
 .eel-icon-pos-bottom .eel-cnt-wrap {
     flex-direction: column-reverse;
     text-align: center;
@@ -69,3 +67,10 @@
    height: 60px !important;
    fill: var(--e-global-color-secondary);   
 }
+
+.eel-cnt-icon i {
+   font-size: 40px; 
+}
+
+
+
