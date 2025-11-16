@@ -1156,7 +1156,10 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
         	$nofollow = !empty($settings['button_link']['nofollow']) && $settings['button_link']['nofollow'] ? ' rel="nofollow"' : '';
 		   ?>
 	        <div class="eel-btn-part">
-		        <a href="<?php echo esc_url($settings['button_link']['url']); ?>" <?php echo $is_external . $nofollow; ?> class="eel-button <?php echo esc_attr($full_width_class); ?>">
+		        <a href="<?php echo esc_url( $settings['button_link']['url'] ); ?>" 
+					<?php echo esc_attr( $is_external ); ?> <?php echo esc_attr( $nofollow ); ?> 
+					class="eel-button <?php echo esc_attr( $full_width_class ); ?>">
+
 		            <?php if ( $settings['button_icon_position'] === 'before' && !empty($settings['button_icon']['value']) ) : ?>
 		                <span class="eel-icon eel-icon-before elementor-icon">
 		                    <?php Icons_Manager::render_icon( $settings['button_icon'], [ 'aria-hidden' => 'true' ] ); ?>

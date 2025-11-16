@@ -400,8 +400,9 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		<div class="eel-cnt-wrap">
 			<?php if ( !empty($settings['number']) ) : ?>			
 				<div class="eel-cnt-nmbr-wrap">
-					<?php if ( !empty($settings['prefix']) ) : ?>
-						<span <?php echo $this->print_render_attribute_string('prefix'); ?>>
+					<?php if ( !empty($settings['prefix']) ) : 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
+						<span <?php echo $this->get_render_attribute_string('prefix'); ?>>
 							<?php echo esc_html($settings['prefix']); ?>
 						</span>
 					<?php endif; ?>
@@ -413,8 +414,9 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 						<?php echo wp_kses_post($values); ?>
 					</span>
 
-					<?php if ( !empty($settings['suffix']) ) : ?>
-						<span <?php echo $this->print_render_attribute_string('suffix'); ?>>
+					<?php if ( !empty($settings['suffix']) ) : 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
+						<span <?php echo $this->get_render_attribute_string('suffix'); ?>>
 							<?php echo esc_html($settings['suffix']); ?>
 						</span>
 					<?php endif; ?>

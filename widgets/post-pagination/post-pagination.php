@@ -145,11 +145,10 @@ class Easyel_Post_Pagination_Widget extends \Elementor\Widget_Base {
 		$settings = $this->get_settings_for_display();
 		$is_editor = ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() );
 
-		// Only render on single post pages or in Elementor editor
 		if ( is_singular( 'post' ) || $is_editor ) {
 			echo '<nav class="eel-pagination" aria-label="Post Navigation"><ul>';
 			if ( $settings['show_prev_next'] === 'yes' ) {
-				// In editor, show dummy links for preview
+				
 				if ( $is_editor ) {
 					echo '<li><a href="#"><span class="eel-nav-label"><i class="unicon-arrow-left"></i> ' . esc_html( $settings['prev_label'] ) . '</span><span class="eel-nav-title">Sample Previous Post</span></a></li>';
 					echo '<li><a href="#"><span class="eel-nav-label">' . esc_html( $settings['next_label'] ) . ' <i class="unicon-arrow-right"></i></span><span class="eel-nav-title">Sample Next Post</span></a></li>';
@@ -162,8 +161,8 @@ class Easyel_Post_Pagination_Widget extends \Elementor\Widget_Base {
 						'<li>%link</li>',
 						'<span class="eel-nav-label">' . esc_html( $settings['next_label'] ) . ' <i class="unicon-arrow-right"></i></span><span class="eel-nav-title">%title</span>'
 					);
-					if ( $prev ) echo $prev;
-					if ( $next ) echo $next;
+					if ( $prev ) echo wp_kses_post( $prev );
+					if ( $next ) echo wp_kses_post( $next );
 				}
 			}
 			echo '</ul></nav>';

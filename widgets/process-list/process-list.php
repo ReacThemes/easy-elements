@@ -450,7 +450,7 @@ if ( ! class_exists( 'Easyel_Process_list_Widget' ) ) {
             <div class="eel-process-wrap-list">               
                 <div class="eel--process-list">
                     <?php if ( $link ) : ?>
-                        <a href="<?php echo esc_url( $link ); ?>"<?php echo $target . $nofollow; ?>>
+                        <a href="<?php echo esc_url( $link ); ?>" <?php echo esc_attr( $target ); ?> <?php echo esc_attr( $nofollow ); ?>>
                     <?php endif; ?>
 
                     <?php if ( ! empty( $settings['process_number'] ) ) : ?>

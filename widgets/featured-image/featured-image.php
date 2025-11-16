@@ -156,8 +156,9 @@ class Easyel_Featured_Image_Widget extends \Elementor\Widget_Base {
 		$post_id = 0;
 		if ( isset( $post ) && isset( $post->ID ) ) {
 			$post_id = $post->ID;
-		} elseif ( isset( $_GET['preview_id'] ) ) {
-			$post_id = intval( $_GET['preview_id'] );
+		} elseif ( isset( $_GET['preview_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$preview_id = sanitize_text_field( wp_unslash( $_GET['preview_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$post_id = intval(  $preview_id );
 		}
 		if ( $post_id && has_post_thumbnail( $post_id ) ) {
 			$image_url = get_the_post_thumbnail_url( $post_id, $image_size );
