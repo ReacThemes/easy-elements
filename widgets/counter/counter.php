@@ -93,38 +93,39 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+			'cnt-icon-enable',
+			[
+				'label' => esc_html__( 'Icon Show', 'rtelements' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Yes', 'rtelements' ),
+				'label_off' => esc_html__( 'No', 'rtelements' ),
+				'return_value' => 'yes',
+				'default' => 'no',	
+			]
+		);  
+
+		$this->add_control(
+			'cnt-icon',
+			[
+				'label' => esc_html__( 'Icon', 'rtelements' ),
+				'type' => \Elementor\Controls_Manager::ICONS,
+				'default' => [
+					'value' => 'fas fa-layer-group',
+					'library' => 'fa-solid',
+				],
+				'condition' => [
+					'cnt-icon-enable' => 'yes',
+				]
+			]
+		);
+
+		$this->add_control(
 			'duration',
 			[
 				'label' => esc_html__('Animation Duration (ms)', 'easy-elements'),
 				'type' => Controls_Manager::NUMBER,
 				'default' => 1000,
 				'placeholder' => 'Suffix',
-			]
-		);
-
-		$this->add_responsive_control(
-			'text_align',
-			[
-				'label' => esc_html__( 'Alignment', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
-				'options' => [
-					'left' => [
-						'title' => esc_html__( 'Left', 'easy-elements' ),
-						'icon' => 'eicon-text-align-left',
-					],
-					'center' => [
-						'title' => esc_html__( 'Center', 'easy-elements' ),
-						'icon' => 'eicon-text-align-center',
-					],
-					'right' => [
-						'title' => esc_html__( 'Right', 'easy-elements' ),
-						'icon' => 'eicon-text-align-right',
-					],
-				],
-				'toggle' => true,
-				'selectors' => [
-					'{{WRAPPER}} .eel-cnt-wrap' => 'text-align: {{VALUE}};',
-				],
 			]
 		);
 
@@ -163,8 +164,162 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+		$this->end_controls_section();	
+		
+		$this->start_controls_section(
+			'counter_styles',
+			[
+				'label' => esc_html__('Counter', 'easy-elements'),
+				'tab' => Controls_Manager::TAB_STYLE,			
+			]
+		);
+
+		$this->add_responsive_control(
+			'content_align',
+			[
+				'label' => esc_html__( 'Text Alignment', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => esc_html__( 'Left', 'easy-elements' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'right' => [
+						'title' => esc_html__( 'Right', 'easy-elements' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-wrap' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_position',
+			[
+				'label' => esc_html__( 'Icon Position', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'default' => 'top',
+				'options' => [
+						'left' => [
+							'title' => esc_html__( 'Left', 'easy-elements' ),
+							'icon' => 'eicon-h-align-left',
+						],
+						'top' => [
+							'title' => esc_html__( 'Top', 'easy-elements' ),
+							'icon' => 'eicon-v-align-top',
+						],
+						'bottom' => [
+							'title' => esc_html__( 'Bottom', 'easy-elements' ),
+							'icon' => 'eicon-v-align-bottom',
+						],
+						'right' => [
+							'title' => esc_html__( 'Right', 'easy-elements' ),
+							'icon' => 'eicon-h-align-right',
+						],
+				],
+				'toggle' => true,
+				'prefix_class' => 'eel-icon-pos-',
+				'condition' => [
+					'cnt-icon-enable' => 'yes',
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'wrapper_vertical_lr_alignment',
+			[
+				'label' => esc_html__( 'Vertical Alignment', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'Start' => [
+						'title' => esc_html__( 'Start', 'easy-elements' ),
+						'icon' => 'eicon-h-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements' ),
+						'icon' => 'eicon-h-align-center',
+					],
+					'end' => [
+						'title' => esc_html__( 'End', 'easy-elements' ),
+						'icon' => 'eicon-h-align-right',
+					],
+				],
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-wrap' => 'align-items: {{VALUE}};',
+				],
+				'condition' => [
+					'icon_position' => [ 'left', 'right' ],
+				],
+			]
+		);
 				
-		$this->end_controls_section();		
+		$this->add_responsive_control(
+			'wrapper_horiz_tb_alignment',
+			[
+				'label' => esc_html__( 'Horizontal Alignment', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'Start' => [
+						'title' => esc_html__( 'Start', 'easy-elements' ),
+						'icon' => 'eicon-h-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements' ),
+						'icon' => 'eicon-h-align-center',
+					],
+					'end' => [
+						'title' => esc_html__( 'End', 'easy-elements' ),
+						'icon' => 'eicon-h-align-right',
+					],
+				],
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-wrap' => 'align-items: {{VALUE}};',
+				],
+				'condition' => [
+					'icon_position' => [ 'top', 'bottom' ],
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'wrapper_horiz_lr_alignment',
+			[
+				'label' => esc_html__( 'Horizontal Alignment', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'Start' => [
+						'title' => esc_html__( 'Start', 'easy-elements' ),
+						'icon' => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements' ),
+						'icon' => 'eicon-text-align-center',
+					],
+					'end' => [
+						'title' => esc_html__( 'End', 'easy-elements' ),
+						'icon' => 'eicon-text-align-right',
+					],
+				],
+				'toggle' => true,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-wrap' => 'justify-content: {{VALUE}};',
+				],
+				'condition' => [
+					'icon_position' => [ 'left', 'right' ],
+				],
+			]
+		);
+
+		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'section_number',
@@ -183,7 +338,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__('Color', 'easy-elements'),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-cnt-number' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-cnt-number-wrap' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -193,7 +348,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => esc_html__('Typography', 'easy-elements'),
 				'name' => 'number_typography',
-				'selector' => '{{WRAPPER}} .eel-cnt-number',		
+				'selector' => '{{WRAPPER}} .eel-cnt-number-wrap',		
 			]
 		);
 
@@ -221,7 +376,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors' => [
-					'{{WRAPPER}} .eel-cnt-nmbr-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-cnt-number-wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);		
@@ -382,6 +537,102 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 			]
 		);
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'icon_style',
+			[
+				'label' => esc_html__('Icon', 'rtelements'),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'cnt-icon-enable' => 'yes',
+				]
+			]
+		);
+
+		$this->add_control(
+			'icon_color',
+			[
+				'label' => esc_html__('Color', 'rtelements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon svg' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .eel-cnt-icon svg path' => 'fill: {{VALUE}};',
+					'{{WRAPPER}} .eel-cnt-icon i' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'icon_bgcolor',
+			[
+				'label' => esc_html__('Background', 'rtelements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon' => 'background: {{VALUE}};',
+				],	
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_size',
+			[
+				'label' => esc_html__( 'Size', 'rtelements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+						'step' => 0,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon svg' => 'width: {{SIZE}}{{UNIT}};height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-cnt-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_bottom_spacing',
+			[
+				'label' => esc_html__( 'Spacing', 'rtelements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+      $this->add_responsive_control(
+			'icon_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'rtelements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+      $this->add_responsive_control(
+			'icon_padding',
+			[
+				'label' => esc_html__( 'Padding', 'rtelements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-cnt-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->end_controls_section();
 	}
 
 	protected function render() {
@@ -390,6 +641,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		$eel_tags	= $settings['title_tag'];
 		$duration	= !empty($settings['duration']) ? $settings['duration'] : 1000;
 		$format   	= !empty($settings['format']) ? $settings['format'] : 'default';
+		$i_position = (!empty($settings['cnt-icon-enable']) && $settings['cnt-icon-enable'] === 'yes'&& !empty($settings['cnt-icon']['value'])&& !empty($settings['icon_position'])) ? $settings['icon_position'] : '';
 		
 		$this->add_inline_editing_attributes('suffix', 'basic');
 		$this->add_render_attribute('suffix', 'class', 'eel-cnt-suffix');
@@ -397,36 +649,48 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		$this->add_inline_editing_attributes('prefix', 'basic');
 		$this->add_render_attribute('prefix', 'class', 'eel-cnt-prefix');
 	?>	
-		<div class="eel-cnt-wrap">
-			<?php if ( !empty($settings['number']) ) : ?>			
-				<div class="eel-cnt-nmbr-wrap">
-					<?php if ( !empty($settings['prefix']) ) : 
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
-						<span <?php echo $this->get_render_attribute_string('prefix'); ?>>
-							<?php echo esc_html($settings['prefix']); ?>
+		
+		<?php echo '<div class="eel-cnt-wrap">';
+
+				if( $settings['cnt-icon-enable'] === 'yes' && !empty( $settings['cnt-icon']['value'] ) ) : ?>
+					<div class="eel-cnt-icon">
+						<?php \Elementor\Icons_Manager::render_icon( $settings['cnt-icon'], [ 'aria-hidden' => 'true' ] ); ?>
+					</div>
+					<?php 
+				endif; ?> 
+
+				<div class="eel-cnt-content">
+				<?php if ( !empty($settings['number']) ) : ?>			
+					<div class="eel-cnt-number-wrap">
+						<?php if ( !empty($settings['prefix']) ) : ?>
+							<span <?php echo $this->print_render_attribute_string('prefix'); ?>>
+								<?php echo esc_html($settings['prefix']); ?>
+							</span>
+						<?php endif; ?>
+
+						<span class="eel-cnt-number countervalue start" 
+							data-count="<?php echo esc_attr($settings['number']); ?>" 
+							data-duration="<?php echo wp_kses_post( $duration ); ?>"
+							data-format="<?php echo esc_attr($format); ?>">
+							<?php echo wp_kses_post($values); ?>
 						</span>
-					<?php endif; ?>
 
-					<span class="eel-cnt-number countervalue start" 
-						data-count="<?php echo esc_attr($settings['number']); ?>" 
-						data-duration="<?php echo wp_kses_post( $duration ); ?>"
-						data-format="<?php echo esc_attr($format); ?>">
-						<?php echo wp_kses_post($values); ?>
-					</span>
+						<?php if ( !empty($settings['suffix']) ) : ?>
+							<span <?php echo $this->print_render_attribute_string('suffix'); ?>>
+								<?php echo esc_html($settings['suffix']); ?>
+							</span>
+						<?php endif; ?>
+					</div>				
+				<?php endif; ?>
 
-					<?php if ( !empty($settings['suffix']) ) : 
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
-						<span <?php echo $this->get_render_attribute_string('suffix'); ?>>
-							<?php echo esc_html($settings['suffix']); ?>
-						</span>
-					<?php endif; ?>
-				</div>				
-			<?php endif; ?>
+				<?php if ( !empty($settings['title']) ) : ?>
+					<<?php echo esc_attr( $eel_tags ); ?> class="eel-cnt-title">
+							<?php echo wp_kses_post($settings['title']); ?>
+					</<?php echo esc_attr( $eel_tags ); ?>>
+				<?php endif; ?>	
+			</div>
 
-			<?php if ( !empty($settings['title']) ) : ?>
-				<<?php echo esc_attr( $eel_tags ); ?> class="eel-cnt-title"><?php echo wp_kses_post($settings['title']); ?></<?php echo esc_attr( $eel_tags ); ?>
-			<?php endif; ?>
-		</div>
-	<?php
+			<?php
+		echo '</div>';
 	}
 }
