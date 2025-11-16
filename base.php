@@ -24,8 +24,8 @@ final class Easyel_Elements_Elementor_Extension {
 	public function init() {
 		// Safety checks
 
-		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
-		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
+		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ], -1 );
+		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ],-99 );
 
 		add_filter( 'body_class', [ $this, "easy_add_extra_body_class" ] );
 		add_action( 'easy_header', [ $this, 'easyel_before_content_container_hfe'], 20 );
@@ -119,26 +119,48 @@ final class Easyel_Elements_Elementor_Extension {
 	}
 
 	public function add_elementor_categories( $elements_manager ) {
-		$elements_manager->add_category( 'easyelements_category', [
-			'title' => esc_html__( 'Easy Elements', 'easy-elements' ),
-			'icon'  => 'fa fa-plug',
-		] );
-		$elements_manager->add_category( 'easyelements_post_category', [
-			'title' => esc_html__( 'Easy Post Type Elements', 'easy-elements' ),
-			'icon'  => 'fa fa-file-alt',
-		] );
-		$elements_manager->add_category( 'easyelements_header_footer_category', [
-			'title' => esc_html__( 'Easy Header Footer Elements', 'easy-elements' ),
-			'icon'  => 'fa fa-header',
-		] );
-		$elements_manager->add_category( 'easyelements_category_form', [
-			'title' => esc_html__( 'Easy Elements Form', 'easy-elements' ),
-			'icon'  => 'fa fa-plug',
-		] );
-		$elements_manager->add_category( 'easyelements_category_pro', [
-			'title' => esc_html__( 'Easy Elements Pro', 'easy-elements' ),
-			'icon'  => 'fa fa-plug',
-		] );		
+
+		$new_categories = [
+			'easyelements_category' => [
+				'title' => __( 'Easy Elements', 'easy-elements' ),
+				'icon'  => 'fa fa-plug',
+			],
+			'easyelements_post_category' => [
+				'title' => __( 'Easy Post Type Elements', 'easy-elements' ),
+				'icon'  => 'fa fa-file-alt',
+			],
+			'easyelements_header_footer_category' => [
+				'title' => __( 'Easy Header Footer Elements', 'easy-elements' ),
+				'icon'  => 'fa fa-header',
+			],
+			'easyelements_category_form' => [
+				'title' => __( 'Easy Elements Form', 'easy-elements' ),
+				'icon'  => 'fa fa-plug',
+			],
+			'easyelements_category_pro' => [
+				'title' => __( 'Easy Elements Pro', 'easy-elements' ),
+				'icon'  => 'fa fa-plug',
+			],
+		];
+
+		$existing = $elements_manager->get_categories();
+		$final_list = [];
+
+		foreach ( $existing as $key => $cat ) {
+			$final_list[ $key ] = $cat;
+
+			if ( $key === 'layout' ) {
+				foreach ( $new_categories as $new_key => $new_cat ) {
+					$final_list[ $new_key ] = $new_cat;
+				}
+			}
+		}
+
+		$apply_categories = function( $cats ) {
+			$this->categories = $cats;
+		};
+
+		$apply_categories->call( $elements_manager, $final_list );
 	}
 
 	public function init_widgets() {

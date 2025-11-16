@@ -755,7 +755,8 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
             <?php if ($number !== '') : ?>
                 <div class="eel-cnt-number-wrap">
 
-                    <?php if ($prefix !== '') : ?>
+                    <?php if ($prefix !== '') : 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
                         <span <?php echo $this->print_render_attribute_string('prefix'); ?>>
                             <?php echo esc_html($prefix); ?>
                         </span>
@@ -768,7 +769,8 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
                         0
                     </span>
 
-                    <?php if ($suffix !== '') : ?>
+                    <?php if ($suffix !== '') : 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe, output contains trusted HTML attributes. ?>
                         <span <?php echo $this->print_render_attribute_string('suffix'); ?>>
                             <?php echo esc_html($suffix); ?>
                         </span>

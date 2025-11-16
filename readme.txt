@@ -4,11 +4,11 @@ Tags: elementor, elementor widgets, custom elements, page builder, easy elements
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A lightweight and powerful addon for Elementor that brings a collection of beautifully designed, easy-to-use widgets and extensions — helping you build creative, animated, and high-performing websites effortlessly.
+Best Elementor Addons: A lightweight, powerful addon with beautifully designed widgets and extensions to build creative, animated websites.
 
 == Description ==
 
@@ -68,9 +68,8 @@ Get access to 70+ beautifully designed, high-impact widgets that elevate your El
 22. [Progcess List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
 24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can show your scroll to top
 25. [Table](https://wpeasyelements.com/table/) - Create clean and modern table with titles, descriptions, and prices.
-
-👉 [Check All the Widgets](https://wpeasyelements.com/widgets/)
-
+26. [Counter](https://wpeasyelements.com/docs/counter/) - Create amazing Counter Up effects with Easy Elements. Preview the Counter Up addon on this page.
+27. [Countdown Timer](https://wpeasyelements.com/docs/countdown/) - Create stunning Countdown timers with Easy Elements. Preview the Countdown Timer addon on this page.
 
 Extensions (Free):
 
@@ -142,6 +141,16 @@ No. It works with Elementor Free. Some features may enhance with Pro, but it's n
 Absolutely not. Easy Elements is optimized for speed and only loads what's necessary.
 
 == Changelog ==
+
+= 1.0.6 =
+* New: Counter New Added
+* New: Countdown New Added
+* New: Post Title new added
+* New: Post pagination new added
+* New: Post tag new added
+* New: Post meta new added
+* New: Post Feature Image new added
+* Improved: Widget doc url added
 
 = 1.0.5 =
 * Improved: Settings Page link update.
