@@ -312,6 +312,14 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 							],
 						],
 					],
+					'default' => [
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Header', 'easy-elements' ) ],						
+					],
 					'title_field' => '{{{ text }}}',
 				]
 			);
@@ -701,14 +709,20 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 					'label' => esc_html__( 'Table Body Cell', 'easy-elements' ),
 					'type' => Controls_Manager::REPEATER,
 					'fields' => $repeater->get_controls(),
+
 					'default' => [
-						[
-							'text' => esc_html__( 'Table Data', 'easy-elements' ),
-						],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table Data', 'easy-elements' ) ],
 					],
+
 					'title_field' => '{{{ text }}}',
 				]
 			);
+
 
 			$this->end_controls_section();
 
@@ -725,6 +739,15 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 					'label' => esc_html__( 'Table footer Cell', 'easy-elements' ),
 					'type' => Controls_Manager::REPEATER,
 					'prevent_empty' => false,
+					'default' => [
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],
+						[ 'text' => esc_html__( 'Table footer', 'easy-elements' ) ],						
+					],
+
 					'fields' => [
 						[
 							'name' => 'text',
@@ -1554,11 +1577,9 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 		 * @access protected
 		 */
 		protected function render() {
-
 			$settings = $this->get_settings_for_display();
 			$unique = wp_rand(10,6554120);	
 			$tooltip_align = $settings['tooltip_align'];
-
 			?>
 		<!-- Tooltip element -->
 			<table class="easyel-table table single-plan" id="table-<?php echo esc_attr($unique);?>">

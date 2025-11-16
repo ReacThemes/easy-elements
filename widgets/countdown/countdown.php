@@ -33,7 +33,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-      return [ 'counter', 'funfact', 'Countdown' ];
+      return [ 'counter', 'Countdown' ];
 	}
 
 	protected function register_controls() {
@@ -98,6 +98,29 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 			 ]
 		);  
 
+		$this->add_control(
+			'cntdwn_sepeartor',
+			[
+				'label' => esc_html__( 'Separator', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'eel-cntdwn-space',
+				'options' => [
+					'eel-cntdwn-space' => esc_html__( 'Space', 'easy-elements' ),
+					'eel-cntdwn-bullets' => esc_html__( 'bullets', 'easy-elements' ),
+					'eel-cntdwn-dash'    => esc_html__( 'Dash', 'easy-elements' ),
+				],
+			]
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'countdown_style',
+			[
+				 'label' => esc_html__('Countdown', 'easy-elements'),
+				 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+			]
+	  	); 
+
 		$this->add_responsive_control(
 			'mid_gap',
 			[
@@ -110,20 +133,43 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'cntdwn_sepeartor',
+		$this->add_responsive_control(
+			'separator_positon_x',
 			[
-				'label' => esc_html__( 'Separator', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::SELECT,
-				'default' => 'default',
-				'options' => [
-					'eel-cntdwn-default' => esc_html__( 'Default', 'easy-elements' ),
-					'eel-cntdwn-bullets' => esc_html__( 'bullets', 'easy-elements' ),
-					'eel-cntdwn-dash'    => esc_html__( 'Dash', 'easy-elements' ),
+				'label' => esc_html__( 'Position (Horizontal)', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['%','px'],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 500,
+					],
 				],
+				'default' => [
+					'size' => '', 
+					'unit' => '%', 
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-cntdwn-bullets::before, {{WRAPPER}} .eel-cntdwn-bullets::after' => 'left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-cntdwn-dash::before' => 'left: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'cntdwn_sepeartor' => ['eel-cntdwn-bullets','eel-cntdwn-dash']
+				]
 			]
 		);
 
+	 	$this->add_control(
+			'separator_color',
+			[
+				 'label' => esc_html__('Separator Color', 'easy-elements'),
+				 'type' => \Elementor\Controls_Manager::COLOR,
+				 'selectors' => [
+					'{{WRAPPER}} .eel-cntdwn-bullets::before, {{WRAPPER}} .eel-cntdwn-bullets::after' =>  'background: {{VALUE}};',
+					'{{WRAPPER}} .eel-cntdwn-dash::before' => 'background: {{VALUE}};',
+				 ],
+			]
+	  ); 
 		$this->end_controls_section();
 
 		// Days Style

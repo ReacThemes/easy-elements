@@ -35,7 +35,6 @@
     position: relative;
 }
 
-
 /* divider bullets style  */
 .eel-cntdwn-bullets::before,
 .eel-cntdwn-bullets::after {
@@ -45,7 +44,7 @@
     height: 6px;
     background: var(--e-global-color-secondary);
     position: absolute;
-    left: -15px;
+    left: 112%;
     bottom: 30%;
 }
 .eel-cntdwn-bullets::after {
@@ -53,8 +52,8 @@
     top: 35%;
 }
 
-.eel-cntdwn-bullets:first-child::after,
-.eel-cntdwn-bullets:first-child::before {
+.eel-cntdwn-bullets:last-child::after,
+.eel-cntdwn-bullets:last-child::before {
     display: none;
 }
 
