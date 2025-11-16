@@ -62,9 +62,9 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	public function get_categories() {
 		return [ 'easyelements_category' ];
 	}
-	
+
 	public function get_keywords() {
-      return [ 'counter', 'Countdown' ];
+      return [ 'counter', 'funfact', 'Countdown' ];
 	}
 
 	protected function register_controls()
