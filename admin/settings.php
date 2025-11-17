@@ -999,7 +999,7 @@ class Easyel_Elements {
                 'description' => 'This Widget is archive post widget',
                 'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
-                'is_pro'      => true,
+                'is_pro'      => false,
                 'tab' => 'widget',
              ],   
             'counter' => [
