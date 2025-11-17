@@ -255,6 +255,14 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'item_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-cntdwn-item',
+			]
+		);
+
 		$this->add_responsive_control(
 			'item_border_radius',
 			[
