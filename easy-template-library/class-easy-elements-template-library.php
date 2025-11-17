@@ -58,7 +58,7 @@ class Easy_Elements_Templates_Library {
 	}
 
 	public function easy_preview_styles() {
-		wp_enqueue_style( 'easy-elements-template-library-preview-style', $this->assets_url . 'css/preview.css', array(), time() );
+		wp_enqueue_style( 'easy-elements-template-library-preview-style', $this->assets_url . 'css/preview.css', array(), EASYELEMENTS_VER );
 	}
 
 	public function easy_editor_footer_script() { 

@@ -169,197 +169,189 @@ final class Easyel_Elements_Elementor_Extension {
 		$widgets = [
 			'site_logo' => [
 				'class' => '\Easyel_Site_Logo_Widget',
-				'file'  => __DIR__ . '/widgets/site-logo/site-logo.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/site-logo/site-logo.php',
+				'tab'   => 'widget'
 			],
 			'heading' => [
 				'class' => '\Easyel_Heading_Widget',
-				'file'  => __DIR__ . '/widgets/heading/heading.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/heading/heading.php',
+				'tab'   => 'widget'
 			],
 			'clients_logo' => [
 				'class' => '\Easyel_Clients_Logo__Widget',
-				'file'  => __DIR__ . '/widgets/clients-logo-grid/logo.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/clients-logo-grid/logo.php',
+				'tab'   => 'widget'
 			],
 			'icon_box' => [
 				'class' => '\Easyel_Icon_Box__Widget',
-				'file'  => __DIR__ . '/widgets/icon-box/icon.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/icon-box/icon.php',
+				'tab'   => 'widget'
 			],
 			'tab' => [
 				'class' => '\Easyel_Tab_Widget',
-				'file'  => __DIR__ . '/widgets/tab/tab.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/tab/tab.php',
+				'tab'   => 'widget'
 			],
 			'testimonials' => [
 				'class' => '\Easyel_Testimonials__Widget',
-				'file'  => __DIR__ . '/widgets/testimonials-grid/testimonials.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/testimonials-grid/testimonials.php',
+				'tab'   => 'widget'
 			],
 			'team_grid' => [
 				'class' => '\Easyel_Team_Grid__Widget',
-				'file'  => __DIR__ . '/widgets/team-grid/team-grid.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/team-grid/team-grid.php',
+				'tab'   => 'widget'
 			],
 			'search' => [
 				'class' => '\Easyel_Search_Widget',
-				'file'  => __DIR__ . '/widgets/search/search.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/search/search.php',
+				'tab'   => 'widget'
 			],
 			'contact_box' => [
 				'class' => '\Easyel_Contact_Box__Widget',
-				'file'  => __DIR__ . '/widgets/contact-box/contact.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/contact-box/contact.php',
+				'tab'   => 'widget'
 			],
 			'faq' => [
 				'class' => '\Easyel_FAQ_Accordion_Widget',
-				'file'  => __DIR__ . '/widgets/faq/faq.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/faq/faq.php',
+				'tab'   => 'widget'
 			],
 			'blog_grid' => [
 				'class' => '\Easyel_Blog_Grid__Widget',
-				'file'  => __DIR__ . '/widgets/blog-grid/blog-grid.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/blog-grid/blog-grid.php',
+				'tab'   => 'widget'
 			],
 			'video' => [
 				'class' => '\Easyel_Video_Popup_Widget',
-				'file'  => __DIR__ . '/widgets/video/video.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/video/video.php',
+				'tab'   => 'widget'
 			],
 			'pricing_table' => [
 				'class' => '\Easyel_Pricing_Table_Widget',
-				'file'  => __DIR__ . '/widgets/pricing-table/pricing.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/pricing-table/pricing.php',
+				'tab'   => 'widget'
 			],
 			'service_list' => [
 				'class' => '\Easyel_Service_List_Widget',
-				'file'  => __DIR__ . '/widgets/service-list/service-list.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/service-list/service-list.php',
+				'tab'   => 'widget'
 			],
 			'navigation_menu' => [
 				'class' => '\Easyel_Navigation_Menu_Widget',
-				'file'  => __DIR__ . '/widgets/navigation-menu/navigation-menu.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/navigation-menu/navigation-menu.php',
+				'tab'   => 'widget'
 			],
 			'page_title' => [
 				'class' => '\Easyel_Page_Title_Widget',
-				'file'  => __DIR__ . '/widgets/page-title/page-title.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/page-title/page-title.php',
+				'tab'   => 'widget'
 			],
 			'button' => [
 				'class' => '\Easyel_Button_Widget',
-				'file'  => __DIR__ . '/widgets/button/button.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/button/button.php',
+				'tab'   => 'widget'
 			],
 			'process_grid' => [
 				'class' => '\Easyel_Process_Widget',
-				'file'  => __DIR__ . '/widgets/process-grid/process-grid.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/process-grid/process-grid.php',
+				'tab'   => 'widget'
 			],
 			'process_list' => [
 				'class' => '\Easyel_Process_list_Widget',
-				'file'  => __DIR__ . '/widgets/process-list/process-list.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/process-list/process-list.php',
+				'tab'   => 'widget'
 			],
 			'social_share' => [
 				'class' => '\Easyel_Social_Share_Widget',
-				'file'  => __DIR__ . '/widgets/social-share/social-share.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/social-share/social-share.php',
+				'tab'   => 'widget'
 			],
 			'social_icon' => [
 				'class' => '\Easyel_Social_Icon_Widget',
-				'file'  => __DIR__ . '/widgets/social-icon/social.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/social-icon/social.php',
+				'tab'   => 'widget'
 			],
 			'breadcrumb' => [
 				'class' => '\Easyel_Breadcrumb_Widget',
-				'file'  => __DIR__ . '/widgets/breadcrumb/breadcrumb.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/breadcrumb/breadcrumb.php',
+				'tab'   => 'widget'
 			],
 			'domain_search' => [
 				'class' => '\Easyel_Domain_Search_Widget',
-				'file'  => __DIR__ . '/widgets/domain-search/domain-search.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/domain-search/domain-search.php',
+				'tab'   => 'widget'
 			],
 			'easy_offcanvas' => [
 				'class' => '\Easyel_Offcanvas_Widget',
-				'file'  => __DIR__ . '/widgets/offcanvas/offcanvas.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/offcanvas/offcanvas.php',
+				'tab'   => 'widget'
 			],
 			'easy_table' => [
 				'class' => '\Easyel_Table_Elementor_Widget',
-				'file'  => __DIR__ . '/widgets/table/table-normal.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/table/table-normal.php',
+				'tab'   => 'widget'
 			],
 			'easy_scroll_to_top' => [
 				'class' => '\Easyel_Scroll_To_Top_Widget',
-				'file'  => __DIR__ . '/widgets/scroll-to-top/scroll.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/scroll-to-top/scroll.php',
+				'tab'   => 'widget'
 			],
 			'easy_cf7' => [
 				'class' => '\easyel__CF7_Widget',
-				'file'  => __DIR__ . '/widgets/cf7/contact-cf7.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/cf7/contact-cf7.php',
+				'tab'   => 'widget'
 			],
 			'easy_gallery' => [
 				'class' => '\Easyel__Gallery_Widget',
-				'file'  => __DIR__ . '/widgets/gallery/gallery.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/gallery/gallery.php',
+				'tab'   => 'widget'
 			],
 			'easy_progress' => [
 				'class' => '\Easyel_Progress_Widget',
-				'file'  => __DIR__ . '/widgets/progress/progress.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/progress/progress.php',
+				'tab'   => 'widget'
 			],			
 			'counter' => [
 				'class' => '\Easyel_Counter_Widget',
-				'file'  => __DIR__ . '/widgets/counter/counter.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/counter/counter.php',
+				'tab'   => 'widget'
 			],
 			'countdown' => [
 				'class' => '\Easyel_Count_Down_Widget',
-				'file'  => __DIR__ . '/widgets/countdown/countdown.php',
-				'tab'   => 'widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/countdown/countdown.php',
+				'tab'   => 'widget'
 			],
-
 			'excerpt' => [
                 'class' => '\Easyel_Excerpt_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/excerpt/excerpt.php',
                 'tab'   => 'widget'
             ],
-
             'post_title' => [
                 'class' => '\Easyel_Post_Title_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-title/post-title.php',
                 'tab'   => 'widget'
             ],
-
             'post_content' => [
                 'class' => '\Easyel_Post_Content_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-content/post-content.php',
                 'tab'   => 'widget'
             ],
-
             'featured_image' => [
                 'class' => '\Easyel_Featured_Image_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/featured-image/featured-image.php',
                 'tab'   => 'widget'
-            ],
-			
-
+            ],		
             'post_meta' => [
                 'class' => '\Easyel_Post_Meta_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-meta/post-meta.php',
                 'tab'   => 'widget'
             ],
-
             'post_pagination' => [
                 'class' => '\Easyel_Post_Pagination_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-pagination/post-pagination.php',
                 'tab'   => 'widget'
             ],
-
             'post_comments' => [
                 'class' => '\Easyel_Post_Comments_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-comments/post-comments.php',
@@ -378,11 +370,8 @@ final class Easyel_Elements_Elementor_Extension {
 			'archive_post' => [
                 'class' => '\Easyel_Archive_Post__Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
-                'tab'   => 'widget'
+                'tab'   => 'widget',
             ],
-
-
-
 		];
 
 		foreach ( $widgets as $key => $data ) {

@@ -9,7 +9,6 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	
 	public function get_style_depends() {
 		$handles = [];
-
 		// Counter CSS
 		$counter_handle = 'eel-counter-style';
 		$counter_css_path = plugin_dir_path( __FILE__ ) . 'css/counter.css';
@@ -18,31 +17,18 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 					$counter_handle,
 					plugins_url( 'css/counter.css', __FILE__ ),
 					[],
-					defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $counter_css_path ) : time()
+					defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $counter_css_path ) : EASYELEMENTS_VER
 			);
 			$handles[] = $counter_handle;
-		}
-		// Odometer CSS
-		$odometer_handle = 'eel-odometer-style';
-		$odometer_css_path = plugin_dir_path( __FILE__ ) . 'css/odometer.css';
-		if ( file_exists( $odometer_css_path ) && ! wp_style_is( $odometer_handle, 'registered' ) ) {
-			wp_register_style(
-					$odometer_handle,
-					plugins_url( 'css/odometer.css', __FILE__ ),
-					[],
-					defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $odometer_css_path ) : time()
-			);
-			$handles[] = $odometer_handle;
 		}
 		return $handles;
 	}
 
 	public function get_script_depends() {
-		$handle = 'eel-odometer-script';
-		$js_path = plugin_dir_path( __FILE__ ) . 'js/odometer.js';
-	
+		$handle = 'eel-cnt-script';
+		$js_path = plugin_dir_path( __FILE__ ) . 'js/counter.js';	
 		if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-			wp_register_script( $handle, plugins_url( 'js/odometer.js', __FILE__ ), [ 'jquery' ], filemtime( $js_path ), true );
+			wp_register_script( $handle, plugins_url( 'js/counter.js', __FILE__ ), [ 'jquery' ], filemtime( $js_path ), true );
 		}	
 		return [ $handle ];
 	}
@@ -109,18 +95,6 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'dynamic' => [
 					'active' => true, 
 				],
-			]
-		);
-
-		$this->add_control(
-			'odometer',
-			[
-				'label' => esc_html__( 'Odometer', 'easy-elements' ),
-				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-				'label_off' => esc_html__( 'No', 'easy-elements' ),
-				'return_value' => 'yes',
-				'default' => 'yes',	
 			]
 		);
 
@@ -745,7 +719,6 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		$this->add_inline_editing_attributes('suffix', 'basic');
 		$this->add_render_attribute('suffix', 'class', 'eel-cnt-suffix');
     ?>
-
     	<div class="eel-cnt-wrap">
 
         <?php if ($icon) : ?>
@@ -765,7 +738,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
                         </span>
                     <?php endif; ?>
 
-                    <span class="eel-cnt-number eel-cnt-odometer" 
+                    <span class="eel-cnt-number eel-counter" 
                           data-count="<?php echo esc_attr($number); ?>"
                           data-duration="<?php echo esc_attr($duration); ?>"
                           data-format="<?php echo esc_attr($format); ?>">
@@ -789,45 +762,6 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 
         </div>
     	</div>
-
-		<script>
-			jQuery(window).on('elementor/frontend/init', function () {
-				elementorFrontend.hooks.addAction('frontend/element_ready/YOUR_WIDGET_NAME.default', function ($scope) {
-					
-					const $odometers = $scope.find('.eel-cnt-odometer');
-
-					if (!$odometers.length) return;
-
-					$odometers.each(function () {
-							this.odometer = new Odometer({
-								el: this,
-								value: 0,
-								format: '(,ddd)',
-								theme: 'default'
-							});
-					});
-
-					const isInView = el => {
-							const r = el.getBoundingClientRect();
-							return r.top < window.innerHeight && r.bottom > 0;
-					};
-
-					const trigger = () => {
-							$odometers.each(function () {
-								const $el = jQuery(this);
-								if (isInView(this) && !$el.hasClass('odometer-triggered')) {
-									$el.addClass('odometer-triggered').text($el.data('count') || 0);
-								}
-							});
-					};
-
-					trigger();
-					jQuery(window).on('scroll', () => requestAnimationFrame(trigger));
-
-				});
-			});
-		</script>
-
    	<?php
 	}	
 }

@@ -8,6 +8,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 25px;
+    justify-content: center;
 }
 .eel-cntdwn-days-label,
 .eel-cntdwn-hours-label,
@@ -75,10 +76,6 @@
 
 // Responsive 
 @media screen and (max-width: 767px) { 
-    .eel-cntdwn {
-        flex-wrap: wrap;
-        gap: 20px;
-    }
     .eel-cntdwn-days-label,
     .eel-cntdwn-hours-label,
     .eel-cntdwn-minutes-label,
