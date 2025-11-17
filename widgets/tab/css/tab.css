@@ -13,8 +13,8 @@
   flex-direction: row-reverse;
 }
 
-.ee-tabs-wrapper[data-tab-direction=right] .ee-tab-titles,
-.ee-tabs-wrapper[data-tab-direction=left] .ee-tab-titles {
+.ee-tabs-wrapper[data-tab-direction=right] .eel-tab-titles,
+.ee-tabs-wrapper[data-tab-direction=left] .eel-tab-titles {
   min-width: 37%;
   display: grid;
 }
@@ -24,7 +24,7 @@
   margin-top: 0;
 }
 
-.ee-tab-titles {
+.eel-tab-titles {
   display: flex;
   list-style: none;
   gap: 20px;
@@ -33,12 +33,12 @@
   padding: 0;
 }
 
-.ee-tabs-wrapper[data-tab-direction=top] .ee-tab-titles {
+.elementor-widget-eel-tab .ee-tabs-wrapper[data-tab-direction=top] .eel-tab-titles {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1019607843);
   padding: 0 0 36px;
 }
 
-.ee-tab-titles li {
+.eel-tab-titles li {
   align-items: center;
   gap: 16px;
   background: rgba(246, 244, 240, 0.368627451);
@@ -47,24 +47,24 @@
   transition: all 0.5s ease;
 }
 
-.ee-tab-titles li.active,
-.ee-tab-titles li:hover {
+.elementor-widget-eel-tab .eel-tab-titles li.active,
+.elementor-widget-eel-tab .eel-tab-titles li:hover {
   background: var(--e-global-color-primary);
 }
 
-.ee-tabs-wrapper[data-icon-position=right] .ee-tab-titles li,
-.ee-tabs-wrapper[data-icon-position=left] .ee-tab-titles li {
+.ee-tabs-wrapper[data-icon-position=right] .eel-tab-titles li,
+.ee-tabs-wrapper[data-icon-position=left] .eel-tab-titles li {
   display: flex;
   flex: 1;
 }
 
-.ee-tabs-wrapper[data-icon-position=top] .ee-tab-titles li {
+.ee-tabs-wrapper[data-icon-position=top] .eel-tab-titles li {
   display: grid;
   place-items: center;
   flex: 1;
 }
 
-.ee-tabs-wrapper[data-icon-position=right] .ee-tab-titles li {
+.ee-tabs-wrapper[data-icon-position=right] .eel-tab-titles li {
   flex-direction: row-reverse;
   text-align: right;
 }
@@ -76,14 +76,14 @@
   line-height: 130%;
 }
 
-.ee-tab-titles i,
-.ee-tab-titles svg {
+.eel-tab-titles i,
+.eel-tab-titles svg {
   height: 1.2em;
   display: block;
   font-size: 15px;
 }
 
-.ee-tab-titles > img {
+.eel-tab-titles > img {
   height: 26px;
   display: block;
 }

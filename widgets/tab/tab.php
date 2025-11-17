@@ -248,7 +248,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'tab_title_style_section',
             [
-                'label' => esc_html__( 'Tab Titles', 'easy-elements' ),
+                'label' => esc_html__( 'Tab Nav', 'easy-elements' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -277,8 +277,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-title-text' => 'color: {{VALUE}}',
-                ],
-                'separator' => 'before',
+                ],                
             ]
         );        
 
@@ -288,8 +287,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Background Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eel-tab-titles li' => 'background-color: {{VALUE}}',
                 ],
+                'separator' => 'before',
             ]
         );
 
@@ -297,7 +297,8 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'tab_title_border',
-                'selector' => '{{WRAPPER}} .ee-tab-titles li',
+                'selector' => '{{WRAPPER}} .eel-tab-titles li',
+                'separator' => 'before',
             ]
         );
 
@@ -308,8 +309,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%' ],
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-tab-titles li' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+                'separator' => 'before',
             ]
         );
 
@@ -320,8 +322,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-tab-titles li' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+                'separator' => 'before',
             ]
         );
 
@@ -332,8 +335,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-tab-titles li' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
+                'separator' => 'before',
             ]
         );
 
@@ -344,9 +348,10 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Icon Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles i, {{WRAPPER}} .ee-tab-titles svg' => 'color: {{VALUE}}; fill: {{VALUE}}',
+                    '{{WRAPPER}} .eel-tab-titles i, {{WRAPPER}} .eel-tab-titles svg' => 'color: {{VALUE}}; fill: {{VALUE}}',
                 ],
                 'description' => esc_html__( 'Only works when "Icon" is selected as icon type. 😊', 'easy-elements' ),
+                'separator' => 'before',
             ]
         );
 
@@ -358,43 +363,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-image, {{WRAPPER}} .ee-tab-icon' => 'background-color: {{VALUE}}',
                 ],
-            ]
-        );
-
-        $this->add_control(
-            'tab_title_space_title',
-            [
-                'label' => esc_html__( 'Titles Part', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::HEADING,
                 'separator' => 'before',
             ]
         );
-
-        $this->add_responsive_control(
-            'tab_title_space',
-            [
-                'label' => esc_html__( 'Bottom Spacing', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'range' => [
-                    'px' => [
-                        'min' => 6,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .ee-tab-titles' => 'padding: 0 0 {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'tab_title_bottom_border',
-                'selector' => '{{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .ee-tab-titles',
-            ]
-        );
-
 
         $this->end_controls_tab();
 
@@ -412,7 +383,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#ffffff',
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active .ee-tab-title-text, {{WRAPPER}} .ee-tab-titles li:hover .ee-tab-title-text' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eel-tab-titles li.active .ee-tab-title-text, {{WRAPPER}} .eel-tab-titles li:hover .ee-tab-title-text' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -424,7 +395,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'default' => '#5933FF',
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eel-tab-titles li.active, {{WRAPPER}} .eel-tab-titles li:hover' => 'background-color: {{VALUE}}',
                 ],
             ]
         );
@@ -435,7 +406,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Border Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'border-color: {{VALUE}}',
+                    '{{WRAPPER}} .eel-tab-titles li.active, {{WRAPPER}} .eel-tab-titles li:hover' => 'border-color: {{VALUE}}',
                 ],
                 'default' => '#5933FF',
                 'condition' => [
@@ -445,26 +416,147 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         );
 
         $this->end_controls_tab();
-
         $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'tab_title_style__nav_section',
+            [
+                'label' => esc_html__( 'Tab Nav Part Border & Spacing', 'easy-elements' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+            ]
+        );
+
+        $this->add_responsive_control(
+            'tab_title_space',
+            [
+                'label' => esc_html__( 'Bottom Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 6,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .eel-tab-titles' => 'padding: 0 0 {{SIZE}}{{UNIT}};',
+                ],
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'tab_title_bottom_border',
+                'selector' => '{{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .eel-tab-titles',
+            ]
+        );
 
         $this->end_controls_section();
 
         // Style Tab - Tab Contents
         $this->start_controls_section(
-            'tab_content_style_section',
+            'tab_content_style_area',
             [
-                'label' => esc_html__( 'Tab Contents', 'easy-elements' ),
+                'label' => esc_html__( 'Tab Content Area', 'easy-elements' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
         $this->add_control(
-            'content_title_heading',
+            'content_area_bg_color',
             [
-                'label' => esc_html__( 'Title', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::HEADING,
+                'label' => esc_html__( 'Background Color', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-content' => 'background-color: {{VALUE}}',
+                ],
                 'separator' => 'before',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'content_area_border',
+                'selector' => '{{WRAPPER}} .ee-tab-content',
+            ]
+        );
+
+        $this->add_control(
+            'content_area_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'content_area_padding',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'content_area_margin',
+            [
+                'label' => esc_html__( 'Margin', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', 'em', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-content, {{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .ee-tab-contents .ee-tab-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'description_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                    'justify' => [
+                        'title' => esc_html__( 'Justify', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .ee-tab-contents, {{WRAPPER}} .ee-content-description' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'tab_content_part_title',
+            [
+                'label' => esc_html__( 'Tab Content Part Title', 'easy-elements' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -472,7 +564,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'content_title_typography',
-                'selector' => '{{WRAPPER}} .ee-content-title',
+                'selector' => '{{WRAPPER}} .ee-content-title, {{WRAPPER}} .ee-tab-contents h1, {{WRAPPER}} .ee-tab-contents h2, {{WRAPPER}} .ee-tab-contents h3, {{WRAPPER}} .ee-tab-contents h4, {{WRAPPER}} .ee-tab-contents h5, {{WRAPPER}} .ee-tab-contents h6',
             ]
         );
 
@@ -482,7 +574,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-content-title' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .ee-content-title, {{WRAPPER}} .ee-tab-contents h1, {{WRAPPER}} .ee-tab-contents h2, {{WRAPPER}} .ee-tab-contents h3, {{WRAPPER}} .ee-tab-contents h4, {{WRAPPER}} .ee-tab-contents h5, {{WRAPPER}} .ee-tab-contents h6' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -494,17 +586,18 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
-                    '{{WRAPPER}} .ee-content-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .ee-content-title, {{WRAPPER}} .ee-tab-contents h1, {{WRAPPER}} .ee-tab-contents h2, {{WRAPPER}} .ee-tab-contents h3, {{WRAPPER}} .ee-tab-contents h4, {{WRAPPER}} .ee-tab-contents h5, {{WRAPPER}} .ee-tab-contents h6' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
 
-        $this->add_control(
-            'content_description_heading',
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'tab_content_style_section',
             [
-                'label' => esc_html__( 'Description', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__( 'Tab Description', 'easy-elements' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -512,7 +605,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'content_description_typography',
-                'selector' => '{{WRAPPER}} .ee-content-description',
+                'selector' => '{{WRAPPER}} .ee-content-description, {{WRAPPER}} .ee-content-description p',
             ]
         );
 
@@ -522,7 +615,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee-content-description' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .ee-content-description, {{WRAPPER}} .ee-content-description p' => 'color: {{VALUE}}',
                 ],
             ]
         );
@@ -538,13 +631,13 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+        $this->end_controls_section();
 
-        $this->add_control(
-            'read_more_btn_heading',
+        $this->start_controls_section(
+            'tab_content_style_readmore_section',
             [
-                'label' => esc_html__( 'Read More', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__( 'Tab Button', 'easy-elements' ),
+                'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
 
@@ -680,101 +773,6 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-
-        $this->add_control(
-            'content_area_heading',
-            [
-                'label' => esc_html__( 'Content Part', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::HEADING,
-                'separator' => 'before',
-            ]
-        );
-
-        $this->add_control(
-            'content_area_bg_color',
-            [
-                'label' => esc_html__( 'Background Color', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tab-content' => 'background-color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'content_area_border',
-                'selector' => '{{WRAPPER}} .ee-tab-content',
-            ]
-        );
-
-        $this->add_control(
-            'content_area_border_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tab-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'content_area_padding',
-            [
-                'label' => esc_html__( 'Padding', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tab-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'content_area_margin',
-            [
-                'label' => esc_html__( 'Margin', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tab-content, {{WRAPPER}} .ee-tabs-wrapper[data-tab-direction="top"] .ee-tab-contents .ee-tab-content' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'description_alignment',
-            [
-                'label' => esc_html__( 'Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                    'justify' => [
-                        'title' => esc_html__( 'Justify', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-justify',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .ee-tab-contents, {{WRAPPER}} .ee-content-description' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
-
         $this->end_controls_section();
     }
 
@@ -785,7 +783,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
 
         if ( ! empty( $settings['tabs'] ) ) {
             echo '<div class="ee-tabs-wrapper" data-tab-direction="' . esc_attr( $settings['tab_layout_direction'] ) . '" data-icon-position="' . esc_attr( $icon_position ) . '">';
-            echo '<ul class="ee-tab-titles">';
+            echo '<ul class="eel-tab-titles">';
             foreach ( $settings['tabs'] as $index => $item ) {
                 echo '<li data-tab="ee-tab-' . esc_attr( $index ) . '">';
                 if ( isset( $item['tab_title_icon_image_type'] ) ) {

@@ -33,7 +33,7 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Search', 'easy-elements' );
+		return __( 'Search', 'easy-elements' );
 	}
 
 	public function get_icon() {

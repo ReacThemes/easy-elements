@@ -14,7 +14,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
 		$handle = 'eel-team-grid';
 		$css_path = plugin_dir_path( __FILE__ ) . 'css/team-grid.css';		
 		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style( $handle, plugins_url( 'css/team-grid.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : time() );
+			wp_register_style( $handle, plugins_url( 'css/team-grid.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 		}	
 		return [ $handle ];
 	}

@@ -272,104 +272,10 @@
 		}
 	}
 
-	// counterup 
-	function initCounterUp() {
-		// ---------- Format mapping for Odometer ----------
-		const formatMap = {
-			default: '(ddd)',
-			comma: '(,ddd)',
-			dot: '(.ddd)',
-			space: '( ddd)',
-			underline: '(_ddd)'
-		};
-
-		// ---------- Vanilla JS counters (exclude odometer) ----------
-		const counters = document.querySelectorAll('.countervalue:not(.eel-cnt-odometer)');
-			if (counters.length) {
-				counters.forEach(counter => {
-						const target = parseInt(counter.dataset.count, 10) || 0;
-						const duration = parseInt(counter.dataset.duration, 10) || 1000;
-						const format = counter.dataset.format || 'default';
-						const prefix = counter.dataset.prefix || '';
-						const suffix = counter.dataset.suffix || '';
-						let current = 0;
-						const increment = Math.ceil(target / (duration / 16)); // ~60fps
-
-						function formatNumber(num) {
-							if (num < 1000) return num;
-							switch (format) {
-								case 'comma': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-								case 'dot': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-								case 'space': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-								case 'underline': return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '_');
-								default: return num;
-							}
-						}
-
-						function update() {
-							current += increment;
-							if (current > target) current = target;
-							counter.textContent = prefix + formatNumber(current) + suffix;
-							if (current < target) requestAnimationFrame(update);
-						}
-
-						function onScroll() {
-							const rect = counter.getBoundingClientRect();
-							if (rect.top < window.innerHeight && rect.bottom >= 0) {
-								update();
-								window.removeEventListener('scroll', onScroll);
-							}
-						}
-
-						window.addEventListener('scroll', onScroll);
-						onScroll();
-				});
-			}
-
-			// ---------- Odometer counters ----------
-			const $odometers = $('.eel-cnt-odometer');
-			if ($odometers.length && typeof Odometer !== "undefined") {
-				// Initialize Odometer instances with mapped format
-				$odometers.each(function () {
-						const $el = $(this);
-						const formatKey = $el.data('format') || 'default';
-						const odometerFormat = formatMap[formatKey] || '(ddd)';
-
-						this.odometer = new Odometer({
-							el: this,
-							value: 0,
-							format: odometerFormat,
-							theme: 'default'
-						});
-				});
-
-				// Lazy-load Odometer when visible
-				const isInView = el => {
-						const rect = el.getBoundingClientRect();
-						return rect.top < window.innerHeight && rect.bottom > 0;
-				};
-
-				const triggerOdometer = () => {
-						$odometers.each(function () {
-							const $el = $(this);
-							if (isInView(this) && !$el.hasClass('odometer-triggered')) {
-								const count = parseInt($el.attr('data-count'), 10) || 0;
-								$el.addClass('odometer-triggered');
-								this.odometer.update(count);
-							}
-						});
-				};
-
-			triggerOdometer();
-			$(window).on('scroll', () => requestAnimationFrame(triggerOdometer));
-		}
-	}
-
    $(window).on('elementor/frontend/init', function () {
       elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
       elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
-		elementorFrontend.hooks.addAction('frontend/element_ready/global', initCounterUp);
    });
 
 	document.addEventListener('DOMContentLoaded', function () {
@@ -385,57 +291,6 @@
 		document.querySelectorAll('link').forEach(function (link) {
 			if (link.href.includes('animations') || link.href.includes('motion')) {
 				link.parentNode.removeChild(link);
-			}
-		});
-	});
-
-	// countdown 
-	window.initCountdown = function($scope, $) {
-		// Use $scope to find element inside editor iframe
-		const countdownWrapper = $scope.find('#eel-countdowns')[0] || document.getElementById('eel-countdowns');
-		if (!countdownWrapper) return;
-
-		const targetDateStr = countdownWrapper.dataset.target;
-		const countDownDate = new Date(targetDateStr).getTime();
-		if (isNaN(countDownDate)) return;
-
-		const second = 1000,
-			minute = second * 60,
-			hour = minute * 60,
-			day = hour * 24;
-
-			const daysEl    = countdownWrapper.querySelector('.eel-cntdwn-days');
-			const hoursEl   = countdownWrapper.querySelector('.eel-cntdwn-hours');
-			const minutesEl = countdownWrapper.querySelector('.eel-cntdwn-minutes');
-			const secondsEl = countdownWrapper.querySelector('.eel-cntdwn-seconds');
-
-		if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
-
-		function updateCountdown() {
-			const now = new Date().getTime();
-			const distance = countDownDate - now;
-
-			if (distance <= 0) {
-					countdownWrapper.innerHTML = "Countdown Finished!";
-					clearInterval(intervalId);
-					return;
-			}
-
-			daysEl.textContent    = Math.floor(distance / day);
-			hoursEl.textContent   = Math.floor((distance % day) / hour);
-			minutesEl.textContent = Math.floor((distance % hour) / minute);
-			secondsEl.textContent = Math.floor((distance % minute) / second);
-		}
-
-		updateCountdown();
-		const intervalId = setInterval(updateCountdown, 1000);
-	};
-
-	// Elementor hook (editor + frontend)
-	jQuery(window).on('elementor/frontend/init', function () {
-		elementorFrontend.hooks.addAction('frontend/element_ready/global', function($scope, $){
-			if (typeof window.initCountdown === 'function') {
-					window.initCountdown($scope, $);
 			}
 		});
 	});

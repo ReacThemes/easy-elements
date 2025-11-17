@@ -2,9 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 class Easy_Elements_Loader {
-
     private static $instance = null;
-
     /**
      * Get instance (singleton)
      */
@@ -14,14 +12,12 @@ class Easy_Elements_Loader {
         }
         return self::$instance;
     }
-
     /**
      * Constructor (private to prevent multiple instantiation)
      */
     private function __construct() {
         $this->includes();
     }
-
     /**
      * Include necessary files
      */

@@ -634,6 +634,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
+                'default' => '#fff',
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-icon' => 'color: {{VALUE}}; fill-opacity: 1;',
                     '{{WRAPPER}} .ee--icon-box .eel-icon svg' => 'fill: {{VALUE}}; fill-opacity: 1;',
@@ -647,6 +648,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Background', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
+                'default' => '#5933FF',
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-icon' => 'background-color: {{VALUE}};',
                 ],
@@ -800,9 +802,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
 			]
 		);
         $this->end_controls_tab();
-
         $this->end_controls_tabs();
-
         $this->end_controls_section();
 
         $this->start_controls_section(

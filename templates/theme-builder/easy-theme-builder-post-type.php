@@ -83,14 +83,14 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'easyel-builder-style',
                 EASYELEMENTS_DIR_URL . $assetsUrl. 'css/easy-modal-css.css',
                 [],
-                time()
+                EASYELEMENTS_VER
             );
 
             wp_enqueue_script(
                 'easyel-builder-script',
                 EASYELEMENTS_DIR_URL . $assetsUrl. 'js/modal-popup.js',
                 [ 'jquery' ],
-                time(),
+                EASYELEMENTS_VER,
                 true
             );
 

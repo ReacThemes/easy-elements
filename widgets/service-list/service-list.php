@@ -26,7 +26,7 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Easy Service List', 'easy-elements' );
+		return __( 'Service List', 'easy-elements' );
 	}
 
 	public function get_icon() {

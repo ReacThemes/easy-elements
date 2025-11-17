@@ -1567,7 +1567,6 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 			$this->end_controls_section();
 
 		}
-
 		/**
 		 * Render oEmbed widget output on the frontend.
 		 *
@@ -1575,13 +1574,13 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 		 *
 		 * @since 1.0.0
 		 * @access protected
-		 */
+		*/
 		protected function render() {
 			$settings = $this->get_settings_for_display();
 			$unique = wp_rand(10,6554120);	
 			$tooltip_align = $settings['tooltip_align'];
 			?>
-		<!-- Tooltip element -->
+			<!-- Tooltip element -->
 			<table class="easyel-table table single-plan" id="table-<?php echo esc_attr($unique);?>">
 				<?php if ($settings['table_header']):?>
 					<thead  class="easyel-table-header">
