@@ -170,6 +170,10 @@
                 const href = $(this).attr('href');
                 const isDashboardPage = window.location.href.includes('page=easy-elements-dashboard');
 
+                if (href.includes('page=easy-elements-license')) {
+                    return;
+                }
+
                 if (isDashboardPage && href.includes('#')) {
                     e.preventDefault();
 
@@ -178,7 +182,7 @@
                     if (href.includes('#extensions')) tab = 'extensions';
 
                     activateTab(tab);
-                    history.replaceState(null, null, '#'+tab);
+                    history.replaceState(null, null, '#' + tab);
                 }
             });
 
@@ -187,10 +191,19 @@
             else activateTab('overview');
 
             $('.easyel-nav-tab').click(function (e) {
+                const tab = $(this).data('tab');
+
+                if (tab === 'activate_license') {
+                    const url = $(this).attr('href');
+                    if (url) {
+                        window.location.href = url;
+                    }
+                    return; 
+                }
+
                 e.preventDefault();
-                let tab = $(this).data('tab');
                 activateTab(tab);
-                history.replaceState(null, null, '#'+tab);
+                history.replaceState(null, null, '#' + tab);
             });
 
             function activateTab(tab) {
@@ -202,7 +215,6 @@
                 $('#toplevel_page_easy-elements-dashboard ul.wp-submenu a[href*="#' + tab + '"]').parent().addClass('current');
             }
         },
-
         easyElFilter: function() {
             $(".easyel-action-btn").on("click", function() {
                 var filter = $(this).data("filter");

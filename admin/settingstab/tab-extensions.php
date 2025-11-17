@@ -18,7 +18,7 @@ foreach ($fields as $key => $data) {
 }
 ?>
 
-<div class="wrap easyel-extension-main-wrapper">
+<div class=" easyel-extension-main-wrapper">
     <div class="form-table easyel-extension">
         <h1 class="easyel-dashboard-heading"><?php esc_html_e('Extensions','easy-elements');?></h1>
         <?php foreach($grouped_fields as $group_name => $group_fields) : 

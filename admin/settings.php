@@ -240,12 +240,19 @@ class Easyel_Elements {
             <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'admin/img/easy-logo.png' ); ?>" alt="<?php echo esc_attr( 'logo' ); ?>">
 
         </div>
-        <div class="wrap easyel-plugin-settings-wrapper">
+        <div class=" easyel-plugin-settings-wrapper">
             <div class="easyel-nav-tab-item">
                 <div class="easyel-nav-tab-wrapper easyel-border-radius-20">
                     <a href="#overview" class="easyel-nav-tab easyel-nav-tab-active" data-tab="overview"><i class="easyelIcon-home"></i> <?php esc_html_e ('Overview','easy-elements'); ?></a>
                     <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                     <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
+                     
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=easy-elements-license' ) ); ?>" 
+                        class="easyel-nav-tab" 
+                        data-tab="activate_license">
+                        <i class="easyelIcon-extension"></i>
+                        <?php esc_html_e('Activate License','easy-elements'); ?>
+                    </a>
                     <div class="easyel-tab-pro-link">
                         <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
                             <i class="easyelIcon-crown"></i>
@@ -1050,6 +1057,7 @@ class Easyel_Elements {
         if ( $screen && 'toplevel_page_easy-elements-dashboard' === $screen->id ) {
 
             $custom_css = '
+                /* Hide all common notices */
                 .notice,
                 .updated,
                 .error,
@@ -1058,6 +1066,11 @@ class Easyel_Elements {
                 .notice-error,
                 .notice-warning {
                     display: none !important;
+                }
+
+                /* But allow EasyEL notice */
+                .easyel-promo-notice {
+                    display: block !important;
                 }
             ';
 

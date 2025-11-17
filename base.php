@@ -22,6 +22,51 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
 
+		add_action( 'admin_notices', [ $this, 'easyel_admin_promo_notice' ] , 0 );
+		add_action( 'admin_init', [ $this, 'easyel_admin_promo_notice_dismiss_handler' ] );
+
+	}
+
+	function easyel_admin_promo_notice() {
+
+		// Check if dismissed
+		if ( get_option( 'easyel_admin_promo_notice_dismissed1' ) ) {
+			return;
+		}
+
+		$dismiss_url = wp_nonce_url(
+			add_query_arg( 'easyel_promo_notice_dismiss1', '1' ),
+			'easyel_promo_notice_dismiss_nonce'
+		);
+		?>
+
+		<div class="notice easyel-promo-notice is-dismissible">
+			<div class="easyel-promo-content">
+				<div class="easyel-promo-left">
+					<span class="orange">Easy Elements Black Friday Sale</span> • <span>Early Bird Sale</span> Discount Up To 
+					<span style="color:#ff7dcb;">65%</span> OFF
+					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
+						Grab the Deal →
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<?php
+	}
+
+	function easyel_admin_promo_notice_dismiss_handler() {
+		if ( isset( $_GET['easyel_promo_notice_dismiss1'] ) ) {
+
+			if ( ! wp_verify_nonce( $_GET['_wpnonce'], 'easyel_promo_notice_dismiss_nonce' ) ) {
+				return;
+			}
+
+			update_option( 'easyel_admin_promo_notice_dismissed1', 1 );
+
+			wp_redirect( remove_query_arg( [ 'easyel_promo_notice_dismiss1', '_wpnonce' ] ) );
+			exit;
+		}
 	}
 
 	public function init() {

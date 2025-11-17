@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, page builder, easy elements
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,8 +17,10 @@ Best Elementor Addons: A lightweight, powerful addon with beautifully designed w
 Beyond widgets, Easy Elements includes **ready-made page templates**, a full **Header & Footer Builder**, and a flexible **Theme Builder** that lets you design your entire site—from single posts to archive pages—with ease. Whether you're crafting a landing page, a business website, or a creative portfolio, Easy Elements empowers you with fast, lightweight, and intuitive tools to build professional layouts that stand out.
 
 
+<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Documentation</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Pro Version</a> | <a href="https://themewant.com/support/" target="_blank">Support</a>
 
-**Features:**
+
+== 🌟 Key Features of Easy Elelments ==
 
 ### Lightweight and fast
 A lightweight and fast Elementor addon that adds powerful custom widgets and GSAP-enhanced animations.
@@ -137,8 +139,38 @@ This service is provided by: Themewant (https://wpeasyelements.com/demotemplate/
 = Does this require Elementor Pro? =
 No. It works with Elementor Free. Some features may enhance with Pro, but it's not required.
 
-= Will this slow down my website? =
-Absolutely not. Easy Elements is optimized for speed and only loads what's necessary.
+= Is technical support or documentation provided for this plugin? =
+Our website offers comprehensive, easy-to-follow documentation along with 24/7 dedicated support for resolving technical issues. 
+
+= Does Easy Elements work with Elementor Free? =
+Yes! Easy Elements is fully compatible with both Elementor Free and Elementor Pro.
+
+= Will Easy Elements slow down my website? =
+No. Easy Elements is lightweight, performance-optimized, and written with clean code.
+You can also disable unused widgets from the Elements Control panel to keep your site fast and efficient.
+
+= What extra features do I get with the Pro version? =
+The Pro version includes 30+ premium widgets, 20+ extensions, GSAP ScrollTrigger animations, Magic Cursor, Reveal Image, Image Carousel, Post Slider, Pricing Tab, Marquee, and many more advanced design tools.
+
+= Can I customize all widgets inside the Elementor editor? =
+Yes. Every widget is fully customizable using Elementor’s Content, Style, and Advanced controls.
+
+= Does Easy Elements support Custom CSS? =
+Yes. The Pro version allows you to add Custom CSS directly inside each widget.
+
+= Can I design full website templates with Easy Elements? =
+Absolutely! With the Theme Builder, you can design: Header, Footer, Single Post, Archive Pages, Search Page, 404 Page, …and more.
+
+= Can I import templates with one click? =
+Yes. Easy Elements includes a One-Click Template Import system.
+The Pro version also offers Live Copy-Paste, allowing you to copy designs directly from the demo website into Elementor.
+
+= Does Easy Elements include scroll-based animations? =
+Yes! The Pro version includes GSAP ScrollTrigger and advanced scroll effects for professional-level animation control.
+
+= Can I display client logos with Easy Elements? =
+Free version includes Logo Grid & Pro version includes Logo Slider.
+
 
 == Changelog ==
 
