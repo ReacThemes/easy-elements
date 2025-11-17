@@ -17,15 +17,15 @@ final class Easyel_Elements_Elementor_Extension {
 	}
 
 	public function __construct() {
+
 		add_action( 'init', [ $this, 'init' ] );
+		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
+		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
 
 	}
 
 	public function init() {
 		// Safety checks
-
-		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ], -1 );
-		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ],-99 );
 
 		add_filter( 'body_class', [ $this, "easy_add_extra_body_class" ] );
 		add_action( 'easy_header', [ $this, 'easyel_before_content_container_hfe'], 20 );
