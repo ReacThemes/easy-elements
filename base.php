@@ -370,10 +370,14 @@ final class Easyel_Elements_Elementor_Extension {
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-tag/post-tag.php',
                 'tab'   => 'widget'
             ],
-
             'post_author' => [
                 'class' => '\Easyel_Post_Author_Info_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-author/post-author.php',
+                'tab'   => 'widget'
+            ],
+			'archive_post' => [
+                'class' => '\Easyel_Archive_Post__Widget',
+                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
                 'tab'   => 'widget'
             ],
 
