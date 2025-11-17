@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 ?>
-<div class="wrap easyel-overview-area">
+<div class=" easyel-overview-area">
     <!-- Start Banner Area  -->
     <div class="easyel-banner-section easyel-border-radius-20 overflow-hidden easyel-position-rl">
         <div class="easyel-banner-content-area">
@@ -126,42 +126,52 @@ if (!defined('ABSPATH')) {
                 <div class="easyel-faq-items">
                     <div class="easyel-faq-item active">
                         <button class="easyel-faq-item-heading">
-                            <span> <?php esc_html_e( 'How long does it take to ship my order?', 'easy-elements'); ?></span>					
+                            <span> <?php esc_html_e( 'Does this require Elementor Pro?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
+                            <?php esc_html_e( "No. It works with Elementor Free. Some features may enhance with Pro, but it's not required.", 'easy-elements'); ?>				
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span><?php esc_html_e( 'What payment methods do you accept?', 'easy-elements'); ?></span>				
+                           <span><?php esc_html_e( 'Is technical support or documentation provided for this plugin?', 'easy-elements'); ?></span>				
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>
+                            <?php esc_html_e( 'Our website offers comprehensive, easy-to-follow documentation along with 24/7 dedicated support for resolving technical issues. ', 'easy-elements'); ?>
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                          <span> <?php esc_html_e( 'What shipping options do you have?', 'easy-elements'); ?></span>					
+                          <span> <?php esc_html_e( 'Does Easy Elements work with Elementor Free?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
+                            <?php esc_html_e( 'Yes! Easy Elements is fully compatible with both Elementor Free and Elementor Pro.', 'easy-elements'); ?>				
                         </div>
                     </div>
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span> <?php esc_html_e( 'How do I make changes to an existing order?', 'easy-elements'); ?></span>					
+                          <span> <?php esc_html_e( 'Will Easy Elements slow down my website?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>					
+                            <?php esc_html_e( 'No. Easy Elements is lightweight, performance-optimized, and written with clean code. You can also disable unused widgets from the Elements Control panel to keep your site fast and efficient.', 'easy-elements'); ?>				
                         </div>
                     </div>
+
                     <div class="easyel-faq-item ">
                         <button class="easyel-faq-item-heading">
-                           <span> <?php esc_html_e( 'When will my order arrive?', 'easy-elements'); ?>	</span>					
+                          <span> <?php esc_html_e( 'What extra features do I get with the Pro version?', 'easy-elements'); ?></span>					
                         </button>
                         <div class="easyel-faq-item-content">
-                            <?php esc_html_e( 'Orders are usually shipped within 1-2 business days after placing the order.Orders are usually shipped within 1-2 business days after placing the order.', 'easy-elements'); ?>				
+                            <?php esc_html_e( 'The Pro version includes 30+ premium widgets, 20+ extensions, GSAP ScrollTrigger animations, Magic Cursor, Reveal Image, Image Carousel, Post Slider, Pricing Tab, Marquee, and many more advanced design tools.', 'easy-elements'); ?>				
+                        </div>
+                    </div>
+
+                    <div class="easyel-faq-item ">
+                        <button class="easyel-faq-item-heading">
+                          <span> <?php esc_html_e( 'Can I customize all widgets inside the Elementor editor?', 'easy-elements'); ?></span>					
+                        </button>
+                        <div class="easyel-faq-item-content">
+                            <?php esc_html_e( 'Yes. Every widget is fully customizable using Elementor’s Content, Style, and Advanced controls.', 'easy-elements'); ?>				
                         </div>
                     </div>
 				</div>

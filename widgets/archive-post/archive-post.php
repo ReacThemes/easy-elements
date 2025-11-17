@@ -161,6 +161,7 @@ class Easyel_Archive_Post__Widget extends \Elementor\Widget_Base {
            Group_Control_Image_Size::get_type(),
            [
                'name' => 'thumbnail',
+               // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
                'exclude' => ['custom'],
                'default' => 'medium',
            ]
@@ -1563,7 +1564,7 @@ class Easyel_Archive_Post__Widget extends \Elementor\Widget_Base {
                             \Elementor\Icons_Manager::render_icon( $settings['read_time_icon'], [ 'aria-hidden' => 'true' ] );
                         }
                     }
-                    $word_count = str_word_count( strip_tags( get_the_content() ) );
+                    $word_count = str_word_count( wp_strip_all_tags( get_the_content() ) );
                     $reading_time = ceil( $word_count / 80 ); 
                     echo esc_html( $reading_time ) . ' ' . esc_html__( 'mins read', 'easy-elements' );
                     ?>
@@ -1588,13 +1589,12 @@ class Easyel_Archive_Post__Widget extends \Elementor\Widget_Base {
         $paged = max( 1, get_query_var('paged') ? get_query_var('paged') : ( get_query_var('page') ? get_query_var('page') : 1 ) );
 
         $args = [
-            'post_type' => $post_type,
+            'post_type'      => $post_type,
             'posts_per_page' => $settings['posts_per_page'],
-            'orderby'        => ( class_exists('Easy_Elements_Pro') && !empty($orderby) ) ? $orderby : 'date',
-            'order'          => ( class_exists('Easy_Elements_Pro') && !empty($order) ) ? $order : 'DESC',
+            'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
+            'order'          => ! empty( $order ) ? $order : 'DESC',
         ];
 
-        // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
             $args['category__in'] = $settings['categories'];
         } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
@@ -1602,18 +1602,23 @@ class Easyel_Archive_Post__Widget extends \Elementor\Widget_Base {
             $args['orderby'] = 'post__in'; // Preserve selected order
         }
 
-        // Exclude posts
-        if ( ! empty( $settings['exclude_posts'] ) ) {
-            $args['post__not_in'] = $settings['exclude_posts'];
-        }
-
-        // Use global query on archive, home, or search pages
         if ( is_archive() || is_home() || is_search() ) {
             global $wp_query;
             $query = $wp_query;
         } else {
             $query = new \WP_Query( $args );
         }
+
+        if ( ! empty( $settings['exclude_posts'] ) && $query->have_posts() ) {
+            $exclude_ids = (array) $settings['exclude_posts'];
+
+            $query->posts = array_filter( $query->posts, function( $post ) use ( $exclude_ids ) {
+                return ! in_array( $post->ID, $exclude_ids, true );
+            });
+
+            $query->post_count = count( $query->posts );
+        }
+
 
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
