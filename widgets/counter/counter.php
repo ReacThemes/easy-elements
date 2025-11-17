@@ -162,7 +162,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
 				'label_off' => esc_html__( 'No', 'easy-elements' ),
 				'return_value' => 'yes',
-				'default' => 'no',	
+				'default' => 'yes',	
 			]
 		);
 

@@ -40,24 +40,23 @@
 /* divider bullets style  */
 .eel-cntdwn-bullets::before,
 .eel-cntdwn-bullets::after {
-  content: "";
-  display: block;
-  width: 6px;
-  height: 6px;
-  background: var(--e-global-color-secondary);
-  position: absolute;
-  left: -15px;
-  bottom: 30%;
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    background: var(--e-global-color-secondary);
+    position: absolute;
+    left: 112%;
+    bottom: 30%;
 }
-
 .eel-cntdwn-bullets::after {
-  bottom: inherit;
-  top: 35%;
+    bottom: inherit;
+    top: 35%;
 }
 
-.eel-cntdwn-bullets:first-child::after,
-.eel-cntdwn-bullets:first-child::before {
-  display: none;
+.eel-cntdwn-bullets:last-child::after,
+.eel-cntdwn-bullets:last-child::before {
+    display: none;
 }
 
 /* divider Dash style  */

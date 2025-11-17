@@ -350,8 +350,7 @@ class Easyel_Elements {
     }
 
     function easyel_elements_get_available_widgets() {
-        $widgets = [
-           
+        $widgets = [           
             'heading' => [
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Heading',

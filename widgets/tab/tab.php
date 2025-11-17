@@ -78,7 +78,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                     'icon' => esc_html__( 'Icon', 'easy-elements' ),
                     'image' => esc_html__( 'Image', 'easy-elements' ),
                 ],
-                'default' => 'none',
+                'default' => 'icon',
             ]
         );
 
@@ -88,6 +88,10 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Icon', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::ICONS,
                 'label_block' => true,
+                'default'     => [
+                    'value'   => 'far fa-heart',
+                    'library' => 'fa-regular',
+                ],
                 'condition' => [
                     'tab_title_icon_image_type' => 'icon',
                 ],
@@ -154,31 +158,24 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'tab_title' => 'Tab 1',
-                        'content_title' => 'Content Title 1',
-                        'content_description' => 'Description for tab 1.',
-                        'read_more_text' => 'Read More',
+                        'tab_title' => 'Our Company',
+                        'content_title' => '',
+                        'content_description' => 'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose',
+                        'read_more_text' => '',
                         'read_more_link' => ['url' => '#'],
                     ],
                     [
-                        'tab_title' => 'Tab 2',
-                        'content_title' => 'Content Title 2',
-                        'content_description' => 'Description for tab 2.',
-                        'read_more_text' => 'Read More',
+                        'tab_title' => 'Our Mission',
+                        'content_title' => '',
+                        'content_description' => 'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover',
+                        'read_more_text' => '',
                         'read_more_link' => ['url' => '#'],
                     ],
                     [
-                        'tab_title' => 'Tab 3',
-                        'content_title' => 'Content Title 3',
-                        'content_description' => 'Description for tab 3.',
-                        'read_more_text' => 'Read More',
-                        'read_more_link' => ['url' => '#'],
-                    ],
-                    [
-                        'tab_title' => 'Tab 4',
-                        'content_title' => 'Content Title 4',
-                        'content_description' => 'Description for tab 4.',
-                        'read_more_text' => 'Read More',
+                        'tab_title' => 'Our Vision',
+                        'content_title' => '',
+                        'content_description' => 'It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using Content here, content here, making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters,',
+                        'read_more_text' => '',
                         'read_more_link' => ['url' => '#'],
                     ],
                 ],
@@ -202,7 +199,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Icon Position', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::CHOOSE,
-                'default' => 'top',
+                'default' => 'left',
                 'options' => [                    
                     'left' => [
                         'title' => esc_html__( 'Left', 'easy-elements' ),
@@ -220,8 +217,6 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'toggle' => false,
             ]
         );
-
-
 
         $this->add_control(
             'tab_layout_direction',
@@ -283,8 +278,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-title-text' => 'color: {{VALUE}}',
                 ],
+                'separator' => 'before',
             ]
-        );
+        );        
 
         $this->add_control(
             'tab_title_bg_color',
@@ -412,8 +408,9 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'tab_title_active_color',
             [
-                'label' => esc_html__( 'Text Color', 'easy-elements' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#ffffff',
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-titles li.active .ee-tab-title-text, {{WRAPPER}} .ee-tab-titles li:hover .ee-tab-title-text' => 'color: {{VALUE}}',
                 ],
@@ -425,6 +422,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Background Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
+                'default' => '#5933FF',
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'background-color: {{VALUE}}',
                 ],
@@ -439,6 +437,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-titles li.active, {{WRAPPER}} .ee-tab-titles li:hover' => 'border-color: {{VALUE}}',
                 ],
+                'default' => '#5933FF',
                 'condition' => [
                     'tab_title_border_border!' => '',
                 ],
@@ -769,7 +768,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                         'icon' => 'eicon-text-align-justify',
                     ],
                 ],
-                'default' => 'left',
+                'default' => 'center',
                 'selectors' => [
                     '{{WRAPPER}} .ee-tab-contents, {{WRAPPER}} .ee-content-description' => 'text-align: {{VALUE}};',
                 ],

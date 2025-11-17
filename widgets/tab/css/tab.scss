@@ -47,14 +47,14 @@
 .ee-tabs-wrapper[data-icon-position='right'] .ee-tab-titles li,
 .ee-tabs-wrapper[data-icon-position='left'] .ee-tab-titles li{
     display: flex;
+    flex: 1;
 }
 .ee-tabs-wrapper[data-icon-position='top'] .ee-tab-titles li{
     display: grid;
     place-items: center;
+    flex: 1;
 }
-.ee-tabs-wrapper[data-icon-position='top'] .ee-tab-titles{
-    justify-content: center;
-}
+
 .ee-tabs-wrapper[data-icon-position='right'] .ee-tab-titles li{
     flex-direction: row-reverse;
     text-align: right;
