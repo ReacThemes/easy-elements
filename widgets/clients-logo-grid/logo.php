@@ -463,64 +463,73 @@ class Easyel_Clients_Logo__Widget extends \Elementor\Widget_Base {
         <div class="e-e-clients-logo grid-layout">
             <div class="grid-wrap">
                 <?php foreach ( $settings['easy_logo_list'] as $item ) :
-                    $image_id = $item['image']['id'] ?? '';
-                    $image_size = isset( $settings['image_size'] ) ? $settings['image_size'] : 'full';
-                    $image_data = $image_id ? wp_get_attachment_image_src( $image_id, $image_size ) : '';
-                    $alt = $image_id ? get_post_meta( $image_id, '_wp_attachment_image_alt', true ) : '';
-                    $title = $image_id ? get_the_title( $image_id ) : '';
+
+                    // Image setup with fallback
+                    $image_id   = $item['image']['id'] ?? '';
+                    $image_url  = $image_id ? wp_get_attachment_image_src( $image_id, $settings['image_size'] ?? 'full' ) : ($item['image']['url'] ?? \Elementor\Utils::get_placeholder_image_src());
+                    $image_data = $image_url ?: [];
+                    $alt        = $image_id ? get_post_meta( $image_id, '_wp_attachment_image_alt', true ) : '';
+                    $title      = $image_id ? get_the_title( $image_id ) : '';
 
                     $link     = $item['link']['url'] ?? '';
                     $target   = ! empty( $item['link']['is_external'] ) ? '_blank' : '';
                     $nofollow = ! empty( $item['link']['nofollow'] ) ? 'nofollow' : '';
                     $fetchpriority = $settings['fetchpriority'] ?? '';
-
-                    $image_grayscale = !empty( $settings['image_grayscale_option'] ) ? $settings['image_grayscale_option'] : '';
+                    $image_grayscale = ! empty( $settings['image_grayscale_option'] ) ? $settings['image_grayscale_option'] : '';
                     ?>
+
                     <div class="grid-item">
-                        <div class="ee--logo-img <?php echo esc_attr($image_grayscale)?>">
+                        <div class="ee--logo-img <?php echo esc_attr($image_grayscale); ?>">
+
                             <?php if ( $link ) : ?>
                                 <a href="<?php echo esc_url( $link ); ?>"
-                                   <?php if ( $target ) : ?>target="<?php echo esc_attr( $target ); ?>"<?php endif; ?>
-                                   <?php if ( $nofollow ) : ?>rel="<?php echo esc_attr( $nofollow ); ?>"<?php endif; ?>>
+                                <?php if ( $target ) : ?>target="<?php echo esc_attr( $target ); ?>"<?php endif; ?>
+                                <?php if ( $nofollow ) : ?>rel="<?php echo esc_attr( $nofollow ); ?>"<?php endif; ?>>
                             <?php endif; ?>   
 
                             <?php if ( $image_data ) : ?>
-                                <?php if ( $settings['image_hover_swap_effect'] == 'yes' ){ ?>
+                                <?php if ( ! empty($settings['image_hover_swap_effect']) && $settings['image_hover_swap_effect'] === 'yes' ) { ?>
                                     <img class="e-e-grid-img ee--logo-img-hover"
-                                    src="<?php echo esc_url( $image_data[0] ); ?>"
-                                    width="<?php echo esc_attr( $image_data[1] ); ?>"
-                                    height="<?php echo esc_attr( $image_data[2] ); ?>"
-                                    alt="<?php echo esc_attr( $alt ); ?>"
-                                    title="<?php echo esc_attr( $title ); ?>"
-                                    loading="lazy"
-                                    decoding="async" fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
+                                        src="<?php echo esc_url( is_array($image_data) ? $image_data[0] : $image_data ); ?>"
+                                        width="<?php echo esc_attr( is_array($image_data) ? $image_data[1] : '' ); ?>"
+                                        height="<?php echo esc_attr( is_array($image_data) ? $image_data[2] : '' ); ?>"
+                                        alt="<?php echo esc_attr( $alt ); ?>"
+                                        title="<?php echo esc_attr( $title ); ?>"
+                                        loading="lazy"
+                                        decoding="async"
+                                        fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
                                     <img class="e-e-grid-img ee--logo-img-normal"
-                                    src="<?php echo esc_url( $image_data[0] ); ?>"
-                                    width="<?php echo esc_attr( $image_data[1] ); ?>"
-                                    height="<?php echo esc_attr( $image_data[2] ); ?>"
-                                    alt="<?php echo esc_attr( $alt ); ?>"
-                                    title="<?php echo esc_attr( $title ); ?>"
-                                    loading="lazy"
-                                    decoding="async" fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
-                                   
-                                <?php } else{ ?>  
+                                        src="<?php echo esc_url( is_array($image_data) ? $image_data[0] : $image_data ); ?>"
+                                        width="<?php echo esc_attr( is_array($image_data) ? $image_data[1] : '' ); ?>"
+                                        height="<?php echo esc_attr( is_array($image_data) ? $image_data[2] : '' ); ?>"
+                                        alt="<?php echo esc_attr( $alt ); ?>"
+                                        title="<?php echo esc_attr( $title ); ?>"
+                                        loading="lazy"
+                                        decoding="async"
+                                        fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
+                                <?php } else { ?>  
                                     <img class="e-e-grid-img"
-                                    src="<?php echo esc_url( $image_data[0] ); ?>"
-                                    width="<?php echo esc_attr( $image_data[1] ); ?>"
-                                    height="<?php echo esc_attr( $image_data[2] ); ?>"
-                                    alt="<?php echo esc_attr( $alt ); ?>"
-                                    title="<?php echo esc_attr( $title ); ?>"
-                                    loading="lazy"
-                                    decoding="async" fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
-                            <?php } endif; ?>                          
+                                        src="<?php echo esc_url( is_array($image_data) ? $image_data[0] : $image_data ); ?>"
+                                        width="<?php echo esc_attr( is_array($image_data) ? $image_data[1] : '' ); ?>"
+                                        height="<?php echo esc_attr( is_array($image_data) ? $image_data[2] : '' ); ?>"
+                                        alt="<?php echo esc_attr( $alt ); ?>"
+                                        title="<?php echo esc_attr( $title ); ?>"
+                                        loading="lazy"
+                                        decoding="async"
+                                        fetchpriority="<?php echo esc_attr( $fetchpriority ); ?>">
+                                <?php } ?>
+                            <?php endif; ?>                          
 
                             <?php if ( $link ) : ?>
                                 </a>
                             <?php endif; ?>
+
                         </div>
                     </div>
+
                 <?php endforeach; ?>
             </div>
+
         </div>
         <?php
     }

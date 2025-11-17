@@ -45,25 +45,24 @@ if (!function_exists('get_easyel_breadcrumb')) {
         $object_id = get_queried_object_id();
         $home_title = !empty($custom_home_title) ? $custom_home_title : 'Home';
 
-        // Separator - if not empty, it's already rendered HTML from Elementor's render_icon
+        // Separator
         $separator = '<span class="breadcrumb-separator">/</span>';
         if (!empty($custom_separator)) {
             $separator = $custom_separator;
         }
 
-        // Home icon - if not empty, it's already rendered HTML from Elementor's render_icon
+        // Home icon
         $home_icon = '';
         if (!empty($home_icon_picker)) {
             $home_icon = $home_icon_picker;
         }
 
-        // Add space after icon only if icon exists
         $home_link = '<a href="' . esc_url(home_url('/')) . '">' . $home_icon . (!empty($home_icon) ? ' ' : '') . '<span class="breadcrumb-home-text">' . esc_html($home_title) . '</span></a>';
         $output = $home_link;
 
-        // Single post
         if (is_single()) {
             $post_type = get_post_type();
+
             if ($post_type != 'post') {
                 $post_type_object = get_post_type_object($post_type);
                 if ($post_type_object && $post_type_object->has_archive) {
@@ -89,23 +88,23 @@ if (!function_exists('get_easyel_breadcrumb')) {
                         }
                     }
                 }
-                $output .= $separator;
-            } else if ($show_category_path) {
+            }
+
+            // Categories for normal post
+            if ($post_type == 'post' && $show_category_path) {
                 $categories = get_the_category();
                 if ($categories) {
                     $category = $categories[0];
                     $cat_parents = get_category_parents($category, true, $separator);
-                    // Wrap text outside <a> tags with span
                     $cat_parents = preg_replace('/(?<!>)\b([^<]+)\b(?!<\/a>)/', '<span class="breadcrumb-text">$1</span>', $cat_parents);
                     $output .= $separator . $cat_parents;
                 }
-            } else if (!$show_category_path) {
-                $output .= $separator . '<span class="breadcrumb-text">' . esc_html(get_the_title()) . '</span>';
             }
+
+            // Post title (added only once)
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(get_the_title()) . '</span>';
         }
 
-        // Pages
         elseif (is_page()) {
             if ($post->post_parent) {
                 $ancestors = get_post_ancestors($post->ID);
@@ -117,7 +116,6 @@ if (!function_exists('get_easyel_breadcrumb')) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(get_the_title()) . '</span>';
         }
 
-        // Categories / Tags / Taxonomies
         elseif (is_category() || is_tag() || is_tax()) {
             $term = get_queried_object();
             if ($term && !is_wp_error($term)) {
@@ -133,33 +131,27 @@ if (!function_exists('get_easyel_breadcrumb')) {
             }
         }
 
-        // Post type archive
         elseif (is_post_type_archive()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(post_type_archive_title('', false)) . '</span>';
         }
 
-        // Blog home
         elseif (is_home() && !is_front_page()) {
             $blog_title = get_the_title(get_option('page_for_posts', true));
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html($blog_title) . '</span>';
         }
 
-        // Search results
         elseif (is_search()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html__('Search Results for:', 'easy-elements') . ' ' . esc_html(get_search_query()) . '</span>';
         }
 
-        // 404 page
         elseif (is_404()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html__('404 Not Found', 'easy-elements') . '</span>';
         }
 
-        // Combine wp_kses_post allowed tags with SVG tags
-        $allowed_tags = wp_kses_allowed_html( 'post' );
-        $allowed_tags = array_merge( $allowed_tags, helper_svg_allowed_html() );
+        $allowed_tags = wp_kses_allowed_html('post');
+        $allowed_tags = array_merge($allowed_tags, helper_svg_allowed_html());
 
-        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-        echo '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses( $output, $allowed_tags ) . '</div></div>';
+        echo '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses($output, $allowed_tags) . '</div></div>';
     }
 }
 ?>

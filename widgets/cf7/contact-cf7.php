@@ -641,10 +641,15 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
 
     protected function render() {
         if ( ! class_exists('WPCF7') ) {
+            echo '<p class="easy-elements-notice">' . esc_html__('Contact Form 7 plugin is not active.', 'easy-elements') . '</p>';
             return;
         }
-
         $settings = $this->get_settings_for_display();
+
+        if ( empty( $settings['selected_form_id'] ) ) {
+            echo '<p class="easy-elements-notice">' . esc_html__('Please select a form to display.', 'easy-elements') . '</p>';
+            return;
+        }
 
         if ( ! empty( $settings['selected_form_id'] ) ) {
             $form = \WPCF7_ContactForm::get_instance( $settings['selected_form_id'] );

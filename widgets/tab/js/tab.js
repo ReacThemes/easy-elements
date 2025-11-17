@@ -5,7 +5,7 @@
         const tabsWrapper = $scope[0].querySelector(".ee-tabs-wrapper");
         if (!tabsWrapper) return;
 
-        const tabs = tabsWrapper.querySelectorAll(".ee-tab-titles li");
+        const tabs = tabsWrapper.querySelectorAll(".eel-tab-titles li");
         const contents = tabsWrapper.querySelectorAll(".ee-tab-content");
 
         function slideOut(element, duration = 300) {
