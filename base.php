@@ -58,7 +58,11 @@ final class Easyel_Elements_Elementor_Extension {
 	function easyel_admin_promo_notice_dismiss_handler() {
 		if ( isset( $_GET['easyel_promo_notice_dismiss1'] ) ) {
 
-			if ( ! wp_verify_nonce( $_GET['_wpnonce'], 'easyel_promo_notice_dismiss_nonce' ) ) {
+			// Safely get the nonce
+			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
+
+			// Verify nonce
+			if ( ! wp_verify_nonce( $nonce, 'easyel_promo_notice_dismiss_nonce' ) ) {
 				return;
 			}
 
@@ -68,6 +72,8 @@ final class Easyel_Elements_Elementor_Extension {
 			exit;
 		}
 	}
+
+
 
 	public function init() {
 		// Safety checks
