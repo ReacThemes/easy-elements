@@ -71,6 +71,14 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+	        'search_top_title',
+	        [
+	            'label' => esc_html__('Search Title', 'easy-elements'),
+	            'type' => Controls_Manager::TEXT,
+	        ]
+	    );
+
 	    $this->add_control(
 	        'search_placeholder',
 	        [
@@ -78,7 +86,7 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	            'type' => Controls_Manager::TEXT,
 	            'default' => esc_html__('Type keywords here...', 'easy-elements'),
 	        ]
-	    );
+	    );		
 
 	    $this->add_control(
 	        'open_icon',
@@ -300,7 +308,9 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 						</a>
 				</div>
 				<div class="eel-search-content">
-					<h4><?php esc_html_e('What are you looking for?', 'easy-elements'); ?></h4>	            
+					<div class="eel-search-title">
+						<?php echo esc_attr( $settings['search_top_title'] ?: __( 'What are you looking for?', 'easy-elements' ) ); ?>
+					</div>	            
 						<form role="search" method="get" class="eel-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 							<input type="search" class="eel-search-field" placeholder="<?php echo esc_attr( $settings['search_placeholder'] ?? 'Type keywords here...' ); ?>" value="" name="s" />
 							<button type="submit" class="eel-search-submit" aria-label="Submit Search">

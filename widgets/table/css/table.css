@@ -5,6 +5,7 @@
 
 .easyel-table.table {
   overflow: hidden;
+  width: 100%;
 }
 
 .easyel-tooltip {

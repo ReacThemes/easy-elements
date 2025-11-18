@@ -634,7 +634,6 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-icon' => 'color: {{VALUE}}; fill-opacity: 1;',
                     '{{WRAPPER}} .ee--icon-box .eel-icon svg' => 'fill: {{VALUE}}; fill-opacity: 1;',
@@ -648,7 +647,6 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Background', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#5933FF',
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .eel-icon' => 'background-color: {{VALUE}};',
                 ],
@@ -1480,14 +1478,19 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 <?php endif; ?>
 
                 <?php if ( ! empty( $settings['procs_title'] ) ) :
-                    $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; ?>
-                    <<?php echo tag_escape($title_tag); ?> class="icon-box-title">
+                    $this->add_inline_editing_attributes( 'procs_title' );
+                    $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
+                ?>
+                    <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'procs_title' ); ?>>
                         <?php echo wp_kses_post( $settings['procs_title'] ); ?>
-                    </<?php echo tag_escape($title_tag); ?>>
+                    </<?php echo tag_escape( $title_tag ); ?>>
                 <?php endif; ?>
 
-                <?php if ( ! empty( $settings['_description'] ) ) : ?>
-                    <div class="icon-box-description"><?php echo wp_kses_post( $settings['_description'] ); ?></div>
+
+                <?php if ( ! empty( $settings['_description'] ) ) : 
+                    $this->add_inline_editing_attributes( '_description' );
+                ?>
+                    <div class="icon-box-description elementor-inline-editing" <?php echo $this->get_render_attribute_string( '_description' ); ?>><?php echo wp_kses_post( $settings['_description'] ); ?></div>
                 <?php endif; ?>
 
                 <?php if ( !empty($settings['show_read_more']) && $settings['show_read_more'] === 'yes' ) : ?>

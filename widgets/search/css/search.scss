@@ -33,9 +33,10 @@
     place-content: center;
     transition-delay: 0.3s;
     z-index: 99;
-    h4{
+    .eel-search-title{
         text-align: center;
         margin: 0 0 50px;
+        font-size: 30px;
     }
     .eel-search-field{
         width: 100%;
