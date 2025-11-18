@@ -12,10 +12,10 @@ if ( ! class_exists( 'Easyel_Process_Widget' ) ) {
 
         public function get_style_depends() {
             $handle = 'eel-process';
-            $css_path = plugin_dir_path( __FILE__ ) . 'css/process.css';
+            $css_path = plugin_dir_path( __FILE__ ) . 'css/process.min.css';
             
             if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-                wp_register_style( $handle, plugins_url( 'css/process.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
+                wp_register_style( $handle, plugins_url( 'css/process.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
             }
 
             return [ $handle ];

@@ -10,10 +10,10 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 		$handle = 'eel-search-style';
-		$css_path = plugin_dir_path( __FILE__ ) . 'css/search.css';
+		$css_path = plugin_dir_path( __FILE__ ) . 'css/search.min.css';
 		
 		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style( $handle, plugins_url( 'css/search.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
+			wp_register_style( $handle, plugins_url( 'css/search.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 		}	
 		return [ $handle ];
 	}
@@ -23,7 +23,7 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 		$js_path = plugin_dir_path( __FILE__ ) . 'js/search.js';
 		
 		if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-			wp_register_script( $handle, plugins_url( 'js/search.js', __FILE__ ), [ 'jquery' ], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : '1.0.0', true );
+			wp_register_script( $handle, plugins_url( 'js/search.js', __FILE__ ), [ 'jquery' ], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : EASYELEMENTS_VER, true );
 		}
 		return [ $handle ];
 	}

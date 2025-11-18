@@ -54,7 +54,7 @@ class Easy_Elements_Templates_Library {
     }
 
 	public function easy_editor_styles() {
-		wp_enqueue_style( 'easy-elements-template-library-style', $this->assets_url . 'css/easy-elements-template-library.css', array(), EASYELEMENTS_VER );
+		wp_enqueue_style( 'easy-elements-template-library-style', $this->assets_url . 'css/easy-elements-template-library.min.css', array(), EASYELEMENTS_VER );
 	}
 
 	public function easy_preview_styles() {

@@ -22,7 +22,7 @@ class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
 				$handle, 
 				plugins_url( 'css/post-tag.css', __FILE__ ), 
 				[], 
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' 
+				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER 
 			);
 	    }
 

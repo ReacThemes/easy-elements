@@ -11,11 +11,11 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 		$handles = [];
 		// Counter CSS
 		$counter_handle = 'eel-counter-style';
-		$counter_css_path = plugin_dir_path( __FILE__ ) . 'css/counter.css';
+		$counter_css_path = plugin_dir_path( __FILE__ ) . 'css/counter.min.css';
 		if ( file_exists( $counter_css_path ) && ! wp_style_is( $counter_handle, 'registered' ) ) {
 			wp_register_style(
 					$counter_handle,
-					plugins_url( 'css/counter.css', __FILE__ ),
+					plugins_url( 'css/counter.min.css', __FILE__ ),
 					[],
 					defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $counter_css_path ) : EASYELEMENTS_VER
 			);

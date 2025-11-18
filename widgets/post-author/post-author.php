@@ -14,14 +14,14 @@ class Easyel_Post_Author_Info_Widget extends Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-post-author-info';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/post-author.css';
+	    $css_path = plugin_dir_path( __FILE__ ) . 'css/post-author.min.css';
 	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
 	        wp_register_style( 
 				$handle, 
-				plugins_url( 'css/post-author.css', __FILE__ ), 
+				plugins_url( 'css/post-author.min.css', __FILE__ ), 
 				[], 
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' 
+				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER 
 			);
 	    }
 

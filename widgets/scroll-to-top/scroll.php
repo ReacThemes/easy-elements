@@ -17,7 +17,7 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 				$handle,
 				plugins_url( 'css/scroll.css', __FILE__ ),
 				[],
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0'
+				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER
 			);
 		}
 		return [ $handle ];
@@ -32,7 +32,7 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 				$handle,
 				plugins_url( 'js/scroll.js', __FILE__ ),
 				[ 'jquery' ],
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : '1.0.0',
+				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : EASYELEMENTS_VER,
 				true
 			);
 		}

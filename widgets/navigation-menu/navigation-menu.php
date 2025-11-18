@@ -19,10 +19,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 		$handle = 'eel-navigation-menu-style';
-		$css_path = plugin_dir_path( __FILE__ ) . 'css/navigation-menu.css';
+		$css_path = plugin_dir_path( __FILE__ ) . 'css/navigation-menu.min.css';
 		
 		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style( $handle, plugins_url( 'css/navigation-menu.css', __FILE__ ), [], filemtime( $css_path ) );
+			wp_register_style( $handle, plugins_url( 'css/navigation-menu.min.css', __FILE__ ), [], filemtime( $css_path ) );
 		}
 		return [ $handle ];
 	}	

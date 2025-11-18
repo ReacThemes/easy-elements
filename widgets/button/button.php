@@ -10,10 +10,10 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-button-style';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/button.css';
+	    $css_path = plugin_dir_path( __FILE__ ) . 'css/button.min.css';
 	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/button.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
+	        wp_register_style( $handle, plugins_url( 'css/button.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 	    }
 	    return [ $handle ];
 	}

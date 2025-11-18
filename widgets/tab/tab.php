@@ -6,10 +6,10 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
 
     public function get_style_depends() {
 	    $handle = 'eel-tab-style';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/tab.css';
+	    $css_path = plugin_dir_path( __FILE__ ) . 'css/tab.min.css';
 	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/tab.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
+	        wp_register_style( $handle, plugins_url( 'css/tab.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 	    }
 	    return [ $handle ];
 	}
@@ -20,7 +20,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         $js_path = plugin_dir_path( __FILE__ ) . 'js/tab.js';
 
         if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-            wp_enqueue_script( $handle, plugins_url( 'js/tab.js', __FILE__ ), [ 'jquery' ], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : '1.0.0', true );
+            wp_enqueue_script( $handle, plugins_url( 'js/tab.js', __FILE__ ), [ 'jquery' ], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : EASYELEMENTS_VER, true );
             
         }
         return [ $handle ];
