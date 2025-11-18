@@ -19,10 +19,10 @@ if( class_exists("Easyel_Post_Meta_Widget")) {
 class Easyel_Post_Meta_Widget extends \Elementor\Widget_Base {
 	public function get_style_depends() {
 	    $handle = 'eel-post-meta';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/post-meta.css';
+	    $css_path = plugin_dir_path( __FILE__ ) . 'css/post-meta.min.css';
 	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/post-meta.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
+	        wp_register_style( $handle, plugins_url( 'css/post-meta.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 	    }
 	    return [ $handle ];
 	}

@@ -48,10 +48,10 @@ class Easy_Elements_Loader {
                 'templates/theme-builder/easyel-builder-frontend.php',
             ],
             'addons' => [
-                'header-footer-builder/classes/easy-header-footer.php',
+               'header-footer-builder/classes/easy-header-footer.php',
             ],
             'cpt' => [
-                'templates/theme-builder/easy-theme-builder-post-type.php',
+               'templates/theme-builder/easy-theme-builder-post-type.php',
             ],
         ];
 
