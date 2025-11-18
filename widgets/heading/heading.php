@@ -44,7 +44,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => esc_html__('Easy Heading Settings', 'easy-elements'),
+				'label' => esc_html__('Heading Settings', 'easy-elements'),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -1199,6 +1199,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	    	if ( ! empty( $settings['sub_title'] ) ) : ?>
 	    	    <div class="eel-sub-heading <?php echo esc_attr($icon_direction); ?> <?php echo esc_attr($settings['show_gradient_border'] == 'yes' ? 'easy_gradiant_border' : ''); ?>">
 	    	        <?php
+					$this->add_inline_editing_attributes( 'sub_title' );
 	    	        if ( 'icon' === $settings['sub_heading_type'] && ! empty( $settings['sub_heading_icon']['value'] ) ) {
 	    	            \Elementor\Icons_Manager::render_icon( $settings['sub_heading_icon'], [ 'aria-hidden' => 'true' ] );
 	    	        } elseif ( 'image' === $settings['sub_heading_type'] && ! empty( $settings['sub_heading_image']['url'] ) ) {
@@ -1213,8 +1214,8 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 							echo '<img src="' . esc_url( $settings['sub_heading_image']['url'] ) . '" alt="">';
 						}
 	    	        } ?>
-	    	        <span>
-		    	        <?php
+	    	        <span class="elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'sub_title' ); ?>>
+		    	        <?php						
 		    	        echo wp_kses_post( $settings['sub_title'] );
 		    	        ?>
 		    	    </span>
@@ -1227,23 +1228,27 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	    	    }
 	    	}
 
-		    	$allowed_tags = ['h1','h2','h3','h4','h5','h6','div','span'];
+		    $allowed_tags = ['h1','h2','h3','h4','h5','h6','div','span'];
 			$tag = in_array(strtolower($tag), $allowed_tags, true) ? strtolower($tag) : 'div';
 			
 
 			if ( ! empty( $title ) ) {
-				$gradient_class = ! empty( $settings['show_gradient_title'] ) ? ' e-e-gradient-title' : '';
+				$gradient_class   = ! empty( $settings['show_gradient_title'] ) ? ' e-e-gradient-title' : '';
 				$image_fill_class = ( ! empty( $settings['enable_title_image_fill'] ) ) ? ' e-e-image-fill' : '';
-				$tag_class = 'e-e-title' . $gradient_class . $image_fill_class;
+				$tag_class        = 'e-e-title elementor-inline-editing' . $gradient_class . $image_fill_class;
+
+				// Inline editing attribute add
+				$this->add_inline_editing_attributes( 'title' );
 
 				printf(
 					'<%1$s class="%2$s" %3$s>%4$s</%1$s>',
 					esc_html( $tag ),
 					esc_attr( $tag_class ),
-					esc_attr( $this->get_render_attribute_string( 'title' ) ),
+					$this->get_render_attribute_string( 'title' ),
 					wp_kses_post( $title )
 				);
 			}
+
 
 
 		    if ( in_array( $separator_position, ['below'], true ) ) {
@@ -1253,8 +1258,9 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		    }
 
 	        if ( ! empty( $settings['description'] ) ) {
+				$this->add_inline_editing_attributes( 'description' );
 		    ?>
-			    <div class="e-e-description">
+			    <div class="e-e-description elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'description' ); ?>>
 			    	<?php echo wp_kses_post( $settings['description'] ); ?>
 			    </div>
 			<?php }
