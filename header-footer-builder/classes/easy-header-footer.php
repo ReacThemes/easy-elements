@@ -91,6 +91,10 @@ class Easy_Header_Footer_Elementor {
 		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/easy-functions.php';
 		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/easy-ehf-canvas-compat.php';
 		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/core/conditions/easy-conditions-rules-fields.php';
+
+		if ( defined( 'ICL_SITEPRESS_VERSION' ) || defined( 'POLYLANG_BASENAME' ) ) {
+			require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/compatibility/class-wpml-compatibility.php';
+		}
 	}
 
 	/**

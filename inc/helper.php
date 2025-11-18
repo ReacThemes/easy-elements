@@ -300,3 +300,25 @@ function easy_element_is_enabled( $setting_key ) {
 
     return ( $value === 1 );
 }
+
+
+function easyel_translate_hfe_template( $template_id ) {
+    if ( function_exists( 'pll_get_post' ) ) {
+        $translated = pll_get_post( $template_id );
+        if ( $translated ) {
+            $template_id = $translated;
+        }
+    }
+    if ( has_filter( 'wpml_object_id' ) ) {
+        $translated = apply_filters( 'wpml_object_id', $template_id, 'ee-elementor-hf', true );
+        if ( $translated ) {
+            $template_id = $translated;
+        }
+    }
+    return $template_id;
+}
+add_filter( 'easyel_get_settings_type_header', 'easyel_translate_hfe_template' );
+add_filter( 'easyel_get_settings_type_footer', 'easyel_translate_hfe_template' );
+add_filter( 'easyel_get_settings_type_easy_topbar', 'easyel_translate_hfe_template' );
+add_filter( 'easyel_get_settings_type_easy_after__header', 'easyel_translate_hfe_template' );
+add_filter( 'easyel_get_settings_type_before_footer', 'easyel_translate_hfe_template' );
