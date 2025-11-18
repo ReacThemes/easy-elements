@@ -317,6 +317,7 @@ function easyel_translate_hfe_template( $template_id ) {
     }
     return $template_id;
 }
+
 add_filter( 'easyel_get_settings_type_header', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_footer', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_easy_topbar', 'easyel_translate_hfe_template' );
