@@ -1213,8 +1213,12 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 						} elseif ( ! empty( $settings['sub_heading_image']['url'] ) ) {
 							echo '<img src="' . esc_url( $settings['sub_heading_image']['url'] ) . '" alt="">';
 						}
-	    	        } ?>
-	    	        <span class="elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'sub_title' ); ?>>
+	    	        } 
+					
+					?>
+	    	        <span class="elementor-inline-editing" <?php 
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $this->get_render_attribute_string( 'sub_title' ); ?>>
 		    	        <?php						
 		    	        echo wp_kses_post( $settings['sub_title'] );
 		    	        ?>
@@ -1244,6 +1248,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 					'<%1$s class="%2$s" %3$s>%4$s</%1$s>',
 					esc_html( $tag ),
 					esc_attr( $tag_class ),
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					$this->get_render_attribute_string( 'title' ),
 					wp_kses_post( $title )
 				);
@@ -1260,7 +1265,9 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 	        if ( ! empty( $settings['description'] ) ) {
 				$this->add_inline_editing_attributes( 'description' );
 		    ?>
-			    <div class="e-e-description elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'description' ); ?>>
+			    <div class="e-e-description elementor-inline-editing" <?php 
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $this->get_render_attribute_string( 'description' ); ?>>
 			    	<?php echo wp_kses_post( $settings['description'] ); ?>
 			    </div>
 			<?php }

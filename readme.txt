@@ -174,6 +174,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
+= 1.0.8 =
+* Added: WPML & Polylang Multilanguage support header & footer builder
+* Improved: Css Minify Version added
+
 = 1.0.6 =
 * New: Counter New Added
 * New: Countdown New Added

@@ -1481,7 +1481,9 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                     $this->add_inline_editing_attributes( 'procs_title' );
                     $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
                 ?>
-                    <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php echo $this->get_render_attribute_string( 'procs_title' ); ?>>
+                    <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo $this->get_render_attribute_string( 'procs_title' ); ?>>
                         <?php echo wp_kses_post( $settings['procs_title'] ); ?>
                     </<?php echo tag_escape( $title_tag ); ?>>
                 <?php endif; ?>
@@ -1490,7 +1492,10 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 <?php if ( ! empty( $settings['_description'] ) ) : 
                     $this->add_inline_editing_attributes( '_description' );
                 ?>
-                    <div class="icon-box-description elementor-inline-editing" <?php echo $this->get_render_attribute_string( '_description' ); ?>><?php echo wp_kses_post( $settings['_description'] ); ?></div>
+                    <div class="icon-box-description elementor-inline-editing" <?php 
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo $this->get_render_attribute_string( '_description' ); ?>>
+                    <?php echo wp_kses_post( $settings['_description'] ); ?></div>
                 <?php endif; ?>
 
                 <?php if ( !empty($settings['show_read_more']) && $settings['show_read_more'] === 'yes' ) : ?>
