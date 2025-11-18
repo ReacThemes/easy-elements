@@ -169,30 +169,30 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
 			);		
 
 			$this->add_responsive_control(
-            'button_alignment',
-            [
-					'label' => esc_html__( 'Content Alignment', 'easy-elements' ),
-					'type' => \Elementor\Controls_Manager::CHOOSE,
-					'options' => [
-						'flex-start' => [
-							'title' => esc_html__( 'Left', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-left',
+				'button_alignment',
+				[
+						'label' => esc_html__( 'Content Alignment', 'easy-elements' ),
+						'type' => \Elementor\Controls_Manager::CHOOSE,
+						'options' => [
+							'flex-start' => [
+								'title' => esc_html__( 'Left', 'easy-elements' ),
+								'icon'  => 'eicon-text-align-left',
+							],
+							'center' => [
+								'title' => esc_html__( 'Center', 'easy-elements' ),
+								'icon'  => 'eicon-text-align-center',
+							],
+							'flex-end' => [
+								'title' => esc_html__( 'Right', 'easy-elements' ),
+								'icon'  => 'eicon-text-align-right',
+							],
 						],
-						'center' => [
-							'title' => esc_html__( 'Center', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-center',
+						'toggle' => true,
+						'selectors' => [
+							'{{WRAPPER}} .eel-button' => 'justify-content: {{VALUE}};',
 						],
-						'flex-end' => [
-							'title' => esc_html__( 'Right', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-right',
-						],
-					],
-					'toggle' => true,
-					'selectors' => [
-						'{{WRAPPER}} .eel-button' => 'justify-content: {{VALUE}};',
-					],
-            ]
-        );
+				]
+        	);
 
 			$this->add_control(
 				'show_gradient',

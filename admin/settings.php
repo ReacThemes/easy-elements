@@ -950,6 +950,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'login_register' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'X Feed',
+                'description' => 'This Widget is login and register form',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );

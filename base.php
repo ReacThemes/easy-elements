@@ -18,6 +18,7 @@ final class Easyel_Elements_Elementor_Extension {
 
 	public function __construct() {
 		add_action( 'init', [ $this, 'init' ] );
+		$this->includes_widget_helpers();
 
 	}
 
@@ -301,6 +302,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => __DIR__ . '/widgets/typewriter/typewriter.php',
 				'tab'   => 'widget',
 			],
+			'login_register' => [
+				'class' => '\Easyel_Login_Register_Widget',
+				'file'  => __DIR__ . '/widgets/login-register/login-register.php',
+				'tab'   => 'widget',
+			],
 		];
 
 		foreach ( $widgets as $key => $data ) {
@@ -319,6 +325,10 @@ final class Easyel_Elements_Elementor_Extension {
 				}
 			}
 		}
+	}
+
+	public function includes_widget_helpers() {
+		require_once __DIR__ . '/widgets/login-register/class.login-register.php';
 	}
 
 }
