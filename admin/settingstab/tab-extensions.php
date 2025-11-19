@@ -86,6 +86,16 @@ foreach ($fields as $key => $data) {
                         </div>
                         <div class="widget-toggle easyel-widget-card-switcher">
                             <label class="easy-toggle-switch">
+                                <?php 
+                                     if ( ! empty( $data['is_pro'] ) && ! class_exists('Easy_Elements_Pro') ) { ?>
+                                      <input type="checkbox" 
+                                    class="easyel-extension-toggle" 
+                                    data-key="<?php echo esc_attr($key); ?>" 
+                                    data-tab="<?php echo esc_attr($tab_slug); ?>" 
+                                    value="1"
+                                    <?php disabled($is_pro, true); ?> />
+                                <?php } else { 
+                                ?>
                                 <input type="checkbox" 
                                     class="easyel-extension-toggle" 
                                     data-key="<?php echo esc_attr($key); ?>" 
@@ -93,6 +103,7 @@ foreach ($fields as $key => $data) {
                                     value="1"
                                     <?php checked(1, $extensions_settings[$key]); ?>
                                     <?php disabled($is_pro, true); ?> />
+                                <?php } ?>
                                 <span class="slider round"></span>
                             </label>
                         </div>

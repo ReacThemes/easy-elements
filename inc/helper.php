@@ -198,36 +198,6 @@ function easyel_get_extension_fields() {
     return apply_filters('easyel_extension_fields', $fields);
 }
 
-add_action('deactivated_plugin', function($plugin) {
-
-    if ($plugin !== 'easy-elements-pro/easy-elements-pro.php') {
-        return; 
-    }
-   
-    if ($plugin === 'easy-elements-pro/easy-elements-pro.php') {
-         $available_elements = Easyel_Elements::get_instance()->easyel_elements_get_available_widgets();
-
-        foreach ($available_elements as $key => $widget) {
-            if (isset($widget['is_pro']) && $widget['is_pro']) {
-                update_option('easy_element_widget_' . $key, '0'); 
-            }
-        }
-    }
-
-    $extensions_settings = get_option('easy_element_extensions', []);
-    $fields = easyel_get_extension_fields();
-
-    foreach ($fields as $ext_key => $data) {
-        if (!empty($data['is_pro']) && $data['is_pro']) {
-            $extensions_settings[$ext_key] = 0;
-        }
-    }
-
-    update_option('easy_element_extensions', $extensions_settings);
-
-});
-
-
 function sanitize_conditions_array( $conditions ) {
     if ( ! is_array( $conditions ) ) {
         return [];

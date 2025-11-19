@@ -13,6 +13,7 @@ foreach ( $available_elements as $key => $widget ) {
 
 <div class="easy-widgets-wrapper">
     <?php foreach ( $grouped_widgets as $group_name => $widgets ) : 
+
         $group_slug = str_replace(' ', '-', strtolower($group_name));
         ?>
         <h2 class="easyel-widget-group-title"><?php echo esc_html($group_name); ?></h2>
@@ -25,6 +26,9 @@ foreach ( $available_elements as $key => $widget ) {
                 $is_pro = $is_pro_enable && ! class_exists('Easy_Elements_Pro');
                 $easyel_pro_attr_class = $is_pro ? ' easyel-pro-enable' : '';
                 $pro_widget = $is_pro_enable ? 'easyel-pro-widget' : '';
+
+               
+
             ?>
                 <div class="easy-widget-item easyel-widget-card easyel-dflex easyel-justify-between easyel-align-center <?php echo esc_attr($easyel_pro_attr_class . ' ' . $pro_widget); ?>" data-widget-key="<?php echo esc_attr($key); ?>">
                     <div class="easyel-widget-card-content easyel-dflex easyel-align-center">
@@ -59,14 +63,30 @@ foreach ( $available_elements as $key => $widget ) {
                     </div>
                     <div class="widget-toggle easyel-widget-card-switcher">
                         <label class="easy-toggle-switch">
-                            <input type="checkbox" 
-                                class="widget-toggle-checkbox" 
-                                data-widget-key="<?php echo esc_attr($key); ?>"
-                                data-tab="<?php echo esc_attr($tab_slug); ?>"
-                                value="1"
-                                name="easy-toggle-switch"
-                                <?php checked( $enabled, '1' ); ?>
-                                <?php disabled( $is_pro ); ?> />
+                            <?php 
+                            if ( ! empty( $widget['is_pro'] ) && ! class_exists('Easy_Elements_Pro') ) { ?>
+                                
+                                <input type="checkbox" 
+                                    class="widget-toggle-checkbox" 
+                                    data-widget-key="<?php echo esc_attr($key); ?>"
+                                    data-tab="<?php echo esc_attr($tab_slug); ?>"
+                                    value="1"
+                                    name="easy-toggle-switch"
+                                    disabled />
+
+                            <?php } else { ?>
+
+                                <input type="checkbox" 
+                                    class="widget-toggle-checkbox" 
+                                    data-widget-key="<?php echo esc_attr($key); ?>"
+                                    data-tab="<?php echo esc_attr($tab_slug); ?>"
+                                    value="1"
+                                    name="easy-toggle-switch"
+                                    <?php checked( $enabled, '1' ); ?>
+                                    <?php disabled( $is_pro ); ?> />
+
+                            <?php } ?>
+
                             <span class="slider"></span>
                         </label>
                     </div>

@@ -16,9 +16,9 @@
 
        initWidgetToggles: function() {
            
-            $('.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox').each(function() {
-                $(this).prop('checked', false).prop('disabled', true);
-            });
+            // $('.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox').each(function() {
+            //     $(this).prop('checked', false).prop('disabled', true);
+            // });
 
             $('.widget-toggle-checkbox').on('change', function() {
                 var checkbox = $(this);
@@ -99,9 +99,9 @@
 
                         if ($checkbox.data('tab') === currentTab) {
                             var isPro = $checkbox.closest('.easy-widget-item').hasClass('easyel-pro-enable');
-                            if (isPro && !response.data.is_pro_active) {
-                                $checkbox.prop('checked', false).prop('disabled', true);
-                            } else {
+                             if (isPro && !response.data.is_pro_active) {
+                                 $checkbox.prop('checked', false).prop('disabled', true);
+                             } else {
                                 $checkbox.prop('checked', action === 'activate_all');
                                 $checkbox.prop('disabled', false);
                             }

@@ -26,7 +26,7 @@ class Easyel_Elements {
 
         add_action('wp_ajax_easy_elements_save_widget_setting', array( $this, "easy_elements_save_widget_setting" ) );
         add_action('wp_ajax_easy_elements_bulk_action', array( $this, 'easy_elements_bulk_action') );
-        add_action('wp_ajax_easy_elements_toggle_widget', array( $this, 'easyel_elements_toggle_widget_callback') ) ;
+       
         add_action('wp_ajax_easy_elements_save_global_extensions', array( $this, 'easy_elements_save_global_extensions') ) ;
         add_action('wp_ajax_easy_elements_save_global_extensions_bulk', array( $this, 'easy_elements_save_global_extensions_bulk') ) ;
         
@@ -123,10 +123,12 @@ class Easyel_Elements {
         }
 
         $settings = get_option( 'easy_element_' . $tab, [] );
+        
         foreach ( $keys as $key ) {
             $key = sanitize_text_field( $key );
             $settings[ $key ] = $status;
         }
+
         update_option( 'easy_element_' . $tab, $settings );
 
         if ( $group_slug ) {
@@ -207,8 +209,8 @@ class Easyel_Elements {
                 $option_name = 'easy_element_' . $tab . '_' . $key;
 
                 if (!$is_pro_active && isset($widget['is_pro']) && $widget['is_pro']) {
-                    update_option($option_name, '0'); 
-                } else {
+                     update_option($option_name, '0'); 
+                 } else {
                     $status = $bulk_action === 'activate_all' ? '1' : '0';
                     update_option($option_name, $status);
                 }
@@ -311,16 +313,6 @@ class Easyel_Elements {
     }
 
     ////////****************** AJAX Toggle ********************************
-   
-    public function easyel_elements_toggle_widget_callback() {
-        if (!current_user_can('manage_options') || !check_ajax_referer('easy_elements_nonce', 'nonce', false)) {
-            wp_send_json_error('Unauthorized');
-        }
-        $key = isset($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
-        $status = (isset($_POST['status']) && $_POST['status'] === '1') ? '1' : '0';
-        update_option('easy_element_' . $key, $status);
-        wp_send_json_success('Updated');
-    }
 
     public function Easyel_Elements_enqueue_admin_assets($hook) {
         if (strpos($hook, 'easy-elements') === false) {
