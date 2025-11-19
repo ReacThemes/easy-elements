@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, page builder, easy elements
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -174,6 +174,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
+= 1.0.9 =
+* Added: Content ScrollTrigger
+* Improved: Settings Page Improved
+
 = 1.0.8 =
 * Added: WPML & Polylang Multilanguage support header & footer builder
 * Improved: Css Minify Version added
@@ -224,4 +228,3 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.0.0 =
 Initial public release of Easy Elements.
-
