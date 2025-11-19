@@ -374,52 +374,52 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget'
 			],
 			'excerpt' => [
-                'class' => '\Easyel_Excerpt_Widget',
+                'class' => '\Easyel_Free_Excerpt_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/excerpt/excerpt.php',
                 'tab'   => 'widget'
             ],
             'post_title' => [
-                'class' => '\Easyel_Post_Title_Widget',
+                'class' => '\Easyel_Free_Post_Title_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-title/post-title.php',
                 'tab'   => 'widget'
             ],
             'post_content' => [
-                'class' => '\Easyel_Post_Content_Widget',
+                'class' => '\Easyel_Free_Post_content_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-content/post-content.php',
                 'tab'   => 'widget'
             ],
             'featured_image' => [
-                'class' => '\Easyel_Featured_Image_Widget',
+                'class' => '\Easyel_free_Featured_Image_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/featured-image/featured-image.php',
                 'tab'   => 'widget'
             ],		
             'post_meta' => [
-                'class' => '\Easyel_Post_Meta_Widget',
+                'class' => '\Easyel_Free_Post_Meta_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-meta/post-meta.php',
                 'tab'   => 'widget'
             ],
             'post_pagination' => [
-                'class' => '\Easyel_Post_Pagination_Widget',
+                'class' => '\Easyel_Free_Post_Pagination_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-pagination/post-pagination.php',
                 'tab'   => 'widget'
             ],
             'post_comments' => [
-                'class' => '\Easyel_Post_Comments_Widget',
+                'class' => '\Easyel_Free_Post_Comments_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-comments/post-comments.php',
                 'tab'   => 'widget'
             ],
 			'post_tags' => [
-                'class' => '\Easyel_Post_Tags_Widget',
+                'class' => '\Easyel_Free_Post_Tags_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-tag/post-tag.php',
                 'tab'   => 'widget'
             ],
             'post_author' => [
-                'class' => '\Easyel_Post_Author_Info_Widget',
+                'class' => '\Easyel_Free_Post_Author_Info_Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-author/post-author.php',
                 'tab'   => 'widget'
             ],
 			'archive_post' => [
-                'class' => '\Easyel_Archive_Post__Widget',
+                'class' => '\Easyel_Free_Archive_Post__Widget',
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
                 'tab'   => 'widget',
             ],

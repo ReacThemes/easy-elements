@@ -6,11 +6,11 @@ use Elementor\Group_Control_Box_Shadow;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-if( class_exists("Easyel_Post_Author_Info_Widget")) {
+if( class_exists("Easyel_Free_Post_Author_Info_Widget")) {
 	return;
 }
 
-class Easyel_Post_Author_Info_Widget extends Widget_Base {
+class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-post-author-info';

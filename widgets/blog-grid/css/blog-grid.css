@@ -132,6 +132,7 @@
 
 .ee--blog-title a {
   color: currentColor;
+  transition: all 0.5s ease;
 }
 .ee--blog-title a:hover {
   color: var(--e-global-color-primary);

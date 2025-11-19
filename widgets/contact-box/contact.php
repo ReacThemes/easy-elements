@@ -328,7 +328,6 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#fff',
                 'selectors' => [
                     '{{WRAPPER}} .ee--contact-box .eel-icon' => 'color: {{VALUE}};',
                     '{{WRAPPER}} .ee--contact-box .eel-icon svg' => 'fill: {{VALUE}};',
@@ -342,7 +341,6 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Background', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
-                'default' => '#5933FF',
                 'selectors' => [
                     '{{WRAPPER}} .ee--contact-box .eel-icon' => 'background-color: {{VALUE}};',
                 ],

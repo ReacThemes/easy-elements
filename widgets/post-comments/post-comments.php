@@ -7,11 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Post_Comments_Widget")) {
+if( class_exists("Easyel_Free_Post_Comments_Widget")) {
 	return;
 }
 
-class Easyel_Post_Comments_Widget extends \Elementor\Widget_Base {
+class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-post-comments';

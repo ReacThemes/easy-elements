@@ -6,11 +6,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Featured_Image_Widget")) {
+if( class_exists("Easyel_free_Featured_Image_Widget")) {
 	return;
 }
 
-class Easyel_Featured_Image_Widget extends \Elementor\Widget_Base {
+class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-featured-image';
