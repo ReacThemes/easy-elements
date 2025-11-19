@@ -5,7 +5,7 @@
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
  * Version:     1.0.9
  * Author:      Themewant
- * Author URI:  https://wpeasyelements.com/
+ * Author URI:  https://themewant.com/
  * Text Domain: easy-elements
  * Domain Path: /languages
  * License:     GPLv2 or later

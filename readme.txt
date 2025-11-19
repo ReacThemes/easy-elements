@@ -1,6 +1,6 @@
 === Easy Elements for Elementor - Elementor Addons & Website Templates Powered by GSAP ===
 Contributors: themewant
-Tags: elementor, elementor widgets, custom elements, page builder, easy elements
+Tags: elementor, elementor widgets, custom elements,elementor addons,page builder
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
