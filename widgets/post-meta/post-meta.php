@@ -12,11 +12,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Post_Meta_Widget")) {
+if( class_exists("Easyel_Free_Post_Meta_Widget")) {
 	return;
 }
 
-class Easyel_Post_Meta_Widget extends \Elementor\Widget_Base {
+class Easyel_Free_Post_Meta_Widget extends \Elementor\Widget_Base {
 	public function get_style_depends() {
 	    $handle = 'eel-post-meta';
 	    $css_path = plugin_dir_path( __FILE__ ) . 'css/post-meta.min.css';

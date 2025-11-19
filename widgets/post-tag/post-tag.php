@@ -7,11 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Post_Tags_Widget")) {
+if( class_exists("Easyel_Free_Post_Tags_Widget")) {
 	return;
 }
 
-class Easyel_Post_Tags_Widget extends \Elementor\Widget_Base {
+class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 
 	public function get_style_depends() {
 	    $handle = 'eel-post-tags';

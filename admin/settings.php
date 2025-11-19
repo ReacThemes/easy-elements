@@ -701,6 +701,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'scrolltrigger_title' => [
+                'icon'        => 'easyelIcon-image-horizontal-scroll',    
+                'title'       => 'Title ScrollTrigger',
+                'description' => 'Title ScrollTrigger.',
+                'demo_url'    => 'https://wpeasyelements.com/title-scrolltrigger/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/title-scrolltrigger/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],            
             'Flip_Box' => [
                 'icon'        => 'easyelIcon-image-horizontal-scroll',    
                 'title'       => 'Flip Box',

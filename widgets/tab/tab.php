@@ -804,7 +804,7 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
                             )
                         );
                     }
-                }
+                }        
                 echo '<span class="ee-tab-title-text">' . esc_html( $item['tab_title'] ) . '</span>';
                 echo '</li>';
             }

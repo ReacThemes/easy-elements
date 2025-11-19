@@ -6,11 +6,11 @@ use Elementor\Group_Control_Image_Size;
 
 defined( 'ABSPATH' ) || die();
 
-if( class_exists("Easyel_Archive_Post__Widget")) {
+if( class_exists("Easyel_Free_Archive_Post__Widget")) {
     return;
 }
 
-class Easyel_Archive_Post__Widget extends \Elementor\Widget_Base {
+class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
     public function get_style_depends() {
         $handle = 'eel-archive-post-style';

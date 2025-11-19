@@ -6,8 +6,8 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 
-if ( ! class_exists( 'Easyel_custom_class' ) ) {
-class Easyel_custom_class {
+if ( ! class_exists( 'Easyel_Free_custom_class' ) ) {
+class Easyel_Free_custom_class {
 
     public static function init() {
         add_action('elementor/element/image/section_style_image/after_section_end', [__CLASS__, 'Easyel_inject_section_class'], 199, 2);
@@ -50,6 +50,9 @@ class Easyel_custom_class {
                     '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax' => 'width: {{SIZE}}{{UNIT}} !important;',
                     '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .has-jarallax-img .jarallax img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
+                'condition' => [
+                    'enable_jarallax' => 'has-jarallax-img',                    
+                ]
             ]
         );
 
@@ -67,20 +70,9 @@ class Easyel_custom_class {
                     '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
                     '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .has-jarallax-img .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
-            ]
-        );
-
-        $element->add_control(
-            'object_fit_cover',
-            [
-                'label'   => esc_html__('Object Fit', 'easy-elements'),
-                'type'    => Controls_Manager::SELECT,
-                'default' => 'rtimg-contain',
-                'options' => [
-                    'rtimg-contain' => esc_html__('Contain', 'easy-elements'),
-                    'easy-img-cover' => esc_html__('Cover', 'easy-elements'),
-                ],
-                'prefix_class' => '',
+                'condition' => [
+                    'enable_jarallax' => 'has-jarallax-img',                    
+                ]
             ]
         );
 
@@ -94,12 +86,15 @@ class Easyel_custom_class {
                     '{{WRAPPER}} .jarallax-container' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                     '{{WRAPPER}} .jarallax-container img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
+                'condition' => [
+                    'enable_jarallax' => 'has-jarallax-img',                    
+                ]
             ]
         );
 
         $element->end_controls_section();
     }
 }
-Easyel_custom_class::init();
+Easyel_Free_custom_class::init();
 }
 ?>
