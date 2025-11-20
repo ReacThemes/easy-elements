@@ -48,6 +48,7 @@ class Easyel_Elements {
 
         check_ajax_referer('easy_elements_nonce', 'security');
 
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $posted = $_POST['settings'] ?? [];
         $settings = map_deep( wp_unslash( $posted ), 'sanitize_text_field' );
 

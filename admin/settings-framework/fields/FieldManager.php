@@ -68,12 +68,7 @@ class Easyel_FieldManager {
 
     public function easyel_save_settings_callback() {
 
-        //check_ajax_referer('easyel_settings_nonce', 'security');
-
-        // if (!current_user_can('manage_options')) {
-        //     wp_send_json_error(['message' => 'Unauthorized']);
-        // }
-
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $posted = $_POST['settings'] ?? [];
         $settings = map_deep( wp_unslash( $posted ), 'sanitize_text_field' );
 

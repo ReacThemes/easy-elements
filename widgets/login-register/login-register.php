@@ -1019,7 +1019,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'field_wrapper_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'textdomain' ),
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
 			]
 		);
 		$this->add_control(
@@ -1050,7 +1050,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'field_wrapper_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'textdomain' ),
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
 			]
 		);
 		$this->add_control(
@@ -1156,7 +1156,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'input_style_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'textdomain' ),
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
 			]
 		);
 		$this->add_control(
@@ -1199,7 +1199,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'input_style_hover_tab',
 			[
-				'label' => esc_html__( 'Hover', 'textdomain' ),
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
 			]
 		);
 		$this->add_control(
@@ -1242,7 +1242,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_tab(
 			'input_style_focus_tab',
 			[
-				'label' => esc_html__( 'Focus', 'textdomain' ),
+				'label' => esc_html__( 'Focus', 'easy-elements' ),
 			]
 		);
 		$this->add_control(
@@ -2019,7 +2019,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 							<?php } ?>
 							<?php 
 							if($show_password_reset_link == 'yes') { ?>
-								<a href="<?php echo esc_url( wp_lostpassword_url() )?>" target="_blank"><?php echo esc_html__( $password_reset_text, 'easy-elelments' ) ?></a>
+								<a href="<?php echo esc_url( wp_lostpassword_url() )?>" target="_blank"><?php echo esc_html( $password_reset_text ) ?></a>
 							<?php } ?>
 						</div>
 					</div>
