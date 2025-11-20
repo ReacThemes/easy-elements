@@ -1017,6 +1017,79 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 /****************************/
 
 /****************************/
+   /* Start Settings Area  */
+/****************************/
+.easyel-settings-topbar {
+    display: flex;
+    justify-content: space-between;
+}
+.easyel-settings-topbar button {
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+    font-weight: 500;
+    padding: 12px 24px;
+    font-size: 16px;
+    line-height: 150%;
+    border: none;
+    box-shadow: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.easyel-settings-wrapper .w-100 {
+    width: 100% !important; 
+}
+.easyel-settings-wrapper .easyel-settings-field {
+    display: flex;
+    margin-bottom: 20px;
+}
+.easyel-settings-field-label {
+    min-width: 200px;
+}
+.easyel-settings-field-inputs {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+    width: 100%;
+}
+.easyel-settings-field .easyel-settings-field-input {
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: 1px solid #ededed;
+    width: min-content;
+}
+.easyel-settings-field-group {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+.easyel-toast {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background: #2271b1;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 14px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 99999;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+}
+.easyel-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.easyel-toast.success { background: #46b450; }
+.easyel-toast.error { background: #d63638; }
+.easyel-toast.info { background: #1e73be; }
+/****************************/
+   /* End Settings Area  */
+/****************************/
+
+/****************************/
    /* Start Responsive Area  */
 /****************************/
 @media only screen and (min-width: 1600px) and (max-width: 1700px) {

@@ -32,6 +32,8 @@ class Easyel_Elements {
         
         add_action('admin_enqueue_scripts', array( $this, 'easyel_elements_enqueue_admin_assets') );
         add_action( 'admin_head', array( $this, 'easyel_hide_admin_notices' ) );
+
+        add_action('wp_ajax_easyel_save_user_data', array( $this, 'easyel_save_user_data_callback') );
     }
 
     // Singleton get_instance
@@ -40,6 +42,19 @@ class Easyel_Elements {
             self::$instance = new self();
         }
         return self::$instance;
+    }
+
+    public function easyel_save_user_data_callback() {
+
+        check_ajax_referer('easy_elements_nonce', 'security');
+
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $posted = $_POST['settings'] ?? [];
+        $settings = map_deep( wp_unslash( $posted ), 'sanitize_text_field' );
+
+        update_option( 'easy_element_user_data', $settings );
+
+        wp_send_json_success(['message' => 'Saved successfully!']);
     }
 
     public function easyel_elements_settings_menu() {
@@ -233,6 +248,7 @@ class Easyel_Elements {
             'widget'     => __('All Widgets', 'easy-elements'),
             'extensions' => __('All Extensions', 'easy-elements'),
             'advsettings' => __('Advanced Settings', 'easy-elements'),
+            'userData' => __('User Data', 'easy-elements'),
         ];
 
         $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
@@ -248,7 +264,7 @@ class Easyel_Elements {
                     <a href="#overview" class="easyel-nav-tab easyel-nav-tab-active" data-tab="overview"><i class="easyelIcon-home"></i> <?php esc_html_e ('Overview','easy-elements'); ?></a>
                     <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                     <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
-                     
+                    <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-crown"></i><?php esc_html_e('User Data','easy-elements'); ?></a>
                     <a href="<?php echo esc_url( admin_url( 'admin.php?page=easy-elements-license' ) ); ?>" 
                         class="easyel-nav-tab" 
                         data-tab="activate_license">
@@ -375,6 +391,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/clients-logo-slider/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/clients-logo-slider/',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],
             'tab' => [
@@ -510,6 +527,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/timeline-slider/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/timeline-slider',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],      
             'faq' => [
@@ -564,6 +582,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/pricing-table',
                 'docx_url'    => 'https://wpeasyelements.com/docs/pricing-table',
                 'is_pro'      => false,
+                'group'       => 'Marketing Widgets',
                 'tab' => 'widget',
             ],                               
             'pricing_list' => [
@@ -573,6 +592,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/pricing-list/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/pricing-list/',
                 'is_pro'      => true,
+                'group'       => 'Marketing Widgets',
                 'tab' => 'widget',
             ],
             'pricing_tab' => [
@@ -582,6 +602,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/pricing-tab/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/pricing-tab/',
                 'is_pro'      => true,
+                'group'       => 'Marketing Widgets',
                 'tab' => 'widget',
             ],         
             'service_list' => [
@@ -717,6 +738,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/flip-box',
                 'docx_url'    => 'https://wpeasyelements.com/docs/flip-box',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],         
             'easy_offcanvas' => [
@@ -953,6 +975,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/simple-gallery/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/simple-gallery/',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],
             'portfolio_pro' => [
@@ -971,6 +994,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/protected-contents/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/protected-contents/',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],
             'advanced_search' => [
@@ -989,6 +1013,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
                 'is_pro'      => true,
+                'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],
             'hr_image_scroll' => [
@@ -1017,6 +1042,7 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/counter/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/counter/',
                 'is_pro'      => false,
+                'group'       => 'Creative Widgets',
                 'tab'         => 'widget',
             ],    
             'countdown' => [
@@ -1026,8 +1052,60 @@ class Easyel_Elements {
                 'demo_url'    => 'https://wpeasyelements.com/countdown/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/countdown/',
                 'is_pro'      => false,
+                'group'       => 'Creative Widgets',
                 'tab'         => 'widget',
-            ]       
+            ],
+            'easy_progress' => [
+                'icon'        => 'eicon-countdown',
+                'title'       => 'Progress Bar',
+                'description' => 'This is a Progress bar widget.',
+                'demo_url'    => 'https://wpeasyelements.com/progressbar/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/progressbar/',
+                'is_pro'      => false,
+                'group'       => 'Creative Widgets',
+                'tab'         => 'widget',
+            ],
+            
+            'facebook_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Facebook Feed',
+                'description' => 'This Widget is facebook feeds',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'group'       => 'Social Media Feeds',
+                'tab' => 'widget',
+            ],
+            'instagram_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Instagram Feed',
+                'description' => 'This Widget is instagram feeds',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'group'       => 'Social Media Feeds',
+                'tab' => 'widget',
+            ],
+            'x_feed' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'X Feed',
+                'description' => 'This Widget is X (twitter) feeds',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => true,
+                'group'       => 'Social Media Feeds',
+                'tab' => 'widget',
+            ],
+            'login_register' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Login / Register',
+                'description' => 'This Widget is login and register form',
+                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
+                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'is_pro'      => false,
+                'group'       => 'Form Widgets',
+                'tab' => 'widget',
+            ], 
         ];
 
         return apply_filters( 'easyel_available_widgets', $widgets );

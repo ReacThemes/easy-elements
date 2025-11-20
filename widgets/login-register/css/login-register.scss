@@ -1,0 +1,89 @@
+.eel-authentication-form {
+	width: 350px;
+	margin: 0 auto;
+	padding: 20px;
+	border: 1px solid #ddd;
+	border-radius: 10px;
+	background: #fff;
+	display: flex;
+	gap: 15px;
+	flex-wrap: wrap;
+	.eel-authentication-form-field {
+		width: 100%;
+		.eel-authentication-form-field-inner {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			width: 100%;
+		}
+		.eel-form-control-wrap {
+			width: 100%;
+			display: flex;
+			justify-content: space-between;
+			flex-direction: column;
+		}
+		.eel-authentication-form-label {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+		}
+		.eel-form-field-icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+		}
+		&.eel-authentication-form-submit-field,
+		&.eel-authentication-form-checkbox-field,
+		&.eel-authentication-form-static-field,
+		&.eel-authentication-form-cta-field {
+			.eel-authentication-form-field-inner {
+				border: none !important;
+			}
+			.eel-form-control-wrap {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				flex-direction: row;
+				flex-wrap: wrap;
+				p {
+					margin-bottom: 0;
+				}
+			}
+		}
+		&.eel-authentication-form-cta-field {
+			width: 100% !important;
+		}
+		.eel-error-msg {
+			color: red;
+		}
+	}
+	.eel-submit-button { 
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		width: 100%;
+		.eel-form-ajax-loader {
+			display: none;
+			img {
+				height: 30px;
+				width: auto;
+			}
+			&.show {
+				display: inline-flex;
+			}
+		}
+	}
+	.eel-form-status {
+		p {
+			display: none;
+			margin-bottom: 0;
+			&.eel-form-error-msg {
+				color: red;
+			}
+			&.eel-form-success-msg {
+				color: green;
+			}
+		}
+	}
+}

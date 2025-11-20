@@ -423,6 +423,11 @@ final class Easyel_Elements_Elementor_Extension {
                 'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
                 'tab'   => 'widget',
             ],
+			'login_register' => [
+				'class' => '\Easyel_Login_Register_Widget',
+				'file'  => __DIR__ . '/widgets/login-register/login-register.php',
+				'tab'   => 'widget',
+			],
 		];
 
 		foreach ( $widgets as $key => $data ) {

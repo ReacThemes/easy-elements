@@ -67,7 +67,6 @@ function easy_elements_activate() {
 
         update_option( $option_key_extension, $settings );
 
-
         $include_widget = array(
             "easy_table",
         );
@@ -92,9 +91,7 @@ function easy_elements_activate() {
                 }
             }
         }
-
     }
-
 
     flush_rewrite_rules();
 }

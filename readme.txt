@@ -174,6 +174,9 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
+= 1.1.0 =
+* Fixed: Settings Page Free & Pro filter Activate / deactivate all filter fix
+
 = 1.0.9 =
 * Added: Content ScrollTrigger
 * Improved: Settings Page Improved

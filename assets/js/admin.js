@@ -12,6 +12,7 @@
             this.easyElFilter();
             this.easyelVideoPopuo();
             this.easyelFaq();
+            this.initSettings();
         },
 
        initWidgetToggles: function() {
@@ -80,7 +81,10 @@
         },
 
         performBulkAction: function(action) {
+
             var currentTab = $('.easyel-nav-tab-active').data('tab');
+
+            var currentFilter = $('.easyel-action-btn.active').data('filter'); 
             var btn = action === 'activate_all' ? $('#activate-all-btn') : $('#deactivate-all-btn');
             var originalText = btn.text();
 
@@ -90,24 +94,42 @@
                 action: 'easy_elements_bulk_action',
                 bulk_action: action,
                 tab: currentTab,
+                filter: currentFilter,
                 nonce: easyElementsData.bulk_action_nonce
             })
             .done(function(response) {
+
                 if (response.success) {
+
                     $('.widget-toggle-checkbox').each(function() {
                         var $checkbox = $(this);
+                        let item = $checkbox.closest('.easy-widget-item');
 
-                        if ($checkbox.data('tab') === currentTab) {
-                            var isPro = $checkbox.closest('.easy-widget-item').hasClass('easyel-pro-enable');
-                             if (isPro && !response.data.is_pro_active) {
-                                 $checkbox.prop('checked', false).prop('disabled', true);
-                             } else {
-                                $checkbox.prop('checked', action === 'activate_all');
-                                $checkbox.prop('disabled', false);
-                            }
+                        if ($checkbox.data('tab') !== currentTab) {
+                            return;
                         }
+
+                        let isProWidget = item.hasClass('easyel-pro-widget');
+
+                        if (currentFilter === 'easyel_free' && isProWidget) {
+                            return; 
+                        }
+
+                        if (currentFilter === 'easyel_pro' && !isProWidget) {
+                            return; 
+                        }
+
+                        if (isProWidget && !response.data.is_pro_active) {
+                            $checkbox.prop('checked', false).prop('disabled', true);
+                        } else {
+                           
+                            $checkbox.prop('checked', action === 'activate_all');
+                            $checkbox.prop('disabled', false);
+                        }
+
                     });
                 }
+
             })
             .always(function() {
                 btn.prop('disabled', false).text(originalText);
@@ -274,6 +296,80 @@
                     }
                 });
             };
+        },
+
+        easyel_notify: function(message, type = 'success', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = `easyel-toast ${type}`;
+            toast.innerText = message;
+
+            document.body.appendChild(toast);
+
+            // Show animation
+            setTimeout(() => toast.classList.add('show'), 50);
+
+            // Auto remove after duration
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        },
+
+        initSettings: function() {
+            $('#easyel-settings-save').click(function (e) {
+                e.preventDefault();
+
+                let dataArr = $('#easyel-settings-form').serializeArray();
+                let settings = {};
+
+                dataArr.forEach(field => {
+                    let name = field.name;
+                    let value = field.value;
+
+                    // Detect nested name e.g. fb_config[page_id]
+                    if (name.includes('[')) {
+                        let mainKey = name.split('[')[0];                     // fb_config
+                        let subKey = name.match(/\[(.*?)\]/)[1];              // page_id
+
+                        if (!settings[mainKey]) settings[mainKey] = {};       // init object
+                        settings[mainKey][subKey] = value;                    // assign value
+                    } else {
+                        // simple field (no nested)
+                        settings[name] = value;
+                    }
+                });
+                        
+                $.ajax({
+                    url: ajaxurl,
+                    type: "POST",
+                    data: {
+                        action: "easyel_save_user_data",
+                        security: easyElementsData.nonce,
+                        settings: settings
+                    },
+                    beforeSend: function () {
+                        $('#easyel-settings-save')
+                            .text("Saving...")
+                            .prop("disabled", true);
+                    },
+                    success: function(res){
+                        $('#easyel-settings-save')
+                            .text('Save Settings')
+                            .prop('disabled', false);
+
+                        if(res.success){
+                            EasyElementsAdmin.easyel_notify(res.data.message, 'success');
+                        } else {
+                            EasyElementsAdmin.easyel_notify('Error saving settings.', 'error');
+                        }
+                    },
+                    error: function(){
+                        EasyElementsAdmin.easyel_notify('AJAX error!', 'error');
+                        $('#easyel-settings-save').text('Save Settings').prop('disabled', false);
+                    }
+                });
+
+            });
         },
     };
 
