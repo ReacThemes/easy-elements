@@ -157,6 +157,22 @@
                 });
             });
 
+            function EasyupdateEnableAllText(groupCheckbox) {
+                let status = groupCheckbox.is(':checked') ? 1 : 0;
+                let label = groupCheckbox.closest('.easyel-toggle-switch-extension');
+                let textSpan = label.find('.easyel-enable-all');
+
+                if (status === 1) {
+                    textSpan.text('Disable All');
+                } else {
+                    textSpan.text('Enable All');
+                }
+            }
+
+            $extensionsTab.find('.easyel-group-toggle').each(function() {
+                EasyupdateEnableAllText($(this));
+            });
+
             $extensionsTab.on('change', '.easyel-group-toggle', function () {
                 let groupCheckbox = $(this);
                 let groupSlug = groupCheckbox.data('group');
@@ -164,6 +180,10 @@
                 let hiddenField = $('input.easyel-group-hidden[name="easy_element_group_' + groupSlug + '"]');
 
                 let status = groupCheckbox.is(':checked') ? 1 : 0;
+
+                EasyupdateEnableAllText(groupCheckbox);
+
+
                 groupWrapper.find('.easyel-extension-toggle').each(function () {
                     let checkbox = $(this);
                     if (checkbox.closest('.easyel-extension-item').hasClass('easyel-pro-enable')) return;
