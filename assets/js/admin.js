@@ -80,7 +80,10 @@
         },
 
         performBulkAction: function(action) {
+
             var currentTab = $('.easyel-nav-tab-active').data('tab');
+
+            var currentFilter = $('.easyel-action-btn.active').data('filter'); 
             var btn = action === 'activate_all' ? $('#activate-all-btn') : $('#deactivate-all-btn');
             var originalText = btn.text();
 
@@ -90,24 +93,42 @@
                 action: 'easy_elements_bulk_action',
                 bulk_action: action,
                 tab: currentTab,
+                filter: currentFilter,
                 nonce: easyElementsData.bulk_action_nonce
             })
             .done(function(response) {
+
                 if (response.success) {
+
                     $('.widget-toggle-checkbox').each(function() {
                         var $checkbox = $(this);
+                        let item = $checkbox.closest('.easy-widget-item');
 
-                        if ($checkbox.data('tab') === currentTab) {
-                            var isPro = $checkbox.closest('.easy-widget-item').hasClass('easyel-pro-enable');
-                             if (isPro && !response.data.is_pro_active) {
-                                 $checkbox.prop('checked', false).prop('disabled', true);
-                             } else {
-                                $checkbox.prop('checked', action === 'activate_all');
-                                $checkbox.prop('disabled', false);
-                            }
+                        if ($checkbox.data('tab') !== currentTab) {
+                            return;
                         }
+
+                        let isProWidget = item.hasClass('easyel-pro-widget');
+
+                        if (currentFilter === 'easyel_free' && isProWidget) {
+                            return; 
+                        }
+
+                        if (currentFilter === 'easyel_pro' && !isProWidget) {
+                            return; 
+                        }
+
+                        if (isProWidget && !response.data.is_pro_active) {
+                            $checkbox.prop('checked', false).prop('disabled', true);
+                        } else {
+                           
+                            $checkbox.prop('checked', action === 'activate_all');
+                            $checkbox.prop('disabled', false);
+                        }
+
                     });
                 }
+
             })
             .always(function() {
                 btn.prop('disabled', false).text(originalText);
