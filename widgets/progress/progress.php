@@ -21,7 +21,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'RT Progress Bar', 'easy-elements' );
+		return esc_html__( 'Progress Bar', 'easy-elements' );
 	}
 
 	public function get_icon() {

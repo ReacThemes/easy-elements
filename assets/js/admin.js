@@ -12,6 +12,7 @@
             this.easyElFilter();
             this.easyelVideoPopuo();
             this.easyelFaq();
+            this.initSettings();
         },
 
        initWidgetToggles: function() {
@@ -295,6 +296,80 @@
                     }
                 });
             };
+        },
+
+        easyel_notify: function(message, type = 'success', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = `easyel-toast ${type}`;
+            toast.innerText = message;
+
+            document.body.appendChild(toast);
+
+            // Show animation
+            setTimeout(() => toast.classList.add('show'), 50);
+
+            // Auto remove after duration
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        },
+
+        initSettings: function() {
+            $('#easyel-settings-save').click(function (e) {
+                e.preventDefault();
+
+                let dataArr = $('#easyel-settings-form').serializeArray();
+                let settings = {};
+
+                dataArr.forEach(field => {
+                    let name = field.name;
+                    let value = field.value;
+
+                    // Detect nested name e.g. fb_config[page_id]
+                    if (name.includes('[')) {
+                        let mainKey = name.split('[')[0];                     // fb_config
+                        let subKey = name.match(/\[(.*?)\]/)[1];              // page_id
+
+                        if (!settings[mainKey]) settings[mainKey] = {};       // init object
+                        settings[mainKey][subKey] = value;                    // assign value
+                    } else {
+                        // simple field (no nested)
+                        settings[name] = value;
+                    }
+                });
+                        
+                $.ajax({
+                    url: ajaxurl,
+                    type: "POST",
+                    data: {
+                        action: "easyel_save_user_data",
+                        security: easyElementsData.nonce,
+                        settings: settings
+                    },
+                    beforeSend: function () {
+                        $('#easyel-settings-save')
+                            .text("Saving...")
+                            .prop("disabled", true);
+                    },
+                    success: function(res){
+                        $('#easyel-settings-save')
+                            .text('Save Settings')
+                            .prop('disabled', false);
+
+                        if(res.success){
+                            EasyElementsAdmin.easyel_notify(res.data.message, 'success');
+                        } else {
+                            EasyElementsAdmin.easyel_notify('Error saving settings.', 'error');
+                        }
+                    },
+                    error: function(){
+                        EasyElementsAdmin.easyel_notify('AJAX error!', 'error');
+                        $('#easyel-settings-save').text('Save Settings').prop('disabled', false);
+                    }
+                });
+
+            });
         },
     };
 
