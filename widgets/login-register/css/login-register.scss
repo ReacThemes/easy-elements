@@ -6,28 +6,15 @@
 	border-radius: 10px;
 	background: #fff;
 	display: flex;
-	flex-direction: column;
 	gap: 15px;
+	flex-wrap: wrap;
 	.eel-authentication-form-field {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		.input[type="text"],
-		.input[type="password"] {
+		width: 100%;
+		.eel-authentication-form-field-inner {
+			display: flex;
+			align-items: center;
+			gap: 10px;
 			width: 100%;
-			padding: 8px;
-		}
-		.input[type="submit"] {
-			width: 100%;
-			background: #2271b1;
-			color: #fff;
-			border: none;
-			padding: 10px;
-			cursor: pointer;
-			border-radius: 5px;
-		}
-		.input[type="submit"]:hover {
-			background: #135e96;
 		}
 		.eel-form-control-wrap {
 			width: 100%;
@@ -49,21 +36,33 @@
 		&.eel-authentication-form-checkbox-field,
 		&.eel-authentication-form-static-field,
 		&.eel-authentication-form-cta-field {
-			border: none !important;
+			.eel-authentication-form-field-inner {
+				border: none !important;
+			}
 			.eel-form-control-wrap {
 				display: flex;
 				justify-content: space-between;
 				align-items: center;
 				flex-direction: row;
+				flex-wrap: wrap;
+				p {
+					margin-bottom: 0;
+				}
 			}
 		}
-		
+		&.eel-authentication-form-cta-field {
+			width: 100% !important;
+		}
+		.eel-error-msg {
+			color: red;
+		}
 	}
 	.eel-submit-button { 
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 6px;
+		width: 100%;
 		.eel-form-ajax-loader {
 			display: none;
 			img {

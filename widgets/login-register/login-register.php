@@ -1,10 +1,6 @@
 <?php
 /**
  * Easy Elements Login Register Widget
- * 
- * A custom Elementor widget for displaying social media icons with links.
- * Features customizable colors, hover effects, and responsive design.
- * 
  * @package EasyElements
  * @since 1.0.0
  */
@@ -77,7 +73,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title
 	 */
 	public function get_title() {
-		return __( 'Login Register', 'easy-elements' );
+		return __( 'Login / Register', 'easy-elements' );
 	}
 
 	/**
@@ -112,7 +108,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'content_section',
 			[
-				'label' => esc_html__( 'Form Settings', 'easy-elements' ),
+				'label' => esc_html__( 'Form', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -137,14 +133,14 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::URL,
 				'options' => [ 'url', 'is_external', 'nofollow' ],
 				'default' => [
-					'url' => '',
+					'url' => home_url(),
 					'is_external' => true,
 					'nofollow' => true,
 					// 'custom_attributes' => '',
 				],
 				'label_block' => true,
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 					],
 			]
 		);
@@ -153,8 +149,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'role',
 			[
-				'label' => 'Roles',
-				'type'  => \Elementor\Controls_Manager::SELECT2,
+				'label' => 'Role',
+				'type'  => \Elementor\Controls_Manager::SELECT,
 				'options' => $role_options,
 				'multiple' => false,
 				'default' => 'subscriber'
@@ -195,7 +191,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::URL,
 				'options' => [ 'url', 'is_external', 'nofollow' ],
 				'default' => [
-					'url' => '',
+					'url' => home_url(),
 					'is_external' => true,
 					'nofollow' => true,
 					// 'custom_attributes' => '',
@@ -206,28 +202,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					],
 			]
 		);
-		$this->add_control(
-			'show_success_message',
-			[
-				'label' => esc_html__( 'Show Success Message', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Show', 'easy-elements' ),
-				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
-				'return_value' => 'yes',
-				'default' => 'yes',
-			]
-		);
-		$this->add_control(
-			'show_error_message',
-			[
-				'label' => esc_html__( 'Show Failed Message', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Show', 'easy-elements' ),
-				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
-				'return_value' => 'yes',
-				'default' => 'yes',
-			]
-		);
+		
 		$this->add_control(
 			'show_password_reset_link',
 			[
@@ -238,7 +213,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 					],
 			]
 		);
@@ -252,7 +227,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 					],
 			]
 		);
@@ -370,7 +345,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 				'title_field' => '{{{ type }}}',
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 					],
 			]
 		);
@@ -441,6 +416,22 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						],
 					],
 					[
+						'name'    => 'min_length',
+						'label'   => esc_html__( 'Min Length', 'easy-elements' ),
+						'type'    => Controls_Manager::NUMBER,
+						'condition' => [
+							'type!' => 'static_text',
+						],
+					],
+					[
+						'name'    => 'max_length',
+						'label'   => esc_html__( 'Max Length', 'easy-elements' ),
+						'type'    => Controls_Manager::NUMBER,
+						'condition' => [
+							'type!' => 'static_text',
+						],
+					],
+					[
 						'name'    => 'is_required',
 						'label' => esc_html__( 'Is Required', 'easy-elements' ),
 						'type' => \Elementor\Controls_Manager::SWITCHER,
@@ -464,7 +455,31 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						'condition' => [
 							'type' => 'static_text',
 						],
-					]
+					],
+					[	
+						'name'    => 'width',
+						'label' => esc_html__('Width', 'easy-elements'),
+						'type' => Controls_Manager::SLIDER,
+						'size_units' => ['px', '%', 'em'],
+						'range' => [
+							'px' => [
+								'min' => 10,
+								'max' => 50,
+							],
+							'em' => [
+								'min' => 0.5,
+								'max' => 10,
+							],
+							'%' => [
+								'min' => 2,
+								'max' => 100,
+							],
+						],
+						'default' => [
+							'unit' => '%',
+						],
+					]					
+
 				],
 				
 				// Default register fields
@@ -486,6 +501,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						'label'             => esc_html__( 'Password', 'easy-elements' ),
 						'placeholder'       => esc_html__( 'Password', 'easy-elements' ),
 						'is_required'       => 'yes',
+						'min_length'       => 8,
 					],
 				],
 				'title_field' => '{{{ type }}}',
@@ -533,7 +549,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Forgot your password?', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your text here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 						'show_password_reset_link' => ['yes'],
 					],
 			]
@@ -624,6 +640,149 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 
 		// ========================================
+		// CONTENT SECTION - Message
+		// ========================================
+		$this->start_controls_section(
+			'message_section',
+			[
+				'label' => esc_html__( 'Message', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+		$this->add_control(
+			'show_success_message',
+			[
+				'label' => esc_html__( 'Show Success Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'easy-elements' ),
+				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'yes',
+			]
+		);
+		$this->add_control(
+			'login_success_message',
+			[
+				'label' => esc_html__( 'Login Succeess Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Login Success!', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+				'condition' => [
+						'form_type' => ['login'],
+						'show_success_message' => ['yes'],
+					],
+			]
+		);
+		$this->add_control(
+			'register_success_message',
+			[
+				'label' => esc_html__( 'Register Succeess Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Registration Success!', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+				'condition' => [
+						'form_type' => ['register'],
+						'show_success_message' => ['yes'],
+					],
+			]
+		);
+		$this->add_control(
+			'show_error_message',
+			[
+				'label' => esc_html__( 'Show Failed Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'easy-elements' ),
+				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'yes',
+			]
+		);
+		$this->add_control(
+			'login_error_message',
+			[
+				'label' => esc_html__( 'Login Failed Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Login failed! Enter correct email & password.', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+				'condition' => [
+						'form_type' => ['login'],
+						'show_error_message' => ['yes'],
+					],
+			]
+		);
+		$this->add_control(
+			'register_error_message',
+			[
+				'label' => esc_html__( 'Register Failed Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Registration Failed!', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+				'condition' => [
+						'form_type' => ['register'],
+						'show_error_message' => ['yes'],
+					],
+			]
+		);
+		$this->add_control(
+			'already_logged_in_message',
+			[
+				'label' => esc_html__( 'Already logged in Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'You are already logged in. Goto Homepage', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+			]
+		);
+		$this->add_control(
+			'empty_error_message',
+			[
+				'label' => esc_html__( 'Empty Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'This field is required.', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+			]
+		);
+		$this->add_control(
+			'confirm_pass_error_message',
+			[
+				'label' => esc_html__( 'Confirm Passowrd Error Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Confirm passowrd not matched', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+			]
+		);
+		$this->add_control(
+			'min_length_error_message',
+			[
+				'label' => esc_html__( 'Minimum Characters Error Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Minimum {count} characters required.', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+			]
+		);
+		$this->add_control(
+			'max_length_error_message',
+			[
+				'label' => esc_html__( 'Maximum Characters Error Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Maximum {count} characters required.', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+			]
+		);
+
+		$this->end_controls_section();
+
+
+
+		// ========================================
 		// STYLE SECTION - Form Style
 		// ========================================
 		$this->start_controls_section(
@@ -683,6 +842,35 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 		$this->add_responsive_control(
+			'col_gap',
+			[
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'label' => esc_html__( 'Column Gap', 'easy-elements' ),
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'devices' => [ 'desktop', 'tablet', 'mobile' ],
+				'default' => [
+					'size' => 15,
+					'unit' => 'px',
+				],
+				'tablet_default' => [
+					'size' => 20,
+					'unit' => 'px',
+				],
+				'mobile_default' => [
+					'size' => 10,
+					'unit' => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form' => 'column-gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+		$this->add_responsive_control(
 			'column_gap',
 			[
 				'type' => \Elementor\Controls_Manager::SLIDER,
@@ -710,7 +898,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'{{WRAPPER}} .eel-authentication-form' => 'column-gap: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-						'form_type' => ['login', 'both'],
+						'form_type' => ['login'],
 					],
 			]
 		);
@@ -803,37 +991,13 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 		$this->add_control(
-			'field_wrapper_background_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'field_wrapper_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'field_wrapper_box_shadow',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field',
-			]
-		);
-		$this->add_control(
 			'field_wrapper_padding',
 			[
 				'label' => esc_html__( 'Padding', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -844,10 +1008,79 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
+		$this->start_controls_tabs(
+			'field_wrapper_style_tabs'
+		);
+
+		$this->start_controls_tab(
+			'field_wrapper_style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'textdomain' ),
+			]
+		);
+		$this->add_control(
+			'field_wrapper_background_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner' => 'background-color: {{VALUE}} !important;',
+				],
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'field_wrapper_border',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner',
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'field_wrapper_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner',
+			]
+		);
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'field_wrapper_style_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'textdomain' ),
+			]
+		);
+		$this->add_control(
+			'field_wrapper_background_color_hover',
+			[
+				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover' => 'background-color: {{VALUE}} !important;',
+				],
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'field_wrapper_border_hover',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover',
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'field_wrapper_box_shadow_hover',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover',
+			]
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+
 		$this->add_control(
 			'field_styles',
 			[
@@ -893,6 +1126,40 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 		$this->add_control(
+			'input_padding',
+			[
+				'label' => esc_html__( 'Padding', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		$this->add_control(
+			'input_margin',
+			[
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+
+		$this->start_controls_tabs(
+			'input_style_tabs'
+		);
+
+		$this->start_controls_tab(
+			'input_style_normal_tab',
+			[
+				'label' => esc_html__( 'Normal', 'textdomain' ),
+			]
+		);
+		$this->add_control(
 			'input_text_color',
 			[
 				'label' => esc_html__( 'Text Color', 'easy-elements' ),
@@ -927,28 +1194,97 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control',
 			]
 		);
-		$this->add_control(
-			'input_padding',
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'input_style_hover_tab',
 			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
+				'label' => esc_html__( 'Hover', 'textdomain' ),
 			]
 		);
 		$this->add_control(
-			'input_margin',
+			'input_text_color_hover',
 			[
-				'label' => esc_html__( 'Margin', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'label' => esc_html__( 'Text Color', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control:hover' => 'color: {{VALUE}}',
 				],
 			]
 		);
+		// Global Background Color Control (only when global mode is selected)
+		$this->add_control(
+			'input_background_color_hover',
+			[
+				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control:hover' => 'background-color: {{VALUE}} !important;',
+				],
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'input_border_hover',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:hover',
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'input_box_shadow_hover',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:hover',
+			]
+		);
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'input_style_focus_tab',
+			[
+				'label' => esc_html__( 'Focus', 'textdomain' ),
+			]
+		);
+		$this->add_control(
+			'input_text_color_focus',
+			[
+				'label' => esc_html__( 'Text Color', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control:focus' => 'color: {{VALUE}}',
+				],
+			]
+		);
+		// Global Background Color Control (only when global mode is selected)
+		$this->add_control(
+			'input_background_color_focus',
+			[
+				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-form-control:focus' => 'background-color: {{VALUE}} !important;',
+				],
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'input_border_focus',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:focus',
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'input_box_shadow_focus',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:focus',
+			]
+		);
+		$this->end_controls_tab();
+
+
+		$this->end_controls_tabs();
+
 		$this->add_control(
 			'field_label_styles',
 			[
@@ -1183,7 +1519,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'links_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-links-field',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-links-field',
 			]
 		);
 		$this->end_controls_section();
@@ -1202,7 +1538,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name' => 'submit_button_wrapper_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field',
 			]
 		);
 		$this->add_control(
@@ -1212,7 +1548,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1223,7 +1559,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1254,7 +1590,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'size' => 100,
 				],
 				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form-field.eel-authentication-form-submit-field' => 'width: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);	
@@ -1582,8 +1918,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	public function render_login_form($settings = []) {
 		
 		if ( is_user_logged_in() ) {
-		 	// echo '<a href="#">You are already logged in. Goto Homepage</a>';
-			// return;
+			$already_logged_in_message = !empty($settings['already_logged_in_message']) ? $settings['already_logged_in_message'] : 'You are already logged in. Goto Homepage';
+		 	echo '<a href="'. esc_url(home_url()) .'">'. esc_html( $already_logged_in_message ) .'</a>';
+			return;
 		}
 
 		$show_ajax_loader = !empty($settings['show_ajax_loader']) ? $settings['show_ajax_loader'] : 'yes';
@@ -1592,6 +1929,10 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 		$show_success_message = !empty($settings['show_success_message']) ? $settings['show_success_message'] : 'yes';
 		$show_error_message = !empty($settings['show_error_message']) ? $settings['show_error_message'] : 'yes';
+		$login_success_message = !empty($settings['login_success_message']) ? $settings['login_success_message'] : 'Login Success';
+		$login_error_message = !empty($settings['login_error_message']) ? $settings['login_error_message'] : 'Login failed! Enter correct email & password.';
+		$empty_error_message = !empty($settings['empty_error_message']) ? $settings['empty_error_message'] : 'This field is required.';
+
 		$show_password_reset_link = !empty($settings['show_password_reset_link']) ? $settings['show_password_reset_link'] : 'yes';
 		$password_reset_text = !empty($settings['password_reset_text']) ? $settings['password_reset_text'] : '';
 
@@ -1612,6 +1953,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		?>
 		<form method="post" class="eel-authentication-form eel-login-form">
 			<input type="hidden" name="login_redirect_link" value="<?php echo esc_url( $redirect_link_after_login )?>">
+			<input type="hidden" name="empty_error_msg" value="<?php echo esc_attr( $empty_error_message )?>">
 
 			<?php 
 				if(!empty($login_fields) && is_array($login_fields)) {
@@ -1623,18 +1965,22 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						$icon = !empty($field['icon']['value']) ? $field['icon'] : '';
 						$is_required = !empty($field['is_required']) ? 'required' : '';
 						$static_text = !empty($field['static_text']) ? $field['static_text'] : '';
+					
 
 						if($type =='static_text' && !empty($static_text)) {
 							?>
 								<div class="eel-authentication-form-field eel-authentication-form-static-field">
-									<div class="eel-form-control-wrap">
-										<?php echo wp_kses_post( $static_text ); ?>
+									<div class="eel-authentication-form-field-inner">
+										<div class="eel-form-control-wrap">
+											<?php echo wp_kses_post( $static_text ); ?>
+										</div>
 									</div>
 								</div>
 							<?php
 						}else{
 							?>
 							<div class="eel-authentication-form-field">
+								<div class="eel-authentication-form-field-inner">
 									<?php if ($show_icon == 'yes' && !empty($icon['value'])): ?>
 										<span class="eel-form-field-icon">
 											<?php \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] ); ?>
@@ -1650,6 +1996,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 										?>
 										<input type="text" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?> autocomplete />
 									</div>
+								</div>
+								<div class="eel-error-msg" data-error-for="<?php echo esc_attr( $id )?>"></div>
 							</div>
 						<?php
 						}
@@ -1659,86 +2007,81 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				}
 			?>
 			<?php 
-				if($show_login_link == 'yes') { ?>
-				<div class="eel-authentication-form-field">
-					<div class="eel-form-control-wrap">
-						<a href="<?php echo esc_url( wp_lostpassword_url() )?>" target="_blank"><?php echo esc_html__( 'Already have account? Login here', 'easy-elelments' ) ?></a>
-					</div>
-				</div>
-			<?php } ?>
-
-			<?php 
 				if($remember_me == 'yes' || $show_password_reset_link == 'yes') { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-checkbox-field">
-					<div class="eel-form-control-wrap">
-						<?php if($remember_me == 'yes') { ?>
-							<label class="eel-authentication-form-label">
-								<input type="checkbox" name="eel_rememberme" id="eel_rememberme" value="forever" />
-								<?php echo esc_attr( $remember_label_text )?>
-							</label>
-						<?php } ?>
-						<?php 
-						if($show_password_reset_link == 'yes') { ?>
-							<a href="<?php echo esc_url( wp_lostpassword_url() )?>" target="_blank"><?php echo esc_html__( $password_reset_text, 'easy-elelments' ) ?></a>
-						<?php } ?>
+					<div class="eel-authentication-form-field-inner">
+						<div class="eel-form-control-wrap">
+							<?php if($remember_me == 'yes') { ?>
+								<label class="eel-authentication-form-label">
+									<input type="checkbox" name="eel_rememberme" id="eel_rememberme" value="forever" />
+									<?php echo esc_attr( $remember_label_text )?>
+								</label>
+							<?php } ?>
+							<?php 
+							if($show_password_reset_link == 'yes') { ?>
+								<a href="<?php echo esc_url( wp_lostpassword_url() )?>" target="_blank"><?php echo esc_html__( $password_reset_text, 'easy-elelments' ) ?></a>
+							<?php } ?>
+						</div>
 					</div>
 				</div>
 			<?php } ?>
 
 
 			<div class="eel-authentication-form-field eel-authentication-form-submit-field">
-				<div class="eel-form-control-wrap">
-					<button type="submit" name="eel_login_submit" class="eel-submit-button"/>
-					<?php 
-						if(!empty($submit_button_icon) && $submit_button_icon_position == 'before') {
-							?>
-								<span class="eel-form-btn-icon">
-									<?php \Elementor\Icons_Manager::render_icon( $submit_button_icon, [ 'aria-hidden' => 'true' ] ); ?>
-								</span>
-							<?php
-						}
-					?>
-					<span class="eel-form-btn-text"><?php echo esc_attr( $submit_button_text )?></span>
-					<?php 
-						if(!empty($submit_button_icon) && $submit_button_icon_position == 'after') {
-							?>
-								<span class="eel-form-btn-icon">
-									<?php \Elementor\Icons_Manager::render_icon( $submit_button_icon, [ 'aria-hidden' => 'true' ] ); ?>
-								</span>
-							<?php
-						}
-					?>
-					<?php 
-						if($show_ajax_loader == 'yes') { ?>
-						<span class="eel-form-ajax-loader">
-							<img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'widgets/login-register/img/ajax-loader.gif' )?>" alt="ajax loader">
-						</span>
-					<?php } ?>
-					</button>
+				<div class="eel-authentication-form-field-inner">
+					<div class="eel-form-control-wrap">
+						<button type="submit" name="eel_login_submit" class="eel-submit-button"/>
+						<?php 
+							if(!empty($submit_button_icon) && $submit_button_icon_position == 'before') {
+								?>
+									<span class="eel-form-btn-icon">
+										<?php \Elementor\Icons_Manager::render_icon( $submit_button_icon, [ 'aria-hidden' => 'true' ] ); ?>
+									</span>
+								<?php
+							}
+						?>
+						<span class="eel-form-btn-text"><?php echo esc_attr( $submit_button_text )?></span>
+						<?php 
+							if(!empty($submit_button_icon) && $submit_button_icon_position == 'after') {
+								?>
+									<span class="eel-form-btn-icon">
+										<?php \Elementor\Icons_Manager::render_icon( $submit_button_icon, [ 'aria-hidden' => 'true' ] ); ?>
+									</span>
+								<?php
+							}
+						?>
+						<?php 
+							if($show_ajax_loader == 'yes') { ?>
+							<span class="eel-form-ajax-loader">
+								<img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'widgets/login-register/img/ajax-loader.gif' )?>" alt="ajax loader">
+							</span>
+						<?php } ?>
+						</button>
+					</div>
 				</div>
 			</div>
 							
 			<?php 
 				if(!empty($cta_text)) { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-cta-field">
-					<div class="eel-form-control-wrap">
-						<?php echo wp_kses_post( $cta_text ); ?>
+					<div class="eel-authentication-form-field-inner">
+						<div class="eel-form-control-wrap">
+							<?php echo wp_kses_post( $cta_text ); ?>
+						</div>
 					</div>
 				</div>
 			<?php } ?>
-
-			<?php wp_nonce_field( 'eel_auth_action', 'eel_auth_nonce' ); ?>
 		
 			<div class="eel-form-status">
 				<?php 
 					if($show_error_message == 'yes') {
 						?>
-							<p class="eel-form-error-msg"><?php echo esc_html__( 'Login failed! Enter correct email & password.', 'easy-elements' )?></p>
+							<p class="eel-form-error-msg"><?php echo esc_html( $login_error_message )?></p>
 						<?php
 					}
 					if($show_success_message == 'yes') {
 						?>
-							<p class="eel-form-success-msg"><?php echo esc_html__( 'Login success!', 'easy-elements' )?></p>
+							<p class="eel-form-success-msg"><?php echo esc_html( $login_success_message )?></p>
 						<?php
 					}
 				?>
@@ -1750,40 +2093,43 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function render_register_form($settings = []) {
-		
-		if ( is_user_logged_in() ) {
-		 	// echo '<a href="#">You are already logged in. Goto Homepage</a>';
-			// return;
-		}
-
 		$show_ajax_loader = !empty($settings['show_ajax_loader']) ? $settings['show_ajax_loader'] : 'yes';
 		$show_label = !empty($settings['show_label']) ? $settings['show_label'] : '';
 		$show_icon = !empty($settings['show_icon']) ? $settings['show_icon'] : '';
 
 		$show_success_message = !empty($settings['show_success_message']) ? $settings['show_success_message'] : 'yes';
 		$show_error_message = !empty($settings['show_error_message']) ? $settings['show_error_message'] : 'yes';
-	
+		$register_success_message = !empty($settings['register_success_message']) ? $settings['register_success_message'] : 'Register Success';
+		$register_error_message = !empty($settings['register_error_message']) ? $settings['register_error_message'] : 'Registration Failed';
+		$empty_error_message = !empty($settings['empty_error_message']) ? $settings['empty_error_message'] : 'This field is required.';
+		$confirm_pass_error_message = !empty($settings['confirm_pass_error_message']) ? $settings['confirm_pass_error_message'] : 'Confirm passowrd not matched';
+		$min_length_error_message = !empty($settings['min_length_error_message']) ? $settings['min_length_error_message'] : 'Minimum {count} characters required.';
+		$max_length_error_message = !empty($settings['max_length_error_message']) ? $settings['max_length_error_message'] : 'Maximum {count} characters required.';
+		
 		$submit_button_text = !empty($settings['submit_button_text']) ? $settings['submit_button_text'] : 'Register';
 		$submit_button_icon = !empty($settings['submit_button_icon']) ? $settings['submit_button_icon'] : '';
 		$submit_button_icon_position = !empty($settings['submit_button_icon_position']) ? $settings['submit_button_icon_position'] : '';
-	
 
 		$redirect_after_register = !empty($settings['redirect_after_register']) ? $settings['redirect_after_register'] : 'yes';
 		$redirect_link_after_register = !empty($settings['redirect_link_after_register']['url']) ? $settings['redirect_link_after_register']['url'] : home_url();
 
-		$show_login_link = !empty($settings['show_login_link']) ? $settings['show_login_link'] : '';
-		$login_link = !empty($settings['login_link']) ? $settings['login_link'] : '';
 		$cta_text = !empty($settings['cta_text']) ? $settings['cta_text'] : '';
 
 		$register_fields = !empty($settings['register_fields']) ? $settings['register_fields'] : '';
 		$role = !empty($settings['role']) ? $settings['role'] : 'subscriber';
 		$auto_login_after_registration = !empty($settings['auto_login_after_registration']) ? $settings['auto_login_after_registration'] : 'yes';
+
+		
 	
 		?>
 		<form method="post" class="eel-authentication-form eel-register-form">
 			<input type="hidden" name="register_redirect_link" value="<?php echo esc_url( $redirect_link_after_register )?>">
 			<input type="hidden" name="role" value="<?php echo esc_attr( $role )?>">
 			<input type="hidden" name="auto_login_after_registration" value="<?php echo esc_attr( $auto_login_after_registration )?>">
+			<input type="hidden" name="empty_error_msg" value="<?php echo esc_attr( $empty_error_message )?>">
+			<input type="hidden" name="min_length_error_msg" value="<?php echo esc_attr( $min_length_error_message )?>">
+			<input type="hidden" name="max_length_error_msg" value="<?php echo esc_attr( $max_length_error_message )?>">
+			<input type="hidden" name="confirm_pass_error_msg" value="<?php echo esc_attr( $confirm_pass_error_message )?>">
 			<?php 
 				if(!empty($register_fields) && is_array($register_fields)) {
 					foreach ($register_fields as $field) {
@@ -1797,6 +2143,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						$icon = !empty($field['icon']['value']) ? $field['icon'] : '';
 						$is_required = !empty($field['is_required']) ? 'required' : '';
 						$static_text = !empty($field['static_text']) ? $field['static_text'] : '';
+						$min_length = !empty($field['min_length']) ? $field['min_length'] : '1';
+						$max_length = !empty($field['max_length']) ? $field['max_length'] : '';
+						$width = !empty($field['width']['size']) ? $field['width']['size'] . $field['width']['unit'] : '';
 
 						if($type =='custom' && !empty($meta_key)){
 							
@@ -1807,41 +2156,49 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 						if($type =='consent') {
 							?>
-								<div class="eel-authentication-form-field eel-authentication-form-checkbox-field">
-									<div class="eel-form-control-wrap">
-										<label class="eel-authentication-form-label">
-											<input type="checkbox" name="<?php echo esc_attr( $type ) ?>" id="<?php echo esc_attr( $id ) ?>" value="yes" />
-											<?php echo esc_attr( $label )?>
-										</label>
+								<div class="eel-authentication-form-field eel-authentication-form-checkbox-field" <?php echo !empty($width) ? 'style="width: '.esc_attr( $width ).';"' : '' ?>>
+									<div class="eel-authentication-form-field-inner">
+										<div class="eel-form-control-wrap">
+											<label class="eel-authentication-form-label">
+												<input type="checkbox" name="<?php echo esc_attr( $type ) ?>" id="<?php echo esc_attr( $id ) ?>" <?php echo esc_attr( $is_required ) ?>/>
+												<?php echo esc_attr( $label )?>
+											</label>
+										</div>
 									</div>
+									<div class="eel-error-msg" data-error-for="<?php echo esc_attr( $id )?>"></div>
 								</div>
 							<?php
 						}elseif($type =='static_text' && !empty($static_text)) {
 							?>
-								<div class="eel-authentication-form-field eel-authentication-form-static-field">
-									<div class="eel-form-control-wrap">
-										<?php echo wp_kses_post( $static_text ); ?>
+								<div class="eel-authentication-form-field eel-authentication-form-static-field" <?php echo !empty($width) ? 'style="width: '.esc_attr( $width ).';"' : '' ?>>
+									<div class="eel-authentication-form-field-inner">
+										<div class="eel-form-control-wrap">
+											<?php echo wp_kses_post( $static_text ); ?>
+										</div>
 									</div>
 								</div>
 							<?php
 						}else{
 							?>
-								<div class="eel-authentication-form-field">
-										<?php if ($show_icon == 'yes' && !empty($icon['value'])): ?>
+								<div class="eel-authentication-form-field" <?php echo !empty($width) ? 'style="width: '.esc_attr( $width ).';"' : '' ?>>
+										<div class="eel-authentication-form-field-inner">
+											<?php if ($show_icon == 'yes' && !empty($icon['value'])): ?>
 											<span class="eel-form-field-icon eel-user-icon">
 												<?php \Elementor\Icons_Manager::render_icon( $icon, [ 'aria-hidden' => 'true' ] ); ?>
 											</span>
-										<?php endif; ?>
-										<div class="eel-form-control-wrap">
-											<?php 
-												if($show_label == 'yes' && !empty($label)) {
-													?>
-														<label for="<?php echo esc_attr( $id ) ?>" class="eel-authentication-form-label"><?php echo esc_html( $label ); ?></label>
-													<?php
-												}
-											?>
-											<input type="text" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?> autocomplete />
+											<?php endif; ?>
+											<div class="eel-form-control-wrap">
+												<?php 
+													if($show_label == 'yes' && !empty($label)) {
+														?>
+															<label for="<?php echo esc_attr( $id ) ?>" class="eel-authentication-form-label"><?php echo esc_html( $label ); ?></label>
+														<?php
+													}
+												?>
+												<input type="text" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?>  min="<?php echo esc_attr( $min_length )?>"  max="<?php echo esc_attr( $max_length )?>"/>
+											</div>
 										</div>
+										<div class="eel-error-msg" data-error-for="<?php echo esc_attr( $id )?>"></div>
 								</div>
 							<?php
 						}
@@ -1851,7 +2208,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				}
 			?>
 			<div class="eel-authentication-form-field eel-authentication-form-submit-field">
-				<div class="eel-form-control-wrap">
+				<div class="eel-authentication-form-field-inner">
+					<div class="eel-form-control-wrap">
 					<button type="submit" name="eel_login_submit" class="eel-submit-button"/>
 					<?php 
 						if(!empty($submit_button_icon) && $submit_button_icon_position == 'before') {
@@ -1879,32 +2237,35 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						</span>
 					<?php } ?>
 					</button>
+					</div>
 				</div>
 			</div>
 			<?php 
 				if(!empty($cta_text)) { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-cta-field">
-					<div class="eel-form-control-wrap">
-						<?php echo wp_kses_post( $cta_text ); ?>
+					<div class="eel-authentication-form-field-inner">
+						<div class="eel-form-control-wrap">
+							<?php echo wp_kses_post( $cta_text ); ?>
+						</div>
 					</div>
 				</div>
 			<?php } ?>
 
-			<?php wp_nonce_field( 'eel_auth_action', 'eel_auth_nonce' ); ?>
-		
 			<div class="eel-form-status">
 				<?php 
 					if($show_error_message == 'yes') {
 						?>
-							<p class="eel-form-error-msg"><?php echo esc_html__( 'Registration failed!.', 'easy-elements' )?></p>
+							<p class="eel-form-error-msg"><?php echo esc_html( $register_error_message )?></p>
 						<?php
 					}
 					if($show_success_message == 'yes') {
 						?>
-							<p class="eel-form-success-msg"><?php echo esc_html__( 'Registration success!', 'easy-elements' )?></p>
+							<p class="eel-form-success-msg"><?php echo esc_html( $register_success_message )?></p>
 						<?php
 					}
 				?>
+				
+
 			</div>
 		
 		</form>

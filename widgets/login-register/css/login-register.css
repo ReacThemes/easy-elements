@@ -6,30 +6,17 @@
   border-radius: 10px;
   background: #fff;
   display: flex;
-  flex-direction: column;
   gap: 15px;
+  flex-wrap: wrap;
 }
 .eel-authentication-form .eel-authentication-form-field {
+  width: 100%;
+}
+.eel-authentication-form .eel-authentication-form-field .eel-authentication-form-field-inner {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.eel-authentication-form .eel-authentication-form-field .input[type=text],
-.eel-authentication-form .eel-authentication-form-field .input[type=password] {
   width: 100%;
-  padding: 8px;
-}
-.eel-authentication-form .eel-authentication-form-field .input[type=submit] {
-  width: 100%;
-  background: #2271b1;
-  color: #fff;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
-  border-radius: 5px;
-}
-.eel-authentication-form .eel-authentication-form-field .input[type=submit]:hover {
-  background: #135e96;
 }
 .eel-authentication-form .eel-authentication-form-field .eel-form-control-wrap {
   width: 100%;
@@ -47,7 +34,7 @@
   align-items: center;
   justify-content: center;
 }
-.eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-checkbox-field, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-static-field, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-cta-field {
+.eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field .eel-authentication-form-field-inner, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-checkbox-field .eel-authentication-form-field-inner, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-static-field .eel-authentication-form-field-inner, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-cta-field .eel-authentication-form-field-inner {
   border: none !important;
 }
 .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field .eel-form-control-wrap, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-checkbox-field .eel-form-control-wrap, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-static-field .eel-form-control-wrap, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-cta-field .eel-form-control-wrap {
@@ -55,12 +42,23 @@
   justify-content: space-between;
   align-items: center;
   flex-direction: row;
+  flex-wrap: wrap;
+}
+.eel-authentication-form .eel-authentication-form-field.eel-authentication-form-submit-field .eel-form-control-wrap p, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-checkbox-field .eel-form-control-wrap p, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-static-field .eel-form-control-wrap p, .eel-authentication-form .eel-authentication-form-field.eel-authentication-form-cta-field .eel-form-control-wrap p {
+  margin-bottom: 0;
+}
+.eel-authentication-form .eel-authentication-form-field.eel-authentication-form-cta-field {
+  width: 100% !important;
+}
+.eel-authentication-form .eel-authentication-form-field .eel-error-msg {
+  color: red;
 }
 .eel-authentication-form .eel-submit-button {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  width: 100%;
 }
 .eel-authentication-form .eel-submit-button .eel-form-ajax-loader {
   display: none;

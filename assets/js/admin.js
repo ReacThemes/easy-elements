@@ -290,15 +290,13 @@
                         settings[name] = value;
                     }
                 });
-
-                console.log('final nested settings object:', settings);
                         
                 $.ajax({
                     url: ajaxurl,
                     type: "POST",
                     data: {
                         action: "easyel_save_user_data",
-                        //security: easyel_settings_nonce,
+                        security: easyElementsData.nonce,
                         settings: settings
                     },
                     beforeSend: function () {

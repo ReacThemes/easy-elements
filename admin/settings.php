@@ -38,11 +38,7 @@ class Easyel_Elements {
 
     function easyel_save_user_data_callback() {
 
-        //check_ajax_referer('easyel_settings_nonce', 'security');
-
-        // if (!current_user_can('manage_options')) {
-        //     wp_send_json_error(['message' => 'Unauthorized']);
-        // }
+        check_ajax_referer('easy_elements_nonce', 'security');
 
         $posted = $_POST['settings'] ?? [];
         $settings = map_deep( wp_unslash( $posted ), 'sanitize_text_field' );
