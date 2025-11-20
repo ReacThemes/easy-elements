@@ -702,7 +702,7 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ],
             'scrolltrigger_title' => [
-                'icon'        => 'easyelIcon-image-horizontal-scroll',    
+                'icon'        => 'easyelIcon-heading',    
                 'title'       => 'Title ScrollTrigger',
                 'description' => 'Title ScrollTrigger.',
                 'demo_url'    => 'https://wpeasyelements.com/title-scrolltrigger/',
