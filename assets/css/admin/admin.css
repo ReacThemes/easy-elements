@@ -1110,13 +1110,17 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     padding: 4px 15px;
     outline: none;
     border-radius: 6px;
+    border: none;
 }
 
 .easyel-export-settings .button-primary:focus,
-.easyel-import-settings .button-primary:focus
+.easyel-import-settings .button-primary:focus,
+.easyel-export-settings .button-primary:hover,
+.easyel-import-settings .button-primary:hover
 {
     background: var(--easy-primary-color);
     color: var(--easy-white-color);
+    border: none;
 }
 
 
