@@ -55,20 +55,48 @@
         },
 
         initSearchFunctionality: function() {
+
+            function hideEmptyGroups() {
+                $('.easyel-widgets-grid').each(function () {
+                    var wrapper = $(this);
+                    var items = wrapper.find('.easy-widget-item');
+
+                    var visibleItems = items.filter(function () {
+                        return $(this).css('display') !== 'none';
+                    }).length;
+
+                    var headingGroup = wrapper.prev('.easyel-widget-heading-group');
+
+                    if (visibleItems === 0) {
+                        headingGroup.hide();
+                        wrapper.hide();
+                    } else {
+                        headingGroup.show();
+                        wrapper.show();
+                    }
+                });
+            }
+
             $('#element-search').on('input', function() {
                 var searchTerm = $(this).val().toLowerCase();
+
                 $('.easy-widget-item').each(function() {
                     var widgetTitle = $(this).find('.widget-header strong').text().toLowerCase();
-                    var widgetDesc = $(this).find('.widget-description').text().toLowerCase();
-                    
+                    var widgetDesc  = $(this).find('.widget-description').text().toLowerCase();
+
                     if (widgetTitle.includes(searchTerm) || widgetDesc.includes(searchTerm)) {
                         $(this).show();
                     } else {
                         $(this).hide();
                     }
                 });
+
+                hideEmptyGroups();
             });
+
+            hideEmptyGroups();
         },
+
 
         initBulkActions: function() {
             $('#activate-all-btn').on('click', function() {
@@ -473,5 +501,38 @@
     });
 
     window.EasyElementsAdmin = EasyElementsAdmin;
+
+    jQuery(document).ready(function ($) {
+
+        function hideEmptyGroups() {
+
+            $('.easyel-widgets-grid').each(function () {
+                var wrapper = $(this);
+
+                var items = wrapper.find('.easy-widget-item');
+
+                var visibleItems = items.filter(function () {
+                    return $(this).css('display') !== 'none';
+                }).length;
+
+                var headingGroup = wrapper.prev('.easyel-widget-heading-group');
+
+                if (visibleItems === 0) {
+                    headingGroup.hide(); 
+                } else {
+                    headingGroup.show(); 
+                }
+            });
+        }
+
+        hideEmptyGroups();
+
+        $(document).on('click', '.easyel-action-btn', function () {
+            setTimeout(hideEmptyGroups, 50);
+        });
+
+    });
+
+
 
 })(jQuery);
