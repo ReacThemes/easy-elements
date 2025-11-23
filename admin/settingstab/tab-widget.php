@@ -15,9 +15,25 @@ foreach ( $available_elements as $key => $widget ) {
     <?php foreach ( $grouped_widgets as $group_name => $widgets ) : 
 
         $group_slug = str_replace(' ', '-', strtolower($group_name));
+        $group_enabled = get_option('easy_element_group_' . $group_slug, 0);
         ?>
-        <h2 class="easyel-widget-group-title"><?php echo esc_html($group_name); ?></h2>
-        <div class="easyel-widgets-grid <?php echo esc_attr( $group_slug ); ?>">
+        <div class="easyel-widget-heading-group easyel-dflex easyel-justify-between easyel-align-center">
+            <h2 class="easyel-widget-group-title"><?php echo esc_html($group_name); ?></h2>
+            <label class="easyel-toggle-switch-widget">
+                <input type="checkbox" 
+                        class="easyel-group-toggle-widget" 
+                        name ="easyel-toggle-switch-widget"
+                        data-group="<?php echo esc_attr($group_slug); ?>" 
+                        <?php checked(1, $group_enabled); ?> /> 
+                <span class="easyel-enable-all-widget">Enable All</span>
+                <span class="slider"></span>
+            </label>
+            <input type="hidden" name="easy_element_group_<?php echo esc_attr($group_slug); ?>" 
+                class="easyel-group-hidden" 
+                value="<?php echo esc_attr($group_enabled); ?>" />
+        </div>
+
+        <div class="easyel-widgets-grid <?php echo esc_attr( $group_slug ); ?>" data-group="<?php echo esc_attr($group_slug); ?>">
             <?php foreach ( $widgets as $key => $widget ) : 
                 $option_name = 'easy_element_' . $tab_slug . '_' . $key;
                 $enabled = get_option($option_name, '1');
@@ -44,6 +60,7 @@ foreach ( $available_elements as $key => $widget ) {
                         <div class="easyel-widget-text">
                             <div class="widget-header">
                                 <strong><?php echo esc_html($widget['title']); ?></strong>
+                                
                             </div>
                             <div class="easyel-demo-link easyel-dflex easyel-align-center">
                                 <?php if ( ! empty( $widget['demo_url'] ) ) : ?>

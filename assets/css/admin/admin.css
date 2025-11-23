@@ -847,7 +847,8 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     margin-top: 0;
 }
 .easy-toggle-switch input,
-.easyel-toggle-switch-extension input{
+.easyel-toggle-switch-extension input,
+.easyel-toggle-switch-widget input{
     opacity: 0;
     width: 0;
     height: 0;
@@ -864,7 +865,9 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     border-radius: 24px;
 }
 .easy-toggle-switch .slider:before,
-.easyel-toggle-switch-extension .slider:before {
+.easyel-toggle-switch-widget .slider:before,
+.easyel-toggle-switch-extension .slider:before,
+.easyel-toggle-switch-widget .slider:before {
     position: absolute;
     content: "";
     height: 16px;
@@ -876,9 +879,11 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     border-radius: 50%;
 }
 .easy-toggle-switch input:checked + .slider,
-.easyel-toggle-switch-extension input:checked ~ .slider {
+.easyel-toggle-switch-extension input:checked ~ .slider,
+.easyel-toggle-switch-widget input:checked ~ .slider {
     background-color: #22C55E;
 }
+
 .easy-toggle-switch input:checked + .slider:before {
     transform: translateX(16px);
 }
@@ -891,7 +896,8 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
    /* Start Extention Area  */
 /****************************/
 
-.easyel-toggle-switch-extension {
+.easyel-toggle-switch-extension,
+.easyel-toggle-switch-widget {
     display: inline-flex;
     align-items: center;
     cursor: pointer;
@@ -899,17 +905,22 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     user-select: none;
     gap: 10px;
 }
-.easyel-toggle-switch-extension .easyel-enable-all {
+.easyel-toggle-switch-extension .easyel-enable-all,
+.easyel-toggle-switch-widget .easyel-enable-all-widget {
     font-size: 14px;
     font-weight: 500;
     color: var(--easy-title-color);
     line-height: 1;
     white-space: nowrap;
 }
-.easyel-toggle-switch-extension input {
+.easyel-toggle-switch-extension input,
+.easyel-toggle-switch-widget input
+ {
     position: absolute;
 }
-.easyel-toggle-switch-extension .slider {
+.easyel-toggle-switch-extension .slider,
+.easyel-toggle-switch-widget .slider
+ {
     position: relative;
     width: 44px;
     height: 24px;
@@ -917,12 +928,16 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     border-radius: 24px;
     transition: all 0.3s ease;
 }
-.easyel-toggle-switch-extension .slider:before {
+.easyel-toggle-switch-extension .slider:before,
+.easyel-toggle-switch-widget .slider:before
+ {
     background-color: #fff;
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.easyel-toggle-switch-extension input:checked ~ .slider:before {
+.easyel-toggle-switch-extension input:checked ~ .slider:before,
+.easyel-toggle-switch-widget input:checked ~ .slider:before
+ {
     transform: translateX(20px);
 }
 

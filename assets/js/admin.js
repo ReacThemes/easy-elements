@@ -13,13 +13,14 @@
             this.easyelVideoPopuo();
             this.easyelFaq();
             this.initSettings();
+            this.EasyelWidgetGroupEnable();
         },
 
        initWidgetToggles: function() {
            
-            // $('.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox').each(function() {
-            //     $(this).prop('checked', false).prop('disabled', true);
-            // });
+            $('.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox').each(function() {
+                $(this).prop('checked', false).prop('disabled', true);
+            });
 
             $('.widget-toggle-checkbox').on('change', function() {
                 var checkbox = $(this);
@@ -83,7 +84,6 @@
         performBulkAction: function(action) {
 
             var currentTab = $('.easyel-nav-tab-active').data('tab');
-
             var currentFilter = $('.easyel-action-btn.active').data('filter'); 
             var btn = action === 'activate_all' ? $('#activate-all-btn') : $('#deactivate-all-btn');
             var originalText = btn.text();
@@ -122,18 +122,93 @@
                         if (isProWidget && !response.data.is_pro_active) {
                             $checkbox.prop('checked', false).prop('disabled', true);
                         } else {
-                           
                             $checkbox.prop('checked', action === 'activate_all');
                             $checkbox.prop('disabled', false);
                         }
 
                     });
-                }
 
+                    $('.easyel-group-toggle-widget').each(function() {
+                        let groupCheckbox = $(this);
+                        let groupSlug = groupCheckbox.data('group');
+                        let groupWrapper = $('.easyel-widgets-grid[data-group="' + groupSlug + '"]');
+
+                        let allChecked = true;
+                        groupWrapper.find('.widget-toggle-checkbox').each(function() {
+                            if (!$(this).prop('checked') && !$(this).closest('.easyel-widget-item').hasClass('easyel-pro-enable')) {
+                                allChecked = false;
+                                return false;
+                            }
+                        });
+
+                        groupCheckbox.prop('checked', allChecked);
+                        groupCheckbox.closest('.easyel-toggle-switch-widget').find('.easyel-enable-all-widget').text(allChecked ? 'Disable All' : 'Enable All');
+                    });
+                }
             })
             .always(function() {
                 btn.prop('disabled', false).text(originalText);
             });
+        },
+
+        EasyelWidgetGroupEnable: function() {
+
+            function EasyupdateEnableAllText2(groupCheckbox, groupWrapper) {
+                let allChecked = true;
+                groupWrapper.find('.widget-toggle-checkbox').each(function() {
+                    if (!$(this).prop('checked') && !$(this).closest('.easyel-widget-item').hasClass('easyel-pro-enable')) {
+                        allChecked = false;
+                        return false; 
+                    }
+                });
+
+                let textSpan = groupCheckbox.closest('.easyel-toggle-switch-widget').find('.easyel-enable-all-widget');
+
+                textSpan.text(allChecked ? 'Disable All' : 'Enable All');
+                groupCheckbox.prop('checked', allChecked); 
+            }
+
+            let groupTabEnable = $(".easyel-tab-panel.widget");
+
+            groupTabEnable.find('.easyel-group-toggle-widget').each(function() {
+                let groupCheckbox = $(this);
+                let groupSlug = groupCheckbox.data('group');
+                let groupWrapper = $('.easyel-widgets-grid[data-group="' + groupSlug + '"]');
+
+                EasyupdateEnableAllText2(groupCheckbox, groupWrapper);
+            });
+
+            groupTabEnable.on('change', '.easyel-group-toggle-widget', function () {
+
+                let groupCheckbox = $(this);
+                let groupSlug = groupCheckbox.data('group');
+                let groupWrapper = $('.easyel-widgets-grid[data-group="' + groupSlug + '"]');
+                let hiddenField = $('input.easyel-group-hidden[name="easy_element_group_' + groupSlug + '"]');
+
+                let status = groupCheckbox.is(':checked') ? 1 : 0;
+
+                groupWrapper.find('.widget-toggle-checkbox').each(function () {
+                    let checkbox = $(this);
+                    if (checkbox.closest('.easyel-widget-item').hasClass('easyel-pro-enable')) return;
+                    checkbox.prop('checked', status === 1);
+                });
+
+                hiddenField.val(status);
+
+                EasyupdateEnableAllText2( groupCheckbox, groupWrapper );
+
+                let keys = [];
+                groupWrapper.find('.widget-toggle-checkbox').each(function() { keys.push($(this).data('key')); });
+                if (keys.length) {
+                    $.post(ajaxurl, {
+                        action: 'easy_elements_bulk_group_action',
+                        group: groupSlug,
+                        status: status,
+                        nonce: easyElementsData.bulk_action_nonce
+                    });
+                }
+            });
+
         },
 
         initAllExtensions: function() {
