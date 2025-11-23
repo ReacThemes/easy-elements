@@ -10,13 +10,12 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
     public function get_style_depends() {
 	    $handle = 'eel-blog-grid-style';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/blog-grid.min.css';	    
+	    $css_path = plugin_dir_path( __FILE__ ) . 'css/blog-grid.css';	    
 	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/blog-grid.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
+	        wp_register_style( $handle, plugins_url( 'css/blog-grid.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
 	    }
 	    return [ $handle ];
 	}    
-
     protected function get_all_posts() {
        $posts = get_posts( [ 'numberposts' => -1 ] );
        $options = [];
@@ -1758,6 +1757,38 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->add_control(
+            'eel_enable_blur_switcher',
+            [
+                'label' => __( 'Enable Blur', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => __( 'Yes', 'easy-elements' ),
+                'label_off' => __( 'No', 'easy-elements' ),
+                'return_value' => 'yes',
+                'default' => 'no',
+            ]
+        );
+
+        $this->add_control(
+            'eel_blur_badge',
+            [
+                'label' => __( 'Blur', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 100, 'step' => 1 ],
+                    '%' => [ 'min' => 0, 'max' => 100 ],
+                ],
+                'condition' => [
+                    'eel_enable_blur_switcher' => 'yes',  
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'backdrop-filter: blur({{SIZE}}{{UNIT}});',
+                ],
+            ]
+        );
+
         $this->end_controls_section();
     }
 
@@ -1933,19 +1964,12 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 <?php } ?>
                             </div>
                         <?php } ?>
+                        
                         <div class="ee--blog-content-wrap">
                             <div class="ee--blog-content eel-content--<?php echo esc_attr( $style_transparent ); ?>">
                                 <?php if ( 'up_title' === $settings['meta_position'] ) : ?>
                                     <?php $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
-
-                                <?php if(!empty($date_options) && !empty($settings['show_date_on_top'])): ?>
-                                    <div class="eel--blog-date-top">
-                                        <h4><?php echo esc_html(get_the_time('d')); ?></h4>
-                                        <span><?php echo esc_html(get_the_time('M')); ?></span>
-                                    </div>
-                                <?php endif; ?>
-
                                 <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">
                                     <a href="<?php the_permalink(); ?>"><?php echo esc_html( $trimmed_title ); ?></a>
                                 </<?php echo esc_attr( $title_tag ); ?>>
@@ -2005,6 +2029,13 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 }
                             ?>
                         </div>
+                        
+                        <?php if(!empty($date_options) && !empty($settings['show_date_on_top'])): ?>
+                            <div class="eel--blog-date-top">
+                                <h4><?php echo esc_html(get_the_time('d')); ?></h4>
+                                <span><?php echo esc_html(get_the_time('M')); ?></span>
+                            </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             <?php

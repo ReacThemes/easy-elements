@@ -17,7 +17,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_name() {
-		return 'rt-progress-bar';
+		return 'easyel-progress-bar';
 	}
 
 	public function get_title() {
@@ -25,11 +25,11 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon rt-e-icon';
+		return 'easyicon easyelIcon-progress-bar';
 	}
 
 	public function get_categories() {
-        return [ 'pielements_category' ];
+        return [ 'easyelements_category' ];
     }
 
     public function get_keywords() {
@@ -71,9 +71,9 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
-			'percent',
+			'easy_percent',
 			[
-				 'label' => __( 'Percent', 'easy-elements' ),
+				 'label' => __( 'easy_Percent', 'easy-elements' ),
 				 'type' => \Elementor\Controls_Manager::NUMBER,
 				 'min' => 0,
 				 'max' => 100,
@@ -96,7 +96,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Progress Color', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .progress' => 'background: {{VALUE}}',
+					'{{WRAPPER}} .easyel-progress-bar .progress' => 'background: {{VALUE}}',
 				],
 				'condition' => [
 					'select_style' => 'style1'
@@ -110,7 +110,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Progress Bar Color', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .progress-bar' => 'background: {{VALUE}}',
+					'{{WRAPPER}} .easyel-progress-bar .progress-bar' => 'background: {{VALUE}}',
 				],
 				'condition' => [
 					'select_style' => 'style1'
@@ -124,7 +124,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'progress_color',
 				'types' => [ 'classic', 'gradient', 'video' ],
-				'selector' => '{{WRAPPER}} .rt-progress-bar .progress',
+				'selector' => '{{WRAPPER}} .easyel-progress-bar .progress',
 				'condition' => [
 					'select_style' => 'style2'
 				]
@@ -138,7 +138,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Height', 'easy-elements' ),
 				'type' => Controls_Manager::SLIDER,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .progress' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .easyel-progress-bar .progress' => 'height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -148,7 +148,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Border Radius', 'easy-elements' ),
 				'type' => Controls_Manager::SLIDER,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .progress' => 'border-radius: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .easyel-progress-bar .progress' => 'border-radius: {{SIZE}}{{UNIT}};',
 				]
 			]
 		);
@@ -169,7 +169,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Color', 'easy-elements' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .easyel-progress-bar .title' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -178,25 +178,25 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name' => 'title_typography',
-				'selector' => '{{WRAPPER}} .rt-progress-bar .title',
+				'selector' => '{{WRAPPER}} .easyel-progress-bar .title',
 			]
 		);	
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'percent_styles',
+			'easy_percent_styles',
 			[
-				'label' => esc_html__( 'Percent', 'easy-elements' ),
+				'label' => esc_html__( 'easy_Percent', 'easy-elements' ),
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);
 		$this->add_control(
-			'percent_color',
+			'easy_percent_color',
 			[
 				'label' => esc_html__( 'Color', 'easy-elements' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .rt-progress-bar .percent' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .easyel-progress-bar .easy_percent' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -204,8 +204,8 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
-				'name' => 'percent_typography',
-				'selector' => '{{WRAPPER}} .rt-progress-bar .percent',
+				'name' => 'easy_percent_typography',
+				'selector' => '{{WRAPPER}} .easyel-progress-bar .easy_percent',
 			]
 		);	
 		$this->end_controls_section();
@@ -213,10 +213,10 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 	$settings = $this->get_settings_for_display();
-	$percent = !empty($settings['percent']) ? rtrim($settings['percent']) : 0;
+	$easy_percent = !empty($settings['easy_percent']) ? rtrim($settings['easy_percent']) : 0;
 	$title = !empty($settings['title']) ? $settings['title'] : '';
 	?>		
-	<div class="rt-progress-bar">
+	<div class="easyel-progress-bar">
 		<?php 
 		if( $settings['select_style'] == 'style2' ) : ?>
 			<div class="progress-style2">
@@ -224,9 +224,9 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 					<p class="title"><?php echo wp_kses_post( $title ); ?></p>
 				<?php endif; ?>
 				<div class="progress">
-					<div class="progress-bar wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay=".3s" role="progressbar" style="width: <?php echo esc_html( $percent ); ?>%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+					<div class="progress-bar wow fadeInLeft" data-wow-duration="0.5s" data-wow-delay=".3s" role="progressbar" style="width: <?php echo esc_html( $easy_percent ); ?>%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
 					</div>
-					<span class="percent"><?php echo esc_html( $percent ); ?>%</span>
+					<span class="easy_percent"><?php echo esc_html( $easy_percent ); ?>%</span>
 				</div>
 			</div>
 			<?php 
@@ -235,14 +235,14 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 				<?php if ( $title ) : ?>
 					<p class="title"><?php echo wp_kses_post( $title ); ?></p>
 				<?php endif; ?>
-				<?php if ( $percent ) : ?>
-					<span class="percent"><?php echo esc_html( $percent ); ?>%</span>
+				<?php if ( $easy_percent ) : ?>
+					<span class="easy_percent"><?php echo esc_html( $easy_percent ); ?>%</span>
 				<?php endif; ?>
 			</div>
 			<div class="progress">
 				<div class="progress-bar"
-					style="width: <?php echo esc_html( $percent ); ?>%;" 
-					aria-valuenow="<?php echo esc_attr( $percent ); ?>"
+					style="width: <?php echo esc_html( $easy_percent ); ?>%;" 
+					aria-valuenow="<?php echo esc_attr( $easy_percent ); ?>"
 					aria-valuemin="0"
 					aria-valuemax="100">
 				</div>

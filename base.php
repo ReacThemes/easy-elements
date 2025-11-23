@@ -238,7 +238,7 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/icon-box/icon.php',
 				'tab'   => 'widget'
 			],
-			'tab' => [
+			'simple_tab' => [
 				'class' => '\Easyel_Tab_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/tab/tab.php',
 				'tab'   => 'widget'
