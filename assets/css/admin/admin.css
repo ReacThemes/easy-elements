@@ -1100,6 +1100,26 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 .easyel-toast.success { background: #46b450; }
 .easyel-toast.error { background: #d63638; }
 .easyel-toast.info { background: #1e73be; }
+
+.easyel-export-settings .button-primary,
+.easyel-import-settings .button-primary
+{
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+    font-weight: 500;
+    padding: 4px 15px;
+    outline: none;
+    border-radius: 6px;
+}
+
+.easyel-export-settings .button-primary:focus,
+.easyel-import-settings .button-primary:focus
+{
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+}
+
+
 /****************************/
    /* End Settings Area  */
 /****************************/

@@ -30,10 +30,8 @@ class Easyel_Elements {
         add_action('wp_ajax_easy_elements_save_global_extensions', array( $this, 'easy_elements_save_global_extensions') ) ;
         add_action('wp_ajax_easy_elements_save_global_extensions_bulk', array( $this, 'easy_elements_save_global_extensions_bulk') ) ;
 
-       add_action('wp_ajax_easy_elements_bulk_group_action', [$this, 'easy_elements_bulk_group_action']);
+        add_action('wp_ajax_easy_elements_bulk_group_action', [$this, 'easy_elements_bulk_group_action']);
 
-
-        
         add_action('admin_enqueue_scripts', array( $this, 'easyel_elements_enqueue_admin_assets') );
         add_action( 'admin_head', array( $this, 'easyel_hide_admin_notices' ) );
 
@@ -144,8 +142,6 @@ class Easyel_Elements {
 
         foreach ($available_elements as $key => $widget) {
 
-            
-
             if (!isset($widget['tab']) || $widget['tab'] !== $tab) {
                 continue;
             }
@@ -153,7 +149,6 @@ class Easyel_Elements {
             $group_slug = strtolower(trim($group));
 
             $widget_group = isset( $widget['group'] ) ? $widget['group'] : 'General Widgets';
-
 
             $widget_group_slug = strtolower(trim(str_replace(' ', '-', $widget_group ) ) );
 
