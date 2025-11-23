@@ -34,7 +34,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon eicon-countdown';
+		return 'easyicon easyelIcon-countdown';
 	}
 
 	public function get_categories() {

@@ -42,7 +42,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'easyicon eicon-counter';
+		return 'easyicon easyelIcon-counter';
 	}
 
 	public function get_categories() {

@@ -82,7 +82,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget icon
 	 */
 	public function get_icon() {
-		return 'easyicon easy-elements-icon';
+		return 'easyicon easyelIcon-login';
 	}
 
 	/**

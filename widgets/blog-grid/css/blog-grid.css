@@ -57,6 +57,7 @@
 
 .eel-post-grid-wrap .grid-item .eel--blog-img {
   overflow: hidden;
+  width: 100%;
 }
 
 .eel-post-grid-wrap .grid-item:hover img {
@@ -239,6 +240,7 @@
   position: relative;
 }
 .grid-item-inner.eel--transparent-post {
+  width: 100%;
   position: relative;
 }
 .grid-item-inner.eel--transparent-post .ee--blog-content-wrap {
