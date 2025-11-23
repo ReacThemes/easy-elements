@@ -2016,15 +2016,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                     </a>
                                 </div>
                             <?php endif; 
-                                if ( 'yes' === $settings['only_icon_show'] ) { ?>
-                                    <div class="eel--button-icon">
+                                if ( 'yes' === $settings['only_icon_show'] ) { ?>                                    
+                                    <a href="<?php the_permalink(); ?>" class="eel--button-icon">
                                         <?php
                                         if ( empty( $settings['only_icon']['value'] ) ) {
                                             echo '<i class="unicon-chevron-right"></i>';
                                         } else {
                                             \Elementor\Icons_Manager::render_icon( $settings['only_icon'], [ 'aria-hidden' => 'true' ] );
                                         } ?>
-                                    </div>
+                                    </a>                                    
                                 <?php
                                 }
                             ?>

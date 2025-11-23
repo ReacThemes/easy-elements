@@ -177,6 +177,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 = 1.1.0 =
 * Added: Login/Register Widget
 * Fixed: Settings Page Free & Pro filter Activate / deactivate all filter fix
+* Added: Settings enable /disable added
 
 = 1.0.9 =
 * Added: Content ScrollTrigger
