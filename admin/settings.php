@@ -29,7 +29,9 @@ class Easyel_Elements {
        
         add_action('wp_ajax_easy_elements_save_global_extensions', array( $this, 'easy_elements_save_global_extensions') ) ;
         add_action('wp_ajax_easy_elements_save_global_extensions_bulk', array( $this, 'easy_elements_save_global_extensions_bulk') ) ;
-        
+
+        add_action('wp_ajax_easy_elements_bulk_group_action', [$this, 'easy_elements_bulk_group_action']);
+
         add_action('admin_enqueue_scripts', array( $this, 'easyel_elements_enqueue_admin_assets') );
         add_action( 'admin_head', array( $this, 'easyel_hide_admin_notices' ) );
 
@@ -119,6 +121,58 @@ class Easyel_Elements {
             'sanitize_callback' => 'absint',
             'default' => 0,
         ] );
+    }
+
+    public function easy_elements_bulk_group_action() {
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(__('Unauthorized', 'easy-elements'));
+        }
+
+        check_ajax_referer('easy_elements_bulk_action_nonce', 'nonce');
+
+        $group = isset($_POST['group']) ? sanitize_text_field(wp_unslash($_POST['group'])) : '';
+        $tab   = isset($_POST['tab']) ? sanitize_text_field(wp_unslash($_POST['tab'])) : 'widget';
+        $status = isset($_POST['status']) && $_POST['status'] == 1 ? '1' : '0';
+      
+        $available_elements = $this->easyel_elements_get_available_widgets();
+        $updated_count = 0;
+
+        $is_pro_active = class_exists('Easy_Elements_Pro');
+
+        foreach ($available_elements as $key => $widget) {
+
+            if (!isset($widget['tab']) || $widget['tab'] !== $tab) {
+                continue;
+            }
+
+            $group_slug = strtolower(trim($group));
+
+            $widget_group = isset( $widget['group'] ) ? $widget['group'] : 'General Widgets';
+
+            $widget_group_slug = strtolower(trim(str_replace(' ', '-', $widget_group ) ) );
+
+            if ($widget_group_slug !== $group_slug) {
+                continue; 
+            }
+
+            $option_name = 'easy_element_' . $tab . '_' . $key;
+
+            if (!$is_pro_active && isset($widget['is_pro']) && $widget['is_pro']) {
+                update_option($option_name, '0');
+            } else {
+                update_option($option_name, $status);
+            }
+
+            $updated_count++;
+        }
+
+        wp_send_json_success([
+            'message'       => sprintf('%d widgets %s successfully', $updated_count, $status ? 'activated' : 'deactivated'),
+            'count'         => $updated_count,
+            'is_pro_active' => $is_pro_active,
+            'status'        => $status
+        ]);
     }
 
     public function easy_elements_save_global_extensions_bulk() {

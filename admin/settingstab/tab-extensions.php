@@ -27,6 +27,7 @@ foreach ($fields as $key => $data) {
             ?>
             <div class="easyel-extension-heading-group easyel-dflex easyel-justify-between easyel-align-center">
                 <h2 class="easyel-extension-group-title"><?php echo esc_html( $group_name ); ?></h2>
+                
                 <label class="easyel-toggle-switch-extension">
                     <input type="checkbox" 
                            class="easyel-group-toggle" 
