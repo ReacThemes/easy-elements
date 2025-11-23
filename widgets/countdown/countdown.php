@@ -42,7 +42,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-      return [ 'counter', 'Countdown' ];
+      return [ 'Countdown', 'timer', 'schedule', 'time', 'day', 'hour', 'minute', 'second' ];
 	}
 
 	protected function register_controls() {

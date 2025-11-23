@@ -50,7 +50,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-      return [ 'counter', 'funfact', 'Countdown' ];
+      return [ 'counter', 'funfact', 'counterup', 'count', 'text' ];
 	}
 
 	protected function register_controls()

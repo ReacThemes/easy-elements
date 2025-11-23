@@ -357,7 +357,7 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-        $this->add_control(
+        $this->add_responsive_control(
             'hover_icon_size',
             [
                 'label' => esc_html__( 'Icon Size', 'easy-elements' ),
