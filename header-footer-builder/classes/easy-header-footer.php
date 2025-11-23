@@ -144,7 +144,8 @@ class Easy_Header_Footer_Elementor {
 
 	/**
 	 * Force enqueue Elementor CSS for a given post ID.
-	 */
+	*/
+
 	public static function force_enqueue_css( $post_id ) {
 		if ( ! $post_id ) return;
 
@@ -158,8 +159,9 @@ class Easy_Header_Footer_Elementor {
 
 		$upload_dir = wp_upload_dir();
 		$path = $upload_dir['baseurl'] . '/elementor/css/post-' . $post_id . '.css';
-		wp_enqueue_style( 'elementor-post-' . $post_id, $path, [], get_post_field( 'post_modified_gmt', $post_id ), 'all' );
+		$path = set_url_scheme( $path );
 
+		wp_enqueue_style( 'elementor-post-' . $post_id, $path, [], get_post_field( 'post_modified_gmt', $post_id ), 'all' );
 
 		$css_file->enqueue();
 
