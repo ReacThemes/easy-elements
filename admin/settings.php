@@ -16,6 +16,8 @@ class Easyel_Elements {
         add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu' ) );
         add_action( 'admin_init', array( $this, 'easyel_elements_register_settings' ) );
 
+        add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
+
         $this->easyel_settings_ajax();
        
     }
@@ -36,6 +38,10 @@ class Easyel_Elements {
         add_action( 'admin_head', array( $this, 'easyel_hide_admin_notices' ) );
 
         add_action('wp_ajax_easyel_save_user_data', array( $this, 'easyel_save_user_data_callback') );
+
+        add_action('wp_ajax_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings'));
+        add_action('wp_ajax_nopriv_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings') );
+
     }
 
     // Singleton get_instance
@@ -397,6 +403,7 @@ class Easyel_Elements {
             '1.0.0',
             true
         );
+
         
         // Localize script with all necessary data
         wp_localize_script('easy-elements-admin', 'easyElementsData', [
@@ -1201,6 +1208,147 @@ class Easyel_Elements {
             wp_add_inline_style( $handle, $custom_css );
         }
     }
+
+    public function easyel_smooth_scroller_popup_display() {
+
+        $options = get_option('easyel_scroll_smoother_settings', []);
+
+        ?>
+        <div class="easyel-smooth-scroll-popup">
+            <div class="ajax-search-close-icon">
+                <a class="easyel-smooth-scroll-popup-close-icon rbt-round-btn" href="#">
+                    <svg width="14" height="14" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.08366 1.73916L8.26116 0.916656L5.00033 4.17749L1.73949 0.916656L0.916992 1.73916L4.17783 4.99999L0.916992 8.26082L1.73949 9.08332L5.00033 5.82249L8.26116 9.08332L9.08366 8.26082L5.82283 4.99999L9.08366 1.73916Z" fill="currentColor"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="wrapper">
+                <form method="post" action="">
+                    <div class="easyel-smooth-scroll-settings-main-wrapper">
+
+                        <!-- Smooth Speed -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Smooth Speed (1–5):</span>
+                            <label class="easy-field-item">
+                                <input type="number" 
+                                    name="smooth_scroll_speed" 
+                                    min="1" max="5" step="0.1"
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2'; ?>">
+                            </label>
+                        </div>
+
+                        <!-- GSAP Effects -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Enable GSAP Effects</span>
+                            <label class="easy-field-item easy-toggle-switch">
+                                <input type="checkbox" 
+                                    name="smooth_scroll_effects" 
+                                    value="1"
+                                    <?php checked( isset($options['smooth_scroll_effects']) ? $options['smooth_scroll_effects'] : 0, 1 ); ?>>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <!-- Normalize Scroll -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Normalize Scroll</span>
+                            <label class="easy-field-item easy-toggle-switch">
+                                <input type="checkbox" 
+                                    name="smooth_scroll_normalize" 
+                                    value="1"
+                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 0, 1 ); ?>>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <!-- Scroll Duration -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">ScrollTo Duration (sec):</span>
+                            <label class="easy-field-item">
+                                <input type="number" 
+                                    name="smooth_scroll_duration" 
+                                    min="0.1" step="0.1"
+                                    value="<?php echo isset($options['smooth_scroll_duration']) ? esc_attr($options['smooth_scroll_duration']) : '1'; ?>">
+                            </label>
+                        </div>
+
+                        <!-- Scroll Position -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Position:</span>
+                            <label class="easy-field-item">
+                                <select name="smooth_scroll_position">
+                                    <option value="top top" 
+                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'top top' ); ?>>
+                                        Top
+                                    </option>
+
+                                    <option value="center center" 
+                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'center center' ); ?>>
+                                        Center
+                                    </option>
+
+                                    <option value="bottom bottom" 
+                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'bottom bottom' ); ?>>
+                                        Bottom
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <!-- Disable Mobile -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Disable on Mobile Devices</span>
+                            <label class="easy-field-item easy-toggle-switch">
+                                <input type="checkbox" 
+                                    name="smooth_scroll_disable_mobile" 
+                                    value="1"
+                                    <?php checked( isset($options['smooth_scroll_disable_mobile']) ? $options['smooth_scroll_disable_mobile'] : 0, 1 ); ?>>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="easyel-smooth-scroll-save">
+                        <input type="submit" 
+                            class="smooth_scroll_popup_item_save" 
+                            name="smooth_scroll_popup_item_save"
+                            value="<?php echo esc_attr__('Save Changes', 'easy-elements'); ?>">
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        <?php
+    }
+
+    public function easyel_smooth_scroller_popup_callback() {
+        $this->easyel_smooth_scroller_popup_display();
+    }
+
+    function save_smooth_scroll_settings() {
+
+        // Permission check
+        if ( ! current_user_can('manage_options') ) {
+            wp_send_json_error(__('Unauthorized', 'easy-elements'));
+        }
+
+        // Nonce check
+        check_ajax_referer('easy_elements_nonce', 'nonce');
+
+        if ( ! isset($_POST['settings']) ) {
+            wp_send_json_error(['message' => 'No settings received']);
+        }
+
+        // Sanitize deeply
+        $settings = map_deep($_POST['settings'], 'sanitize_text_field');
+
+        // Save all settings under one option name
+        update_option('easyel_scroll_smoother_settings', $settings);
+
+        wp_send_json_success(['message' => 'Saved successfully']);
+    }
+
 }
 
 // Initialize the plugin

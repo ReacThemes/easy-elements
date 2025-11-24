@@ -136,6 +136,15 @@ function easyel_get_extension_fields() {
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
+
+        'enable_smooth_scroller' => [
+            'label'   => __('Scroll Smoother', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'is_pro'  => true,
+            'setting' => true,
+            'group' => 'GSAP Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/',
+        ],
         
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
