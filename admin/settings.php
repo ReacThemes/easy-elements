@@ -1156,6 +1156,19 @@ class Easyel_Elements {
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
+            'product_grid' => [
+                'icon'        => 'easyelIcon-login',
+                'title'       => 'Product Grid',
+                'description' => 'This Widget is Product Grid',
+                'demo_url'    => 'https://wpeasyelements.com/register/',
+                'docx_url'    => 'https://wpeasyelements.com/register/',
+               // 'is_pro'      => true,
+                'upcoming' => true,
+                'group'       => 'WooCommerce',
+                'tab' => 'widget',
+            ], 
+
+            
         ];
         return apply_filters( 'easyel_available_widgets', $widgets );
     }

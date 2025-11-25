@@ -42,19 +42,25 @@ foreach ( $available_elements as $key => $widget ) {
                 $is_pro = $is_pro_enable && ! class_exists('Easy_Elements_Pro');
                 $easyel_pro_attr_class = $is_pro ? ' easyel-pro-enable' : '';
                 $pro_widget = $is_pro_enable ? 'easyel-pro-widget' : '';
-
-               
+                $is_upcoming_enable = isset( $widget['upcoming'] ) ? $widget['upcoming'] : '';
 
             ?>
                 <div class="easy-widget-item easyel-widget-card easyel-dflex easyel-justify-between easyel-align-center <?php echo esc_attr($easyel_pro_attr_class . ' ' . $pro_widget); ?>" data-widget-key="<?php echo esc_attr($key); ?>">
                     <div class="easyel-widget-card-content easyel-dflex easyel-align-center">
                         <div class="easyel-widget-icon">
-                            <?php if( $is_pro_enable ) : ?>
-                                <div class="easyel-pro-badge">
-                                    <i class="easyelIcon-crown"></i>
-                                    <?php esc_html_e( 'Pro', 'easy-elements' )?>
-                                </div>
-                            <?php endif; ?>
+                             <?php 
+                                if( $is_upcoming_enable ) { ?>
+                                    <div class="easyel-pro-badge">
+                                        <i class="easyelIcon-crown"></i>
+                                        <?php esc_html_e( 'Upcoming', 'easy-elements' )?>
+                                    </div>
+                                   
+                                    <?php } elseif( $is_pro_enable ) { ?>
+                                    <div class="easyel-pro-badge">
+                                        <i class="easyelIcon-crown"></i>
+                                        <?php esc_html_e( 'Pro', 'easy-elements' )?>
+                                    </div>
+                                <?php } ?>
                             <i class="<?php echo esc_attr($widget['icon']); ?>"></i>
                         </div>
                         <div class="easyel-widget-text">
