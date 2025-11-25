@@ -502,7 +502,7 @@
 
     window.EasyElementsAdmin = EasyElementsAdmin;
 
-    jQuery(document).ready(function ($) {
+    $(document).ready(function ($) {
 
         function hideEmptyGroups() {
 
@@ -535,7 +535,7 @@
 
 
     $(document).ready(function() {
-        // Show popup when the button is clicked
+       
         $('.easyel-scroll-smoother-popup-setting').on('click', function(e) {
             e.preventDefault();
 
@@ -543,7 +543,6 @@
             $('html').addClass('popup-opened');
         });
 
-        // Close popup when the close icon is clicked
         $('.easyel-smooth-scroll-popup-close-icon').on('click', function(e) {
             e.preventDefault();
             $('.easyel-smooth-scroll-popup').removeClass('active');
@@ -551,58 +550,68 @@
         });
     });
 
-    function saveScrollSmootherSettings(event) {
-        event.preventDefault();
-
-        var saveButton = $(this);
-
-        // Collect all smooth scroll settings
-        var settings = {
-            smooth_scroll_speed: $('input[name="smooth_scroll_speed"]').val(),
-            smooth_scroll_effects: $('input[name="smooth_scroll_effects"]').is(':checked') ? 1 : 0,
-            smooth_scroll_normalize: $('input[name="smooth_scroll_normalize"]').is(':checked') ? 1 : 0,
-            smooth_scroll_disable_editor_mode: $('input[name="smooth_scroll_disable_editor_mode"]').is(':checked') ? 1 : 0,
-            smooth_scroll_disable_mobile: $('input[name="smooth_scroll_disable_mobile"]').is(':checked') ? 1 : 0,
-            enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0
-        };
-
-        $.ajax({
-            url: ajaxurl,
-            type: 'POST',
-            dataType: 'json',
-            data: {
-                action: 'save_smooth_scroll_settings',
-                nonce: easyElementsData.nonce,
-                settings: settings
-            },
-            beforeSend: function () {
-                saveButton.val('Saving...').prop('disabled', true);
-            },
-            success: function (response) {
-                if (response.success) {
-                    easyelDisplayMessage('Your settings have been saved', 'success');
-                } else {
-                    easyelDisplayMessage('Error saving settings', 'error');
-                }
-                saveButton.val('Save Changes').prop('disabled', false);
-            },
-            error: function (jqXHR, textStatus, errorThrown) {
-                console.log('AJAX error:', textStatus, errorThrown);
-                alert('AJAX error: ' + textStatus);
-            }
-        });
-    }
-
     function easyelDisplayMessage(message, type = 'success') {
         let messageBox = $('#easyel-message-box');
         
-        // Message styling based on type (success or error)
         if (type === 'success') {
             messageBox.html('<p class="easyel-saved-success-message">' + message + '</p>').fadeIn().delay(1500).fadeOut();
         } 
     }
 
-    $(document).on('click', '.smooth_scroll_popup_item_save', saveScrollSmootherSettings);
+    $(document).ready(function($){
+
+        var $form = $('.easyel-smooth-scroll-settings-main-wrapper');
+        var $saveButton = $('.smooth_scroll_popup_item_save');
+
+        $saveButton.prop('disabled', true);
+
+        $form.on('input change', 'input, select', function() {
+            $saveButton.prop('disabled', false).val('Save Changes');
+        });
+
+        $(document).on('click', '.smooth_scroll_popup_item_save', function(event){
+            event.preventDefault();
+
+            var saveButton = $(this);
+
+            saveButton.prop('disabled', true).val('Saving...');
+
+            var settings = {
+                smooth_scroll_speed: $('input[name="smooth_scroll_speed"]').val(),
+                smooth_scroll_effects: $('input[name="smooth_scroll_effects"]').is(':checked') ? 1 : 0,
+                smooth_scroll_normalize: $('input[name="smooth_scroll_normalize"]').is(':checked') ? 1 : 0,
+                smooth_scroll_disable_editor_mode: $('input[name="smooth_scroll_disable_editor_mode"]').is(':checked') ? 1 : 0,
+                smooth_scroll_disable_mobile: $('input[name="smooth_scroll_disable_mobile"]').is(':checked') ? 1 : 0,
+                enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0
+            };
+
+            // AJAX call
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'save_smooth_scroll_settings',
+                    nonce: easyElementsData.nonce,
+                    settings: settings
+                },
+                success: function(response){
+                    if(response.success){
+                        easyelDisplayMessage('All settings saved', 'success');
+                        saveButton.val('Saved All Data').prop('disabled', true);
+                    } else {
+                        easyelDisplayMessage('Error saving settings', 'error');
+                        saveButton.val('Save Changes').prop('disabled', false);
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown){
+                    console.log('AJAX error:', textStatus, errorThrown);
+                    easyelDisplayMessage('AJAX error: ' + textStatus, 'error');
+                    saveButton.val('Save Changes').prop('disabled', false);
+                }
+            });
+        });
+    });
 
 
 })(jQuery);

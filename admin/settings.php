@@ -1224,6 +1224,7 @@ class Easyel_Elements {
             </div>
 
             <div class="wrapper">
+                <h2 class="easyel-smooth-scroll-heading">Smooth Scroll Settings Below</h2>
                 <form method="post" action="">
                     <div class="easyel-smooth-scroll-settings-main-wrapper">
 
