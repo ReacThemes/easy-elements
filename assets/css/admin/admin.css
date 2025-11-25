@@ -1134,7 +1134,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     display: flex;
     flex-direction: column;
     gap: 30px;
-    max-height: 280px;
+    max-height: 300px;
     overflow-y: auto;
 }
 

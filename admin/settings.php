@@ -1262,48 +1262,25 @@ class Easyel_Elements {
                             </label>
                         </div>
 
-                        <!-- Scroll Duration -->
-                        <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">ScrollTo Duration (sec):</span>
-                            <label class="easy-field-item">
-                                <input type="number" 
-                                    name="smooth_scroll_duration" 
-                                    min="0.1" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_duration']) ? esc_attr($options['smooth_scroll_duration']) : '1'; ?>">
-                            </label>
-                        </div>
-
-                        <!-- Scroll Position -->
-                        <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Position:</span>
-                            <label class="easy-field-item">
-                                <select name="smooth_scroll_position">
-                                    <option value="top top" 
-                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'top top' ); ?>>
-                                        Top
-                                    </option>
-
-                                    <option value="center center" 
-                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'center center' ); ?>>
-                                        Center
-                                    </option>
-
-                                    <option value="bottom bottom" 
-                                        <?php selected( isset($options['smooth_scroll_position']) ? $options['smooth_scroll_position'] : '', 'bottom bottom' ); ?>>
-                                        Bottom
-                                    </option>
-                                </select>
-                            </label>
-                        </div>
-
                         <!-- Disable Mobile -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Disable on Mobile Devices</span>
+                            <span class="easy-field-label">Enable on Mobile Devices</span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
                                     name="smooth_scroll_disable_mobile" 
                                     value="1"
                                     <?php checked( isset($options['smooth_scroll_disable_mobile']) ? $options['smooth_scroll_disable_mobile'] : 0, 1 ); ?>>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Disable on Editor Mode</span>
+                            <label class="easy-field-item easy-toggle-switch">
+                                <input type="checkbox" 
+                                    name="smooth_scroll_disable_editor_mode" 
+                                    value="1"
+                                    <?php checked( isset($options['smooth_scroll_disable_editor_mode']) ? $options['smooth_scroll_disable_editor_mode'] : 0, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>

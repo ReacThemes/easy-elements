@@ -561,8 +561,7 @@
             smooth_scroll_speed: $('input[name="smooth_scroll_speed"]').val(),
             smooth_scroll_effects: $('input[name="smooth_scroll_effects"]').is(':checked') ? 1 : 0,
             smooth_scroll_normalize: $('input[name="smooth_scroll_normalize"]').is(':checked') ? 1 : 0,
-            smooth_scroll_duration: $('input[name="smooth_scroll_duration"]').val(),
-            smooth_scroll_position: $('select[name="smooth_scroll_position"]').val(),
+            smooth_scroll_disable_editor_mode: $('input[name="smooth_scroll_disable_editor_mode"]').is(':checked') ? 1 : 0,
             smooth_scroll_disable_mobile: $('input[name="smooth_scroll_disable_mobile"]').is(':checked') ? 1 : 0,
             enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0
         };
