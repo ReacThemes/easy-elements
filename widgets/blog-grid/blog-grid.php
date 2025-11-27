@@ -1187,6 +1187,55 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'transparent_overlay_heading',[
+                'label' => esc_html__( 'Overlay Background', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'condition' => [
+                    'style_transparent' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'eel_transparent_background',
+                'label' => __( 'Overlay Background', 'easy-elements' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .eel--transparent-post .eel--overlay-all',
+                'condition' => [
+                    'style_transparent' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eel_overlay_height',
+            [
+                'label' => __( 'Overlay Height', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'vh' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 1,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--transparent-post .eel--overlay-all' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'style_transparent' => 'yes',
+                ],
+            ]
+        );
+        
         $this->end_controls_section();
 
 

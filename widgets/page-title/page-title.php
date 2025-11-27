@@ -64,7 +64,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 	        'custom_title_show_hide',
 	        [
-	            'label' => esc_html__('Show Custom Page Title', 'easy-elements'),
+	            'label' => esc_html__('Show Page Title', 'easy-elements'),
 	            'type' => Controls_Manager::SWITCHER,
 	            'default' => 'yes',
 	            'label_on' => esc_html__('Show', 'easy-elements'),
@@ -162,6 +162,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 					],
 				],
 				'default' => 'left',
+				'separator' => 'after',
 				'selectors' => [
 					'{{WRAPPER}} .eel-page-title-wrapper' => 'text-align: {{VALUE}};',
 				],
@@ -211,7 +212,27 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-	    $this->add_responsive_control(
+
+	    $this->add_control(
+	        'title_color',
+	        [
+	            'label' => esc_html__('Title Color', 'easy-elements'),
+	            'type' => Controls_Manager::COLOR,
+				'separator' => 'before',
+	            'selectors' => [
+	                '{{WRAPPER}} .eel-page-title' => 'color: {{VALUE}};',
+	            ],
+	        ]
+	    );
+
+	    $this->add_group_control(
+	        \Elementor\Group_Control_Typography::get_type(),
+	        [
+	            'name' => 'title_typography',
+	            'selector' => '{{WRAPPER}} .eel-page-title',
+	        ]
+	    );
+		$this->add_responsive_control(
 	        'title_margin',
 	        [
 	            'label' => esc_html__('Title Margin', 'easy-elements'),
@@ -230,30 +251,12 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	        ]
 	    );
 
-	    $this->add_control(
-	        'title_color',
-	        [
-	            'label' => esc_html__('Title Color', 'easy-elements'),
-	            'type' => Controls_Manager::COLOR,
-	            'selectors' => [
-	                '{{WRAPPER}} .eel-page-title' => 'color: {{VALUE}};',
-	            ],
-	        ]
-	    );
-
-	    $this->add_group_control(
-	        \Elementor\Group_Control_Typography::get_type(),
-	        [
-	            'name' => 'title_typography',
-	            'selector' => '{{WRAPPER}} .eel-page-title',
-	        ]
-	    );
-
 		$this->add_control(
 			'heading_title_color',
 			[
 				'label' => esc_html__('Heading Title Color', 'easy-elements'),
 				'type' => Controls_Manager::COLOR,
+				'separator' => 'before',
 				'selectors' => [
 					'{{WRAPPER}} .eel-heading-title' => 'color: {{VALUE}};',
 				],
@@ -296,6 +299,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => esc_html__('Description Color', 'easy-elements'),
 				'type' => Controls_Manager::COLOR,
+				'separator' => 'before',
 				'selectors' => [
 					'{{WRAPPER}} .eel-page-description' => 'color: {{VALUE}};',
 				],

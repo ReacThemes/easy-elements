@@ -341,8 +341,17 @@ if ( ! class_exists( 'Easyel_Process_list_Widget' ) ) {
 
             $this->start_controls_section(
                 'title_sub_style',[
-                    'label' => esc_html__( 'Title Sub', 'easy-elements' ),
+                    'label' => esc_html__( 'Highlight Title', 'easy-elements' ),
                     'tab' => Controls_Manager::TAB_STYLE,
+                ]
+            );
+
+            $this->add_control(
+                'title_highlight_note',
+                [
+                    'type' => \Elementor\Controls_Manager::RAW_HTML,
+                    'raw'  => __( 'Highlight options work only when part of the title is wrapped in a &lt;span&gt; tag.', 'easy-elements' ),
+                    'content_classes' => 'elementor-control-field-description',
                 ]
             );
 
@@ -447,12 +456,11 @@ if ( ! class_exists( 'Easyel_Process_list_Widget' ) ) {
             $target   = ! empty( $settings['link']['is_external'] ) ? ' target="_blank"' : '';
             $nofollow = ! empty( $settings['link']['nofollow'] ) ? ' rel="nofollow"' : '';
             ?>
-            <div class="eel-process-wrap-list">               
-                <div class="eel--process-list">
-                    <?php if ( $link ) : ?>
-                        <a href="<?php echo esc_url( $link ); ?>" <?php echo esc_attr( $target ); ?> <?php echo esc_attr( $nofollow ); ?>>
-                    <?php endif; ?>
-
+            <div class="eel-process-wrap-list"> 
+                <?php if ( $link ) : ?>
+                    <a href="<?php echo esc_url( $link ); ?>" <?php echo esc_attr( $target ); ?> <?php echo esc_attr( $nofollow ); ?>>
+                <?php endif; ?>              
+                <div class="eel--process-list">                   
                     <?php if ( ! empty( $settings['process_number'] ) ) : ?>
                         <span class="eel-pro-number"><?php echo esc_html( $settings['process_number'] ); ?></span>
                     <?php endif; ?>
@@ -476,12 +484,11 @@ if ( ! class_exists( 'Easyel_Process_list_Widget' ) ) {
                         <?php if ( ! empty( $settings['_description'] ) ) : ?>
                             <div class="icon-box-description"><?php echo wp_kses_post( $settings['_description'] ); ?></div>
                         <?php endif; ?> 
-                    </div>                       
-
-                    <?php if ( $link ) : ?>
-                        </a>
-                    <?php endif; ?>
-                </div>             
+                    </div>                      
+                </div>  
+                <?php if ( $link ) : ?>
+                    </a>
+                <?php endif; ?>           
             </div>
         <?php
         }

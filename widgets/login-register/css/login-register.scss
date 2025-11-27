@@ -1,32 +1,6 @@
 .eel-authentication-form {
-	width: 350px;
-	margin: 0 auto;
-	padding: 20px;
-	border: 1px solid #ddd;
-	border-radius: 10px;
-	background: #fff;
-	display: flex;
-	gap: 15px;
-	flex-wrap: wrap;
 	.eel-authentication-form-field {
-		width: 100%;
-		.eel-authentication-form-field-inner {
-			display: flex;
-			align-items: center;
-			gap: 10px;
-			width: 100%;
-		}
-		.eel-form-control-wrap {
-			width: 100%;
-			display: flex;
-			justify-content: space-between;
-			flex-direction: column;
-		}
-		.eel-authentication-form-label {
-			display: flex;
-			align-items: center;
-			gap: 5px;
-		}
+		width: 100%;		
 		.eel-form-field-icon {
 			display: flex;
 			align-items: center;
@@ -36,9 +10,6 @@
 		&.eel-authentication-form-checkbox-field,
 		&.eel-authentication-form-static-field,
 		&.eel-authentication-form-cta-field {
-			.eel-authentication-form-field-inner {
-				border: none !important;
-			}
 			.eel-form-control-wrap {
 				display: flex;
 				justify-content: space-between;
@@ -57,12 +28,24 @@
 			color: red;
 		}
 	}
+	
 	.eel-submit-button { 
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 6px;
 		width: 100%;
+		background: #5933FF;
+		color: #fff;
+		border: none;
+		cursor: pointer;
+		transition: all 0.3s ease;
+		padding: 10px 20px;
+		border-radius: 6px;
+		&:hover {
+			background: #380bff;
+			color: #fff;
+		}
+		.eel-form-btn-icon{
+			position: relative;
+			top: 4px;
+		}
 		.eel-form-ajax-loader {
 			display: none;
 			img {
@@ -86,4 +69,80 @@
 			}
 		}
 	}
+}
+
+.eel-form-control-wrap{	
+	label{
+		margin-bottom: 10px;
+		display: inline-block;
+	}
+	input{
+		border: none;
+		&:focus {
+			outline: none;
+		}
+	}
+}
+
+.eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, .eel-authentication-form-cta-field)
+.eel-authentication-form-field-inner {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+	.eel-form-control-wrap input{
+		padding: 0;
+		border: none;
+		outline: none;
+	}
+	.eel-form-field-icon.eel-user-icon{
+		margin-right: 8px;
+	}
+}
+
+/* Focus state */
+.eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, .eel-authentication-form-cta-field)
+.eel-authentication-form-field-inner:focus {
+    border-color: #0073e6;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.15);
+}
+
+
+form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentication-form-submit-field, .eel-authentication-form-cta-field)
+.eel-form-control {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: flex-start;
+	.eel-form-control-wrap input{
+		padding: 0;
+		border: none;
+		outline: none;
+	}
+	.eel-form-field-icon.eel-user-icon{
+		margin-right: 8px;
+	}
+}
+
+/* Focus state */
+form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentication-form-submit-field, .eel-authentication-form-cta-field)
+.eel-form-control:focus {
+    border-color: #0073e6;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.15);
 }

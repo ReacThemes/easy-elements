@@ -198,6 +198,14 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section('section_features', [
 			'label' => __('Features Settings', 'easy-elements'),
 		]);
+		$this->add_control(
+			'features_des',
+			[
+				'label' => esc_html__( 'Features Description On Top', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'placeholder' => esc_html__( 'Enter features description', 'easy-elements' ),
+			]
+		);
 		$this->add_control('features_list', [
 		    'label' => __('Features', 'easy-elements'),
 		    'type' => Controls_Manager::REPEATER,
@@ -844,6 +852,50 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 
 		$this->end_controls_section();
 
+		$this->start_controls_section(
+		    'section_features_descqription_style',
+		    [
+		        'label' => __('Features Description', 'easy-elements'),
+		        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'features_des!' => '',
+				],
+		    ]
+		);
+
+		$this->add_control(
+		    'features_des__text_color',
+		    [
+		        'label' => __('Color', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-features-description' => 'color: {{VALUE}};',
+		        ],
+		    ]
+		);
+
+		// Text typography
+		$this->add_group_control(
+		    \Elementor\Group_Control_Typography::get_type(),
+		    [
+		        'name' => 'features_des__text__typography',
+		        'selector' => '{{WRAPPER}} .eel-features-description',
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'features_description_margin',
+		    [
+		        'label' => __('Margin', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', 'em', '%'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-features-description' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
+		$this->end_controls_section();
 
 		$this->start_controls_section(
 		    'section_features_style',
@@ -1234,8 +1286,12 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
     	            $render_button();
     	        }
 	        ?>
-
 	        
+			<?php if ( !empty($settings['features_des']) ) : ?>
+				<div class="eel-features-description">
+					<?php echo wp_kses_post($settings['features_des']); ?>
+				</div>
+			<?php endif; ?>
 
 	        <ul class="eel-features">
 	            <?php foreach ( $settings['features_list'] as $feature ) : $icon_style_class = $settings['feature_icon_style']; ?>

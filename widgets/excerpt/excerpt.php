@@ -40,7 +40,7 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_keywords() {
-        return [ 'excerpt', 'content', 'link', 'text' ];
+        return [ 'excerpt', 'content', 'link', 'text', 'post-excerpt' ];
     }
 
 	protected function register_controls() {
@@ -63,16 +63,6 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
-			'read_more_text',
-			[
-				'label' => esc_html__('Read More', 'easy-elements'),
-				'type' => Controls_Manager::TEXT,
-				'default' => esc_html__('Read More', 'easy-elements'),
-			]
-		);
-
-
-		$this->add_control(
 			'excerpt_color',
 			[
 				'label' => esc_html__('Excerpt Color', 'easy-elements'),
@@ -91,6 +81,105 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		// Read More Button 
+		$this->add_control(
+			'display_button',
+			[
+				'label' => esc_html__('Read More Enable', 'easy-elements'),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => esc_html__('Show', 'easy-elements'),
+				'label_off' => esc_html__('Hide', 'easy-elements'),
+				'return_value' => 'yes',
+				'default' => 'yes',
+			]
+		);
+		$this->add_control(
+			'read_more_text',
+			[
+				'label' => esc_html__('Read More', 'easy-elements'),
+				'type' => Controls_Manager::TEXT,
+				'default' => esc_html__('Read More', 'easy-elements'),
+				'condition' => [
+					'display_button' => 'yes',
+				],
+			]
+		);
+
+		// Start Button Style Tabs
+		$this->start_controls_tabs('button_style_tabs', [
+				'condition' => ['display_button' => 'yes'],
+			]);
+			// Normal State Tab
+			$this->start_controls_tab(
+				'button_normal_tab',
+				[
+					'label' => esc_html__('Normal', 'easy-elements'),
+				]
+			 );
+
+				$this->add_control(
+					'button_color',
+					[
+						'label' => esc_html__('Button Color', 'easy-elements'),
+						'type' => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .eel-excerpt-readmore' => 'color: {{VALUE}};',
+						],
+					]
+				);
+				$this->add_group_control(
+					\Elementor\Group_Control_Background::get_type(),
+					[
+						'name' => 'background_buttpm',
+						'types' => [ 'classic', 'gradient', 'video' ],
+						'selector' => '{{WRAPPER}} .eel-excerpt-readmore',
+					]
+				);
+				$this->add_group_control(
+					\Elementor\Group_Control_Border::get_type(),
+					[
+						'name' => 'button_border',
+						'selector' => '{{WRAPPER}} .eel-excerpt-readmore',
+					]
+				);
+			$this->end_controls_tab();
+
+			// Hover State Tab
+			$this->start_controls_tab(
+				'button_hover_tab',
+				[
+					'label' => esc_html__('Hover', 'easy-elements'),
+				]
+			 );
+				$this->add_control(
+					'button_hover_color',
+					[
+						'label' => esc_html__('Button Hover Color', 'easy-elements'),
+						'type' => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .eel-excerpt-readmore:hover' => 'color: {{VALUE}};',
+						],
+					]
+				);
+				$this->add_group_control(
+					\Elementor\Group_Control_Background::get_type(),
+					[
+						'name' => 'button_hover_background',
+						'types' => [ 'classic', 'gradient' ],
+						'selector' => '{{WRAPPER}} .eel-excerpt-readmore:hover',
+					]
+				);
+				$this->add_group_control(
+					\Elementor\Group_Control_Border::get_type(),
+					[
+						'name' => 'button_hover_border',
+						'selector' => '{{WRAPPER}} .eel-excerpt-readmore:hover',
+					]
+				);
+			$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
 		// Add Padding control for the button
 		$this->add_responsive_control(
 			'button_padding',
@@ -100,6 +189,10 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors' => [
 					'{{WRAPPER}} .eel-excerpt-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'separator' => 'before',
+				'condition' => [
+					'display_button' => 'yes',
 				],
 			]
 		);
@@ -114,95 +207,11 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .eel-excerpt-readmore' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-			]
-		);
-
-		// Start Button Style Tabs
-		$this->start_controls_tabs('button_style_tabs');
-
-		// Normal State Tab
-		$this->start_controls_tab(
-			'button_normal_tab',
-			[
-				'label' => esc_html__('Normal', 'easy-elements'),
-			]
-		);
-
-		$this->add_control(
-			'button_color',
-			[
-				'label' => esc_html__('Button Color', 'easy-elements'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-excerpt-readmore' => 'color: {{VALUE}};',
+				'condition' => [
+					'display_button' => 'yes',
 				],
 			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'background_buttpm',
-				'types' => [ 'classic', 'gradient', 'video' ],
-				'selector' => '{{WRAPPER}} .eel-excerpt-readmore',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'button_border',
-				'selector' => '{{WRAPPER}} .eel-excerpt-readmore',
-			]
-		);
-		$this->end_controls_tab();
-
-		// Hover State Tab
-		$this->start_controls_tab(
-			'button_hover_tab',
-			[
-				'label' => esc_html__('Hover', 'easy-elements'),
-			]
-		);
-		$this->add_control(
-			'button_hover_color',
-			[
-				'label' => esc_html__('Button Hover Color', 'easy-elements'),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-excerpt-readmore:hover' => 'color: {{VALUE}};',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'button_hover_background',
-				'types' => [ 'classic', 'gradient' ],
-				'selector' => '{{WRAPPER}} .eel-excerpt-readmore:hover',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'button_hover_border',
-				'selector' => '{{WRAPPER}} .eel-excerpt-readmore:hover',
-			]
-		);
-		$this->end_controls_tab();
-
-		$this->end_controls_tabs();
-
-		$this->add_control(
-			'display_button',
-			[
-				'label' => esc_html__('Read More Enable', 'easy-elements'),
-				'type' => Controls_Manager::SWITCHER,
-				'label_on' => esc_html__('Show', 'easy-elements'),
-				'label_off' => esc_html__('Hide', 'easy-elements'),
-				'return_value' => 'yes',
-				'default' => 'yes',
-			]
-		);
-		
+		);		
 	
 		$this->end_controls_section();
 

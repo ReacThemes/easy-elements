@@ -45,7 +45,7 @@ if ( ! class_exists( 'Easyel_Process_Widget' ) ) {
             $this->start_controls_section(
                 '_section_logo',
                 [
-                    'label' => esc_html__( 'Icon Box Settings', 'easy-elements' ),
+                    'label' => esc_html__( 'Process Grid Settings', 'easy-elements' ),
                     'tab' => Controls_Manager::TAB_CONTENT,
                 ]
             );

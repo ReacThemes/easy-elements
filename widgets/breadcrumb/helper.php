@@ -39,31 +39,36 @@ if (!function_exists('helper_svg_allowed_html')) {
 }
 
 if (!function_exists('get_easyel_breadcrumb')) {
-    function get_easyel_breadcrumb($custom_title='', $custom_path='', $custom_separator='', $custom_home_title='', $search_custom_title='', $search_result_title='', $show_category_path = true, $home_icon_url = '', $home_icon_picker = ''){    
+    function get_easyel_breadcrumb(
+        $custom_title = '',
+        $custom_path = '',
+        $custom_separator = '',
+        $custom_home_title = '',
+        $search_custom_title = '',
+        $search_result_title = '',
+        $show_category_path = true,
+        $home_icon_url = '',
+        $home_icon_picker = ''
+    ) {
         global $post;
         $post = get_queried_object();
         $object_id = get_queried_object_id();
         $home_title = !empty($custom_home_title) ? $custom_home_title : 'Home';
 
         // Separator
-        $separator = '<span class="breadcrumb-separator">/</span>';
-        if (!empty($custom_separator)) {
-            $separator = $custom_separator;
-        }
+        $separator = !empty($custom_separator) ? $custom_separator : '<span class="breadcrumb-separator">/</span>';
 
         // Home icon
-        $home_icon = '';
-        if (!empty($home_icon_picker)) {
-            $home_icon = $home_icon_picker;
-        }
-
+        $home_icon = !empty($home_icon_picker) ? $home_icon_picker : '';
         $home_link = '<a href="' . esc_url(home_url('/')) . '">' . $home_icon . (!empty($home_icon) ? ' ' : '') . '<span class="breadcrumb-home-text">' . esc_html($home_title) . '</span></a>';
         $output = $home_link;
 
+        // Single Post
         if (is_single()) {
             $post_type = get_post_type();
 
             if ($post_type != 'post') {
+                // Custom Post Type
                 $post_type_object = get_post_type_object($post_type);
                 if ($post_type_object && $post_type_object->has_archive) {
                     $output .= $separator . '<a href="' . esc_url(get_post_type_archive_link($post_type)) . '">' . esc_html($post_type_object->labels->name) . '</a>';
@@ -90,25 +95,37 @@ if (!function_exists('get_easyel_breadcrumb')) {
                 }
             }
 
-            // Categories for normal post
+            // Categories for normal posts
             if ($post_type == 'post' && $show_category_path) {
-                $categories = get_the_category();
-                if ($categories) {
-                    $category = $categories[0];
-                    $cat_parents = get_category_parents($category, true, $separator);
-                    $cat_parents = preg_replace('/(?<!>)\b([^<]+)\b(?!<\/a>)/', '<span class="breadcrumb-text">$1</span>', $cat_parents);
-                    $output .= $separator . $cat_parents;
+                $categories = get_the_category($object_id);
+                if (!empty($categories) && !is_wp_error($categories)) {
+                    $main_cat = $categories[0];
+
+                    // Include parent categories
+                    $parent_cats = get_ancestors($main_cat->term_id, 'category');
+                    if (!empty($parent_cats)) {
+                        $parent_cats = array_reverse($parent_cats);
+                        foreach ($parent_cats as $parent_id) {
+                            $parent_term = get_term($parent_id, 'category');
+                            if ($parent_term && !is_wp_error($parent_term)) {
+                                $output .= $separator . '<a href="' . esc_url(get_term_link($parent_term)) . '">' . esc_html($parent_term->name) . '</a>';
+                            }
+                        }
+                    }
+
+                    // Main category
+                    $output .= $separator . '<a href="' . esc_url(get_term_link($main_cat)) . '">' . esc_html($main_cat->name) . '</a>';
                 }
             }
 
-            // Post title (added only once)
+            // Post title
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(get_the_title()) . '</span>';
         }
 
+        // Page
         elseif (is_page()) {
             if ($post->post_parent) {
-                $ancestors = get_post_ancestors($post->ID);
-                $ancestors = array_reverse($ancestors);
+                $ancestors = array_reverse(get_post_ancestors($post->ID));
                 foreach ($ancestors as $ancestor) {
                     $output .= $separator . '<a href="' . esc_url(get_permalink($ancestor)) . '">' . esc_html(get_the_title($ancestor)) . '</a>';
                 }
@@ -116,12 +133,12 @@ if (!function_exists('get_easyel_breadcrumb')) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(get_the_title()) . '</span>';
         }
 
+        // Category / Tag / Taxonomy
         elseif (is_category() || is_tag() || is_tax()) {
             $term = get_queried_object();
             if ($term && !is_wp_error($term)) {
                 if ($term->parent != 0) {
-                    $ancestors = get_ancestors($term->term_id, $term->taxonomy);
-                    $ancestors = array_reverse($ancestors);
+                    $ancestors = array_reverse(get_ancestors($term->term_id, $term->taxonomy));
                     foreach ($ancestors as $ancestor) {
                         $ancestor_term = get_term($ancestor, $term->taxonomy);
                         $output .= $separator . '<a href="' . esc_url(get_term_link($ancestor_term)) . '">' . esc_html($ancestor_term->name) . '</a>';
@@ -131,27 +148,31 @@ if (!function_exists('get_easyel_breadcrumb')) {
             }
         }
 
+        // Post type archive
         elseif (is_post_type_archive()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html(post_type_archive_title('', false)) . '</span>';
         }
 
+        // Blog page
         elseif (is_home() && !is_front_page()) {
-            $blog_title = get_the_title(get_option('page_for_posts', true));
+            $blog_title = get_the_title(get_option('page_for_posts'));
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html($blog_title) . '</span>';
         }
 
+        // Search
         elseif (is_search()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html__('Search Results for:', 'easy-elements') . ' ' . esc_html(get_search_query()) . '</span>';
         }
 
+        // 404
         elseif (is_404()) {
             $output .= $separator . '<span class="breadcrumb-text">' . esc_html__('404 Not Found', 'easy-elements') . '</span>';
         }
 
-        $allowed_tags = wp_kses_allowed_html('post');
-        $allowed_tags = array_merge($allowed_tags, helper_svg_allowed_html());
+        // Allowed tags
+        $allowed_tags = array_merge(wp_kses_allowed_html('post'), helper_svg_allowed_html());
 
-        echo '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses($output, $allowed_tags) . '</div></div>';
+        // Elementor-friendly: return instead of echo
+        return '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses($output, $allowed_tags) . '</div></div>';
     }
 }
-?>

@@ -94,6 +94,10 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_keywords() {
+        return [ 'login', 'register', 'from', 'text', 'form'  ];
+    }
+
 	/**
 	 * Register widget controls
 	 * 
@@ -136,12 +140,11 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'url' => home_url(),
 					'is_external' => true,
 					'nofollow' => true,
-					// 'custom_attributes' => '',
 				],
 				'label_block' => true,
 				'condition' => [
-						'form_type' => ['login'],
-					],
+					'form_type' => ['login'],
+				],
 			]
 		);
 
@@ -227,8 +230,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-						'form_type' => ['login'],
-					],
+					'form_type' => ['login'],
+				],
 			]
 		);
 		$this->add_control(
@@ -479,7 +482,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 							'unit' => '%',
 						],
 					]					
-
 				],
 				
 				// Default register fields
@@ -506,8 +508,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 				'title_field' => '{{{ type }}}',
 				'condition' => [
-						'form_type' => ['register', 'both'],
-					],
+					'form_type' => ['register', 'both'],
+				],
 			]
 		);
 
@@ -520,6 +522,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
 				'return_value' => 'yes',
 				'default' => 'yes',
+				'condition'    => [
+					'show_icon!' => 'yes',
+				],
 			]
 		);
 		$this->add_control(
@@ -530,14 +535,19 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'label_on' => esc_html__( 'Show', 'easy-elements' ),
 				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
 				'return_value' => 'yes',
+				'description' => esc_html__( 'Enable this option to display an icon field inside the repeater items.', 'easy-elements' ),
 			]
 		);
+
 		$this->add_control(
 			'login_fields_labels',
 			[
 				'label' => esc_html__( 'Labels', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
+				'condition' => [
+					'form_type' => ['login'],
+				],
 			]
 		);
 		$this->add_control(
@@ -549,9 +559,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Forgot your password?', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your text here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['login'],
-						'show_password_reset_link' => ['yes'],
-					],
+					'form_type' => ['login'],
+					'show_password_reset_link' => ['yes'],
+				],
 			]
 		);
 		$this->add_control(
@@ -566,14 +576,14 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'active' => true,
 				],
 				'condition' => [
-						'remember_me' => ['yes'],
-					],
+					'from_type' => ['login'],
+				],
 			]
 		);
 		$this->add_control(
 			'cta_text',
 			[
-				'label' => esc_html__('CTA Text', 'easy-elements'),
+				'label' => esc_html__('Text', 'easy-elements'),
 				'type' => Controls_Manager::WYSIWYG,
 				'label_block' => true,
 				'default' => esc_html__("Don't have account? Sign Up", "easy-elements"),
@@ -591,7 +601,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'submit_button_section',
 			[
-				'label' => esc_html__( 'Submit Button', 'easy-elements' ),
+				'label' => esc_html__( 'Submit', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -669,9 +679,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Login Success!', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['login'],
-						'show_success_message' => ['yes'],
-					],
+					'form_type' => ['login'],
+					'show_success_message' => ['yes'],
+				],
 			]
 		);
 		$this->add_control(
@@ -777,171 +787,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 			]
 		);
-
 		$this->end_controls_section();
-
-
-
-		// ========================================
-		// STYLE SECTION - Form Style
-		// ========================================
-		$this->start_controls_section(
-			'form_style_section',
-			[
-				'label' => esc_html__( 'Form', 'easy-elements' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-		$this->add_responsive_control(
-			'form_max_width',
-			[
-				'label' => esc_html__('Max Width', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 100,
-						'max' => 1000,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form' => 'width: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);	
-		$this->add_responsive_control(
-			'row_gap',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Row Gap', 'easy-elements' ),
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 100,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'default' => [
-					'size' => 15,
-					'unit' => 'px',
-				],
-				'tablet_default' => [
-					'size' => 20,
-					'unit' => 'px',
-				],
-				'mobile_default' => [
-					'size' => 10,
-					'unit' => 'px',
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form' => 'row-gap: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'col_gap',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Column Gap', 'easy-elements' ),
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 100,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'default' => [
-					'size' => 15,
-					'unit' => 'px',
-				],
-				'tablet_default' => [
-					'size' => 20,
-					'unit' => 'px',
-				],
-				'mobile_default' => [
-					'size' => 10,
-					'unit' => 'px',
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form' => 'column-gap: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'column_gap',
-			[
-				'type' => \Elementor\Controls_Manager::SLIDER,
-				'label' => esc_html__( 'Column Gap', 'easy-elements' ),
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 100,
-					],
-				],
-				'devices' => [ 'desktop', 'tablet', 'mobile' ],
-				'default' => [
-					'size' => 30,
-					'unit' => 'px',
-				],
-				'tablet_default' => [
-					'size' => 20,
-					'unit' => 'px',
-				],
-				'mobile_default' => [
-					'size' => 10,
-					'unit' => 'px',
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form' => 'column-gap: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [
-						'form_type' => ['login'],
-					],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'form_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'form_box_shadow',
-				'selector' => '{{WRAPPER}} .eel-authentication-form',
-			]
-		);
-		// Border Radius Control
-		$this->add_control(
-			'form_border_radius',
-			[
-				'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .eel-authentication-form' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_control(
-			'form_padding',
-			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->end_controls_section();
-
-
 
 		// ========================================
 		// STYLE SECTION - Fields Style
@@ -953,43 +799,48 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
+
 		$this->add_control(
-			'fields_wrapper_styles',
+			'field_input_color',
 			[
-				'label' => esc_html__( 'Field Wrapper', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
+				'label'     => esc_html__( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-form-control' => 'color: {{VALUE}};',
+				],
 				'separator' => 'before',
 			]
 		);
-		$this->add_responsive_control(
-			'fields_wrapper_size',
+		$this->add_control(
+			'field_input_color_placeholder',
 			[
-				'label' => esc_html__('Wrapper Width', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', '%', 'em'],
-				'range' => [
-					'px' => [
-						'min' => 10,
-						'max' => 50,
-					],
-					'em' => [
-						'min' => 0.5,
-						'max' => 10,
-					],
-					'%' => [
-						'min' => 2,
-						'max' => 100,
-					],
-				],
-				'default' => [
-					'unit' => '%',
-					'size' => 100,
-				],
+				'label'     => esc_html__( 'Placeholder Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-form-control::placeholder' => 'color: {{VALUE}};',
 				],
 			]
 		);
+
+		$this->add_control(
+			'field_wrapper_background_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-form-control, {{WRAPPER}} .eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-authentication-form-field-inner' => 'background-color: {{VALUE}};',
+				],				
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'input_text_typography',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control',
+			]
+		);
+
 		$this->add_control(
 			'field_wrapper_padding',
 			[
@@ -1001,141 +852,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
-		$this->add_control(
-			'field_wrapper_margin',
-			[
-				'label' => esc_html__( 'Margin', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->start_controls_tabs(
-			'field_wrapper_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'field_wrapper_style_normal_tab',
-			[
-				'label' => esc_html__( 'Normal', 'easy-elements' ),
-			]
-		);
-		$this->add_control(
-			'field_wrapper_background_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'field_wrapper_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'field_wrapper_box_shadow',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner',
-			]
-		);
-		$this->end_controls_tab();
-		$this->start_controls_tab(
-			'field_wrapper_style_hover_tab',
-			[
-				'label' => esc_html__( 'Hover', 'easy-elements' ),
-			]
-		);
-		$this->add_control(
-			'field_wrapper_background_color_hover',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'field_wrapper_border_hover',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'field_wrapper_box_shadow_hover',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner:hover',
-			]
-		);
-		$this->end_controls_tab();
-		$this->end_controls_tabs();
-
-
-		$this->add_control(
-			'field_styles',
-			[
-				'label' => esc_html__( 'Field', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-			]
-		);
-		$this->add_responsive_control(
-			'field_size',
-			[
-				'label' => esc_html__('Width', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', '%', 'em'],
-				'range' => [
-					'px' => [
-						'min' => 10,
-						'max' => 50,
-					],
-					'em' => [
-						'min' => 0.5,
-						'max' => 10,
-					],
-					'%' => [
-						'min' => 2,
-						'max' => 100,
-					],
-				],
-				'default' => [
-					'unit' => '%',
-					'size' => 100,
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control-wrap' => 'width: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'input_text_typography',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control',
-			]
-		);
-		$this->add_control(
-			'input_padding',
-			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
+		
 		$this->add_control(
 			'input_margin',
 			[
@@ -1143,198 +860,39 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-authentication-form-field-inner' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
-
-		$this->start_controls_tabs(
-			'input_style_tabs'
-		);
-
-		$this->start_controls_tab(
-			'input_style_normal_tab',
-			[
-				'label' => esc_html__( 'Normal', 'easy-elements' ),
-			]
-		);
 		$this->add_control(
-			'input_text_color',
+			'input_border_radius',
 			[
-				'label' => esc_html__( 'Text Color', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'color: {{VALUE}}',
+				'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-form-control, {{WRAPPER}} .eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-authentication-form-field-inner' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
-		// Global Background Color Control (only when global mode is selected)
-		$this->add_control(
-			'input_background_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'input_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control',
+				'name' => 'field_wrapper_border',
+				'selector' => '{{WRAPPER}} form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-form-control, {{WRAPPER}} .eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-authentication-form-field-inner',
 			]
 		);
+		
 		$this->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
-				'name' => 'input_box_shadow',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control',
+				'name' => 'field_wrapper_box_shadow',
+				'selector' => '{{WRAPPER}} form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-form-control, {{WRAPPER}} .eel-input-has-icon .eel-authentication-form-field:not(.eel-authentication-form-submit-field, {{WRAPPER}} .eel-authentication-form-cta-field) .eel-authentication-form-field-inner',
 			]
 		);
-		$this->end_controls_tab();
 
-		$this->start_controls_tab(
-			'input_style_hover_tab',
-			[
-				'label' => esc_html__( 'Hover', 'easy-elements' ),
-			]
-		);
-		$this->add_control(
-			'input_text_color_hover',
-			[
-				'label' => esc_html__( 'Text Color', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control:hover' => 'color: {{VALUE}}',
-				],
-			]
-		);
-		// Global Background Color Control (only when global mode is selected)
-		$this->add_control(
-			'input_background_color_hover',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control:hover' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'input_border_hover',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:hover',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'input_box_shadow_hover',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:hover',
-			]
-		);
-		$this->end_controls_tab();
-
-		$this->start_controls_tab(
-			'input_style_focus_tab',
-			[
-				'label' => esc_html__( 'Focus', 'easy-elements' ),
-			]
-		);
-		$this->add_control(
-			'input_text_color_focus',
-			[
-				'label' => esc_html__( 'Text Color', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control:focus' => 'color: {{VALUE}}',
-				],
-			]
-		);
-		// Global Background Color Control (only when global mode is selected)
-		$this->add_control(
-			'input_background_color_focus',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-control:focus' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'input_border_focus',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:focus',
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
-			[
-				'name' => 'input_box_shadow_focus',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-control:focus',
-			]
-		);
-		$this->end_controls_tab();
-
-
-		$this->end_controls_tabs();
-
-		$this->add_control(
-			'field_label_styles',
-			[
-				'label' => esc_html__( 'Label', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
-				'separator' => 'before',
-				'condition' => [
-						'show_icon' => ['yes'],
-					],
-			]
-		);
-		$this->add_control(
-			'field_label_color',
-			[
-				'label'     => esc_html__( 'Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label' => 'color: {{VALUE}};',
-				],
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'field_label_typography',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label',
-			]
-		);
-		$this->add_control(
-			'field_label_padding',
-			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_control(
-			'field_label_margin',
-			[
-				'label' => esc_html__( 'Margin', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
 		$this->add_control(
 			'field_icon_styles',
 			[
@@ -1342,10 +900,11 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-						'show_icon' => ['yes'],
-					],
+					'show_icon' => ['yes'],
+				],
 			]
 		);
+
 		$this->add_control(
 			'icon_color',
 			[
@@ -1355,67 +914,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon svg' => 'fill: {{VALUE}};',
 				],
-			]
-		);
-		$this->add_control(
-			'icon_box_background_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-		// Border Control
-		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			[
-				'name'     => 'icon_box_button_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-field-icon',
-			]
-		);
-		$this->add_control(
-			'icon_box_padding',
-			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-		$this->add_responsive_control(
-			'icon_box_size',
-			[
-				'label' => esc_html__('Icon Box Width', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px', '%', 'em'],
-				'range' => [
-					'px' => [
-						'min' => 10,
-						'max' => 50,
-					],
-					'em' => [
-						'min' => 0.5,
-						'max' => 10,
-					],
-					'%' => [
-						'min' => 1,
-						'max' => 100,
-					],
-				],
-				'default' => [
-					'unit' => '%',
-					'size' => 20,
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon' => 'width: {{SIZE}}{{UNIT}};',
-				],
 				'condition' => [
-						'show_icon' => ['yes'],
-					],
+					'show_icon' => ['yes'],
+				],
 			]
 		);
 		$this->add_responsive_control(
@@ -1436,17 +937,75 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 				'default' => [
 					'unit' => 'px',
-					'size' => 26,
+					'size' => 18,
 				],
 				'selectors' => [
 					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
 					'{{WRAPPER}} .eel-authentication-form .eel-form-field-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
-						'show_icon' => ['yes'],
-					],
+					'show_icon' => ['yes'],
+				],
 			]
 		);
+		$this->end_controls_section();
+
+
+		// ========================================
+		// STYLE SECTION - Fields Style
+		// ========================================
+		$this->start_controls_section(
+			'form_label_style_section',
+			[
+				'label' => esc_html__( 'Label', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_label' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'field_label_color',
+			[
+				'label'     => esc_html__( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label' => 'color: {{VALUE}};',
+				],
+				'condition' => [
+					'show_label' => ['yes'],
+				],
+			]
+		);
+		
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'field_label_typography',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label',
+				'separator' => 'before',
+				'condition' => [
+					'show_label' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'field_label_margin',
+			[
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'show_label' => ['yes'],
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		// ========================================
@@ -1489,31 +1048,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_responsive_control(
-			'links_align',
-			[
-					'label' => esc_html__( 'Alignment', 'easy-elements' ),
-					'type' => \Elementor\Controls_Manager::CHOOSE,
-					'options' => [
-						'flex-start' => [
-							'title' => esc_html__( 'Left', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-left',
-						],
-						'center' => [
-							'title' => esc_html__( 'Center', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-center',
-						],
-						'flex-end' => [
-							'title' => esc_html__( 'Right', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-right',
-						],
-					],
-					'toggle' => true,
-					'selectors' => [
-						'{{WRAPPER}} .eel-authentication-form a' => 'justify-content: {{VALUE}};',
-					],
-			]
-		);
 		// Border Control
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
@@ -1530,17 +1064,41 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'submit_button_style_section',
 			[
-				'label' => esc_html__( 'Submit Button', 'easy-elements' ),
+				'label' => esc_html__( 'Submit', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+
+		$this->start_controls_tabs('submit_button_style_tabs');
+
+		$this->start_controls_tab(
+			'submit_button_normal_tab',
 			[
-				'name' => 'submit_button_wrapper_border',
-				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field',
+				'label' => esc_html__('Normal', 'easy-elements'),
 			]
 		);
+
+		$this->add_control(
+			'submit_button_color',
+			[
+				'label'     => esc_html__( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-submit-button' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-form-btn-icon svg path' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'submit_button_background_color',
+				'types' => [ 'classic', 'gradient', 'video' ],
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-submit-button',
+			]
+		);
+
 		$this->add_control(
 			'submit_button_wrapper_padding',
 			[
@@ -1548,10 +1106,11 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-submit-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
+
 		$this->add_control(
 			'submit_button_wrapper_margin',
 			[
@@ -1559,7 +1118,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-authentication-form-field-inner.eel-authentication-form-submit-field' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-submit-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1595,35 +1154,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);	
 
-		// Button Spacing Control
-		$this->add_responsive_control(
-			'submit_button_spacing',
-			[
-				'label'      => esc_html__( 'Button Spacing', 'easy-elements' ),
-				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', 'em' ],
-				'range'      => [
-					'px' => [
-						'min'  => 0,
-						'max'  => 50,
-						'step' => 1,
-					],
-					'em' => [
-						'min'  => 0,
-						'max'  => 3,
-						'step' => 0.1,
-					],
-				],
-				'default'    => [
-					'unit' => 'px',
-					'size' => 10,
-				],
-				'selectors'  => [
-					'{{WRAPPER}} .eel-submit-buttons' => 'gap: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-
 		// Border Radius Control
 		$this->add_control(
 			'submit_button_border_radius',
@@ -1632,7 +1162,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .eel-submit-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-submit-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1642,7 +1172,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'     => 'submit_button_border',
-				'selector' => '{{WRAPPER}} .eel-submit-button',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-submit-button',
 			]
 		);
 
@@ -1651,158 +1181,10 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'submit_button_box_shadow',
-				'selector' => '{{WRAPPER}} .eel-submit-button',
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-submit-button',
 			]
 		);
 
-		$this->add_control(
-			'submit_button_color',
-			[
-				'label'     => esc_html__( 'Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button' => 'color: {{VALUE}} !important;',
-				],
-			]
-		);
-
-		// Global Background Color Control (only when global mode is selected)
-		$this->add_control(
-			'submit_button_background_color',
-			[
-				'label'     => esc_html__( 'Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button' => 'background-color: {{VALUE}} !important;',
-				],
-			]
-		);
-
-		// Global Hover Background Color Control
-		$this->add_control(
-			'submit_button_background_hover_color',
-			[
-				'label'     => esc_html__( 'Hover Background Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button:hover' => 'background-color: {{VALUE}} !important; border-color: {{VALUE}} !important;',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'submit_button_icon_spacing',
-			[
-				'label' => esc_html__('Icon Spacing', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'max' => 50,
-					],
-					'em' => [
-						'min' => 0,
-						'max' => 10,
-					],
-				],
-				'default' => [
-					'unit' => 'px',
-					'size' => 8,
-				],
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button .eel-submit-button-icon-before' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .eel-submit-button .eel-submit-button-icon-after' => 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
-					'{{WRAPPER}} .eel-submit-button i.eel-submit-button-icon-before' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .eel-submit-button i.eel-submit-button-icon-after' => 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
-					'{{WRAPPER}} .eel-submit-button svg.eel-submit-button-icon-before' => 'margin-right: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .eel-submit-button svg.eel-submit-button-icon-after' => 'margin-left: {{SIZE}}{{UNIT}}; margin-right: 0;',
-				],
-				'condition' => [
-					'submit_button_icon[value]!' => '',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'submit_button_alignment',
-			[
-					'label' => esc_html__( 'Alignment', 'easy-elements' ),
-					'type' => \Elementor\Controls_Manager::CHOOSE,
-					'options' => [
-						'left' => [
-							'title' => esc_html__( 'Left', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-left',
-						],
-						'center' => [
-							'title' => esc_html__( 'Center', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-center',
-						],
-						'right' => [
-							'title' => esc_html__( 'Right', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-right',
-						],
-					],
-					'toggle' => true,
-					'selectors' => [
-						'{{WRAPPER}} .eel-submit-button-field' => 'text-align: {{VALUE}};',
-					],
-			]
-		);
-		$this->add_responsive_control(
-			'submit_button_text_alignment',
-			[
-					'label' => esc_html__( 'Text Alignment', 'easy-elements' ),
-					'type' => \Elementor\Controls_Manager::CHOOSE,
-					'options' => [
-						'left' => [
-							'title' => esc_html__( 'Left', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-left',
-						],
-						'center' => [
-							'title' => esc_html__( 'Center', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-center',
-						],
-						'right' => [
-							'title' => esc_html__( 'Right', 'easy-elements' ),
-							'icon'  => 'eicon-text-align-right',
-						],
-					],
-					'toggle' => true,
-					'selectors' => [
-						'{{WRAPPER}} .eel-submit-button' => 'text-align: {{VALUE}};',
-					],
-			]
-		);
-
-		// Global Icon Color Control
-		$this->add_control(
-			'submit_button_icon_color',
-			[
-				'label'     => esc_html__( 'Icon Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .eel-submit-button svg' => 'fill: {{VALUE}};',
-				],
-			]
-		);
-
-		// Global Hover Icon Color Control
-		$this->add_control(
-			'submit_button_icon_hover_color',
-			[
-				'label'     => esc_html__( 'Hover Icon Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => '#ffffff',
-				'selectors' => [
-					'{{WRAPPER}} .eel-submit-button:hover i'   => 'color: {{VALUE}};',
-					'{{WRAPPER}} .eel-submit-button:hover svg' => 'fill: {{VALUE}};',
-				],
-			]
-		);
-		
 		// Icon Size Control
 		$this->add_control(
 			'submit_button_icon_size',
@@ -1833,8 +1215,76 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->end_controls_section();
+		// Icon Horizontal Position
+		$this->add_responsive_control(
+			'submit_button_icon_position_x',
+			[
+				'label' => esc_html__( 'Icon Horizontal Position', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [ 'min' => -100, 'max' => 100 ],
+					'%'  => [ 'min' => -100, 'max' => 100 ],
+					'em' => [ 'min' => -5, 'max' => 5 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-form-btn-icon' => 'left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
 
+		// Icon Vertical Position
+		$this->add_responsive_control(
+			'submit_button_icon_position_y',
+			[
+				'label' => esc_html__( 'Icon Vertical Position', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em' ],
+				'range' => [
+					'px' => [ 'min' => -100, 'max' => 100 ],
+					'%'  => [ 'min' => -100, 'max' => 100 ],
+					'em' => [ 'min' => -5, 'max' => 5 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-form-btn-icon' => 'top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+
+		$this->end_controls_tab(); 
+
+		$this->start_controls_tab(
+			'submit_button_hover_tab',
+			[
+				'label' => esc_html__('Hover', 'easy-elements'),
+			]
+		);
+
+		// Button Hover Color Control
+		$this->add_control(
+			'submit_button_hover_color',
+			[
+				'label'     => esc_html__( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-authentication-form .eel-submit-button:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-submit-button:hover svg path' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'submit_button_hover_bg_color',
+				'types' => [ 'classic', 'gradient', 'video' ],
+				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-submit-button:hover',
+			]
+		);
+
+		$this->end_controls_tab();
+		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'message_style_section',
@@ -1850,6 +1300,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .eel-authentication-form .eel-form-status',
 			]
 		);
+
 		$this->add_control(
 			'msg_padding',
 			[
@@ -1861,17 +1312,19 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
 		$this->add_control(
 			'msg_margin',
 			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-authentication-form .eel-form-status' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-authentication-form .eel-form-status' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
+
 		$this->add_control(
 			'success_message_styles',
 			[
@@ -1898,8 +1351,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
-		);
-		
+		);		
 		$this->add_control(
 			'error_message_color',
 			[
@@ -1926,7 +1378,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$show_ajax_loader = !empty($settings['show_ajax_loader']) ? $settings['show_ajax_loader'] : 'yes';
 		$show_label = !empty($settings['show_label']) ? $settings['show_label'] : '';
 		$show_icon = !empty($settings['show_icon']) ? $settings['show_icon'] : '';
-
+		$show_icons = !empty($settings['show_icon']) ? 'eel-input-has-icon' : '';
 		$show_success_message = !empty($settings['show_success_message']) ? $settings['show_success_message'] : 'yes';
 		$show_error_message = !empty($settings['show_error_message']) ? $settings['show_error_message'] : 'yes';
 		$login_success_message = !empty($settings['login_success_message']) ? $settings['login_success_message'] : 'Login Success';
@@ -1951,10 +1403,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$login_fields = !empty($settings['login_fields']) ? $settings['login_fields'] : '';
 	
 		?>
-		<form method="post" class="eel-authentication-form eel-login-form">
+		<form method="post" class="eel-authentication-form eel-login-form <?php echo esc_attr( $show_icons ); ?>">
 			<input type="hidden" name="login_redirect_link" value="<?php echo esc_url( $redirect_link_after_login )?>">
 			<input type="hidden" name="empty_error_msg" value="<?php echo esc_attr( $empty_error_message )?>">
-
 			<?php 
 				if(!empty($login_fields) && is_array($login_fields)) {
 					foreach ($login_fields as $field) {
@@ -2030,7 +1481,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			<div class="eel-authentication-form-field eel-authentication-form-submit-field">
 				<div class="eel-authentication-form-field-inner">
 					<div class="eel-form-control-wrap">
-						<button type="submit" name="eel_login_submit" class="eel-submit-button"/>
+						<button type="submit" name="eel_login_submit" class="eel-submit-button">
 						<?php 
 							if(!empty($submit_button_icon) && $submit_button_icon_position == 'before') {
 								?>
@@ -2096,6 +1547,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$show_ajax_loader = !empty($settings['show_ajax_loader']) ? $settings['show_ajax_loader'] : 'yes';
 		$show_label = !empty($settings['show_label']) ? $settings['show_label'] : '';
 		$show_icon = !empty($settings['show_icon']) ? $settings['show_icon'] : '';
+		$show_icons = !empty($settings['show_icon']) ? 'eel-input-has-icon' : '';
 
 		$show_success_message = !empty($settings['show_success_message']) ? $settings['show_success_message'] : 'yes';
 		$show_error_message = !empty($settings['show_error_message']) ? $settings['show_error_message'] : 'yes';
@@ -2122,7 +1574,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		
 	
 		?>
-		<form method="post" class="eel-authentication-form eel-register-form">
+		<form method="post" class="eel-authentication-form eel-register-form <?php echo esc_attr( $show_icons ); ?>">
 			<input type="hidden" name="register_redirect_link" value="<?php echo esc_url( $redirect_link_after_register )?>">
 			<input type="hidden" name="role" value="<?php echo esc_attr( $role )?>">
 			<input type="hidden" name="auto_login_after_registration" value="<?php echo esc_attr( $auto_login_after_registration )?>">
@@ -2147,11 +1599,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						$max_length = !empty($field['max_length']) ? $field['max_length'] : '';
 						$width = !empty($field['width']['size']) ? $field['width']['size'] . $field['width']['unit'] : '';
 
-						if($type =='custom' && !empty($meta_key)){
-							
-							$type = 'custom_meta[' . $meta_key . ']';   // -> custom[my_key]
-							$id = 'eel_' . $meta_key;
-						
+						if($type =='custom' && !empty($meta_key)){							
+							$type = 'custom_meta[' . $meta_key . ']';
+							$id = 'eel_' . $meta_key;						
 						}
 
 						if($type =='consent') {
