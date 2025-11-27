@@ -89,7 +89,7 @@ function easyel_get_extension_fields() {
             'label'   => __('Sticky Elements', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/sticky-elements.svg',
             'is_pro'  => true,
-            'group' => 'GSAP Extensions',
+            'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_cursor_hover_effect' => [
@@ -133,6 +133,15 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
             'is_pro'  => true,
             'upcoming' => true,
+            'group' => 'GSAP Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/',
+        ],
+
+        'enable_smooth_scroller' => [
+            'label'   => __('Scroll Smoother', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'is_pro'  => true,
+            'setting' => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
@@ -191,6 +200,14 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
+        ],
+        'enable_global_badge' => [
+            'label'   => __('Global Badge', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/live-copy.svg',
+            'is_pro'  => true,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/docs/global-badge/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/lobal-badge/',
         ],
         
     ];

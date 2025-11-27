@@ -19,6 +19,7 @@ foreach ($fields as $key => $data) {
 ?>
 
 <div class=" easyel-extension-main-wrapper">
+    <div id="easyel-message-box"></div>
     <div class="form-table easyel-extension">
         <h1 class="easyel-dashboard-heading"><?php esc_html_e('Extensions','easy-elements');?></h1>
         <?php foreach($grouped_fields as $group_name => $group_fields) : 
@@ -46,6 +47,7 @@ foreach ($fields as $key => $data) {
                 <?php foreach($group_fields as $key => $data) : 
                     $is_pro_enable = $data['is_pro'];
                     $is_upcoming_enable = isset( $data['upcoming'] ) ? $data['upcoming'] : '';
+                    $is_settings_enable = isset( $data['setting'] ) ? $data['setting'] : '';
                     $is_pro        = $is_pro_enable && ! class_exists('Easy_Elements_Pro');
                     $pro_class     = $is_pro ? ' easyel-pro-enable' : '';
                     $pro_widget    = $is_pro_enable ? ' easyel-pro-widget' : '';
@@ -67,6 +69,7 @@ foreach ($fields as $key => $data) {
                                         <?php esc_html_e( 'Pro', 'easy-elements' )?>
                                     </div>
                                 <?php } ?>
+                                
                                 <img src="<?php echo esc_url( $data['icon'] ); ?>" alt="">
                             </div>
                             <div class="easyel-widget-text">
@@ -82,6 +85,12 @@ foreach ($fields as $key => $data) {
                                         <i class="easyelIcon-document"></i>
                                         <?php esc_html_e('Doc', 'easy-elements'); ?>
                                     </a>
+                                    <?php 
+                                    if( $is_settings_enable ) {
+                                    ?>
+                                    <span class="easyel-scroll-smoother-popup-setting dashicons dashicons-admin-generic"></span>
+                                    <?php } ?>
+
                                 </div>
                             </div>
                         </div>
@@ -114,3 +123,4 @@ foreach ($fields as $key => $data) {
         <?php endforeach; ?>
     </div>
 </div>
+<?php do_action('easyel_smooth_scroller_popup'); ?>
