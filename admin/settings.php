@@ -1376,7 +1376,7 @@ class Easyel_Elements {
         }
 
         // Sanitize deeply
-        $settings = map_deep($_POST['settings'], 'sanitize_text_field');
+        $settings = map_deep( wp_unslash( $_POST['settings'] ), 'sanitize_text_field');
 
         // Save all settings under one option name
         update_option('easyel_scroll_smoother_settings', $settings);

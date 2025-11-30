@@ -1594,7 +1594,7 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 								$colspan = ( isset( $headeritem['colspan'], $headeritem['advance'] ) && $headeritem['colspan'] === 'yes' && $headeritem['advance'] === 'yes' ) ? 'colspan="' . esc_attr( $headeritem['colspannumber'] ) . '"' : '';
 
 								echo '<th class="header-title elementor-inline-editing elementor-repeater-item-' . esc_attr( $headeritem['_id'] ) . '" '
-									. $colspan . ' '
+									. esc_attr( $colspan ) . ' '
 									// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									. $this->get_render_attribute_string( $repeater_setting_key ) . '>';
 
@@ -1729,7 +1729,7 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 									: '';
 
 								echo '<th class="footer-title elementor-inline-editing elementor-repeater-item-' . esc_attr( $footeritem['_id'] ) . '" ' 
-									.  $colspan . ' ' 
+									.  esc_attr( $colspan ) . ' ' 
 									// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									. $this->get_render_attribute_string( $repeater_setting_key ) 
 									. '>' 
