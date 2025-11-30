@@ -1268,7 +1268,7 @@ class Easyel_Elements {
                                 <input type="number" 
                                     name="smooth_scroll_step_size" 
                                     min="1" max="200" step="1"
-                                    value="<?php echo isset($options['smooth_scroll_step_size']) ? esc_attr($options['smooth_scroll_step_size']) : '50'; ?>">
+                                    value="<?php echo isset($options['smooth_scroll_step_size']) ? esc_attr($options['smooth_scroll_step_size']) : '5'; ?>">
                             </label>
                         </div>
 
