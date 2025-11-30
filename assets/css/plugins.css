@@ -1947,7 +1947,10 @@ body.sticky-enabled-overlap{
 /* Overlay */
 .entro-all-video-popup-wrap {
     position: fixed;
-    top: 0; right: 0; bottom: 0; left: 0; /* <-- overlay fill */
+    top: 0; 
+    right: 0; 
+    bottom: 0;
+    left: 0;
     display: none;
     align-items: center;
     justify-content: center;
@@ -1969,7 +1972,7 @@ body.sticky-enabled-overlap{
   /* Close button */
   .entro-all-video-popup-close {
     position: absolute;
-    top: -40px;              /* sits above the frame */
+    top: -50px;              /* sits above the frame */
     right: 0;
     font-size: 32px;
     background: none;

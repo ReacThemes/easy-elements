@@ -7,6 +7,12 @@
   font-size: 24px;
 }
 
+.eel-post-comments-widget #comments .comment-form input, .eel-post-comments-widget #comments .comment-form textarea {
+  border: 1px solid #ddd;
+  border-radius: 0;
+  padding: 0.5rem 1rem;
+}
+
 @media (max-width: 767px) {
   .comments-area .comment-list li.comment .comment-body {
     padding-left: 0;

@@ -64,11 +64,176 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'default' => '',
 			]
 		);
+		$this->end_controls_section();	
+
+
+		$this->start_controls_section(
+			'form_content_label',
+			[
+				'label' => __( 'Label', 'easy-elements' ),
+				'tab' => Controls_Manager::TAB_CONTENT,
+			]
+		);
+		
+		$this->add_control(
+			'input_label_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'input_label_margin',[
+				'label' => __( 'Margin', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		// Input Color Picker
+		$this->add_group_control(
+    		\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'input_label_typography',
+				'label' => __( 'Typography', 'easy-elements' ),
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label',
+				'description' => __( 'Customize the typography for form field labels', 'easy-elements' ),
+			]
+		);
+		$this->end_controls_section();	
+		
+		// form style 
+		$this->start_controls_section(
+			'form_content',
+			[
+				'label' => __( 'Input', 'easy-elements' ),
+				'tab' => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		// Input Color Picker
+		$this->add_control(
+			'input_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'input_background',
+				'label' => __( 'Background', 'easy-elements' ), 
+				'types' => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
+				'description' => __( 'Customize the background for form input fields', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control(
+			'input_focus_color',
+			[
+				'label' => __( 'Focus Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:focus, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea:focus' => 'color: {{VALUE}};',
+				],
+				'description' => __( 'Select the text color for form fields when focused', 'easy-elements' ),
+			]
+		);
+
+		$this->add_group_control(
+    		\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'input_form_typography',
+				'label' => __( 'Input Typography', 'easy-elements' ),
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
+				'description' => __( 'Customize the typography for form field inputs', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control(
+			'placeholder_color',
+			[
+				'label' => __( 'Placeholder Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input::placeholder, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea::placeholder' => 'color: {{VALUE}};',
+				],
+				'description' => __( 'Select the color for placeholder text in form fields', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control(
+			'input_focus_border_color',
+			[
+				'label' => __( 'Focus Border Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					// Use :focus-visible for better accessibility
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:focus-visible, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea:focus-visible' => 'outline-color: {{VALUE}} !important;',
+				],
+				'description' => __( 'Select the border color for form fields when focused via keyboard navigation', 'easy-elements' ),
+			]
+		);
+
+		$this->add_responsive_control(
+			'input_form_padding',[
+				'label' => __( 'Padding', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'input_border_radius',
+			[
+				'label' => __( 'Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'input_border',
+				'label' => __( 'Border', 'easy-elements' ),
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'comments_content_button_style',
+			[
+				'label' => __( 'Button', 'easy-elements' ),
+				'tab' => Controls_Manager::TAB_CONTENT,
+			]
+		);
 
 		$this->add_control(
             'button_color',
             [
-                'label' => esc_html__( 'Button Text Color', 'easy-elements' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .comment-respond .form-submit #submit' => 'color: {{VALUE}};',
@@ -78,7 +243,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
             'button_hover_color',
             [
-                'label' => esc_html__( 'Button Hover Text Color', 'easy-elements' ),
+                'label' => esc_html__( 'Color (Hover)', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'color: {{VALUE}};',
@@ -88,7 +253,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
             'button_bg_color',
             [
-                'label' => esc_html__( 'Button Background', 'easy-elements' ),
+                'label' => esc_html__( 'Background', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .comment-respond .form-submit #submit' => 'background: {{VALUE}};',
@@ -98,7 +263,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
             'button_bg_hover_color',
             [
-                'label' => esc_html__( 'Button Hover Background', 'easy-elements' ),
+                'label' => esc_html__( 'Background (Hover)', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'background: {{VALUE}};',
@@ -123,187 +288,8 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-		$this->end_controls_section();	
-		
-		// form style 
-		$this->start_controls_section(
-			'form_content',
-			[
-				'label' => __( 'Form', 'easy-elements' ),
-				'tab' => Controls_Manager::TAB_CONTENT,
-			]
-		);
-		// Input Color Picker
-		$this->add_group_control(
-    		\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'input_label_typography',
-				'label' => __( 'Label Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .comment-form-comment label, 
-							{{WRAPPER}} .comment-form-author label, 
-							{{WRAPPER}} .comment-form-email label, 
-							{{WRAPPER}} .comment-form-url label',
-				'description' => __( 'Customize the typography for form field labels', 'easy-elements' ),
-			]
-		);
-		$this->add_control(
-			'input_label_color',
-			[
-				'label' => __( 'Label Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment label' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-author label' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-email label' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-url label' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'input_label_margin',[
-				'label' => __( 'Label Margin', 'easy-elements' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-author label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-email label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-url label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
-    		\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'input_form_typography',
-				'label' => __( 'Input Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .comment-form-comment textarea, 
-							{{WRAPPER}} .comment-form-author input, 
-							{{WRAPPER}} .comment-form-email input, 
-							{{WRAPPER}} .comment-form-url input',
-				'description' => __( 'Customize the typography for form field inputs', 'easy-elements' ),
-			]
-		);
-		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
-			[
-				'name' => 'input_background',
-				'label' => __( 'Input Background', 'easy-elements' ), // Added label for clarity
-				'types' => ['classic', 'gradient'], // Removed 'video' as it's not typically used for form fields
-				'selector' => '{{WRAPPER}} .comment-form-comment textarea, 
-							{{WRAPPER}} .comment-form-author input, 
-							{{WRAPPER}} .comment-form-email input, 
-							{{WRAPPER}} .comment-form-url input',
-				'description' => __( 'Customize the background for form input fields', 'easy-elements' ),
-			]
-		);
-
-		// Input Color Picker
-		$this->add_control(
-			'input_color',
-			[
-				'label' => __( 'Input Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment textarea' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-author input' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-email input' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-url input' => 'color: {{VALUE}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'input_focus_color',
-			[
-				'label' => __( 'Input Focus Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment textarea:focus' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-author input:focus' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-email input:focus' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-url input:focus' => 'color: {{VALUE}};',
-				],
-				'description' => __( 'Select the text color for form fields when focused', 'easy-elements' ),
-			]
-		);
-
-		$this->add_control(
-			'placeholder_color',
-			[
-				'label' => __( 'Placeholder Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment textarea::placeholder' => 'color: {{VALUE}} ;',
-					'{{WRAPPER}} .comment-form-author input::placeholder' => 'color: {{VALUE}};',
-					'{{WRAPPER}} .comment-form-email input::placeholder' => 'color: {{VALUE}} ;',
-					'{{WRAPPER}} .comment-form-url input::placeholder' => 'color: {{VALUE}};',
-				],
-				'description' => __( 'Select the color for placeholder text in form fields', 'easy-elements' ),
-			]
-		);
-
-		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
-			[
-				'name' => 'input_border',
-				'label' => __( 'Input Border', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .comment-form-comment textarea, 
-							{{WRAPPER}} .comment-form-author input, 
-							{{WRAPPER}} .comment-form-email input, 
-							{{WRAPPER}} .comment-form-url input',
-			]
-		);
-
-		$this->add_control(
-			'input_focus_border_color',
-			[
-				'label' => __( 'Focus Border Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					// Use :focus-visible for better accessibility
-					'{{WRAPPER}} .comment-form-comment textarea:focus-visible' => 'outline-color: {{VALUE}} !important;',
-					'{{WRAPPER}} .comment-form-author input:focus-visible' => 'outline-color: {{VALUE}} !important;',
-					'{{WRAPPER}} .comment-form-email input:focus-visible' => 'outline-color: {{VALUE}} !important;',
-					'{{WRAPPER}} .comment-form-url input:focus-visible' => 'outline-color: {{VALUE}} !important;',
-				],
-				'description' => __( 'Select the border color for form fields when focused via keyboard navigation', 'easy-elements' ),
-			]
-		);
-
-		$this->add_responsive_control(
-			'input_form_padding',[
-				'label' => __( 'Input Padding', 'easy-elements' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-author input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-email input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-url input' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'input_border_radius',
-			[
-				'label' => __( 'Border Radius', 'easy-elements' ),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%', 'em' ],
-				'selectors' => [
-					'{{WRAPPER}} .comment-form-comment textarea' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-author input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-email input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					'{{WRAPPER}} .comment-form-url input' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
 
 		$this->end_controls_section();
-
 	}
 	
 

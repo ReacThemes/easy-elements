@@ -1,11 +1,11 @@
 @font-face {
   font-family: 'easy-icons';
-  src: url('../font/easy-icons.eot?41300004');
-  src: url('../font/easy-icons.eot?41300004#iefix') format('embedded-opentype'),
-       url('../font/easy-icons.woff2?41300004') format('woff2'),
-       url('../font/easy-icons.woff?41300004') format('woff'),
-       url('../font/easy-icons.ttf?41300004') format('truetype'),
-       url('../font/easy-icons.svg?41300004#easy-icons') format('svg');
+  src: url('../font/easy-icons.eot?77180076');
+  src: url('../font/easy-icons.eot?77180076#iefix') format('embedded-opentype'),
+       url('../font/easy-icons.woff2?77180076') format('woff2'),
+       url('../font/easy-icons.woff?77180076') format('woff'),
+       url('../font/easy-icons.ttf?77180076') format('truetype'),
+       url('../font/easy-icons.svg?77180076#easy-icons') format('svg');
   font-weight: normal;
   font-style: normal;
 }
@@ -15,7 +15,7 @@
 @media screen and (-webkit-min-device-pixel-ratio:0) {
   @font-face {
     font-family: 'easy-icons';
-    src: url('../font/easy-icons.svg?41300004#easy-icons') format('svg');
+    src: url('../font/easy-icons.svg?77180076#easy-icons') format('svg');
   }
 }
 */
@@ -130,5 +130,6 @@
 .easyelIcon-progress-bar:before { content: '\e849'; } /* '' */
 .easyelIcon-title-scrolltrigger:before { content: '\e84a'; } /* '' */
 .easyelIcon-twitter:before { content: '\e84b'; } /* '' */
+.easyelIcon-calculator:before { content: '\e84c'; } /* '' */
 .easyelIcon-setting:before { content: '\e84d'; } /* '' */
 .easyelIcon-license-pro:before { content: '\e84e'; } /* '' */

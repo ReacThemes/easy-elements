@@ -981,8 +981,8 @@ class Easyel_Elements {
                 'group'       => 'Animations',
                 'tab' => 'widget',
             ],
-            'bmi_Calculator' => [
-                'icon'        => 'easyelIcon-image-carousel',
+            'bmi_calculator' => [
+                'icon'        => 'easyelIcon-calculator',
                 'title'       => 'BMI Calculator',
                 'description' => 'BMI Calculator.',
                 'demo_url'    => 'https://wpeasyelements.com/bmi-calculator/',
