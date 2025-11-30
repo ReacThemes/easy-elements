@@ -86,3 +86,10 @@
     height: 40px;
     border-radius: 50%;
 }
+
+.elementor-control-easyel_custom_contents_ordering .elementor-repeater-tool-duplicate,
+.elementor-control-easyel_custom_contents_ordering .elementor-repeater-tool-remove,
+.elementor-control-easyel_custom_contents_ordering .elementor-repeater-add
+{
+    display: none !important;
+}

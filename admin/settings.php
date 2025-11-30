@@ -1140,8 +1140,8 @@ class Easyel_Elements {
                 'icon'        => 'easyelIcon-facebook-feed',
                 'title'       => 'Facebook Feed',
                 'description' => 'This Widget is facebook feeds',
-                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
-                'docx_url'    => 'https://wpeasyelements.comdocs/protected-content/',
+                'demo_url'    => 'https://wpeasyelements.com/facebook-feed/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/facebook-feed/',
                 'is_pro'      => true,
                 'group'       => 'Social Media Feeds',
                 'tab' => 'widget',
@@ -1151,7 +1151,7 @@ class Easyel_Elements {
                 'title'       => 'Instagram Feed',
                 'description' => 'This Widget is instagram feeds',
                 'demo_url'    => 'https://wpeasyelements.com/instagram-feed/',
-                'docx_url'    => 'https://wpeasyelements.comdocs/instagram-feed/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/instagram-feed/',
                 'is_pro'      => true,
                 'group'       => 'Social Media Feeds',
                 'tab' => 'widget',
@@ -1166,16 +1166,7 @@ class Easyel_Elements {
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
-            'product_grid' => [
-                'icon'        => 'easyelIcon-process-grid',
-                'title'       => 'Product Grid',
-                'description' => 'This Widget is Product Grid',
-                'demo_url'    => 'https://wpeasyelements.com/register/',
-                'docx_url'    => 'https://wpeasyelements.com/register/',
-                'upcoming' => true,
-                'group'       => 'WooCommerce',
-                'tab' => 'widget',
-            ], 
+           
 
             
         ];
@@ -1280,8 +1271,6 @@ class Easyel_Elements {
                                     value="<?php echo isset($options['animationTime']) ? esc_attr($options['animationTime']) : '80'; ?>">
                             </label>
                         </div>
-
-                        
 
                         <!-- Enable Pulse Algorithm -->
                         <div class="easyel-smooth-scroll-item">
