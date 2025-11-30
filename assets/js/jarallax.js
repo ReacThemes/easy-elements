@@ -2,7 +2,8 @@
  * Jarallax v2.2.1 (https://github.com/nk-o/jarallax)
  * Copyright 2024 nK <https://nkdev.info>
  * Licensed under MIT (https://github.com/nk-o/jarallax/blob/master/LICENSE)
- */
+*/
+
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define(factory) :
