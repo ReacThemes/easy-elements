@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,9 @@ Extensions (Pro):
 8. [Live Copy Paste](https://wpeasyelements.com/extensions/live-copy/)-  Copy any design from the Easy Elements demo site directly into your Elementor editor with one click.
 9. [Custom CSS](https://wpeasyelements.com/docs/custom-css/)-  You can add custom css to your element from Elementor
 10. [Daynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
+11. [Smroll Smoother] - Enable smooth and intuitive website navigation for users.
+12. [Global Badge] - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
+
 
 
 == Installation ==
@@ -173,6 +176,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.0 =
+* Added: BMI Calculator
+* Fixed: Duplicator Issue fixed
 
 = 1.1.0 =
 * Added: Login/Register Widget

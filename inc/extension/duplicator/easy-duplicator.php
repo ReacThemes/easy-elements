@@ -85,7 +85,7 @@ final class Easy_Duplicator {
 	public function easyel_duplicate_post_as_draft() {
 
 		$post_id = isset($_GET['post']) ? absint($_GET['post']) : 0;
-		$nonce   = isset($_GET['_wpnonce']) ? sanitize_text_field($_GET['_wpnonce']) : '';
+		$nonce   = isset($_GET['_wpnonce']) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 
 		if ( ! $post_id || ! wp_verify_nonce($nonce, 'easyel_duplicate_nonce_' . $post_id) ) {
 			wp_die('Invalid request.');

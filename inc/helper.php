@@ -143,7 +143,8 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-smoother/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/scroll-smoother/',
         ],
         
         'enable_wrapper_link' => [
