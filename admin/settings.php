@@ -1167,12 +1167,11 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ], 
             'product_grid' => [
-                'icon'        => 'easyelIcon-login',
+                'icon'        => 'easyelIcon-process-grid',
                 'title'       => 'Product Grid',
                 'description' => 'This Widget is Product Grid',
                 'demo_url'    => 'https://wpeasyelements.com/register/',
                 'docx_url'    => 'https://wpeasyelements.com/register/',
-               // 'is_pro'      => true,
                 'upcoming' => true,
                 'group'       => 'WooCommerce',
                 'tab' => 'widget',
