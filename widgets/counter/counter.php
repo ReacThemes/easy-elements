@@ -467,7 +467,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Text_Stroke::get_type(),
 			[
 				'name' => 'number_stroke',
-				'selector' => '{{WRAPPER}} .eel-cnt-number',
+				'selector' => '{{WRAPPER}} .eel-cnt-number-wrap',
 			]
 		);	
 
@@ -476,7 +476,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 			[
 				'name'     => 'number_text_shadow',
 				'label'    => esc_html__('Text Shadow', 'easy-elements'),
-				'selector' => '{{WRAPPER}} .eel-cnt-number',
+				'selector' => '{{WRAPPER}} .eel-cnt-number-wrap',
 			]
 		);		
 		$this->end_controls_section();	
