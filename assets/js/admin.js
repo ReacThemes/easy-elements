@@ -578,10 +578,16 @@
 
             var settings = {
                 smooth_scroll_speed: $('input[name="smooth_scroll_speed"]').val(),
-                smooth_scroll_effects: $('input[name="smooth_scroll_effects"]').is(':checked') ? 1 : 0,
+                smooth_scroll_step_size: $('input[name="smooth_scroll_step_size"]').val(),
+                animationTime: $('input[name="animationTime"]').val(),
+
+                smooth_scroll_pulse: $('input[name="smooth_scroll_pulse"]').is(':checked') ? 1 : 0,
                 smooth_scroll_normalize: $('input[name="smooth_scroll_normalize"]').is(':checked') ? 1 : 0,
+                smooth_scroll_enable_mobile: $('input[name="smooth_scroll_enable_mobile"]').is(':checked') ? 1 : 0,
                 smooth_scroll_disable_editor_mode: $('input[name="smooth_scroll_disable_editor_mode"]').is(':checked') ? 1 : 0,
-                smooth_scroll_disable_mobile: $('input[name="smooth_scroll_disable_mobile"]').is(':checked') ? 1 : 0,
+
+                smooth_scroll_excluded: $('input[name="smooth_scroll_excluded"]').val(),
+
                 enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0
             };
 
