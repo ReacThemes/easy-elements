@@ -1161,14 +1161,11 @@ class Easyel_Elements {
                 'title'       => 'Login / Register',
                 'description' => 'This Widget is login and register form',
                 'demo_url'    => 'https://wpeasyelements.com/register/',
-                'docx_url'    => 'https://wpeasyelements.com/register/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/login-register/',
                 'is_pro'      => false,
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
-           
-
-            
         ];
         return apply_filters( 'easyel_available_widgets', $widgets );
     }
