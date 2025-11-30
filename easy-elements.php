@@ -69,6 +69,7 @@ function easy_elements_activate() {
 
         $include_widget = array(
             "easy_table",
+            "bmi_calculator",
         );
 
         $available_elements = Easyel_Elements::get_instance()->easyel_elements_get_available_widgets();

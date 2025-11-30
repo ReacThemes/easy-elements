@@ -1167,12 +1167,11 @@ class Easyel_Elements {
                 'tab' => 'widget',
             ], 
             'product_grid' => [
-                'icon'        => 'easyelIcon-login',
+                'icon'        => 'easyelIcon-process-grid',
                 'title'       => 'Product Grid',
                 'description' => 'This Widget is Product Grid',
                 'demo_url'    => 'https://wpeasyelements.com/register/',
                 'docx_url'    => 'https://wpeasyelements.com/register/',
-               // 'is_pro'      => true,
                 'upcoming' => true,
                 'group'       => 'WooCommerce',
                 'tab' => 'widget',
@@ -1247,29 +1246,51 @@ class Easyel_Elements {
             </div>
 
             <div class="wrapper">
-                <h2 class="easyel-smooth-scroll-heading">Smooth Scroll Settings Below</h2>
+                <h2 class="easyel-smooth-scroll-heading">Smooth Scroll Settings</h2>
                 <form method="post" action="">
                     <div class="easyel-smooth-scroll-settings-main-wrapper">
 
                         <!-- Smooth Speed -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Smooth Speed (1–5):</span>
+                            <span class="easy-field-label">Smooth Speed (0.1–5):</span>
                             <label class="easy-field-item">
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
-                                    min="1" max="5" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2'; ?>">
+                                    min="0.1" max="5" step="0.1"
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '1.2'; ?>">
                             </label>
                         </div>
 
-                        <!-- GSAP Effects -->
+                        <!-- Step Size -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Enable GSAP Effects</span>
+                            <span class="easy-field-label">Scroll Step Size (px)</span>
+                            <label class="easy-field-item">
+                                <input type="number" 
+                                    name="smooth_scroll_step_size" 
+                                    min="1" max="200" step="1"
+                                    value="<?php echo isset($options['smooth_scroll_step_size']) ? esc_attr($options['smooth_scroll_step_size']) : '50'; ?>">
+                            </label>
+                        </div>
+
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Animation Time</span>
+                            <label class="easy-field-item">
+                                <input type="text" 
+                                    name="animationTime" 
+                                    value="<?php echo isset($options['animationTime']) ? esc_attr($options['animationTime']) : '80'; ?>">
+                            </label>
+                        </div>
+
+                        
+
+                        <!-- Enable Pulse Algorithm -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Enable Pulse Algorithm</span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
-                                    name="smooth_scroll_effects" 
+                                    name="smooth_scroll_pulse" 
                                     value="1"
-                                    <?php checked( isset($options['smooth_scroll_effects']) ? $options['smooth_scroll_effects'] : 0, 1 ); ?>>
+                                    <?php checked( isset($options['smooth_scroll_pulse']) ? $options['smooth_scroll_pulse'] : 1, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>
@@ -1281,23 +1302,24 @@ class Easyel_Elements {
                                 <input type="checkbox" 
                                     name="smooth_scroll_normalize" 
                                     value="1"
-                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 0, 1 ); ?>>
+                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 1, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>
 
-                        <!-- Disable Mobile -->
+                        <!-- Enable on Mobile -->
                         <div class="easyel-smooth-scroll-item">
                             <span class="easy-field-label">Enable on Mobile Devices</span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
-                                    name="smooth_scroll_disable_mobile" 
+                                    name="smooth_scroll_enable_mobile" 
                                     value="1"
-                                    <?php checked( isset($options['smooth_scroll_disable_mobile']) ? $options['smooth_scroll_disable_mobile'] : 0, 1 ); ?>>
+                                    <?php checked( isset($options['smooth_scroll_enable_mobile']) ? $options['smooth_scroll_enable_mobile'] : 0, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>
 
+                        <!-- Disable on Editor Mode -->
                         <div class="easyel-smooth-scroll-item">
                             <span class="easy-field-label">Disable on Editor Mode</span>
                             <label class="easy-field-item easy-toggle-switch">
@@ -1309,7 +1331,19 @@ class Easyel_Elements {
                             </label>
                         </div>
 
+                        <!-- Excluded Selectors -->
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">Excluded Selectors (CSS)</span>
+                            <label class="easy-field-item">
+                                <input type="text" 
+                                    name="smooth_scroll_excluded" 
+                                    placeholder=".no-scroll, #skip-section"
+                                    value="<?php echo isset($options['smooth_scroll_excluded']) ? esc_attr($options['smooth_scroll_excluded']) : ''; ?>">
+                            </label>
+                        </div>
+
                     </div>
+
                     <div class="easyel-smooth-scroll-save">
                         <input type="submit" 
                             class="smooth_scroll_popup_item_save" 
