@@ -83,18 +83,18 @@ final class Easy_Duplicator {
 	 * Duplicate post as draft
 	 */
 	public function easyel_duplicate_post_as_draft() {
-		$post_id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0;
-		$nonce   = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
 
+		$post_id = isset($_GET['post']) ? absint($_GET['post']) : 0;
+		$nonce   = isset($_GET['_wpnonce']) ? sanitize_text_field($_GET['_wpnonce']) : '';
 
-		if ( ! $post_id || ! wp_verify_nonce( $nonce, 'easyel_duplicate_nonce_' . $post_id ) ) {
-			wp_die( esc_html__( 'Invalid request.', 'easy-elements' ) );
+		if ( ! $post_id || ! wp_verify_nonce($nonce, 'easyel_duplicate_nonce_' . $post_id) ) {
+			wp_die('Invalid request.');
 		}
 
-		$original = get_post( $post_id );
+		$original = get_post($post_id);
 
 		if ( ! $original || 'trash' === $original->post_status ) {
-			wp_die( esc_html__( 'Post not found.', 'easy-elements' ) );
+			wp_die('Post not found.');
 		}
 
 		$new_post_data = [
@@ -108,39 +108,73 @@ final class Easy_Duplicator {
 			'menu_order'   => $original->menu_order,
 		];
 
-		$new_post_id = wp_insert_post( wp_slash( $new_post_data ) );
+		$new_post_id = wp_insert_post( $new_post_data );
 
 		if ( is_wp_error( $new_post_id ) ) {
-			wp_die( esc_html__( 'Error duplicating post.', 'easy-elements' ) );
+			wp_die('Error duplicating post.');
 		}
 
-		$taxonomies = get_object_taxonomies( $original->post_type );
-		foreach ( $taxonomies as $taxonomy ) {
-			$terms = wp_get_object_terms( $post_id, $taxonomy, [ 'fields' => 'ids' ] );
-			wp_set_object_terms( $new_post_id, $terms, $taxonomy );
+		$taxonomies = get_object_taxonomies($original->post_type);
+		foreach ($taxonomies as $taxonomy) {
+			$terms = wp_get_object_terms($post_id, $taxonomy, ['fields' => 'ids']);
+			wp_set_object_terms($new_post_id, $terms, $taxonomy);
 		}
 
-		$meta = get_post_meta( $post_id );
-		foreach ( $meta as $key => $values ) {
-			if ( '_wp_old_slug' === $key ) {
+		$meta = get_post_meta($post_id);
+		foreach ($meta as $key => $values) {
+
+			if ($key === '_wp_old_slug') {
 				continue;
 			}
-			foreach ( $values as $value ) {
-				add_post_meta( $new_post_id, $key, maybe_unserialize( $value ) );
+
+			if (in_array($key, ['_elementor_data', '_elementor_controls_usage'], true)) {
+				$raw_value = get_post_meta($post_id, $key, true);
+				update_post_meta($new_post_id, $key, $raw_value);
+				continue;
+			}
+
+			foreach ($values as $value) {
+				add_post_meta($new_post_id, $key, maybe_unserialize($value));
 			}
 		}
 
+		if ( class_exists('\Elementor\Plugin') ) {
+
+			delete_post_meta($new_post_id, '_elementor_css');
+
+			try {
+				$css_file = new \Elementor\Core\Files\CSS\Post( $new_post_id );
+				$css_file->update(); 
+			} catch ( Exception $e ) {
+				
+			}
+
+			try {
+				$document = \Elementor\Plugin::$instance->documents->get( $new_post_id );
+				if ( $document ) {
+					$document->save( [] );
+				}
+			} catch ( Exception $e ) {
+				
+			}
+		}
+
+		wp_cache_flush();
+
+		// Redirect
 		wp_safe_redirect(
 			add_query_arg(
 				[
 					'post_type'  => $original->post_type,
 					'duplicated' => 'true',
 				],
-				admin_url( 'edit.php' )
+				admin_url('edit.php')
 			)
 		);
+
 		exit;
 	}
+
 
 }
 
