@@ -1140,8 +1140,8 @@ class Easyel_Elements {
                 'icon'        => 'easyelIcon-facebook-feed',
                 'title'       => 'Facebook Feed',
                 'description' => 'This Widget is facebook feeds',
-                'demo_url'    => 'https://wpeasyelements.comprotected-content/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/protected-content/',
+                'demo_url'    => 'https://wpeasyelements.com/facebook-feed/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/facebook-feed/',
                 'is_pro'      => true,
                 'group'       => 'Social Media Feeds',
                 'tab' => 'widget',
@@ -1166,18 +1166,6 @@ class Easyel_Elements {
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
-            'product_grid' => [
-                'icon'        => 'easyelIcon-process-grid',
-                'title'       => 'Product Grid',
-                'description' => 'This Widget is Product Grid',
-                'demo_url'    => 'https://wpeasyelements.com/products-grid/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/products-grid/',
-                'upcoming' => true,
-                'group'       => 'WooCommerce',
-                'tab' => 'widget',
-            ], 
-
-            
         ];
         return apply_filters( 'easyel_available_widgets', $widgets );
     }
@@ -1281,8 +1269,6 @@ class Easyel_Elements {
                             </label>
                         </div>
 
-                        
-
                         <!-- Enable Pulse Algorithm -->
                         <div class="easyel-smooth-scroll-item">
                             <span class="easy-field-label">Enable Pulse Algorithm</span>
@@ -1376,7 +1362,7 @@ class Easyel_Elements {
         }
 
         // Sanitize deeply
-        $settings = map_deep( wp_unslash( $_POST['settings'] ), 'sanitize_text_field');
+        $settings = map_deep(  $_POST['settings'], 'sanitize_text_field');
 
         // Save all settings under one option name
         update_option('easyel_scroll_smoother_settings', $settings);
