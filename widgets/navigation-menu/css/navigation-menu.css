@@ -110,6 +110,10 @@ div.eel-nav-menu,
   justify-content: flex-end;
 }
 
+header {
+  position: relative;
+}
+
 .eel-nav-menu__align-left .eel-nav-menu {
   margin-right: auto;
   justify-content: flex-start;
@@ -401,16 +405,15 @@ div.eel-nav-menu,
 
 .eel-nav-menu .menu-item-has-children a.eel-menu-item {
   position: relative;
-  margin-right: 14px;
 }
 .eel-nav-menu .menu-item-has-children a.eel-menu-item::before {
   content: "\e93f";
   font-family: "Unicons" !important;
   position: absolute !important;
-  right: -5px;
-  top: 50%;
-  transform: translateY(-50%) !important;
-  font-size: 20px;
+  right: 2px;
+  top: 52%;
+  transform: translateY(-52%) !important;
+  font-size: 19px;
   opacity: 1 !important;
   color: currentColor;
 }
@@ -2186,4 +2189,4 @@ body.sidebar-on-mobile-active::before {
   height: 100%;
   background: rgba(0, 0, 0, 0.4);
   z-index: 9998;
-}/*# sourceMappingURL=navigation-menu.css.map */
+}

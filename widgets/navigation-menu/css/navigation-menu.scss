@@ -131,7 +131,9 @@ div.eel-nav-menu,
     justify-content: flex-end; 
 }
 
-
+header{
+    position: relative;
+}
 
 .eel-nav-menu__align-left .eel-nav-menu {
   margin-right: auto;
@@ -463,20 +465,18 @@ div.eel-nav-menu,
     .menu-item-has-children {
         a.eel-menu-item {
             position: relative;
-            margin-right: 14px;
             &::before {
                 content: '\e93f';
                 font-family: 'Unicons' !important;
                 position: absolute !important;
-                right: -5px;
-                top: 50%;
-                transform: translateY(-50%) !important;
-                font-size: 20px;
+                right: 2px;
+                top: 52%;
+                transform: translateY(-52%) !important;
+                font-size: 19px;
                 opacity: 1 !important;
                 color: currentColor;
             }
         }
-
         .sub-menu li:not(.menu-item-has-children) {
             a.eel-menu-item {
                 margin-right: 0;
