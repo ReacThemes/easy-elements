@@ -1240,12 +1240,12 @@ class Easyel_Elements {
 
                         <!-- Smooth Speed -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Smooth Speed (0.1–5):</span>
+                            <span class="easy-field-label">Speed (2.0–5):</span>
                             <label class="easy-field-item">
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
                                     min="0.1" max="5" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : ''; ?>">
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2.0'; ?>">
                             </label>
                         </div>
 
