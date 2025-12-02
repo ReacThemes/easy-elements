@@ -320,6 +320,7 @@ add_filter( 'easyel_get_settings_type_before_footer', 'easyel_translate_hfe_temp
 
 
 
+
 use Elementor\Controls_Manager;
 
 defined( 'ABSPATH' ) || die();
@@ -382,24 +383,27 @@ class EasyEls_Global_Jarallax {
         );
     }
 
-    // Before render
-    public function easyel_jarallax_before_render( $element ) {
+    // Before render - add class to wrapper and output jarallax div (will be moved inside by JS)
+    // Before render - add class to wrapper and output jarallax div as temp
+public function easyel_jarallax_before_render( $element ) {
 
-        $settings = $element->get_settings_for_display();
+    $settings = $element->get_settings_for_display();
 
-        if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
-            return;
-        }
-
-        $bg  = $settings['eel_jarallax_bg']['url'];
-        $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
-
-        $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
-
-        echo '<div class="jarallax eele-jarallax-bg" data-speed="'. esc_attr($spd) .'">
-                <img class="jarallax-img" src="'. esc_url($bg) .'" alt="">
-              </div>';
+    if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
+        return;
     }
+
+    $bg  = $settings['eel_jarallax_bg']['url'];
+    $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
+
+    $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
+
+    // Add temp class to move it inside via JS
+    echo '<div class="jarallax eele-jarallax-bg eele-jarallax-temp" data-speed="'. esc_attr($spd) .'">
+            <img class="jarallax-img" src="'. esc_url($bg) .'" alt="">
+          </div>';
+}
+
 
 }
 

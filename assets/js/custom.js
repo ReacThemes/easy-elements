@@ -295,19 +295,26 @@
 		});
 	});
 
-	jQuery(window).on('elementor/frontend/init', function () {
+	
+	document.addEventListener('DOMContentLoaded', function() {
+    const tempJpx = document.querySelectorAll('.eele-jarallax-temp');
 
-		elementorFrontend.hooks.addAction('frontend/element_ready/container', function($scope){
+    tempJpx.forEach(function(el) {
+        // parent container
+        const container = el.closest('.elementor-container, .elementor-section, .elementor-column');
+        if (!container) return;
 
-			if ($scope.find('.jarallax').length){
-				jarallax($scope.find('.jarallax'), {
-					speed: $scope.find('.jarallax').data('speed')
-				});
-			}
+        const inner = container.querySelector('.e-con-inner');
+        if (!inner) return;
 
-		});
+        // move jarallax div inside .e-con-inner as first child
+        inner.prepend(el);
 
-	});
+        // remove temp class
+        el.classList.remove('eele-jarallax-temp');
+    });
+});
+
 
 	
 })(jQuery);
