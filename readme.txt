@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -77,8 +77,8 @@ Extensions (Free):
 
 1. [Wrapper Link](https://wpeasyelements.com/extensions/wrapper-link/) - The Smart Way to Add Click Actions
 2. [Duplicator](https://wpeasyelements.com/docs/post-page-duplicate/) - Duplicate any page or post in a single click
-3. [Easy Export](https://wpeasyelements.com/extensions/docs/easy-export/) - You can export any page or page developed by elementor  
-
+3. [Easy Export](https://wpeasyelements.com/extensions/docs/easy-export/) - You can export any page or page developed by elementor 
+4. [Background Jarallax](https://wpeasyelements.com/simple-jarallax/) - Apply engaging jarallax effects to background images in a section, column, or container, adding depth and smooth motion as users scroll.
 
 ### More Elelments on [Premium Version](https://wpeasyelements.com/pricing) 
 
@@ -176,6 +176,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.1 =
+* Added: Background Jarallax new added
+* Fixed: Scroll Smoother Settings fixed
 
 = 1.2.0 =
 * Added: BMI Calculator
