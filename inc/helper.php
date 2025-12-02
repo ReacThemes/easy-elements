@@ -314,17 +314,8 @@ add_filter( 'easyel_get_settings_type_before_footer', 'easyel_translate_hfe_temp
 
 
 
-
-
-
-
-
-
-
+// Jarallax Use Background
 use Elementor\Controls_Manager;
-
-defined( 'ABSPATH' ) || die();
-
 class EasyEls_Global_Jarallax {
 
     private static $instance = null;
@@ -357,17 +348,9 @@ class EasyEls_Global_Jarallax {
     }
 
     // Controls function
+    
     public function eel_add_jarallax_controls( $element, $args ) {
-
         $element->add_control(
-            'eel_jarallax_bg',
-            [
-                'label' => __( 'Jarallax Background', 'easy-elements' ),
-                'type'  => Controls_Manager::MEDIA,
-            ]
-        );
-
-         $element->add_control(
 			'easy_jarallax_switcher',
 			[
 				'label' => esc_html__( 'Enable Jarallax', 'easy-elements' ),
@@ -380,6 +363,20 @@ class EasyEls_Global_Jarallax {
 				'render_type'  => 'template',
 			]
 		);
+
+        $element->add_control(
+            'eel_jarallax_bg',
+            [
+                'label' => __( 'Jarallax Background Image', 'easy-elements' ),
+                'type'  => Controls_Manager::MEDIA,
+                'default' => [
+                    'url' => '',
+                ],
+                'condition' => [
+                    'easy_jarallax_switcher' => 'yes',
+                ],
+            ]
+        );       
 
         $element->add_control(
             'eel_jarallax_speed',
@@ -398,6 +395,7 @@ class EasyEls_Global_Jarallax {
                 ],
                 'condition' => [
                     'eel_jarallax_bg[url]!' => '',
+                    'easy_jarallax_switcher' => 'yes',
                 ],
             ]
         );
