@@ -311,3 +311,97 @@ add_filter( 'easyel_get_settings_type_footer', 'easyel_translate_hfe_template' )
 add_filter( 'easyel_get_settings_type_easy_topbar', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_easy_after__header', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_before_footer', 'easyel_translate_hfe_template' );
+
+
+
+
+
+
+
+
+
+use Elementor\Controls_Manager;
+
+defined( 'ABSPATH' ) || die();
+
+class EasyEls_Global_Jarallax {
+
+    private static $instance = null;
+
+    public static function instance() {
+        if ( self::$instance === null ) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
+    public function __construct() {
+
+        // Add controls
+        add_action( 'elementor/element/container/section_background/before_section_end', [ $this, 'eel_add_jarallax_controls' ], 10, 2 );
+        add_action( 'elementor/element/common/section_background/before_section_end', [ $this, 'eel_add_jarallax_controls' ], 10, 2 );
+        add_action( 'elementor/element/section/section_background/before_section_end', [ $this, 'eel_add_jarallax_controls' ], 10, 2 );
+
+        // Add render actions
+        add_action( 'elementor/frontend/section/before_render', [ $this, 'easyel_jarallax_before_render' ] );
+        add_action( 'elementor/frontend/column/before_render', [ $this, 'easyel_jarallax_before_render' ] );
+        add_action( 'elementor/widget/before_render_content', [ $this, 'easyel_jarallax_before_render' ], 10, 1 );
+        add_action( 'elementor/frontend/container/before_render', [ $this, 'easyel_jarallax_before_render' ] );
+    }
+
+    // Controls function
+    public function eel_add_jarallax_controls( $element, $args ) {
+
+        $element->add_control(
+            'eel_jarallax_bg',
+            [
+                'label' => __( 'Jarallax Background', 'easy-elements' ),
+                'type'  => Controls_Manager::MEDIA,
+            ]
+        );
+
+        $element->add_control(
+            'eel_jarallax_speed',
+            [
+                'label' => __( 'Parallax Speed', 'easy-elements' ),
+                'type'  => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1,
+                        'step' => 0.1,
+                    ],
+                ],
+                'default' => [
+                    'size' => 0.5,
+                ],
+                'condition' => [
+                    'eel_jarallax_bg[url]!' => '',
+                ],
+            ]
+        );
+    }
+
+    // Before render
+    public function easyel_jarallax_before_render( $element ) {
+
+        $settings = $element->get_settings_for_display();
+
+        if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
+            return;
+        }
+
+        $bg  = $settings['eel_jarallax_bg']['url'];
+        $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
+
+        $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
+
+        echo '<div class="jarallax eele-jarallax-bg" data-speed="'. esc_attr($spd) .'">
+                <img class="jarallax-img" src="'. esc_url($bg) .'" alt="">
+              </div>';
+    }
+
+}
+
+// Initialize
+EasyEls_Global_Jarallax::instance();

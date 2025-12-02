@@ -294,6 +294,21 @@
 			}
 		});
 	});
+
+	jQuery(window).on('elementor/frontend/init', function () {
+
+		elementorFrontend.hooks.addAction('frontend/element_ready/container', function($scope){
+
+			if ($scope.find('.jarallax').length){
+				jarallax($scope.find('.jarallax'), {
+					speed: $scope.find('.jarallax').data('speed')
+				});
+			}
+
+		});
+
+	});
+
 	
 })(jQuery);
 
