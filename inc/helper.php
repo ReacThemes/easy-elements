@@ -348,6 +348,12 @@ class EasyEls_Global_Jarallax {
         add_action( 'elementor/frontend/column/before_render', [ $this, 'easyel_jarallax_before_render' ] );
         add_action( 'elementor/widget/before_render_content', [ $this, 'easyel_jarallax_before_render' ], 10, 1 );
         add_action( 'elementor/frontend/container/before_render', [ $this, 'easyel_jarallax_before_render' ] );
+
+        add_action( 'elementor/section/print_template', [ $this, 'easyel_jarallax_print_template' ], 10, 2 );
+        add_action( 'elementor/column/print_template', [ $this, 'easyel_jarallax_print_template' ], 10, 2 );
+        add_action( 'elementor/widget/print_template', [ $this, 'easyel_jarallax_print_template' ], 10, 2 );
+        add_action( 'elementor/container/print_template', [ $this, 'easyel_jarallax_print_template' ], 10, 2 );
+
     }
 
     // Controls function
@@ -360,6 +366,20 @@ class EasyEls_Global_Jarallax {
                 'type'  => Controls_Manager::MEDIA,
             ]
         );
+
+         $element->add_control(
+			'easy_jarallax_switcher',
+			[
+				'label' => esc_html__( 'Enable Jarallax', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Show', 'easy-elements' ),
+				'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'no',
+                'prefix_class' => 'easy-enable-jarallax-',
+				'render_type'  => 'template',
+			]
+		);
 
         $element->add_control(
             'eel_jarallax_speed',
@@ -383,28 +403,54 @@ class EasyEls_Global_Jarallax {
         );
     }
 
-    // Before render - add class to wrapper and output jarallax div (will be moved inside by JS)
-    // Before render - add class to wrapper and output jarallax div as temp
-public function easyel_jarallax_before_render( $element ) {
+    public function easyel_jarallax_print_template( $template, $element ) {
+
+        $before_template = $template;
+        ob_start();
+        ?>
+        <#
+            // Get settings directly from the widget
+            var bg  = settings.eel_jarallax_bg ? settings.eel_jarallax_bg.url : '';
+            var spd = settings.eel_jarallax_speed ? settings.eel_jarallax_speed.size : 0.5;
+
+            if ( bg ) {
+
+                // Add wrapper attributes including jarallax data
+                view.addRenderAttribute( 'jarallax_data', {
+                    'id': 'eele-jarallax-data-' + view.getID(),
+                    'class': 'eele-has-jarallax',
+                    'data-jarallax-bg': bg,
+                    'data-jarallax-speed': spd
+                } );
+        #>
+                <div {{{ view.getRenderAttributeString( 'jarallax_data' ) }}}></div>
+        <#
+            }
+        #>
+        <?php
+        $jarallax_content = ob_get_clean();
+
+        return $jarallax_content . $before_template;
+    }
+
+    public function easyel_jarallax_before_render( $element ) {
 
     $settings = $element->get_settings_for_display();
 
-    if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
-        return;
+        if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
+            return;
+        }
+
+        $bg  = $settings['eel_jarallax_bg']['url'];
+        $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
+
+        // Add the wrapper class
+        $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
+
+        // Add custom data attributes to the wrapper
+        $element->add_render_attribute( '_wrapper', 'data-jarallax-bg', esc_url($bg) );
+        $element->add_render_attribute( '_wrapper', 'data-jarallax-speed', esc_attr($spd) );
     }
-
-    $bg  = $settings['eel_jarallax_bg']['url'];
-    $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
-
-    $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
-
-    // Add temp class to move it inside via JS
-    echo '<div class="jarallax eele-jarallax-bg eele-jarallax-temp" data-speed="'. esc_attr($spd) .'">
-            <img class="jarallax-img" src="'. esc_url($bg) .'" alt="">
-          </div>';
-}
-
-
 }
 
 // Initialize

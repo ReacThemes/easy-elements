@@ -295,28 +295,51 @@
 		});
 	});
 
-	
-	document.addEventListener('DOMContentLoaded', function() {
-    const tempJpx = document.querySelectorAll('.eele-jarallax-temp');
 
-    tempJpx.forEach(function(el) {
-        // parent container
-        const container = el.closest('.elementor-container, .elementor-section, .elementor-column');
-        if (!container) return;
+	$(window).on("elementor/frontend/init", function ($) {
 
-        const inner = container.querySelector('.e-con-inner');
-        if (!inner) return;
+		var EasyJarallax = function ($scope, $) {
 
-        // move jarallax div inside .e-con-inner as first child
-        inner.prepend(el);
+			var $wrapper = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax');
 
-        // remove temp class
-        el.classList.remove('eele-jarallax-temp');
-    });
-});
+			if (!$wrapper.length) return;
 
+			var $enableWrapper = $wrapper.closest('.easy-enable-jarallax-yes');
 
-	
+			if (!$enableWrapper.length) return;
+
+			var bg = $wrapper.data('jarallax-bg');
+			var speed = $wrapper.data('jarallax-speed') || 0.5;
+
+			$enableWrapper.attr('data-jarallax-bg', bg);
+			$enableWrapper.attr('data-jarallax-speed', speed);
+
+			var $jarallaxDiv = $enableWrapper.find('.jarallax');
+
+			if ($jarallaxDiv.length) {
+				
+				$jarallaxDiv.attr('data-speed', speed);
+				$jarallaxDiv.find('.jarallax-img').attr('src', bg);
+			} else if (bg) {
+				
+				var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
+										<img class="jarallax-img" src="' + bg + '" alt="">\
+									</div>';
+				$enableWrapper.append(jarallaxMarkup);
+				$jarallaxDiv = $enableWrapper.find('.jarallax');
+			}
+
+			$jarallaxDiv.each(function () {
+				jarallax(this, {
+					speed: $(this).data('speed')
+				});
+			});
+
+		};
+
+		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
+
+	});	
 })(jQuery);
 
 
