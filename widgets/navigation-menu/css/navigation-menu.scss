@@ -472,7 +472,7 @@ header{
                 right: 2px;
                 top: 52%;
                 transform: translateY(-52%) !important;
-                font-size: 19px;
+                font-size: 16px;
                 opacity: 1 !important;
                 color: currentColor;
             }
@@ -489,6 +489,10 @@ header{
     }
 }
 
+
+.eel-layout-vertical .menu-item-has-children a.eel-menu-item::before{
+    display: none ! important;
+}
 
 .eel-nav-menu__layout-horizontal .eel-nav-menu .sub-arrow {
     margin-left: 5px;

@@ -1923,6 +1923,9 @@
     bottom: 0;
 }
 
+footer{
+    overflow: hidden;
+}
 
 /************ All Css Important ************/
 .easyel-fixed-header .easy-site-header {
@@ -2084,40 +2087,6 @@ body{
             transform: scale(1.1);
         }
     }
-}
-
-/* service menu */
-/* service menu */
-.service__menu .menu-item {
-  background-color: #F8F9FA;
-  padding: 7px 20px;
-  border-radius: 10px;
-}
-.service__menu .menu-item .eel-menu-item {
-  padding-left: 0 !important;
-}
-
-.service__menu .menu-item:not(:last-child) {
-  margin-bottom: 20px;
-}
-
-.service__menu .menu-item.current_page_item {
-  background-color: var(--e-global-color-primary);
-}
-.service__menu .menu-item.current_page_item .eel-menu-item {
-  color: #fff;
-}
-
-.service__menu .menu-item.current_page_item .menu-text span {
-  color: #fff;
-}
-
-.service__menu .menu-item.current_page_item a.menu-link {
-  color: #fff !important;
-}
-
-.service__menu .menu-item.current_page_item span.vertical_menu_active_icon {
-  display: none;
 }
 
 .eel-cursor-hover {

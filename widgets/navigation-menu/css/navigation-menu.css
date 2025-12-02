@@ -413,7 +413,7 @@ header {
   right: 2px;
   top: 52%;
   transform: translateY(-52%) !important;
-  font-size: 19px;
+  font-size: 16px;
   opacity: 1 !important;
   color: currentColor;
 }
@@ -421,6 +421,10 @@ header {
   margin-right: 0;
 }
 .eel-nav-menu .menu-item-has-children .sub-menu li:not(.menu-item-has-children) a.eel-menu-item::before {
+  display: none !important;
+}
+
+.eel-layout-vertical .menu-item-has-children a.eel-menu-item::before {
   display: none !important;
 }
 
