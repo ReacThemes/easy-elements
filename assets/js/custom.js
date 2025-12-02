@@ -295,19 +295,53 @@
 		});
 	});
 
-	jQuery(window).on('elementor/frontend/init', function () {
 
-		elementorFrontend.hooks.addAction('frontend/element_ready/container', function($scope){
+	$(window).on("elementor/frontend/init", function ($) {
 
-			if ($scope.find('.jarallax').length){
-				jarallax($scope.find('.jarallax'), {
-					speed: $scope.find('.jarallax').data('speed')
-				});
+		var EasyJarallax = function ($scope, $) {
+
+			var $wrapper = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax');
+
+			if (!$wrapper.length) return;
+
+			var $enableWrapper = $wrapper.closest('.easy-enable-jarallax-yes');
+
+			if (!$enableWrapper.length) return;
+
+			var bg = $wrapper.data('jarallax-bg');
+			var speed = $wrapper.data('jarallax-speed') || 0.5;
+
+			$enableWrapper.attr('data-jarallax-bg', bg);
+			$enableWrapper.attr('data-jarallax-speed', speed);
+
+			var $jarallaxDiv = $enableWrapper.find('.jarallax');
+
+			if ($jarallaxDiv.length) {
+				
+				$jarallaxDiv.attr('data-speed', speed);
+				$jarallaxDiv.find('.jarallax-img').attr('src', bg);
+			} else if (bg) {
+				
+				var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
+										<img class="jarallax-img" src="' + bg + '" alt="">\
+									</div>';
+				$enableWrapper.append(jarallaxMarkup);
+				$jarallaxDiv = $enableWrapper.find('.jarallax');
 			}
 
-		});
+			$jarallaxDiv.each(function () {
+				jarallax(this, {
+					speed: $(this).data('speed')
+				});
+			});
+
+		};
+
+		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
 
 	});
+
+
 
 	
 })(jQuery);
