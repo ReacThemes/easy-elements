@@ -2,9 +2,9 @@
 Contributors: themewant
 Tags: elementor, elementor widgets, custom elements,elementor addons,page builder
 Requires at least: 6.3
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,9 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.2 =
+* Improved: Code Optimize
 
 = 1.2.1 =
 * Added: Background Jarallax new added
