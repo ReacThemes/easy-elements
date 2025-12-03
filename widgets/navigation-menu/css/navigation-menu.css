@@ -21,6 +21,14 @@ ul.eel-nav-menu,
   background: unset;
 }
 
+.eel-layout-vertical .eel-nav-menu li > .eel-menu-item {
+  display: flex !important;
+  gap: 6px;
+}
+.eel-layout-vertical .eel-nav-menu li > .eel-menu-item .eel-menu-dynamic-icon {
+  order: 2;
+}
+
 .eel-nav-menu .sub-menu li.menu-item {
   position: relative;
   background: inherit;

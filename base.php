@@ -304,12 +304,12 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget'
 			],
 			'process_grid' => [
-				'class' => '\Easyel_Process_Widget',
+				'class' => '\Easyel_Process_Grid_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/process-grid/process-grid.php',
 				'tab'   => 'widget'
 			],
 			'process_list' => [
-				'class' => '\Easyel_Process_list_Widget',
+				'class' => '\Easyel_Process_lists_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/process-list/process-list.php',
 				'tab'   => 'widget'
 			],
@@ -374,58 +374,63 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget'
 			],
 			'excerpt' => [
-                'class' => '\Easyel_Free_Excerpt_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/excerpt/excerpt.php',
-                'tab'   => 'widget'
-            ],
-            'post_title' => [
-                'class' => '\Easyel_Free_Post_Title_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-title/post-title.php',
-                'tab'   => 'widget'
-            ],
-            'post_content' => [
-                'class' => '\Easyel_Free_Post_content_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-content/post-content.php',
-                'tab'   => 'widget'
-            ],
-            'featured_image' => [
-                'class' => '\Easyel_free_Featured_Image_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/featured-image/featured-image.php',
-                'tab'   => 'widget'
-            ],		
-            'post_meta' => [
-                'class' => '\Easyel_Free_Post_Meta_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-meta/post-meta.php',
-                'tab'   => 'widget'
-            ],
-            'post_pagination' => [
-                'class' => '\Easyel_Free_Post_Pagination_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-pagination/post-pagination.php',
-                'tab'   => 'widget'
-            ],
-            'post_comments' => [
-                'class' => '\Easyel_Free_Post_Comments_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-comments/post-comments.php',
-                'tab'   => 'widget'
-            ],
+				'class' => '\Easyel_Free_Excerpt_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/excerpt/excerpt.php',
+				'tab'   => 'widget'
+			],
+			'post_title' => [
+				'class' => '\Easyel_Free_Post_Title_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-title/post-title.php',
+				'tab'   => 'widget'
+			],
+			'post_content' => [
+				'class' => '\Easyel_Free_Post_content_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-content/post-content.php',
+				'tab'   => 'widget'
+			],
+			'featured_image' => [
+				'class' => '\Easyel_free_Featured_Image_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/featured-image/featured-image.php',
+				'tab'   => 'widget'
+			],		
+			'post_meta' => [
+				'class' => '\Easyel_Free_Post_Meta_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-meta/post-meta.php',
+				'tab'   => 'widget'
+			],
+			'post_pagination' => [
+				'class' => '\Easyel_Free_Post_Pagination_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-pagination/post-pagination.php',
+				'tab'   => 'widget'
+			],
+			'post_comments' => [
+				'class' => '\Easyel_Free_Post_Comments_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-comments/post-comments.php',
+				'tab'   => 'widget'
+			],
 			'post_tags' => [
-                'class' => '\Easyel_Free_Post_Tags_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-tag/post-tag.php',
-                'tab'   => 'widget'
-            ],
-            'post_author' => [
-                'class' => '\Easyel_Free_Post_Author_Info_Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-author/post-author.php',
-                'tab'   => 'widget'
-            ],
+				'class' => '\Easyel_Free_Post_Tags_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-tag/post-tag.php',
+				'tab'   => 'widget'
+			],
+			'post_author' => [
+				'class' => '\Easyel_Free_Post_Author_Info_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/post-author/post-author.php',
+				'tab'   => 'widget'
+			],
 			'archive_post' => [
-                'class' => '\Easyel_Free_Archive_Post__Widget',
-                'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
-                'tab'   => 'widget',
-            ],
+				'class' => '\Easyel_Free_Archive_Post__Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/archive-post/archive-post.php',
+				'tab'   => 'widget',
+			],
 			'login_register' => [
 				'class' => '\Easyel_Login_Register_Widget',
 				'file'  => __DIR__ . '/widgets/login-register/login-register.php',
+				'tab'   => 'widget',
+			],
+			'feature_list' => [
+				'class' => '\Easyel_Feature_List__Widget',
+				'file'  => __DIR__ . '/widgets/feature-list/feature-list.php',
 				'tab'   => 'widget',
 			],
 		];

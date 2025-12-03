@@ -378,6 +378,12 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 .easyel-overview-area{
     margin: 0;
 }
+.easyel-overview-area .easyel-position-rl{
+    background-image: url(../../../admin/img/overview/easy-right-gallery-overview.webp) !important;
+    background-position: top 50% right -30%;
+    background-repeat: no-repeat;
+    background-size: 61%;
+}
 /* Start Banner Area */
 .easyel-overview-area .easyel-banner-section .easyel-shape-2{
     margin-top: 30px;
@@ -1429,5 +1435,30 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     }
     .easyel-section-heading .easyel-desc{
         font-size: 16px;
+    }
+}
+
+@media only screen and (max-width: 990px) {
+    .easyel-plugin-settings-wrapper{
+        display: grid;
+    }
+    .easyel-nav-tab-item,
+    #easyel-tab-content {
+        width: 100%;
+    }
+    .easyel-overview-area .easyel-banner-content .title{
+        font-size: 36px;
+    }
+    .easyel-overview-area .easyel-position-rl{
+        background-image: none;
+    }
+    .easyel-overview-area .easyel-banner-content-area {
+        padding: 100px 26px 60px;
+    }
+    .easyel-overview-area .easyel-banner-rating{
+        display: grid;
+    }
+    .easyel-nav-tab, .easyel-nav-tab-pro{
+        margin-bottom: 0;
     }
 }

@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 ?>
-<div class=" easyel-overview-area">
+<div class="easyel-overview-area">
     <!-- Start Banner Area  -->
     <div class="easyel-banner-section easyel-border-radius-20 overflow-hidden easyel-position-rl">
         <div class="easyel-banner-content-area">
@@ -33,7 +33,6 @@ if (!defined('ABSPATH')) {
         </div>
         <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL .'admin/img/overview/banner-shape-1.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-start-0 easyel-shape-1" alt="logo">
         <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL.'admin/img/overview/banner-shape-2.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-start-0  easyel-shape-2" alt="logo">
-        <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL .'admin/img/overview/easy-right-gallery-overview.svg' ); ?>" class="easyel-position-ab easyel-top-0 easyel-end-0  easyel-shape-3" alt="logo">
     </div>
     <!-- End Banner Area  -->
 

@@ -1837,7 +1837,6 @@
     content: "\eb14";
 }
 
-/* Progress Bar Styles for Easy Elements Slider */
 .swiper-progressbar {
     position: absolute;
     top: 0;
@@ -1898,7 +1897,7 @@
 
 .easy-img-cover .jarallax img {
     width: 100% !important;
-    object-fit: cover ! important;
+    object-fit: cover !important;
 }
 
 .eel-flip-img-scroll img {
@@ -2063,35 +2062,26 @@ body{
   animation-name: scaleIn;
 }
 
-.hover-zoom-in{
-    .elementor-widget-image{
-        img{
-            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-    }
-    &:hover{
-        img{
-            transform: scale(1.1);
-        }
-    }
+.hover-zoom-in .elementor-widget-image img {
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.hover-scale{
-    .elementor-widget-image{
-        img{
-            transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-    }
-    &:hover{
-        img{
-            transform: scale(1.1);
-        }
-    }
+.hover-zoom-in:hover .elementor-widget-image img {
+    transform: scale(1.1);
+}
+
+.hover-scale .elementor-widget-image img {
+    transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-scale:hover .elementor-widget-image img {
+    transform: scale(1.1);
 }
 
 .eel-cursor-hover {
     position: fixed;
-    top: 0; left: 0;
+    top: 0; 
+    left: 0;
     line-height: 100%;
     width: 120px;
     height: 120px;
@@ -2106,8 +2096,8 @@ body{
     z-index: 99999;
     transform: translate(-50%, -50%);
     transition: transform 0.1s, opacity 0.1s;
+    place-content: center;;
 }
-
 
 .swiper-pagination:not(.swiper-pagination-fraction) span{
     font-size: 0;

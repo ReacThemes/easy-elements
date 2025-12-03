@@ -3,6 +3,7 @@
     --e-global-color-secondary: #0B3665;
 }
 
+
 /* Navigation Menu CSS */
 
 ul.eel-nav-menu,
@@ -20,6 +21,14 @@ ul.eel-nav-menu,
 .eel-flyout-container .eel-nav-menu li.menu-item {
     position: relative;
     background: unset;
+}
+
+.eel-layout-vertical .eel-nav-menu li > .eel-menu-item{
+    display: flex !important;
+    gap: 6px;
+    .eel-menu-dynamic-icon{
+        order: 2;
+    }
 }
 
 .eel-nav-menu .sub-menu li.menu-item {
@@ -489,9 +498,8 @@ header{
     }
 }
 
-
 .eel-layout-vertical .menu-item-has-children a.eel-menu-item::before{
-    display: none ! important;
+    display: none !important;
 }
 
 .eel-nav-menu__layout-horizontal .eel-nav-menu .sub-arrow {

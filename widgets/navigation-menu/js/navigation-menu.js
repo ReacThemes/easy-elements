@@ -415,3 +415,33 @@
 	});
 
 } )( jQuery ); 
+
+
+
+( function($){
+
+    var EasyMenuIconHandler = function( $scope ){
+
+        var $menu = $scope.find('.eel-nav-menu__layout-vertical');
+
+        if (!$menu.length) return;
+
+        var icon = $menu.data('vertical-icon');
+        if (!icon) return;
+
+        $menu.find('li > a.eel-menu-item').each(function() {
+            if (!$(this).find('.eel-menu-dynamic-icon').length) {
+                $(this).prepend('<i class="eel-menu-dynamic-icon ' + icon + '"></i>');
+            }
+        });
+    };
+
+    // Elementor Frontend + Editor
+    $(window).on('elementor/frontend/init', function(){
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-navigation-menu.default', // YOUR WIDGET NAME
+            EasyMenuIconHandler
+        );
+    });
+
+})(jQuery);
