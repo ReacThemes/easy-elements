@@ -1105,6 +1105,16 @@ class Easyel_Elements {
                 'group'       => 'Creative Widgets',
                 'tab' => 'widget',
             ],
+            'image_hotspot' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'image Hotspot',
+                'description' => 'This Widget is Image Hotspot',
+                'demo_url'    => 'https://wpeasyelements.com/image-hotspot/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/image-hotspot/',
+                'is_pro'      => true,
+                'group'       => 'Creative Widgets',
+                'tab' => 'widget',
+            ],
             'hr_image_scroll' => [
                 'icon'        => 'easyelIcon-image-horizontal-scroll',
                 'title'       => 'ScrollTrigger',

@@ -247,6 +247,10 @@
   position: absolute;
   bottom: 0;
   padding: 30px;
+  pointer-events: none;
+}
+.grid-item-inner.eel--transparent-post .ee--blog-content-wrap .eel--blog-meta {
+  pointer-events: auto;
 }
 .grid-item-inner.eel--transparent-post .eel--overlay-all {
   position: absolute;
@@ -255,6 +259,7 @@
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.3);
+  pointer-events: none;
 }
 
 .eel--blog-date-top {
