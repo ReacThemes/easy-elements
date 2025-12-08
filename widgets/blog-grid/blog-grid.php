@@ -2006,11 +2006,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                     if ( has_post_thumbnail() ) {
                                         the_post_thumbnail( $thumbnail_size );
                                     }
-                                ?>
-                                </a>
+                                ?>                                
                                 <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
                                     <div class="eel--overlay-all"></div>
                                 <?php } ?>
+                                </a>
                             </div>
                         <?php } ?>
                         
