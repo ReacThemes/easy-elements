@@ -335,6 +335,21 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 'default' => 'no',
             ]
         );  
+
+        $this->add_control(
+            'fea_connector_left',
+            [
+                'label' => esc_html__( 'Left Connector', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'return_value' => 'yes',
+                'default' => 'no',
+                'condition' => [
+                    'fea_connector' => 'yes'
+                ]
+            ]
+        ); 
         
         $this->add_control(
             'fea_connector_type',
@@ -351,6 +366,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 ],             
                 'selectors' => [
                     '{{WRAPPER}} .eel-fea-list-wrapper.eel-fea-list-connector::before' => 'border-style: {{VALUE}};',
+                    '{{WRAPPER}} .eel-fea-list-icon::after' => 'border-style: {{VALUE}};',
                 ],
                 'condition' => [
                     'fea_connector' => 'yes'
@@ -365,6 +381,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .eel-fea-list-wrapper.eel-fea-list-connector::before' => 'border-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-fea-list-icon::after' => 'border-width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'fea_connector' => 'yes'
@@ -433,7 +450,8 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .eel-fea-list-wrapper.eel-fea-list-connector::before' => 'border-color: {{VALUE}}; fill: {{VALUE}};',
+                    '{{WRAPPER}} .eel-fea-list-wrapper.eel-fea-list-connector::before' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .eel-fea-list-icon::after' => 'border-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'fea_connector' => 'yes'
@@ -536,7 +554,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 ],
                 'size_units' => [ 'px' ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-fea-list-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-fea-list-icon' => 'min-width: {{SIZE}}{{UNIT}}; min-height: {{SIZE}}{{UNIT}}; line-height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -678,25 +696,37 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
 
     protected function render() {
 
-        $settings   = $this->get_settings_for_display();
-        $connector  = ( isset($settings['fea_connector']) && $settings['fea_connector'] === 'yes' ) ? 'eel-fea-list-connector' : '';
-		$title_tag  = !empty($settings['title_tag']) ? $settings['title_tag'] : 'h3';
+        $settings        = $this->get_settings_for_display();
+        $connector       = ( isset($settings['fea_connector']) && $settings['fea_connector'] === 'yes' ) ? 'eel-fea-list-connector' : '';
+        $connector_left  = ( isset($settings['fea_connector_left']) && $settings['fea_connector_left'] === 'yes' ) ? 'eel-fea-list-connector-left' : '';
+        $title_tag       = ! empty($settings['title_tag']) ? $settings['title_tag'] : 'h3';
 
         if ( empty( $settings['features_list'] ) ) {
             return;
         }
 
-        echo '<div class="eel-fea-list-wrapper ' . esc_attr($connector) . ' eel-fea-list-dir-' . esc_attr($settings['fea_dir']) . '">';
+        echo '<div class="eel-fea-list-wrapper ' . esc_attr($connector) . ' ' . esc_attr($connector_left) . ' eel-fea-list-dir-' . esc_attr($settings['fea_dir']) . '">';
 
         foreach ( $settings['features_list'] as $item ) {
 
             echo '<div class="eel-fea-list eel-fea-list-dir-' . esc_attr($settings['fea_dir']) . ' ">';
 
-            // ICON / NUMBER WRAPPER
-            echo '<div class="eel-fea-list-icon">';
+            /* ------------------------------------
+                ICON / NUMBER / IMAGE WRAPPER
+            ------------------------------------- */
 
-            // ICON
-            if ( $item['icon_type'] === 'icon' && !empty($item['fea_list_icon']['value']) ) {
+            // DEFAULT: no background
+            $icon_style = '';
+
+            // If image icon selected → background image
+            if ( $item['icon_type'] === 'image' && ! empty($item['fea_list_img']['url']) ) {
+                $icon_style = 'style="background-image: url(' . esc_url( $item['fea_list_img']['url'] ) . ');"';
+            }
+
+            echo '<div class="eel-fea-list-icon" ' . $icon_style . '>';
+
+            // ICON (Elementor icon library)
+            if ( $item['icon_type'] === 'icon' && ! empty($item['fea_list_icon']['value']) ) {
                 \Elementor\Icons_Manager::render_icon(
                     $item['fea_list_icon'],
                     ['aria-hidden' => 'true']
@@ -704,32 +734,36 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
             }
 
             // NUMBER
-            if ( $item['icon_type'] === 'number' && !empty($item['fea_list_number_title']) ) {
+            if ( $item['icon_type'] === 'number' && ! empty($item['fea_list_number_title']) ) {
                 echo '<span class="eel-fea-list-number">' . esc_html($item['fea_list_number_title']) . '</span>';
-            }
-
-            // image
-            if ( $item['icon_type'] === 'image' && !empty($item['fea_list_img']['url']) ) {
-                echo '<span class="eel-fea-list-image" style="background-image: url(' . esc_url($item['fea_list_img']['url']) . ');"></span>';
             }
 
             echo '</div>'; // icon end
 
-             // TEXT WRAPPER
-            if ( !empty($item['fea_list_title']) || !empty($item['fea_list_desc']) ) {
+
+            /* ------------------------------------
+                    TEXT CONTENT WRAPPER
+            ------------------------------------- */
+
+            if ( ! empty($item['fea_list_title']) || ! empty($item['fea_list_desc']) ) {
+
                 echo '<div class="eel-fea-list-info">';
 
-                if ( !empty($item['fea_list_title']) ) {
-                    echo '<' . esc_attr($title_tag) . ' class="eel-fea-list-title">' . esc_html($item['fea_list_title']) . '</' . esc_attr($title_tag) . '>';
+                // Title
+                if ( ! empty( $item['fea_list_title'] ) ) {
+                    echo '<' . esc_attr($title_tag) . ' class="eel-fea-list-title">'
+                        . esc_html($item['fea_list_title'])
+                        . '</' . esc_attr($title_tag) . '>';
                 }
 
-                if ( !empty($item['fea_list_desc']) ) {
+                // Description
+                if ( ! empty( $item['fea_list_desc'] ) ) {
                     echo '<p class="eel-fea-list-desc">' . esc_html($item['fea_list_desc']) . '</p>';
                 }
 
                 echo '</div>'; // info end
             }
-            
+
             echo '</div>'; // single item end
         }
 
