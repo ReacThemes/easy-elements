@@ -207,7 +207,7 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/docs/global-badge/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/global-badge/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/lobal-badge/',
         ],
         

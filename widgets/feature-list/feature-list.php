@@ -511,7 +511,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                     {{WRAPPER}} .eel-fea-list-number' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
             ]
-        );
+        );	
 
         $this->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
@@ -594,6 +594,14 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .eel-fea-list-icon',
 			]
 		);	
+      
+		$this->add_group_control(
+			\Elementor\Group_Control_Text_Stroke::get_type(),
+			[
+				'name' => 'icon_stroke',
+				'selector' => '{{WRAPPER}} .eel-fea-list-number,{{WRAPPER}} .eel-fea-list-icon svg',
+			]
+		);
         
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),
