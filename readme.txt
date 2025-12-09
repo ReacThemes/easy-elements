@@ -17,7 +17,7 @@ Best Elementor Addons: A lightweight, powerful addon with beautifully designed w
 Beyond widgets, Easy Elements includes **ready-made page templates**, a full **Header & Footer Builder**, and a flexible **Theme Builder** that lets you design your entire site—from single posts to archive pages—with ease. Whether you're crafting a landing page, a business website, or a creative portfolio, Easy Elements empowers you with fast, lightweight, and intuitive tools to build professional layouts that stand out.
 
 
-<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Docs</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Get Pro</a> | <a href="https://themewant.com/support/" target="_blank">Support</a> | <a href="https://themewant.com/support/" target="_blank">FacebookGroup</a>
+<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Docs</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Get Pro</a> | <a href="https://themewant.com/support/" target="_blank">Support</a> | <a href="https://www.facebook.com/groups/easyelementsforelementor/" target="_blank">FacebookGroup</a>
 
 
 https://www.youtube.com/watch?v=ZyPREswphJo
@@ -73,8 +73,10 @@ Get access to 70+ beautifully designed, high-impact widgets that elevate your El
 22. [Progcess List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
 24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can show your scroll to top
 25. [Table](https://wpeasyelements.com/table/) - Create clean and modern table with titles, descriptions, and prices.
-26. [Counter](https://wpeasyelements.com/docs/counter/) - Create amazing Counter Up effects with Easy Elements. Preview the Counter Up addon on this page.
-27. [Countdown Timer](https://wpeasyelements.com/docs/countdown/) - Create stunning Countdown timers with Easy Elements. Preview the Countdown Timer addon on this page.
+26. [Counter](https://wpeasyelements.com/counter/) - Create amazing Counter Up effects with Easy Elements. Preview the Counter Up addon on this page.
+27. [Countdown Timer](https://wpeasyelements.com/countdown/) - Create stunning Countdown timers with Easy Elements. Preview the Countdown Timer addon on this page.
+28. [Feature List](https://wpeasyelements.com/features-list/) - Create beautiful, icon-based feature lists for your website.
+
 
 Extensions (Free):
 
@@ -105,6 +107,8 @@ Extensions (Free):
 18. [Horizontal Scroll](https://wpeasyelements.com/horizontal-scroll/) - The Image Horizontal Scroll effect showcases multiple images side by side with smooth horizontal movement.
 19. [Advance Image](https://wpeasyelements.com/advance-image/) - Build your Advance Image With Easy Elements
 20. [Hover Image Box](https://wpeasyelements.com/hover-image-box/) - Showcase your WordPress images beautifully with the Image Hover Effect widget.
+21. [Image Hotspot](https://wpeasyelements.com/image-hotspot/) - Add interactive hotspots to images with tooltips and annotations for an engaging visual experience.
+22. [BMI Calculator](https://wpeasyelements.com/bmi-calculator/) - Quickly calculate your BMI by entering your height and weight, and see your weight category..
 
 
 Extensions (Pro):
@@ -119,8 +123,8 @@ Extensions (Pro):
 8. [Live Copy Paste](https://wpeasyelements.com/extensions/live-copy/)-  Copy any design from the Easy Elements demo site directly into your Elementor editor with one click.
 9. [Custom CSS](https://wpeasyelements.com/docs/custom-css/)-  You can add custom css to your element from Elementor
 10. [Daynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
-11. [Smroll Smoother] - Enable smooth and intuitive website navigation for users.
-12. [Global Badge] - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
+11. [Smroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
+12. [Global Badge](https://wpeasyelements.com/extensions/global-badge/) - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
 
 
 
@@ -179,6 +183,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.3 =
+* Added: Feature List 
+* Added: Image Hotspot
 
 = 1.2.2 =
 * Improved: Code Optimize

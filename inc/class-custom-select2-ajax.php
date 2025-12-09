@@ -28,9 +28,11 @@ if ( ! class_exists('Easyel_Autocomplete_Ajax') ) {
 
         public function get_posts_by_query() {
             check_ajax_referer('easyel_autocomplete_nonce', 'security');
-            $search = $_POST['q'] ?? '';
-            $post_type = $_POST['post_type'] ?? 'post';
-            $query_type = $_POST['query_type'] ?? '';
+
+            $search = isset($_POST['q']) ? sanitize_text_field( wp_unslash($_POST['q']) ) : '';
+            $post_type = isset($_POST['post_type']) ? sanitize_text_field( wp_unslash($_POST['post_type']) ) : 'post';
+            $query_type = isset($_POST['query_type']) ? sanitize_text_field( wp_unslash($_POST['query_type']) ) : '';
+
             $results = [];
 
             switch($query_type){
@@ -56,9 +58,14 @@ if ( ! class_exists('Easyel_Autocomplete_Ajax') ) {
         }
 
         public function get_posts_title_by_id() {
-            $ids = $_POST['id'] ?? [];
-            $post_type = $_POST['post_type'] ?? 'post';
-            $query_type = $_POST['query_type'] ?? '';
+
+            check_ajax_referer('easyel_autocomplete_nonce', 'security');
+
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            $raw_ids = $_POST['id'] ?? [];
+            $ids = map_deep( wp_parse_args( wp_unslash(  $raw_ids ?? [] ), [] ), 'sanitize_text_field' );
+            $post_type = isset($_POST['post_type']) ? sanitize_text_field( wp_unslash($_POST['post_type']) ) : 'post';
+            $query_type = isset($_POST['query_type']) ? sanitize_text_field( wp_unslash($_POST['query_type']) ) : '';
             $results = [];
 
             switch($query_type){
@@ -100,8 +107,14 @@ if ( ! class_exists('Easyel_Autocomplete_Ajax') ) {
         }
 
         public function get_taxonomies_by_query() {
-            $search = $_POST['q'] ?? '';
+
+            check_ajax_referer('easyel_autocomplete_nonce', 'security');
+            $search = isset($_POST['q']) ? sanitize_text_field( wp_unslash($_POST['q']) ) : '';
+
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
             $taxonomy = $_POST['taxonomy'] ?? [];
+            $taxonomy = map_deep( wp_parse_args( wp_unslash(  $taxonomy ?? [] ), [] ), 'sanitize_text_field' );
+
             $taxonomy = is_array($taxonomy) ? array_filter($taxonomy, 'taxonomy_exists') : $taxonomy;
             $results=[];
 
@@ -114,7 +127,12 @@ if ( ! class_exists('Easyel_Autocomplete_Ajax') ) {
         }
 
         public function get_taxonomies_title_by_id() {
-            $ids = $_POST['id'] ?? [];
+
+            check_ajax_referer('easyel_autocomplete_nonce', 'security');
+
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+            $raw_ids = $_POST['id'] ?? [];
+            $ids = map_deep( wp_parse_args( wp_unslash(  $raw_ids ?? [] ), [] ), 'sanitize_text_field' );
             $terms = get_terms(['include'=>$ids,'hide_empty'=>false]);
             $results=[];
             foreach($terms as $term) {

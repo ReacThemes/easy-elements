@@ -86,7 +86,7 @@ class Easyel_Custom_Search_Autocomplete extends Base_Data_Control {
 				}}}</label>
 			<div class="elementor-control-input-wrapper">
 				<# var multiple = ( data.multiple ) ? 'multiple' : ''; #>
-				<select id="<?php echo esc_attr( $control_uid ); ?>" class="elementor-select2" type="select2" {{ multiple }} data-setting="{{ data.name }}" data-post-type="{{ data.post_type }}" data-taxonomy="{{ data.taxonomy }}" data-placeholder="<?php echo esc_attr__( 'Search', 'easy-elements-pro' ); ?>">
+				<select id="<?php echo esc_attr( $control_uid ); ?>" class="elementor-select2" type="select2" {{ multiple }} data-setting="{{ data.name }}" data-post-type="{{ data.post_type }}" data-taxonomy="{{ data.taxonomy }}" data-placeholder="<?php echo esc_attr__( 'Search', 'easy-elements' ); ?>">
 					<# _.each( data.options, function( option_title, option_value ) {
 					var value = data.controlValue;
 					if ( typeof value == 'string' ) {

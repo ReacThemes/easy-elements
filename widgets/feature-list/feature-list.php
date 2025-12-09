@@ -723,7 +723,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                 $icon_style = 'style="background-image: url(' . esc_url( $item['fea_list_img']['url'] ) . ');"';
             }
 
-            echo '<div class="eel-fea-list-icon" ' . $icon_style . '>';
+            echo '<div class="eel-fea-list-icon" ' . esc_attr( $icon_style ) . '>';
 
             // ICON (Elementor icon library)
             if ( $item['icon_type'] === 'icon' && ! empty($item['fea_list_icon']['value']) ) {
