@@ -17,7 +17,13 @@ class Easy_Elements_Loader {
      */
     private function __construct() {
         $this->includes();
+
+        add_action('elementor/init', function() {
+            require_once EASYELEMENTS_DIR_PATH . 'inc/easyel-custom-search-select.php';
+        });
     }
+
+    
     /**
      * Include necessary files
      */
@@ -40,6 +46,7 @@ class Easy_Elements_Loader {
                 'inc/extension/visibility-control/class-easy-visibility-module.php',
                 'inc/extension/live-copy-paste/live-copy-paste.php',
                 'inc/extension/extension-hook/class-extension-hook.php',
+                'inc/class-custom-select2-ajax.php',
             ],
             'admin' => [
                 'admin/settings.php',

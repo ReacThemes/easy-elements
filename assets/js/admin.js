@@ -315,16 +315,13 @@
                 const href = $(this).attr('href');
                 const isDashboardPage = window.location.href.includes('page=easy-elements-dashboard');
 
-                if (href.includes('page=easy-elements-license')) {
-                    return;
-                }
-
                 if (isDashboardPage && href.includes('#')) {
                     e.preventDefault();
 
                     let tab = 'overview';
                     if (href.includes('#widget')) tab = 'widget';
                     if (href.includes('#extensions')) tab = 'extensions';
+                    if (href.includes('#activate_license')) tab = 'activate_license'; // FIXED ✔
 
                     activateTab(tab);
                     history.replaceState(null, null, '#' + tab);
@@ -337,14 +334,6 @@
 
             $('.easyel-nav-tab').click(function (e) {
                 const tab = $(this).data('tab');
-
-                if (tab === 'activate_license') {
-                    const url = $(this).attr('href');
-                    if (url) {
-                        window.location.href = url;
-                    }
-                    return; 
-                }
 
                 e.preventDefault();
                 activateTab(tab);
@@ -360,6 +349,7 @@
                 $('#toplevel_page_easy-elements-dashboard ul.wp-submenu a[href*="#' + tab + '"]').parent().addClass('current');
             }
         },
+
         easyElFilter: function() {
             $(".easyel-action-btn").on("click", function() {
                 var filter = $(this).data("filter");

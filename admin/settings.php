@@ -86,6 +86,7 @@ class Easyel_Elements {
         $submenu[$slug][] = [ __('Overview', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#overview' ];
         $submenu[$slug][] = [ __('Widgets', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#widget' ];
         $submenu[$slug][] = [ __('All Extensions', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#extensions' ];
+        $submenu[$slug][] = [ __('Activate License', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#activate_license' ];
 
         // Header & Footer Submenu
         add_submenu_page(
@@ -309,7 +310,13 @@ class Easyel_Elements {
             'extensions' => __('All Extensions', 'easy-elements'),
             'advsettings' => __('Advanced Settings', 'easy-elements'),
             'userData' => __('API Settings', 'easy-elements'),
+           
         ];
+
+        if ( class_exists('Easyel_License_Manager') ) {
+            $easyel_tabs['activate_license'] = __('Activate License', 'easy-elements');
+        }
+
 
         $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
 
@@ -325,12 +332,7 @@ class Easyel_Elements {
                     <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                     <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
                     <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-setting"></i><?php esc_html_e('API Settings','easy-elements'); ?></a>
-                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=easy-elements-license' ) ); ?>" 
-                        class="easyel-nav-tab" 
-                        data-tab="activate_license">
-                        <i class="easyelIcon-license-pro"></i>
-                        <?php esc_html_e('Activate License','easy-elements'); ?>
-                    </a>
+                     <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
                     <div class="easyel-tab-pro-link">
                         <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
                             <i class="easyelIcon-crown"></i>
@@ -372,11 +374,18 @@ class Easyel_Elements {
                             </div>
                         <?php endif; ?>
                         <?php 
-                        $tab_file = EASYELEMENTS_DIR_PATH . '/admin/settingstab/tab-' . $tab_slug . '.php';
 
+                        $tab_file = EASYELEMENTS_DIR_PATH . '/admin/settingstab/tab-' . $tab_slug . '.php';
+                       
                         if ( file_exists( $tab_file ) ) {
                             include $tab_file; 
                         } 
+                       
+                        if ( class_exists('Easyel_License_Manager') &&  $tab_slug === 'activate_license'  ) {
+                            $manager = new Easyel_License_Manager();
+                            $manager->license_page_html();
+                        }
+
                         ?>
                     </div>
                 <?php endforeach; ?>

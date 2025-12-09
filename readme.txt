@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,10 @@ Best Elementor Addons: A lightweight, powerful addon with beautifully designed w
 Beyond widgets, Easy Elements includes **ready-made page templates**, a full **Header & Footer Builder**, and a flexible **Theme Builder** that lets you design your entire site—from single posts to archive pages—with ease. Whether you're crafting a landing page, a business website, or a creative portfolio, Easy Elements empowers you with fast, lightweight, and intuitive tools to build professional layouts that stand out.
 
 
-<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Documentation</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Pro Version</a> | <a href="https://themewant.com/support/" target="_blank">Support</a>
+<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Docs</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Get Pro</a> | <a href="https://themewant.com/support/" target="_blank">Support</a> | <a href="https://themewant.com/support/" target="_blank">FacebookGroup</a>
+
+
+https://www.youtube.com/watch?v=ZyPREswphJo
 
 
 == 🌟 Key Features of Easy Elelments ==
