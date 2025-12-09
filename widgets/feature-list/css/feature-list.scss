@@ -11,14 +11,15 @@
 .eel-fea-list-wrapper.eel-fea-list-connector::before {
   content: "";
   width: 0px;
-  height: 100%;
+  height: calc(100% - 15%);
   border-style: solid;
   border-width: 1px;
   border-color: #f4f4f4;
   position: absolute;
   border-inline-end-style: none;
   left: 26px;
-  bottom: 0;
+  bottom: 50%;
+  transform: translateY(50%);
   z-index: -1;
   display: block;
 }
@@ -188,11 +189,5 @@
   top: calc(-14%);
 }
 
-@media screen and (max-width: 767px) {
-  .eel-fea-list-wrapper.eel-fea-list-connector::before {
-    height: 95%;
-    bottom: 20px;
-  }
-}
 
 
