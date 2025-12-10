@@ -229,6 +229,7 @@ function sanitize_conditions_array( $conditions ) {
             'include' => isset($cond['include']) ? sanitize_text_field($cond['include']) : 'include',
             'main'    => isset($cond['main']) ? sanitize_text_field($cond['main']) : '',
             'sub'     => isset($cond['sub']) ? sanitize_text_field($cond['sub']) : '',
+            'child_sub'     => isset($cond['child_sub']) ? sanitize_text_field($cond['child_sub']) : '',
         ];
     }
 

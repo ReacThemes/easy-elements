@@ -77,30 +77,243 @@
     },
 
     addConditionRow: function () {
-      // Decide which wrapper to use
-      const $wrapper =  this.$conditionsWrapper;
+        const $wrapper = this.$conditionsWrapper;
 
-      // Clone first row
-      const $row = $wrapper.find(".easyel-condition-row").first().clone();
+        const $row = $wrapper.find(".easyel-condition-row").first().clone();
 
-      $row.find("select.easyel-include-type").val("include");
-      $row.find("select.easyel-condition-sub").empty();
+        $row.find(".easyel-include-type").val("include");
+        $row.find(".easyel-condition-sub").empty();
 
-     
-      $row.find("select.easyel-condition-sub").show();
-   
+        $row.find(".easyel-condition-child-sub").hide().empty();
 
-      // Append to wrapper
-      $wrapper.append($row);
+        const $mainSelect = $row.find(".easyel-condition-main");
+
+        $wrapper.append($row);
+
+        let selectedSub = $row.attr("data-selected-sub") || "all";
+        this.populateSubOptions($mainSelect, selectedSub);
+    },
+
+    populateSubOptions: function($mainSelect, selectedSub = "") {
+        const $row = $mainSelect.closest(".easyel-condition-row,.easyel-condition-row-edit");
+        const $subSelect = $row.find(".easyel-condition-sub");
+
+        const $childSub = $row.find(".easyel-condition-child-sub");
+
+        const mainValue = $mainSelect.val();
+        $subSelect.empty();
+        $childSub.empty();
+
+        if (mainValue === "archives") {
+            $subSelect.show();
+
+            $.ajax({
+                url: easyel_builder_obj.ajax_url,
+                method: "POST",
+                data: { action: "easyel_get_archives" },
+                success: function (response) {
+                    if (response.success) {
+                        let data = response.data;
+
+                        function createOption(item) {
+                            return $("<option>", {
+                                value: item.value,
+                                text: item.label,
+                                selected: item.value === selectedSub
+                            });
+                        }
+
+                        if (data.core) {
+                            const $group = $("<optgroup>", { label: "Core Archives" });
+                            data.core.forEach(item => $group.append(createOption(item)));
+                            $subSelect.append($group);
+                        }
+
+                        if (data.posts_archive) {
+                            const $group = $("<optgroup>", { label: "Posts Archive" });
+                            data.posts_archive.forEach(item => $group.append(createOption(item)));
+                            $subSelect.append($group);
+                        }
+
+                        if (data.products_archive) {
+                            const $group = $("<optgroup>", { label: "Products Archive" });
+                            data.products_archive.forEach(item => $group.append(createOption(item)));
+                            $subSelect.append($group);
+                        }
+
+                        let subValue = $subSelect.val();
+
+                        const noChildNeeded = [
+                            "all",
+                            "index",
+                            "search",
+                            "date",
+                            "post_archive",
+                            "all_product_archive",
+                            "product_search"
+                        ];
+
+                        if (noChildNeeded.includes(subValue)) {
+                            $childSub.hide();
+                        } else {
+                            $childSub.show();
+                        }
+
+
+                    }
+                }
+            });
+        } else if (mainValue === "singular") {
+            $subSelect.show();
+
+            $.ajax({
+                url: easyel_builder_obj.ajax_url,
+                method: "POST",
+                data: { action: "easyel_get_singulars" },
+                success: function (response) {
+                    if (response.success && Array.isArray(response.data)) {
+                        response.data.forEach(function (item) {
+                            if (item.group) {
+                                let $group = $subSelect.find('optgroup[label="' + item.group + '"]');
+                                if (!$group.length) {
+                                    $group = $("<optgroup>", { label: item.group });
+                                    $subSelect.append($group);
+                                }
+                                $group.append($("<option>", {
+                                    value: item.value,
+                                    text: item.label,
+                                    selected: item.value === selectedSub
+                                }));
+                            } else {
+                                $subSelect.append($("<option>", {
+                                    value: item.value,
+                                    text: item.label,
+                                    selected: item.value === selectedSub
+                                }));
+                            }
+                        });
+
+                        let subValue = $subSelect.val();
+
+                        const noChildNeeded = [
+                            "all",
+                            "front_page",
+                            "not_found404"
+                        ];
+
+                        if (noChildNeeded.includes(subValue)) {
+                            $childSub.hide();
+                        } else {
+                            $childSub.show();
+                        }
+
+
+                    }
+                }
+            });
+        }
+    },
+
+    // populateChildSubOptions: function($subSelect) {
+
+    //     const $row      = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
+    //     const $childSub = $row.find(".easyel-condition-child-sub");
+
+    //     let selectedVal = $subSelect.val();
+
+    //     const noChildNeeded = [
+    //         "all", "index", "search", "date",
+    //         "post_archive", "all_product_archive",
+    //         "front_page", "not_found404","product_search","shop_page",
+    //     ];
+
+    //     if (noChildNeeded.includes(selectedVal)) {
+    //         $childSub.hide().empty();
+    //         return;
+    //     }
+
+    //     $childSub.show().empty();
+
+    //     $.ajax({
+    //         url: easyel_builder_obj.ajax_url,
+    //         method: "POST",
+    //         data: {
+    //             action: "easyel_get_child_sub_options",
+    //             type: selectedVal
+    //         },
+    //         success: function(response) {
+
+    //             if (!response.success || !Array.isArray(response.data)) return;
+
+    //             response.data.forEach(item => {
+    //                 $childSub.append(
+    //                     $("<option>", {
+    //                         value: item.value,
+    //                         text: item.label
+    //                     })
+    //                 );
+    //             });
+    //         }
+    //     });
+    // },
+
+    populateChildSubOptions: function($subSelect, selectedChild = '') {
+        const $row      = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
+        const $childSub = $row.find(".easyel-condition-child-sub");
+
+        let selectedVal = $subSelect.val();
+
+        const noChildNeeded = [
+            "all", "index", "search", "date",
+            "post_archive", "all_product_archive",
+            "front_page", "not_found404","product_search","shop_page",
+        ];
+
+        if (noChildNeeded.includes(selectedVal)) {
+            $childSub.hide().empty();
+            return;
+        }
+
+        $childSub.show().empty();
+
+        $.ajax({
+            url: easyel_builder_obj.ajax_url,
+            method: "POST",
+            data: {
+                action: "easyel_get_child_sub_options",
+                type: selectedVal
+            },
+            success: function(response) {
+                if (!response.success || !Array.isArray(response.data)) return;
+
+                response.data.forEach(item => {
+                    $childSub.append(
+                        $("<option>", {
+                            value: item.value,
+                            text: item.label
+                        })
+                    );
+                });
+
+                if (selectedChild) {
+                    $childSub.val(selectedChild); // <-- set value after options load
+                }
+            }
+        });
     },
 
     saveConditions: function () {
       const conditions = [];
       this.$conditionsWrapper.find(".easyel-condition-row").each(function () {
+
+        console.log( $(this).find(".easyel-condition-sub").val() );
+        console.log( $(this).find(".easyel-condition-child-sub").val() );
+
         conditions.push({
           include: $(this).find(".easyel-include-type").val(),
           main: $(this).find(".easyel-condition-main").val(),
           sub: $(this).find(".easyel-condition-sub").val(),
+          child_sub: $(this).find(".easyel-condition-child-sub").val(),
         });
       });
 
@@ -154,11 +367,13 @@
           let include = $row.find(".easyel-include-type").val();
           let main = $row.find(".easyel-condition-main").val();
           let sub = $row.find(".easyel-condition-sub").val();
+          let sub_child = $row.find(".easyel-condition-child-sub").val();
 
           conditions.push({
             include: include,
             main: main,
             sub: sub,
+            sub_child, sub_child,
           });
         });
 
@@ -189,110 +404,32 @@
     EasyEL.init();
   });
 
+  $(document).on("change", ".easyel-condition-sub", function () {
+      EasyEL.populateChildSubOptions($(this));
+  });
+
+
   $(document).ready(function ($) {
 
-    function populateSubOptions($mainSelect, selectedSub = "") {
-      var $row = $mainSelect.closest(
-        ".easyel-condition-row,.easyel-condition-row-edit"
-      );
-      var $subSelect = $row.find(".easyel-condition-sub");
+    $(".easyel-condition-row .easyel-condition-main, .easyel-condition-row-edit .easyel-condition-main")
+    .each(function () {
 
-      var mainValue = $mainSelect.val();
-      $subSelect.empty();
+        let $main = $(this);
+        let $row  = $main.closest(".easyel-condition-row, .easyel-condition-row-edit");
+        let $sub  = $row.find(".easyel-condition-sub");
 
-      if (mainValue === "archives") {
-        $subSelect.show();
+        EasyEL.populateSubOptions($main);
 
-        $.ajax({
-          url: easyel_builder_obj.ajax_url,
-          method: "POST",
-          data: { action: "easyel_get_archives" },
-          success: function (response) {
-            if (response.success) {
-              let data = response.data;
-
-              function createOption(item) {
-                return $("<option>", {
-                  value: item.value,
-                  text: item.label,
-                  selected: item.value === selectedSub ? true : false,
-                });
-              }
-
-              if (data.core) {
-                let $group = $("<optgroup>", { label: "Core Archives" });
-                data.core.forEach((item) => $group.append(createOption(item)));
-                $subSelect.append($group);
-              }
-              if (data.posts_archive) {
-                let $group = $("<optgroup>", { label: "Posts Archive" });
-                data.posts_archive.forEach((item) =>
-                  $group.append(createOption(item))
-                );
-                $subSelect.append($group);
-              }
-              if (data.products_archive) {
-                let $group = $("<optgroup>", { label: "Products Archive" });
-                data.products_archive.forEach((item) =>
-                  $group.append(createOption(item))
-                );
-                $subSelect.append($group);
-              }
-            }
-          },
-        });
-      } else if (mainValue === "singular") {
-        $subSelect.show();
-
-        $.ajax({
-          url: easyel_builder_obj.ajax_url,
-          method: "POST",
-          data: { action: "easyel_get_singulars" },
-          success: function (response) {
-            if (response.success && Array.isArray(response.data)) {
-              response.data.forEach(function (item) {
-                if (item.group) {
-                  let $group = $subSelect.find(
-                    'optgroup[label="' + item.group + '"]'
-                  );
-                  if (!$group.length) {
-                    $group = $("<optgroup>", { label: item.group });
-                    $subSelect.append($group);
-                  }
-                  $group.append(
-                    $("<option>", {
-                      value: item.value,
-                      text: item.label,
-                      selected: item.value === selectedSub,
-                    })
-                  );
-                } else {
-                  $subSelect.append(
-                    $("<option>", {
-                      value: item.value,
-                      text: item.label,
-                      selected: item.value === selectedSub,
-                    })
-                  );
-                }
-              });
-            }
-          },
-        });
-      }
-    }
-
-    // trigger on page load for existing rows
-    $(
-      ".easyel-condition-row .easyel-condition-main,.easyel-condition-row-edit .easyel-condition-main"
-    ).each(function () {
-      populateSubOptions($(this));
+        setTimeout(() => {
+            EasyEL.populateChildSubOptions($sub);
+        }, 150);
     });
 
-    // trigger on change
     $(document).on("change", ".easyel-condition-main", function () {
-      populateSubOptions($(this));
+      EasyEL.populateSubOptions($(this));
+        
     });
+
 
     function easyelUpdateEditWithElementorUrl() {
       const post_id = $("#easyel-template-modal-edit").attr("data-post-id");
@@ -348,14 +485,18 @@
                 data.conditions.forEach(function (cond) {
                   let $row = $(easyel_render_condition_row(cond));
                   $wrapper.append($row);
+                  let $subSelect  = $(".easyel-condition-sub", $row);
 
-                  populateSubOptions($(".easyel-condition-main", $row), cond.sub || 'all');
+                  EasyEL.populateSubOptions($(".easyel-condition-main", $row), cond.sub || 'all');
+                  EasyEL.populateChildSubOptions($subSelect, cond.child_sub || '');
 
                 });
               } else {
                 let $row = $(easyel_render_condition_row());
+                 let $subSelect  = $(".easyel-condition-sub", $row);
                 $wrapper.append($row);
-                populateSubOptions($(".easyel-condition-main", $row), 'all');
+                EasyEL.populateSubOptions($(".easyel-condition-main", $row), 'all');
+                 EasyEL.populateChildSubOptions($subSelect, '');
               }
 
               $(".easyel-edit-template-condition").fadeIn().css({
@@ -412,6 +553,9 @@
                 }>Singular</option>
             </select>
             <select class="easyel-condition-sub">
+               
+            </select>
+            <select class="easyel-condition-child-sub">
                
             </select>
             <span class="easyel-remove-row">&times;</span>
