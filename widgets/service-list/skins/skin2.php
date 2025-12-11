@@ -45,24 +45,33 @@ if ( ! defined( 'ABSPATH' ) ) {
     </<?php echo esc_attr($title_tag); ?>>
 
     <?php if ( $link ) : ?>
-        <?php if ( $settings['readmore_type'] === 'readmore' && $settings['readmore_text'] ) : ?>
-        <a class="eel-readmore" href="<?php echo esc_url($link); ?>"<?php echo $is_external ? ' ' . esc_attr($is_external) : ''; ?><?php echo $nofollow ? ' ' . esc_attr($nofollow) : ''; ?>>
-            <?php echo esc_html($settings['readmore_text']); ?> <i class="unicon-chevron-right"></i>
-        </a>
-        <?php else : ?>
-            <a class="eel-readmore eel-only-icon" href="<?php echo esc_url($link); ?>"<?php echo $is_external ? ' ' . esc_attr($is_external) : ''; ?><?php echo $nofollow ? ' ' . esc_attr($nofollow) : ''; ?>>
-            <span class="screen-reader-text"><?php echo esc_html__( 'Read more', 'easy-elements' ); ?></span>
-            <span>
-                <?php
-                if ( ! empty( $settings['readmore_icon']['value'] ) ) {
-                    \Elementor\Icons_Manager::render_icon( $settings['readmore_icon'], ['aria-hidden' => 'true'] );
-                } else {
-                    echo '<i class="unicon-arrow-right"></i>';
-                }
-                ?>
-            </span> 
-            </a>
-        <?php endif; ?>
+        <div class="eel-readmore-area">
+            <?php if ( $settings['readmore_type'] === 'readmore' && $settings['readmore_text'] ) : ?>
+                <a class="eel-readmore" href="<?php echo esc_url($link); ?>"<?php echo $is_external ? ' ' . esc_attr($is_external) : ''; ?><?php echo $nofollow ? ' ' . esc_attr($nofollow) : ''; ?>>
+                    <?php echo esc_html($settings['readmore_text']); ?> 
+                    <?php
+                        if ( ! empty( $settings['readmore_icon']['value'] ) ) {
+                            \Elementor\Icons_Manager::render_icon( $settings['readmore_icon'], ['aria-hidden' => 'true'] );
+                        } else {
+                            echo '<i class="unicon-chevron-right"></i>';
+                        }
+                    ?>
+                </a>
+            <?php else : ?>
+                <a class="eel-readmore eel-only-icon" href="<?php echo esc_url($link); ?>"<?php echo $is_external ? ' ' . esc_attr($is_external) : ''; ?><?php echo $nofollow ? ' ' . esc_attr($nofollow) : ''; ?>>
+                <span class="screen-reader-text"><?php echo esc_html__( 'Read more', 'easy-elements' ); ?></span>
+                <span>
+                    <?php
+                    if ( ! empty( $settings['readmore_icon']['value'] ) ) {
+                        \Elementor\Icons_Manager::render_icon( $settings['readmore_icon'], ['aria-hidden' => 'true'] );
+                    } else {
+                        echo '<i class="unicon-arrow-right"></i>';
+                    }
+                    ?>
+                </span> 
+                </a>
+            <?php endif; ?>
+        </div>
     <?php endif; ?>
 </div>
 

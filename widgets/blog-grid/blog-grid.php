@@ -465,6 +465,18 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'offset',
+            [
+                'label'       => esc_html__( 'Offset', 'easy-elements' ),
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => 0,
+                'min'         => 0,
+                'max'         => 100,
+                'description' => esc_html__( 'Skip posts from the top of the query.', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
             'orderby',
             [
                 'label'       => esc_html__( 'Order By', 'easy-elements' ),
@@ -1700,6 +1712,24 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_responsive_control(
+            'meta_spancing',
+            [
+                'label' => esc_html__( 'Meta Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li+li' => 'margin-left: {{SIZE}}{{UNIT}}; padding-left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
             'meta_border_radius',
             [
                 'label' => esc_html__( 'Border Radius', 'easy-elements' ),
@@ -1771,6 +1801,18 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'size_units' => [ 'px', '%' ],
                 'selectors' => [
                     '{{WRAPPER}} .eel--blog-date-top' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'date_padding_radius_badge',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1950,6 +1992,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $posts_per_page = $settings['posts_per_page'];
         $orderby = $settings['orderby'];
         $order = $settings['order'];
+        $offset = $settings['offset'] ?? 0; 
         $thumbnail_size = $settings['thumbnail_size'];
         $thumb_anim = ($settings['thumb_animation'] ?? 'yes') === 'yes' ? 'eel--animate' : '';
         $anim_style = ($settings['eel_animation_style'] ?? 'left_right') === 'left_right' ? 'left_right' : 'top_bottom';
@@ -1958,13 +2001,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $excerpt_trim = $settings['excerpt_trim'];
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
         $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
+        
 
         $args = [
             'post_type' => $post_type,
             'posts_per_page' => $settings['posts_per_page'],
             'paged'          => $paged, 
-            'orderby'        => 'date',
-            'order'          => 'DESC',
+            'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
+            'order'          => ! empty( $order ) ? $order : 'DESC',
+            'offset'           => $offset, 
         ];
 
         // Include based on source type
@@ -1997,7 +2042,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim ?: 20, '...' );           
                 $style_transparent = ($settings['style_transparent'] === 'yes') ? 'eel--transparent-post' : '' ;
             ?>
-                <div class="grid-item">
+                <div class="grid-item <?php echo esc_attr( $anim_style ); ?>">
                     <div class="grid-item-inner <?php echo esc_attr( $style_transparent ); ?>">
                         <?php if ( 'yes' === $settings['show_thumbnail'] ) { ?>
                             <div class="eel--blog-img <?php echo esc_attr( $thumb_anim ); ?> <?php echo esc_attr( $anim_style ); ?>">

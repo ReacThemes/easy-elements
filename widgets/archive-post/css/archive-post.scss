@@ -53,13 +53,15 @@
     margin: 10px 0 5px;
     font-size: 1.2em;
 }
-
+.elementor-widget-eel-archive-post .eel--blog-meta li+li{
+    padding-left: 10px;
+    margin-left: 10px;
+}
 .eel-post-grid-wrap .eel--blog-meta{
     margin: 20px 0 5px;
     padding: 0;
     list-style: none;
-    display: inline-flex;
-    gap: 26px;
+    display: inline-flex;    
     flex-wrap: wrap;
     font-size: 14px;
     line-height: 120%;

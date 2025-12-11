@@ -58,17 +58,14 @@
             max-width: 70%;
             flex: 0 0 70%;
         }
-        .eel-readmore{
+        .eel-readmore-area{
             max-width: 30%;
             flex: 0 0 30%;
             text-align: right;
             flex: 1;
-            i{
+            .eel-readmore i{
                 top: 3px;
                 position: relative;
-            }
-            svg{
-                width: 16px;
             }
         }
     }
@@ -80,6 +77,16 @@
     .eel-service-title{
         margin-bottom: 0;
     }
+    .eel-readmore{
+        transition: all 0.3s ease;
+        svg{
+            height: 1em;
+            fill: currentColor;
+            vertical-align: middle;
+            margin-left: 5px;
+        }
+    }
+    
     &.eel-service-list-skin3{
         .eel-service-media{
             gap: 40px;
@@ -99,7 +106,7 @@
             flex: 0 0 70%;
             padding-right: 30px;
         }
-        .eel-service-des .eel-readmore {
+        .eel-service-des .eel-readmore-area {
             max-width: 30%;
             flex: 0 0 30%;
         }
@@ -152,9 +159,9 @@
     .eel-des{
         margin-top: 20px;
     }
-    .eel-readmore{  
+    .eel-readmore-area{  
         display: inline-flex;
-        justify-content: end;
+        justify-content: flex-end;
         flex: 1;
         align-items: center;
     }
@@ -302,7 +309,7 @@
         flex: 0 0 100%;
         padding-right: 0;
     }
-    .eel-service-list.eel-service-list-skin3 .eel-service-des .eel-readmore {
+    .eel-service-list.eel-service-list-skin3 .eel-service-des .eel-readmore-area {
         max-width: 100%;
         flex: 0 0 100%;
         text-align: center;
@@ -324,7 +331,7 @@
     .eel-service-list .eel-service-des .eel-des {
         margin-top: 0;
     }
-    .eel-service-list-skin2 .eel-readmore{
+    .eel-service-list-skin2 .eel-readmore-area{
         display: none;
     }
 }

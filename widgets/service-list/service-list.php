@@ -181,6 +181,7 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 				'options' => [
 					'readmore' => __( 'Read More', 'easy-elements' ),
 					'icon' => __( 'Only Icon', 'easy-elements' ),
+					'magnetic_hover' => __( 'Magnetic Hover', 'easy-elements' ),
 				],
 				'default' => 'readmore',
 			]
@@ -199,10 +200,21 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'readmore_icon',
 			[
-				'label' => __( 'Only Icon', 'easy-elements' ),
+				'label' => __( 'ReadMore Icon', 'easy-elements' ),
 				'type' => Controls_Manager::ICONS,
-				'condition' => [ 'readmore_type' => 'icon' ],
 			]
+		);
+		$this->add_control(
+		    'readmore_icon_spacing',
+		    [
+		        'label' => __('Icon Spacing', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['px','em'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-readmore i, {{WRAPPER}} .eel-service-list .eel-readmore svg' => 'margin-left: {{SIZE}}{{UNIT}};',
+		        ],
+				'condition' => [ 'readmore_type!' => 'icon' ],
+		    ]
 		);
 
 		$this->add_control(
@@ -317,6 +329,42 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 				'show_external' => true,
 			]
 		);
+		$this->add_responsive_control(
+			'service_list_v_alignment',
+			[
+				'label' => esc_html__( 'Vertical Alignment', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [
+						'title' => esc_html__( 'Top', 'easy-elements' ),
+						'icon'  => 'eicon-v-align-top',
+					],
+					'center' => [
+						'title' => esc_html__( 'Center', 'easy-elements' ),
+						'icon'  => 'eicon-v-align-middle',
+					],
+					'flex-end' => [
+						'title' => esc_html__( 'Bottom', 'easy-elements' ),
+						'icon'  => 'eicon-v-align-bottom',
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-service-list' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .eel-service-list .eel-service-media' => 'align-items: {{VALUE}};',
+				],
+				'separator' => 'before',
+			]
+		);
+		$this->add_responsive_control(
+		    'service_list_media_content_gap',
+		    [
+		        'label' => __('Media & Content Between Gap ', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-service-media' => 'gap: {{SIZE}}{{UNIT}};',
+		        ],
+		    ]
+		);
 
 		$this->end_controls_section();
 
@@ -387,37 +435,6 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		        'selectors' => [
 		            '{{WRAPPER}} .eel-service-list .eel-icon-img-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 		        ],
-		    ]
-		);
-
-		$this->end_controls_section();
-
-
-		$this->start_controls_section(
-		    'section_title_style',
-		    [
-		        'label' => __('Title Style', 'easy-elements'),
-		        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
-		    ]
-		);
-
-		$this->add_control(
-		    'title_color',
-		    [
-		        'label' => __('Title Color', 'easy-elements'),
-		        'type' => \Elementor\Controls_Manager::COLOR,
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-service-list .eel-service-title' => 'color: {{VALUE}};',
-		        ],
-		    ]
-		);
-
-		$this->add_group_control(
-		    \Elementor\Group_Control_Typography::get_type(),
-		    [
-		        'name' => 'title_typography',
-		        'label' => __('Title Typography', 'easy-elements'),
-		        'selector' => '{{WRAPPER}} .eel-service-list .eel-service-title',
 		    ]
 		);
 
@@ -524,6 +541,47 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
+		    'section_title_style',
+		    [
+		        'label' => __('Title Style', 'easy-elements'),
+		        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+		    ]
+		);
+
+		$this->add_control(
+		    'title_color',
+		    [
+		        'label' => __('Title Color', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-service-title' => 'color: {{VALUE}};',
+		        ],
+		    ]
+		);
+
+		$this->add_group_control(
+		    \Elementor\Group_Control_Typography::get_type(),
+		    [
+		        'name' => 'title_typography',
+		        'label' => __('Title Typography', 'easy-elements'),
+		        'selector' => '{{WRAPPER}} .eel-service-list .eel-service-title',
+		    ]
+		);
+		$this->add_responsive_control(
+		    'title_margin',
+		    [
+		        'label' => __('Margin', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', '%', 'em'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-service-title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 		    'section_description_style',
 		    [
 		        'label' => __('Description Style', 'easy-elements'),
@@ -570,6 +628,7 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		    [
 		        'label' => __('Read More Style', 'easy-elements'),
 		        'tab' => \Elementor\Controls_Manager::TAB_STYLE,
+				'condition' => [ 'readmore_type!' => 'icon' ],
 		    ]
 		);
 
@@ -584,6 +643,14 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		        'label' => __('Normal', 'easy-elements'),
 		    ]
 		);
+		$this->add_group_control(
+		    \Elementor\Group_Control_Typography::get_type(),
+		    [
+		        'name' => 'readmore_typography',
+		        'label' => __('Typography', 'easy-elements'),
+		        'selector' => '{{WRAPPER}} .eel-service-list .eel-readmore',
+		    ]
+		);
 
 		$this->add_control(
 		    'readmore_color',
@@ -591,18 +658,46 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		        'label' => __('Color', 'easy-elements'),
 		        'type' => \Elementor\Controls_Manager::COLOR,
 		        'selectors' => [
-		            '{{WRAPPER}} .eel-service-list .eel-service-des .eel-readmore' => 'color: {{VALUE}};',
+		            '{{WRAPPER}} .eel-service-list .eel-readmore' => 'color: {{VALUE}};',
 		        ],
 		    ]
 		);
-
 		$this->add_group_control(
-		    \Elementor\Group_Control_Typography::get_type(),
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'readmore_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-service-list .eel-readmore',
+			]
+		);
+		$this->add_responsive_control(
+		    'readmore_padding',
 		    [
-		        'name' => 'readmore_typography',
-		        'label' => __('Typography', 'easy-elements'),
-		        'selector' => '{{WRAPPER}} .eel-service-list .eel-service-des .eel-readmore',
+		        'label' => __('Padding', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', '%', 'em'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-readmore' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
 		    ]
+		);
+		$this->add_responsive_control(
+		    'readmore_border_radius',
+		    [
+		        'label' => __('Border Radius', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', '%', 'em'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-readmore' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'readmore_border',
+				'selector' => '{{WRAPPER}} .eel-service-list .eel-readmore',
+			]
 		);
 
 		$this->end_controls_tab();
@@ -623,7 +718,25 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
 		        'label' => __('Color', 'easy-elements'),
 		        'type' => \Elementor\Controls_Manager::COLOR,
 		        'selectors' => [
-		            '{{WRAPPER}} .eel-service-list .eel-service-des .eel-readmore:hover' => 'color: {{VALUE}};',
+		            '{{WRAPPER}} .eel-service-list .eel-readmore:hover' => 'color: {{VALUE}};',
+		        ],
+		    ]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'readmore_hover_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-service-list .eel-readmore:hover',
+			]
+		);
+		$this->add_control(
+		    'readmore_hover_border_color',
+		    [
+		        'label' => __('Hover Border Color', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-service-list .eel-readmore:hover' => 'border-color: {{VALUE}};',
 		        ],
 		    ]
 		);

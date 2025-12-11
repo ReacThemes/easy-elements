@@ -12,6 +12,9 @@
     flex-wrap: wrap;
   }
 }
+.eel-post-grid-wrap .ee--blog-content-wrap {
+  line-height: 1.4;
+}
 
 .eel-post-grid-wrap .grid-item {
   box-sizing: border-box;
@@ -70,12 +73,16 @@
   font-size: 1.2em;
 }
 
+.elementor-widget-eel-blog-grid .eel-post-grid-wrap .eel--blog-meta li + li {
+  margin-left: 10px;
+  padding-left: 10px;
+}
+
 .eel-post-grid-wrap .eel--blog-meta {
   margin: 20px 0 5px;
   padding: 0;
   list-style: none;
   display: inline-flex;
-  gap: 10px;
   flex-wrap: wrap;
   font-size: 14px;
   line-height: 120%;

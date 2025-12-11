@@ -91,7 +91,11 @@ final class EasyEl_Wrapper_Link {
     public function easyel_link_before_render( $widget ) {
 		$settings = $widget->get_settings_for_display();
 
-        $wrapper_link = $settings['easyel_wrapper_link_url'];
+        if ( empty( $settings['easyel_wrapper_link_url']['url'] ) ) {
+            return;
+        }
+
+        $wrapper_link = $settings['easyel_wrapper_link_url'] ?? '';
 
 		if ( $wrapper_link && ! empty( $wrapper_link['url'] ) ) {
 			$wrapper_link['url'] = esc_url( $wrapper_link['url'] );
@@ -115,7 +119,11 @@ final class EasyEl_Wrapper_Link {
 
         $settings = $widget->get_settings_for_display();
 
-        $element_link = $settings['easyel_wrapper_link_url'];
+        if ( empty( $settings['easyel_wrapper_link_url']['url'] ) ) {
+            return;
+        }
+
+        $element_link = $settings['easyel_wrapper_link_url'] ?? '';
 
 		if ( $element_link && ! empty( $element_link['url'] ) ) {
 			$this->enqueue_scripts();

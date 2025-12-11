@@ -9,10 +9,10 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
 
     public function get_style_depends() {
         $handle = 'eel-icon-box-style';
-        $css_path = plugin_dir_path( __FILE__ ) . 'css/icon-box.min.css';
+        $css_path = plugin_dir_path( __FILE__ ) . 'css/icon-box.css';
         
         if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-            wp_register_style( $handle, plugins_url( 'css/icon-box.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
+            wp_register_style( $handle, plugins_url( 'css/icon-box.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
         }
         return [ $handle ];
     }
@@ -41,11 +41,23 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_logo',
             [
-                'label' => esc_html__( 'Icon Box Settings', 'easy-elements' ),
+                'label' => esc_html__( 'Settings', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
         
+        $this->add_control(
+          'info_skin',
+            [
+              'label' => esc_html__( 'Skin', 'easy-elements' ),
+              'type' => \Elementor\Controls_Manager::SELECT,
+              'options' => [
+                'default' => esc_html__( 'Skin 01', 'easy-elements' ),
+                'skin-2' => esc_html__( 'Skin 02', 'easy-elements' ),
+              ],
+              'default' => 'default',
+            ]  
+        );
 
         $this->add_control(
 		    'icon_type',
@@ -141,6 +153,61 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 'default' => esc_html__( 'Optimizing production and supply chain operations and generational transitions', 'easy-elements' ),
             ]
         );
+
+       $repeater = new \Elementor\Repeater();
+
+$repeater->add_control(
+    '_feature_icon',
+    [
+        'label' => esc_html__( 'Icon', 'easy-elements' ),
+        'type' => \Elementor\Controls_Manager::ICONS,
+        'fa4compatibility' => 'icon',
+        'default' => [
+            'value' => 'fas fa-check',
+            'library' => 'fa-solid',
+        ],
+    ]
+);
+
+$repeater->add_control(
+    '_feature',
+    [
+        'label' => esc_html__( 'Feature', 'easy-elements' ),
+        'type' => \Elementor\Controls_Manager::TEXT,
+        'default' => esc_html__( 'Manufacturing Industrial', 'easy-elements' ),
+        'label_block' => true,
+    ]
+);
+
+$this->add_control(
+    '_features',
+    [
+        'label' => esc_html__( 'Features', 'easy-elements' ),
+        'type' => \Elementor\Controls_Manager::REPEATER,
+        'fields' => $repeater->get_controls(),
+        'condition' => [
+            'info_skin' => 'skin-2'
+        ],
+        'default' => [
+            [
+                '_feature_icon' => [
+                    'value' => 'fas fa-check',
+                    'library' => 'fa-solid'
+                ],
+                '_feature' => esc_html__( 'Manufacturing Industrial', 'easy-elements' ),
+            ],
+            [
+                '_feature_icon' => [
+                    'value' => 'fas fa-check',
+                    'library' => 'fa-solid'
+                ],
+                '_feature' => esc_html__( 'Supply Chain', 'easy-elements' ),
+            ],
+        ],
+        'title_field' => '<i class="{{ _feature_icon.value }}"></i> {{{ _feature }}}',
+    ]
+);
+
 
         $this->add_control(
             'link',
@@ -315,6 +382,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 ],
                 'condition' => [
                     'icon_direction' => ['left', 'right'],
+                    'info_skin!' => 'skin-2',
                 ],
             ]
         );
@@ -1068,6 +1136,89 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         $this->end_controls_section();
 
         $this->start_controls_section(
+            'section_feature_style',
+            [
+                'label' => esc_html__( 'Features', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_STYLE,
+            ]
+        );
+         $this->add_control(
+            'feature_style_color',
+            [
+                'label' => esc_html__( 'Color', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .feature-item span' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'feature_style_typography',
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .ee--icon-box .feature-item span',
+            ]
+        );
+        $this->add_responsive_control(
+            'feature_style_margin',
+            [
+                'label' => esc_html__( 'Margin', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .feature-item' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        ); 
+
+        $this->add_control(
+            'feature_icon_color',
+            [
+                'label' => esc_html__( 'Color', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .feature-item i' => 'color: {{VALUE}}; fill-opacity: 1;',
+                    '{{WRAPPER}} .ee--icon-box .feature-item svg' => 'fill: {{VALUE}}; fill-opacity: 1;',
+                    '{{WRAPPER}} .ee--icon-box .feature-item svg path' => 'fill: {{VALUE}}; fill-opacity: 1;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name' => 'feature_icon_size_typography',
+                'label' => esc_html__( 'Icon Typography', 'easy-elements' ),
+                'selectors' => [
+                    '{{WRAPPER}} .feature-item .eel-info-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .feature-item svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .feature-item svg path' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'feature_icon_gap',
+            [
+                'label' => esc_html__( 'Icon Gap', 'easy-elements' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .feature-item .eel-info-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .ee--icon-box .feature-item svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
             'section_button_style',
             [
                 'label' => esc_html__( 'Button', 'easy-elements' ),
@@ -1336,6 +1487,55 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                     ],
                 ]
             );
+            $this->add_responsive_control(
+                'read_more_icon_margin',
+                [
+                    'label' => esc_html__('Margin', 'easy-elements'),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .ee--icon-box .eel-read-more' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ]
+                ]
+            );
+
+
+
+            $this->add_responsive_control(
+                'button_text_align',
+                [
+                    'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::CHOOSE,
+                    'options' => [
+                        'flex-start' => [
+                            'title' => esc_html__( 'Left', 'easy-elements' ),
+                            'icon' => 'eicon-text-align-left',
+                        ],
+                        'center' => [
+                            'title' => esc_html__( 'Center', 'easy-elements' ),
+                            'icon' => 'eicon-text-align-center',
+                        ],
+                        'end' => [
+                            'title' => esc_html__( 'Right', 'easy-elements' ),
+                            'icon' => 'eicon-text-align-right',
+                        ],
+                        'stretch' => [
+                            'title' => esc_html__( 'Justified', 'easy-elements' ),
+                            'icon' => 'eicon-text-align-justify',
+                        ],
+                    ],
+                    'default' => 'left',
+                    'condition' => [
+                        'info_skin' => 'skin-2',
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-info-skin-2 .eel-read-more' => 'justify-content: {{VALUE}};',
+
+                    ],
+                ]
+            );
+
+       
 
         $this->end_controls_tab();
 
@@ -1431,6 +1631,7 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
     protected function render() {
         $settings        = $this->get_settings_for_display();
         $gradient_border = ( isset( $settings['gradient_border'] ) && $settings['gradient_border'] === 'yes' ) ? 'ee--gradient-border' : '';
+        $info_skin       = isset($settings['info_skin']) ? esc_attr($settings['info_skin']) : '';
 
         ?>
         <div class="eel-icon-box-wraps">
@@ -1442,121 +1643,22 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
                 $item_hover_styles  = !empty( $settings['item_bg_hover_styles'] ) ? $settings['item_bg_hover_styles'] : '';
 
             ?>
-            <?php if ( $link ) : ?>
-                <a href="<?php echo esc_url($link); ?>"<?php echo esc_attr($target) . esc_attr($nofollow); ?>>
-            <?php endif; ?>
-            <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?>">
-                <?php if ( isset( $settings['icon']['value'] ) && $settings['icon']['value'] ) : ?>
-                    <span class="eel-icon">
-                        <?php 
-                        \Elementor\Icons_Manager::render_icon( $settings['icon'], [ 'aria-hidden' => 'true' ] ); 
-                        ?>
-                    </span>
-                <?php elseif ( 'image' === $settings['icon_type'] && ! empty( $settings['icon_image']['url'] ) ) : ?>
-                    <span class="eel-icon eel-icon-image">
-                        <?php 
-                        if ( ! empty( $settings['icon_image']['id'] ) ) {
-                            echo wp_get_attachment_image(
-                                $settings['icon_image']['id'],
-                                'full',
-                                false,
-                                ['alt' => $settings['icon_image']['alt'] ?? '']
-                            );
-                        } elseif ( ! empty( $settings['icon_image']['url'] ) ) {
-                            echo '<img src="' . esc_url( $settings['icon_image']['url'] ) . '" alt="">';
-                        }
-                        ?>
-                    </span>
-                <?php endif; ?>
 
-                <?php if ( ! empty( $settings['number_title'] ) ) : ?>
-                    <div class="eel-pro-number  easyel-gradeint-<?php echo esc_attr($settings['number_gradeint']) ?>"><?php echo esc_html( $settings['number_title'] ); ?></div>
-                <?php endif; ?>
-
-                <?php if ( $settings['icon_direction'] === 'left' || $settings['icon_direction'] === 'right' ) : ?>
-                    <div class="eel-title-content-wrap">
-                <?php endif; ?>
-
-                <?php if ( ! empty( $settings['procs_title'] ) ) :
-                    $this->add_inline_editing_attributes( 'procs_title' );
-                    $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
-                ?>
-                    <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
-                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    echo $this->get_render_attribute_string( 'procs_title' ); ?>>
-                        <?php echo wp_kses_post( $settings['procs_title'] ); ?>
-                    </<?php echo tag_escape( $title_tag ); ?>>
-                <?php endif; ?>
-
-
-                <?php if ( ! empty( $settings['_description'] ) ) : 
-                    $this->add_inline_editing_attributes( '_description' );
-                ?>
-                    <div class="icon-box-description elementor-inline-editing" <?php 
-                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    echo $this->get_render_attribute_string( '_description' ); ?>>
-                    <?php echo wp_kses_post( $settings['_description'] ); ?></div>
-                <?php endif; ?>
-
-                <?php if ( !empty($settings['show_read_more']) && $settings['show_read_more'] === 'yes' ) : ?>
-                    <div class="eel-read-more">
-                        <?php if ( $settings['read_more_type'] === 'read_icon' ) : ?>
-                            <span class="eel-read-more-icon">
-                                <?php
-                                if ( !empty($settings['read_more_icon']['value']) ) {
-                                    \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [ 'aria-hidden' => 'true' ] );
-                                } else {
-                                    echo '<i class="unicon-arrow-up-right"></i>';
-                                }
-                                ?>
-                            </span>
-                        <?php elseif ( $settings['read_more_type'] === 'read_text' && !empty($settings['read_more_text']) ) : ?>
-                            <span class="eel-read-more-text">
-                                <?php echo esc_html( $settings['read_more_text'] ); ?>
-                                <?php
-                                if (
-                                    !empty($settings['read_more_text_icon_show']) &&
-                                    $settings['read_more_text_icon_show'] === 'yes'
-                                ) {
-                                    echo '<span class="eel-read-more-text-icon">';
-                                    if (!empty($settings['read_more_text_icon']['value'])) {
-                                        \Elementor\Icons_Manager::render_icon( $settings['read_more_text_icon'], [ 'aria-hidden' => 'true' ] );
-                                    } else {
-                                        echo '<i class="unicon-arrow-up-right"></i>';
-                                    }
-                                    echo '</span>';
-                                }
-                                ?>
-                            </span>
-                        <?php elseif ( $settings['read_more_type'] === 'read_icon_to_text' && !empty($settings['read_more_text']) ) : ?>
-                            <span class="eel-read-more-text eel-icon-to-text">
-                                <span class="eel-text"><?php echo esc_html( $settings['read_more_text'] ); ?></span>
-                                <?php
-                                if (
-                                    !empty($settings['read_more_text_icon_show']) &&
-                                    $settings['read_more_text_icon_show'] === 'yes'
-                                ) {
-                                    echo '<span class="eel-read-more-text-icon">';
-                                    if (!empty($settings['read_more_text_icon']['value'])) {
-                                        \Elementor\Icons_Manager::render_icon( $settings['read_more_text_icon'], [ 'aria-hidden' => 'true' ] );
-                                    } else {
-                                        echo '<i class="unicon-add"></i>';
-                                    }
-                                    echo '</span>';
-                                }
-                                ?>
-                            </span>
-                        <?php endif; ?>
-                    </div>
-                <?php endif; ?>
-
-                <?php if ( $settings['icon_direction'] === 'left' || $settings['icon_direction'] === 'right' ) : ?>
-                    </div>
-                <?php endif; ?>                
-            </div>
-            <?php if ( $link ) : ?>
-                </a>
-            <?php endif; ?>                         
+            <?php 
+                $skin_file = plugin_dir_path(__FILE__) . 'skin/';
+                switch ($info_skin) {
+                    case 'default':
+                        include $skin_file . 'default.php';
+                        break;
+                    case 'skin-2':
+                        include $skin_file . 'skin-2.php';
+                        break;
+                    default:
+                        include $skin_file . 'default.php';
+                        break;
+                }
+            ?>
+                      
         </div>
     <?php
     }
