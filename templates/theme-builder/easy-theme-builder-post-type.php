@@ -68,6 +68,97 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
             add_action('wp_ajax_easyel_update_builder', [ $this, 'easyel_update_builder_callback'] );
 
+            add_action('wp_ajax_easyel_get_child_sub_options', [ $this, 'easyel_get_child_sub_options' ] );
+
+        }
+
+
+        function easyel_get_child_sub_options() {
+
+            $type = sanitize_text_field($_POST['type']);
+
+            if (in_array($type, ['all', 'front_page', 'not_found404'])) {
+                wp_send_json_success($items); 
+                return;
+            }
+
+            $items = [];
+
+            if (in_array($type, ['author', 'post_by_author', 'page_by_author', 'product_by_author', 'by_author'])) {
+                $authors = get_users(['who' => 'authors']);
+                foreach ($authors as $author) {
+                    $items[] = [
+                        'value' => $author->ID,
+                        'label' => $author->display_name
+                    ];
+                }
+            }
+
+            if (in_array($type, ['category', 'child_of_category', 'any_child_of_category', 'in_category', 'in_category_children'])) {
+                $cats = get_categories([
+                    'hide_empty' => false, 
+                ]);
+                foreach ($cats as $cat) {
+                    $items[] = [
+                        'value' => $cat->term_id,
+                        'label' => $cat->name
+                    ];
+                }
+            }
+
+             // Page options
+            if (in_array($type, ['page', 'child_of', 'any_child_of'])) {
+                $pages = get_pages();
+                foreach ($pages as $page) {
+                    $items[] = [
+                        'value' => $page->ID,
+                        'label' => $page->post_title
+                    ];
+                }
+            }
+
+            // Post options
+            if ($type === 'post') {
+                $posts = get_posts(['numberposts' => -1]);
+                foreach ($posts as $post) {
+                    $items[] = [
+                        'value' => $post->ID,
+                        'label' => $post->post_title
+                    ];
+                }
+            }
+
+           if (in_array($type, ['product', 'product_cat', 'product_tag', 'product_brand', 'in_post_tag','post_tag'])) {
+                if ($type === 'product') {
+                    $products = get_posts(['post_type' => 'product', 'numberposts' => -1]);
+                    foreach ($products as $prod) {
+                        $items[] = [
+                            'value' => $prod->ID,
+                            'label' => $prod->post_title
+                        ];
+                    }
+                } else {
+                    $taxonomy = $type;
+                    if ( $type === 'in_post_tag' || $type === 'post_tag' ) {
+                        $taxonomy = 'post_tag'; 
+                    }
+
+                    $terms = get_terms([
+                        'taxonomy' => $taxonomy,
+                        'hide_empty' => false
+                    ]);
+
+                    foreach ($terms as $term) {
+                        $items[] = [
+                            'value' => $term->term_id,
+                            'label' => $term->name
+                        ];
+                    }
+                }
+            }
+
+
+            wp_send_json_success($items);
         }
 
         /**
@@ -263,6 +354,9 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                             <select class="easyel-condition-sub">
                                 <option value="all">All Archives</option>
                             </select>
+                            <select class="easyel-condition-child-sub">
+                                <option value="child_sub_all">All</option>
+                            </select>
                             <span class="easyel-remove-row">&times;</span>
                         </div>
                     </div>
@@ -300,7 +394,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             
             if( isset($_POST['conditions'], $_POST['template_type'], $_POST['template_name']) ) {
 
-              
+                 
                 $template_type = isset($_POST['template_type']) ? sanitize_text_field( wp_unslash($_POST['template_type']) ) : '';
                 $template_name = isset($_POST['template_name']) ? sanitize_text_field( wp_unslash($_POST['template_name']) ) : '';
 
@@ -309,7 +403,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 ? wp_json_encode( sanitize_conditions_array($_POST['conditions']) )
                 : '';
 
-                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow query with meta_query is intentional.
+                //phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow query with meta_query is intentional.
                 $existing_posts = get_posts( [
                     'post_type'  => 'easy_theme_builder',
                     'post_status'=> 'publish',
@@ -551,6 +645,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'post_type'   => 'easy_theme_builder',
                 'post_status' => 'publish',
                 'fields'      => 'ids',
+                 'exclude'     => [ $post_id ],
                 // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow meta_query intentional
                 'meta_query'  => [
                     'relation' => 'AND',

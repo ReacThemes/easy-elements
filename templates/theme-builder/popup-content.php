@@ -38,6 +38,9 @@ if (!defined('ABSPATH')) {
                 <select class="easyel-condition-sub">
                     <option value="all">All Archives</option>
                 </select>
+                <select class="easyel-condition-child-sub">
+                    <option value="sub_all">All</option>
+                </select>
                 <span class="easyel-remove-row">&times;</span>
             </div>
         </div>
