@@ -78,11 +78,13 @@ class Easyel_Theme_Builder_Front {
                         'include' => 'include',
                         'main'    => '',
                         'sub'     => '',
+                        'child_sub'     => '',
                     ];
                 } else {
                     $conditions[$key]['include'] = $cond['include'] ?? 'include';
                     $conditions[$key]['main']    = $cond['main'] ?? '';
                     $conditions[$key]['sub']     = $cond['sub'] ?? '';
+                    $conditions[$key]['child_sub']     = $cond['child_sub'] ?? '';
                 }
             }
 

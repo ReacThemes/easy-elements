@@ -115,13 +115,21 @@
                     if (response.success) {
                         let data = response.data;
 
-                        function createOption(item) {
-                            return $("<option>", {
-                                value: item.value,
-                                text: item.label,
-                                selected: item.value === selectedSub
-                            });
+                      function createOption(item) {
+                        let attrs = { 
+                            value: item.value, 
+                            text: item.label 
+                        };
+
+                        if (item.pro === true) {
+                            attrs.disabled = true;
+                            attrs["data-pro"] = "1";
                         }
+
+                        return $("<option>", attrs);
+                      }
+
+
 
                         if (data.core) {
                             const $group = $("<optgroup>", { label: "Core Archives" });
@@ -153,7 +161,7 @@
                             "product_search"
                         ];
 
-                        if (noChildNeeded.includes(subValue)) {
+                        if (noChildNeeded.includes( subValue ) ) {
                             $childSub.hide();
                         } else {
                             $childSub.show();
@@ -182,13 +190,15 @@
                                 $group.append($("<option>", {
                                     value: item.value,
                                     text: item.label,
-                                    selected: item.value === selectedSub
+                                    selected: item.value === selectedSub,
+                                    disabled: item.pro,
                                 }));
                             } else {
                                 $subSelect.append($("<option>", {
                                     value: item.value,
                                     text: item.label,
-                                    selected: item.value === selectedSub
+                                    selected: item.value === selectedSub,
+                                    disabled: item.pro,
                                 }));
                             }
                         });
@@ -214,48 +224,7 @@
         }
     },
 
-    // populateChildSubOptions: function($subSelect) {
-
-    //     const $row      = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
-    //     const $childSub = $row.find(".easyel-condition-child-sub");
-
-    //     let selectedVal = $subSelect.val();
-
-    //     const noChildNeeded = [
-    //         "all", "index", "search", "date",
-    //         "post_archive", "all_product_archive",
-    //         "front_page", "not_found404","product_search","shop_page",
-    //     ];
-
-    //     if (noChildNeeded.includes(selectedVal)) {
-    //         $childSub.hide().empty();
-    //         return;
-    //     }
-
-    //     $childSub.show().empty();
-
-    //     $.ajax({
-    //         url: easyel_builder_obj.ajax_url,
-    //         method: "POST",
-    //         data: {
-    //             action: "easyel_get_child_sub_options",
-    //             type: selectedVal
-    //         },
-    //         success: function(response) {
-
-    //             if (!response.success || !Array.isArray(response.data)) return;
-
-    //             response.data.forEach(item => {
-    //                 $childSub.append(
-    //                     $("<option>", {
-    //                         value: item.value,
-    //                         text: item.label
-    //                     })
-    //                 );
-    //             });
-    //         }
-    //     });
-    // },
+   
 
     populateChildSubOptions: function($subSelect, selectedChild = '') {
         const $row      = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
@@ -275,6 +244,10 @@
         }
 
         $childSub.show().empty();
+
+        $childSub.append(
+            $("<option>", { value: "child_all", text: "All" })
+        );
 
         $.ajax({
             url: easyel_builder_obj.ajax_url,
@@ -367,13 +340,13 @@
           let include = $row.find(".easyel-include-type").val();
           let main = $row.find(".easyel-condition-main").val();
           let sub = $row.find(".easyel-condition-sub").val();
-          let sub_child = $row.find(".easyel-condition-child-sub").val();
+          let child_sub = $row.find(".easyel-condition-child-sub").val();
 
           conditions.push({
             include: include,
             main: main,
             sub: sub,
-            sub_child, sub_child,
+            child_sub: child_sub,
           });
         });
 
