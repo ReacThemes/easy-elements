@@ -193,3 +193,22 @@
 .hover-jelly:hover .elementor-image-box-img img {
   animation: jello 1.5s;
 }
+
+.eel-info-skin-2 {
+  flex-direction: column;
+}
+.eel-info-skin-2 .eel-info-heading {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.eel-info-skin-2 .eel-read-more {
+  display: flex;
+}
+.eel-info-skin-2 .eel-read-more.stretch {
+  display: block;
+}
+.eel-info-skin-2 .eel-read-more.stretch .eel-read-more-text {
+  width: 100%;
+  text-align: center;
+}

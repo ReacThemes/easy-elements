@@ -360,6 +360,18 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'offset',
+            [
+                'label'       => esc_html__( 'Offset', 'easy-elements' ),
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => 0,
+                'min'         => 0,
+                'max'         => 100,
+                'description' => esc_html__( 'Skip posts from the top of the query.', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
             'orderby',
             [
                 'label'       => esc_html__( 'Order By', 'easy-elements' ),
@@ -1437,7 +1449,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-
         $this->end_controls_section();
 
 
@@ -1468,6 +1479,25 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li',
             ]
         );
+
+        $this->add_responsive_control(
+            'meta_spacing',
+            [
+                'label' => esc_html__( 'Meta Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-meta li+li' => 'margin-left: {{SIZE}}{{UNIT}}; padding-left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
 
         $this->end_controls_section();
     }
@@ -1582,6 +1612,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $posts_per_page = $settings['posts_per_page'];
         $orderby = $settings['orderby'];
         $order = $settings['order'];
+        $offset = $settings['offset'] ?? 0;
         $thumbnail_size = $settings['thumbnail_size'];
         $title_trim = $settings['title_trim'];
         $excerpt_trim = $settings['excerpt_trim'];
@@ -1593,6 +1624,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             'posts_per_page' => $settings['posts_per_page'],
             'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
             'order'          => ! empty( $order ) ? $order : 'DESC',
+            'offset'           => $offset, 
         ];
 
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {

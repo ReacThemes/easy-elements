@@ -2,7 +2,7 @@
     --e-global-color-primary: #FFD012;
     --e-global-color-secondary: #0B3665;
 }
-.eel--blog-meta{
+.elementor-widget-eel-post-meta .eel--blog-meta{
     margin:0;
     padding: 0;
     display: inline-flex;
@@ -69,7 +69,7 @@
 }
 
 @media (max-width: 600px) {
-	.eel--blog-meta{
+	.elementor-widget-eel-post-meta .eel--blog-meta{
 		row-gap: 12px;
 	}
 }

@@ -222,3 +222,22 @@
 .hover-jelly:hover .elementor-image-box-img img {
   animation: jello 1.5s;
 }
+
+
+// style interaction
+.eel-info-skin-2{
+    flex-direction: column;
+    .eel-info-heading{
+        display: flex;
+        gap: 20px;
+        align-items: center;
+    }
+    .eel-read-more{ display: flex;}
+    .eel-read-more.stretch{
+        display: block;
+        .eel-read-more-text{
+            width: 100%;
+            text-align: center;
+        }
+    }
+}
