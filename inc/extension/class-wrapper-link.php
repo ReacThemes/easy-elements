@@ -91,26 +91,22 @@ final class EasyEl_Wrapper_Link {
     public function easyel_link_before_render( $widget ) {
 		$settings = $widget->get_settings_for_display();
 
-        $url = $settings['easyel_wrapper_link_url']['url'] ?? '';
+        if ( isset( $settings['easyel_wrapper_link_url'] ) && ! empty( $settings['easyel_wrapper_link_url']['url'] ) ) {
+            $wrapper_link = $settings['easyel_wrapper_link_url'];
 
-        if ( empty( $url ) ) {
-            return;
+            if ( $wrapper_link && ! empty( $wrapper_link['url'] ) ) {
+                $wrapper_link['url'] = esc_url( $wrapper_link['url'] );
+
+                $widget->add_render_attribute(
+                    '_wrapper',
+                    [ 
+                        'data-easyel-wrapper-link' => wp_json_encode( $wrapper_link, true ),
+                        'style' => 'cursor: pointer',
+                        'class' => 'easyel-wrapper-link'
+                    ]
+                );
+            }
         }
-        
-        $wrapper_link = $settings['easyel_wrapper_link_url'] ?? [];
-
-		if ( $wrapper_link && ! empty( $wrapper_link['url'] ) ) {
-			$wrapper_link['url'] = esc_url( $wrapper_link['url'] );
-
-			$widget->add_render_attribute(
-				'_wrapper',
-				[ 
-					'data-easyel-wrapper-link' => wp_json_encode( $wrapper_link, true ),
-					'style' => 'cursor: pointer',
-					'class' => 'easyel-wrapper-link'
-				]
-			);
-		}
 	}
 
     public function enqueue_scripts() {
@@ -120,12 +116,13 @@ final class EasyEl_Wrapper_Link {
 	public function should_script_enqueue( $widget ) {
 
         $settings = $widget->get_settings_for_display();
+        if ( isset( $settings['easyel_wrapper_link_url'] ) && ! empty( $settings['easyel_wrapper_link_url']['url'] ) ) {
+            $element_link = $settings['easyel_wrapper_link_url'];
 
-        $element_link = $settings['easyel_wrapper_link_url'];
-
-		if ( $element_link && ! empty( $element_link['url'] ) ) {
-			$this->enqueue_scripts();
-		}
+            if ( $element_link && ! empty( $element_link['url'] ) ) {
+                $this->enqueue_scripts();
+            }
+        }
 	}
 }
 
