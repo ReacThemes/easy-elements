@@ -94,5 +94,6 @@ class Easy_Elements_Templates_Library {
 		<?php
 	}
 }
-
-Easy_Elements_Templates_Library::getInstance();
+add_action( 'plugins_loaded', function() {
+	Easy_Elements_Templates_Library::getInstance();
+} );
