@@ -25,6 +25,8 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'admin_notices', [ $this, 'easyel_admin_promo_notice' ] , 0 );
 		add_action( 'admin_init', [ $this, 'easyel_admin_promo_notice_dismiss_handler' ] );
 
+		$this->includes();
+
 	}
 
 	function easyel_admin_promo_notice() {
@@ -451,6 +453,10 @@ final class Easyel_Elements_Elementor_Extension {
 				}
 			}
 		}
+	}
+
+	public function includes () {
+		include_once EASYELEMENTS_DIR_PATH . 'starter-templates/class.easyel-starter-templates.php';
 	}
 
 }
