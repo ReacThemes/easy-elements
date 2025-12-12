@@ -94,7 +94,7 @@
         this.populateSubOptions($mainSelect, selectedSub);
     },
 
-    populateSubOptions: function($mainSelect, selectedSub = "") {
+    populateSubOptions: function($mainSelect, selectedSub = "", callback = null ) {
         const $row = $mainSelect.closest(".easyel-condition-row,.easyel-condition-row-edit");
         const $subSelect = $row.find(".easyel-condition-sub");
 
@@ -118,7 +118,8 @@
                       function createOption(item) {
                         let attrs = { 
                             value: item.value, 
-                            text: item.label 
+                            text: item.label,
+                            selected: item.value === selectedSub,
                         };
 
                         if (item.pro === true) {
@@ -161,11 +162,13 @@
                             "product_search"
                         ];
 
-                        if (noChildNeeded.includes( subValue ) ) {
-                            $childSub.hide();
+                        if (noChildNeeded.includes(String(subValue))) {
+                          $childSub.hide().empty();
                         } else {
-                            $childSub.show();
+                          $childSub.show();
                         }
+
+                       
 
 
                     }
@@ -190,13 +193,15 @@
                                 $group.append($("<option>", {
                                     value: item.value,
                                     text: item.label,
-                                    selected: item.value === selectedSub
+                                    selected: item.value === selectedSub,
+                                    disabled: item.pro,
                                 }));
                             } else {
                                 $subSelect.append($("<option>", {
                                     value: item.value,
                                     text: item.label,
-                                    selected: item.value === selectedSub
+                                    selected: item.value === selectedSub,
+                                    disabled: item.pro,
                                 }));
                             }
                         });
@@ -242,6 +247,10 @@
         }
 
         $childSub.show().empty();
+
+        $childSub.append(
+            $("<option>", { value: "child_all", text: "All" })
+        );
 
         $.ajax({
             url: easyel_builder_obj.ajax_url,
@@ -334,13 +343,13 @@
           let include = $row.find(".easyel-include-type").val();
           let main = $row.find(".easyel-condition-main").val();
           let sub = $row.find(".easyel-condition-sub").val();
-          let sub_child = $row.find(".easyel-condition-child-sub").val();
+          let child_sub = $row.find(".easyel-condition-child-sub").val();
 
           conditions.push({
             include: include,
             main: main,
             sub: sub,
-            sub_child, sub_child,
+            child_sub: child_sub,
           });
         });
 
