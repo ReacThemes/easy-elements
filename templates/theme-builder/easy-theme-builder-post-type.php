@@ -72,6 +72,19 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
         }
 
+        public function easyel_get_term_hierarchy_label( $term, $taxonomy ) {
+            $label = $term->name;
+
+            while ( $term->parent ) {
+                $term = get_term( $term->parent, $taxonomy );
+                if ( is_wp_error( $term ) || ! $term ) {
+                    break;
+                }
+                $label = $term->name . ' > ' . $label;
+            }
+
+            return $label;
+        }
 
         function easyel_get_child_sub_options() {
 
@@ -106,7 +119,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 foreach ($cats as $cat) {
                     $items[] = [
                         'value' => $cat->term_id,
-                        'label' => $cat->name
+                        'label' => $this->easyel_get_term_hierarchy_label($cat, 'category'),
                     ];
                 }
             }
@@ -156,7 +169,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     foreach ($terms as $term) {
                         $items[] = [
                             'value' => $term->term_id,
-                            'label' => $term->name
+                            'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
                         ];
                     }
                 }
