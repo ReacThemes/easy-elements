@@ -132,7 +132,6 @@
                 return $("<option>", attrs);
               }
 
-
               if (data.core) {
                 const $group = $("<optgroup>", { label: "Core Archives" });
                 data.core.forEach((item) => $group.append(createOption(item)));
@@ -145,11 +144,25 @@
                 $subSelect.append($group);
               }
 
+              if (data.dynamic) {
+                Object.keys(data.dynamic).forEach(function (groupLabel) {
+                  const $group = $("<optgroup>", { label: groupLabel });
+
+                  data.dynamic[groupLabel].forEach(function (item) {
+                    $group.append(createOption(item));
+                  });
+
+                  $subSelect.append($group);
+                });
+              }
+
+
               if (data.products_archive) {
                 const $group = $("<optgroup>", { label: "Products Archive" });
                 data.products_archive.forEach((item) => $group.append(createOption(item)));
                 $subSelect.append($group);
               }
+
 
               let subValue = $subSelect.val();
               const noChildNeeded = [
@@ -262,6 +275,7 @@
         "not_found404",
         "product_search",
         "shop_page",
+        "post_tag",
       ];
 
       if (noChildNeeded.includes(String(selectedVal))) {
@@ -302,6 +316,8 @@
           if (selectedChild) {
             $childSub.val(selectedChild);
           }
+
+          EasyEL.toggleChildSub($row);
         },
         error: function () {
           $childSub.hide().empty();
@@ -407,6 +423,26 @@
         },
       });
     },
+
+    toggleChildSub: function ($row) {
+        const $sub = $row.find('.easyel-condition-sub');
+        const $childSub = $row.find('.easyel-condition-child-sub');
+
+        if (!$sub.length || !$childSub.length) return;
+
+        const selectedVal = $sub.val(); 
+        const firstOptionVal = $sub.data('clicked-val') || selectedVal; 
+
+        console.log("selected value", selectedVal);
+        console.log("firstOptionVal (clicked)", firstOptionVal);
+
+        if (selectedVal === firstOptionVal) {
+            $childSub.hide().empty();
+        } else {
+            $childSub.show();
+        }
+    },
+
   };
 
   $(document).ready(function () {
@@ -414,7 +450,11 @@
   });
 
   $(document).on("change", ".easyel-condition-sub", function () {
+    const $sub = $(this);
       EasyEL.populateChildSubOptions($(this));
+      const $row = $(this).closest(".easyel-condition-row, .easyel-condition-row-edit");
+      $sub.data('clicked-val', $sub.val());
+      EasyEL.toggleChildSub($row);
   });
 
    $(document).ready(function ($) {
@@ -585,5 +625,6 @@
         </div>`;
     }
   });
+
 
 })(jQuery);
