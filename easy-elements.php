@@ -97,6 +97,22 @@ function easy_elements_activate() {
     flush_rewrite_rules();
 }
 
+/**
+ * Initialize the plugin tracker
+ *
+ * @return void
+ */
+function easyel_init_tracker_easy_elements() {
+    if ( ! class_exists( 'Appsero\Client' ) ) {
+      require_once __DIR__ . '/appsero/src/Client.php';
+    }
+    $client = new Appsero\Client( '8c8586eb-5fc7-493d-97f3-87f342fa8a09', 'Easy Elements for Elementor &#8211; Elementor Addons &amp; Website Templates Powered by GSAP', __FILE__ );
+    // Active insights
+    $client->insights()->init();
+}
+
+easyel_init_tracker_easy_elements();
+
 add_action( 'plugins_loaded', function() {
 	if ( class_exists( 'Easy_Header_Footer_Elementor' ) ) {
    		Easy_Header_Footer_Elementor::instance();

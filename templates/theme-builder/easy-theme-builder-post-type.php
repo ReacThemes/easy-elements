@@ -86,292 +86,124 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             return $label;
         }
 
-        // function easyel_get_child_sub_options() {
+        function easyel_get_child_sub_options() {
 
-        //     $type = sanitize_text_field($_POST['type']);
+            check_ajax_referer('easyel_ajax_nonce', 'nonce');
 
-        //     $items[] = [
-        //         'value' => "child_all",
-        //         'label' => __('All', 'easy-elements'),
-        //     ];
+           $type = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
 
-        //     if (in_array($type, ['all', 'front_page', 'not_found404'])) {
-        //         wp_send_json_success($items); 
-        //         return;
-        //     }
+            if (in_array($type, ['all', 'front_page', 'not_found404'])) {
+                wp_send_json_success($items); 
+                return;
+            }
 
-        //     $items = [];
-
-        //     if (in_array($type, ['author', 'post_by_author', 'page_by_author', 'product_by_author', 'by_author'])) {
-        //         $authors = get_users(['who' => 'authors']);
-        //         foreach ($authors as $author) {
-        //             $items[] = [
-        //                 'value' => $author->ID,
-        //                 'label' => $author->display_name
-        //             ];
-        //         }
-        //     }
-
-        //     if (in_array($type, ['category', 'child_of_category', 'any_child_of_category', 'in_category', 'in_category_children'])) {
-        //         $cats = get_categories([
-        //             'hide_empty' => false, 
-        //         ]);
-        //         foreach ($cats as $cat) {
-        //             $items[] = [
-        //                 'value' => $cat->term_id,
-        //                 'label' => $this->easyel_get_term_hierarchy_label($cat, 'category'),
-        //             ];
-        //         }
-        //     }
-
-        //      // Page options
-        //     if (in_array($type, ['page', 'child_of', 'any_child_of'])) {
-        //         $pages = get_pages();
-        //         foreach ($pages as $page) {
-        //             $items[] = [
-        //                 'value' => $page->ID,
-        //                 'label' => $page->post_title
-        //             ];
-        //         }
-        //     }
-
-        //     // Post options
-        //     if ($type === 'post') {
-        //         $posts = get_posts(['numberposts' => -1]);
-        //         foreach ($posts as $post) {
-        //             $items[] = [
-        //                 'value' => $post->ID,
-        //                 'label' => $post->post_title
-        //             ];
-        //         }
-        //     }
-
-        //    if (in_array($type, ['product', 'product_cat', 'product_tag', 'product_brand', 'in_post_tag','post_tag'])) {
-        //         if ($type === 'product') {
-        //             $products = get_posts(['post_type' => 'product', 'numberposts' => -1]);
-        //             foreach ($products as $prod) {
-        //                 $items[] = [
-        //                     'value' => $prod->ID,
-        //                     'label' => $prod->post_title
-        //                 ];
-        //             }
-        //         } else {
-        //             $taxonomy = $type;
-        //             if ( $type === 'in_post_tag' || $type === 'post_tag' ) {
-        //                 $taxonomy = 'post_tag'; 
-        //             }
-
-        //             $terms = get_terms([
-        //                 'taxonomy' => $taxonomy,
-        //                 'hide_empty' => false
-        //             ]);
-
-        //             foreach ($terms as $term) {
-        //                 $items[] = [
-        //                     'value' => $term->term_id,
-        //                     'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
-        //                 ];
-        //             }
-        //         }
-        //     }
-
-
-        //     wp_send_json_success($items);
-        // }
-
-        public function easyel_get_child_sub_options() {
-            $raw_type = sanitize_text_field($_POST['type'] ?? '');
             $items = [];
 
-            // ------------------------- No child needed
-            $no_child = ['all','front_page','not_found404','index','search','date','post_archive','all_product_archive','product_search','shop_page'];
-            if (in_array($raw_type, $no_child, true)) {
-                wp_send_json_success($items);
-            }
-
-            // ------------------------- Child/Any Child Taxonomies
-            if (str_starts_with($raw_type, 'child_of_') || str_starts_with($raw_type, 'any_child_of_')) {
-                $taxonomy = str_replace(['child_of_', 'any_child_of_'], '', $raw_type);
-
-                // core category
-                if ($taxonomy === 'category') {
-                    $terms = get_categories(['hide_empty' => false]);
-                } elseif (taxonomy_exists($taxonomy)) {
-                    $terms = get_terms(['taxonomy' => $taxonomy, 'hide_empty' => false]);
-                } else {
-                    $terms = [];
-                }
-
-                foreach ($terms as $term) {
+            if (in_array($type, ['author', 'post_by_author', 'page_by_author', 'product_by_author', 'by_author'])) {
+                $authors = get_users(['who' => 'authors']);
+                foreach ($authors as $author) {
                     $items[] = [
-                        'value' => $term->term_id,
-                        'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
+                        'value' => $author->ID,
+                        'label' => $author->display_name
                     ];
                 }
-
-                wp_send_json_success($items);
             }
 
-            // ------------------------- Regular taxonomy
-            if (taxonomy_exists($raw_type)) {
-                $terms = get_terms(['taxonomy' => $raw_type, 'hide_empty' => false]);
-                foreach ($terms as $term) {
+            if (in_array($type, ['category', 'child_of_category', 'any_child_of_category', 'in_category', 'in_category_children'])) {
+                $cats = get_categories([
+                    'hide_empty' => false, 
+                ]);
+                foreach ($cats as $cat) {
                     $items[] = [
-                        'value' => $term->term_id,
-                        'label' => $this->easyel_get_term_hierarchy_label($term, $raw_type),
+                        'value' => $cat->term_id,
+                        'label' => $this->easyel_get_term_hierarchy_label($cat, 'category'),
                     ];
                 }
-                wp_send_json_success($items);
             }
 
-            // ------------------------- Hierarchical post types (pages, CPT)
-            if (post_type_exists($raw_type)) {
-                $posts = get_posts(['post_type' => $raw_type, 'posts_per_page' => -1]);
+            // ---------------- CPT archive categories (dynamic)
+            $archive_taxonomies = easyel_get_hierarchical_taxonomies_by_post_type();
+
+            foreach ( $archive_taxonomies as $tax_slug => $data ) {
+
+                if (
+                    $type === $tax_slug ||
+                    $type === 'child_of_' . $tax_slug ||
+                    $type === 'any_child_of_' . $tax_slug
+                ) {
+
+                    $terms = get_terms([
+                        'taxonomy'   => $tax_slug,
+                        'hide_empty' => false,
+                    ]);
+
+                    if ( ! is_wp_error( $terms ) ) {
+                        foreach ( $terms as $term ) {
+                            $items[] = [
+                                'value' => $term->term_id,
+                                'label' => $this->easyel_get_term_hierarchy_label( $term, $tax_slug ),
+                            ];
+                        }
+                    }
+
+                    wp_send_json_success( $items );
+                }
+            }
+
+            // Page options
+            if (in_array($type, ['page', 'child_of', 'any_child_of'])) {
+                $pages = get_pages();
+                foreach ($pages as $page) {
+                    $items[] = [
+                        'value' => $page->ID,
+                        'label' => $page->post_title
+                    ];
+                }
+            }
+
+            // Post options
+            if ($type === 'post') {
+                $posts = get_posts(['numberposts' => -1]);
                 foreach ($posts as $post) {
                     $items[] = [
                         'value' => $post->ID,
-                        'label' => $post->post_title,
+                        'label' => $post->post_title
                     ];
                 }
-                wp_send_json_success($items);
             }
+
+           if (in_array($type, ['product', 'product_cat', 'product_tag', 'product_brand', 'in_post_tag','post_tag'])) {
+                if ($type === 'product') {
+                    $products = get_posts(['post_type' => 'product', 'numberposts' => -1]);
+                    foreach ($products as $prod) {
+                        $items[] = [
+                            'value' => $prod->ID,
+                            'label' => $prod->post_title
+                        ];
+                    }
+                } else {
+                    $taxonomy = $type;
+                    if ( $type === 'in_post_tag' || $type === 'post_tag' ) {
+                        $taxonomy = 'post_tag'; 
+                    }
+
+                    $terms = get_terms([
+                        'taxonomy' => $taxonomy,
+                        'hide_empty' => false
+                    ]);
+
+                    foreach ($terms as $term) {
+                        $items[] = [
+                            'value' => $term->term_id,
+                            'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
+                        ];
+                    }
+                }
+            }
+
 
             wp_send_json_success($items);
         }
-
-
-       
-
-        // public function easyel_get_child_sub_options() {
-
-        //     $raw_type = sanitize_text_field( $_POST['type'] ?? '' );
-        //     $items = [];
-
-        //     // -------------------------
-        //     // No child needed
-        //     // -------------------------
-        //     $no_child = [
-        //         'all',
-        //         'front_page',
-        //         'not_found404',
-        //         'index',
-        //         'search',
-        //         'date',
-        //         'post_archive',
-        //         'all_product_archive',
-        //         'product_search',
-        //         'shop_page',
-        //     ];
-
-        //     if ( in_array( $raw_type, $no_child, true ) ) {
-        //         wp_send_json_success( $items );
-        //     }
-
-        //     // -------------------------
-        //     // AUTHOR BASED
-        //     // -------------------------
-        //     if ( str_contains( $raw_type, 'author' ) ) {
-        //         $authors = get_users( [ 'who' => 'authors' ] );
-        //         foreach ( $authors as $author ) {
-        //             $items[] = [
-        //                 'value' => $author->ID,
-        //                 'label' => $author->display_name,
-        //             ];
-        //         }
-        //         wp_send_json_success( $items );
-        //     }
-
-        //     // -------------------------
-        //     // CHILD / ANY CHILD TAXONOMY
-        //     // -------------------------
-        //         if (
-        //            str_starts_with( $raw_type, 'child_of_' ) ||
-        //             str_starts_with( $raw_type, 'any_child_of_' )
-        //         ) {
-
-        //             $prefixes = ['child_of_', 'any_child_of_'];
-        //             $taxonomy = str_replace($prefixes, '', $raw_type);
-
-        //             // category এর ক্ষেত্রে get_categories ব্যবহার
-        //             if ($taxonomy === 'category') {
-        //                 $terms = get_categories([
-        //                     'hide_empty' => false,
-        //                 ]);
-        //             } elseif (taxonomy_exists($taxonomy)) {
-        //                 $terms = get_terms([
-        //                     'taxonomy'   => $taxonomy,
-        //                     'hide_empty' => false,
-        //                 ]);
-        //             } else {
-        //                 $terms = [];
-        //             }
-
-        //             foreach ($terms as $term) {
-        //                 $items[] = [
-        //                     'value' => $term->term_id,
-        //                     'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
-        //                 ];
-        //             }
-
-        //             wp_send_json_success($items);
-        //         }
-
-        
-
-        //     // -------------------------
-        //     // NORMAL TAXONOMY
-        //     // -------------------------
-        //     if ( taxonomy_exists( $raw_type ) ) {
-        //         $terms = get_terms( [
-        //             'taxonomy'   => $raw_type,
-        //             'hide_empty' => false,
-        //         ] );
-
-        //         foreach ( $terms as $term ) {
-        //             $items[] = [
-        //                 'value' => $term->term_id,
-        //                 'label' => $this->easyel_get_term_hierarchy_label( $term, $raw_type ),
-        //             ];
-        //         }
-
-        //         wp_send_json_success( $items );
-        //     }
-
-        //     // -------------------------
-        //     // PAGES / HIERARCHICAL POST TYPES
-        //     // -------------------------
-        //     if ( in_array( $raw_type, ['page', 'child_of', 'any_child_of'], true ) ) {
-        //         $pages = get_pages();
-        //         foreach ( $pages as $page ) {
-        //             $items[] = [
-        //                 'value' => $page->ID,
-        //                 'label' => $page->post_title,
-        //             ];
-        //         }
-        //         wp_send_json_success( $items );
-        //     }
-
-        //     // -------------------------
-        //     // DYNAMIC POST TYPES (INCLUDING POSTS & PRODUCTS & PORTFOLIO)
-        //     // -------------------------
-        //     if ( post_type_exists( $raw_type ) ) {
-        //         $posts = get_posts( [
-        //             'post_type'      => $raw_type,
-        //             'posts_per_page' => -1,
-        //         ] );
-
-        //         foreach ( $posts as $post ) {
-        //             $items[] = [
-        //                 'value' => $post->ID,
-        //                 'label' => $post->post_title,
-        //             ];
-        //         }
-        //         wp_send_json_success( $items );
-        //     }
-
-        //     wp_send_json_success( $items );
-        // }
-
 
         /**
          * Enqueue admin scripts and styles.
@@ -389,6 +221,10 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 EASYELEMENTS_VER
             );
 
+             $child_options = function_exists('easyel_theme_builder_child_options') 
+            ? easyel_theme_builder_child_options() 
+            : ['needs_child_sub' => [], 'no_child_sub' => []];
+
             wp_enqueue_script(
                 'easyel-builder-script',
                 EASYELEMENTS_DIR_URL . $assetsUrl. 'js/modal-popup.js',
@@ -404,6 +240,8 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     'ajax_url' => admin_url( 'admin-ajax.php' ),
                     'nonce'    => wp_create_nonce( 'easyel_ajax_nonce' ),
                     'admin_url' => admin_url(),
+                    'needs_child_sub' => $child_options['needs_child_sub'] ?? [],
+                    'no_child_sub'   => $child_options['no_child_sub'] ?? [],
                 ]
             );
         }
@@ -714,7 +552,6 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 echo esc_html( ucfirst( $type ) );
             }
 
-
             if ( $column === 'display_conditions' ) {
                 $conditions = get_post_meta( $post_id, 'easyel_conditions', true );
 
@@ -772,46 +609,6 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 }
 
             }
-        }
-
-        // Get archives
-        private function easyel_get_valid_archive_post_types() {
-
-            $post_types = get_post_types(
-                [
-                    'public'            => true,
-                    'show_in_nav_menus' => true,
-                ],
-                'objects'
-            );
-
-            $valid = [];
-
-            foreach ( $post_types as $post_type => $pt ) {
-
-                if ( ! $pt->has_archive || ! get_post_type_archive_link( $post_type ) ) {
-                    continue;
-                }
-
-                if ( $post_type === 'page' ) {
-                    continue;
-                }
-
-                if (
-                    ! empty( $pt->_builtin ) === false &&
-                    str_starts_with( $post_type, 'elementor' )
-                ) {
-                    continue;
-                }
-
-                if ( ! $pt->publicly_queryable ) {
-                    continue;
-                }
-
-                $valid[ $post_type ] = $pt;
-            }
-
-            return $valid;
         }
 
         public function easyel_get_archives_func() {
@@ -915,7 +712,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
              * --------------------------------------------------
              */
 
-            $post_types = $this->easyel_get_valid_archive_post_types();
+            $post_types = easyel_get_valid_archive_post_types();
 
             unset( $post_types['attachment'], $post_types['post'], $post_types['product'] );
 
@@ -933,6 +730,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 if ( $pt->has_archive ) {
                     $archives['dynamic'][ $group_label ][] = [
                         'value' => $post_type,
+                        // translators: %s will be replaced with the post type label (e.g., 'Portfolio')
                         'label' => sprintf( '%s Archive [Pro]', $pt->label ),
                         'pro'   => true,
                     ];
@@ -959,6 +757,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                     // Normal taxonomy
                     $archives['dynamic'][ $group_label ][] = [
                         'value' => $tax->name,
+                        // translators: %s will be replaced with the taxonomy label (e.g., 'Category')
                         'label' => sprintf( '%s [Pro]', $tax->label ),
                         'pro'   => true,
                     ];
@@ -968,19 +767,15 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
                         $archives['dynamic'][ $group_label ][] = [
                             'value' => 'child_of_' . $tax->name,
-                            'label' => sprintf(
-                                'Direct child %s  [Pro]',
-                                $tax->label
-                            ),
+                            // translators: %s will be replaced with the taxonomy label (e.g., 'Category')
+                            'label' => sprintf('Direct child %s  [Pro]',$tax->label),
                             'pro' => true,
                         ];
 
                         $archives['dynamic'][ $group_label ][] = [
                             'value' => 'any_child_of_' . $tax->name,
-                            'label' => sprintf(
-                                'Any child %s [Pro]',
-                                $tax->label
-                            ),
+                            // translators: %s will be replaced with the taxonomy label (e.g., 'Category')
+                            'label' => sprintf('Any child %s [Pro]',$tax->label),
                             'pro' => true,
                         ];
                     }
@@ -1069,13 +864,89 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $post_items = [
                 ['value'=>'post','label'=>__('Posts [Pro]','easy-elements'),'pro'=>true],
                 ['value'=>'in_category','label'=>__('In Category [Pro]','easy-elements'),'pro'=>true],
-                ['value'=>'in_category_children','label'=>__('In Category [Pro]','easy-elements'),'pro'=>true],
+                ['value'=>'in_category_children','label'=>__('In child Categories [Pro]','easy-elements'),'pro'=>true],
                 ['value'=>'in_post_tag','label'=>__('In Tag [Pro]','easy-elements'),'pro'=>true],
                 ['value'=>'post_by_author','label'=>__('Posts By Author [Pro]','easy-elements'),'pro'=>true],
             ];
-            foreach($post_items as $item){
+
+            foreach( $post_items as $item ){
                 $item['group'] = 'Posts';
                 $singulars[] = $item;
+            }
+
+            // --------------------
+            // CUSTOM POST TYPES (DYNAMIC)
+            // --------------------
+            $singular_post_types = easyel_get_valid_archive_post_types();
+
+            $excluded = ['post', 'page', 'attachment'];
+
+            foreach ( $singular_post_types as $post_type => $obj ) {
+
+                if ( in_array( $post_type, $excluded, true ) ) {
+                    continue;
+                }
+
+                $label = $obj->labels->singular_name;
+
+                // Main singular
+                $singulars[] = [
+                    'value' => $post_type,
+                    // translators: %s will be replaced with the placeholder text 'All Singular'
+                    'label' => sprintf( __( '%s [Pro]', 'easy-elements' ), $label ),
+                    'group' => $label,
+                    'pro'   => true,
+                ];
+
+                // ---------- TAXONOMY CONDITIONS ----------
+                $taxonomies = get_object_taxonomies( $post_type, 'objects' );
+
+                foreach ( $taxonomies as $tax_slug => $tax ) {
+
+                    if (
+                        ! $tax->public ||
+                        ! $tax->show_ui ||
+                        ! $tax->query_var
+                    ) {
+                        continue;
+                    }
+
+                    // In taxonomy
+                    $singulars[] = [
+                        'value' => 'in_' . $tax_slug,
+                        'label' => sprintf(
+                            // translators: %s will be replaced with the singular name of the taxonomy (e.g., 'Category')
+                            __( 'In %s [Pro]', 'easy-elements' ),
+                            $tax->labels->singular_name
+                        ),
+                        'group' => $label,
+                        'pro'   => true,
+                    ];
+
+                    // In taxonomy children (only if hierarchical)
+                    if ( $tax->hierarchical ) {
+                        $singulars[] = [
+                            'value' => 'in_' . $tax_slug . '_children',
+                            'label' => sprintf(
+                                // translators: %s will be replaced with the plural name of the taxonomy (e.g., 'Categories')
+                                __( 'In child %s [Pro]', 'easy-elements' ),
+                                $tax->labels->name
+                            ),
+                            'group' => $label,
+                            'pro'   => true,
+                        ];
+                    }
+                }
+           
+                // By author
+                $singulars[] = [
+                    'value' => $post_type . '_by_author',
+                    // translators: %s will be replaced with the singular label of the post type (e.g., 'Post')
+                    'label' => sprintf( __( '%s By Author [Pro]', 'easy-elements' ), $label ),
+                    'group' => $label,
+                    'pro'   => true,
+                ];
+ 
             }
 
             $page_items = [
@@ -1083,7 +954,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 ['value'=>'page_by_author','label'=>__('Pages By Author [Pro]','easy-elements'),'pro'=>true],
             ];
 
-            foreach($page_items as $item){
+            foreach( $page_items as $item ){
                 $item['group'] = 'Page';
                 $singulars[] = $item;
             }
@@ -1167,7 +1038,8 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'post_type'   => 'easy_theme_builder',
                 'post_status' => 'publish',
                 'fields'      => 'ids',
-                 'exclude'     => [ $post_id ],
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- intentional for this use case
+                'exclude'     => [ $post_id ],
                 // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow meta_query intentional
                 'meta_query'  => [
                     'relation' => 'AND',

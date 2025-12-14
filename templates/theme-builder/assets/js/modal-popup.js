@@ -164,22 +164,18 @@
               }
 
 
-              let subValue = $subSelect.val();
-              const noChildNeeded = [
-                "all",
-                "index",
-                "search",
-                "date",
-                "post_archive",
-                "all_product_archive",
-                "product_search",
-              ];
+                let subValue = $subSelect.val();
 
-              if (noChildNeeded.includes(String(subValue))) {
-                $childSub.hide().empty();
-              } else {
-                $childSub.show();
-              }
+                const noChild = (easyel_builder_obj.no_child_sub || []).map(String);
+
+                const subValueStr = String(subValue || '');
+
+                if (noChild.includes(subValueStr)) {
+                    $childSub.hide().empty();
+                } else {
+                    $childSub.show();
+                }
+
 
               if (typeof callback === "function") callback();
               } else {
@@ -231,15 +227,24 @@
                 $subSelect.val(selectedSub);
               }
 
+              const staticNoChild = ["all", "front_page", "not_found404"];
+
+              const dynamicNoChild = (typeof easyel_builder_obj !== "undefined" && easyel_builder_obj.no_child_sub)
+                  ? easyel_builder_obj.no_child_sub
+                  : [];
+
+              // Merge + unique
+              const noChildNeeded = [...new Set([...staticNoChild, ...dynamicNoChild])];
+
               let subValue = $subSelect.val();
+              const subValueStr = String(subValue || '');
 
-              const noChildNeeded = ["all", "front_page", "not_found404"];
-
-              if (noChildNeeded.includes(String(subValue))) {
-                $childSub.hide().empty();
+              if (noChildNeeded.includes(subValueStr)) {
+                  $childSub.hide().empty();
               } else {
-                $childSub.show();
+                  $childSub.show();
               }
+
 
               if (typeof callback === "function") callback();
             } else {
@@ -264,30 +269,21 @@
 
       let selectedVal = $subSelect.val();
 
-      const noChildNeeded = [
-        "all",
-        "index",
-        "search",
-        "date",
-        "post_archive",
-        "all_product_archive",
-        "front_page",
-        "not_found404",
-        "product_search",
-        "shop_page",
-        "post_tag",
-      ];
+      const needsChild = easyel_builder_obj.needs_child_sub || [];
+      const noChild = easyel_builder_obj.no_child_sub || [];
 
-      if (noChildNeeded.includes(String(selectedVal))) {
+      const subValue = String($subSelect.val() || '');
+
+      if (noChild.map(String).includes(subValue)) {
         $childSub.hide().empty();
         return;
       }
 
       $childSub.show().empty();
 
-      $childSub.append(
-        $("<option>", { value: "child_all", text: "All" })
-      );
+      // $childSub.append(
+      //   $("<option>", { value: "child_all", text: "All" })
+      // );
 
       $.ajax({
         url: easyel_builder_obj.ajax_url,
@@ -295,6 +291,7 @@
         data: {
           action: "easyel_get_child_sub_options",
           type: selectedVal,
+          nonce: easyel_builder_obj.nonce,
         },
         success: function (response) {
           if (!response.success || !Array.isArray(response.data)) {
@@ -312,12 +309,10 @@
             );
           });
 
-          // set the selected child value after options are loaded
           if (selectedChild) {
             $childSub.val(selectedChild);
           }
 
-          EasyEL.toggleChildSub($row);
         },
         error: function () {
           $childSub.hide().empty();
@@ -424,25 +419,6 @@
       });
     },
 
-    toggleChildSub: function ($row) {
-        const $sub = $row.find('.easyel-condition-sub');
-        const $childSub = $row.find('.easyel-condition-child-sub');
-
-        if (!$sub.length || !$childSub.length) return;
-
-        const selectedVal = $sub.val(); 
-        const firstOptionVal = $sub.data('clicked-val') || selectedVal; 
-
-        console.log("selected value", selectedVal);
-        console.log("firstOptionVal (clicked)", firstOptionVal);
-
-        if (selectedVal === firstOptionVal) {
-            $childSub.hide().empty();
-        } else {
-            $childSub.show();
-        }
-    },
-
   };
 
   $(document).ready(function () {
@@ -450,12 +426,12 @@
   });
 
   $(document).on("change", ".easyel-condition-sub", function () {
+
     const $sub = $(this);
-      EasyEL.populateChildSubOptions($(this));
-      const $row = $(this).closest(".easyel-condition-row, .easyel-condition-row-edit");
-      $sub.data('clicked-val', $sub.val());
-      EasyEL.toggleChildSub($row);
+    EasyEL.populateChildSubOptions($sub);
+
   });
+
 
    $(document).ready(function ($) {
     $(".easyel-condition-row .easyel-condition-main, .easyel-condition-row-edit .easyel-condition-main").each(function () {
