@@ -263,61 +263,144 @@
       }
     },
 
-    populateChildSubOptions: function ($subSelect, selectedChild = "") {
-      const $row = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
-      const $childSub = $row.find(".easyel-condition-child-sub");
+    // populateChildSubOptions: function ($subSelect, selectedChild = "") {
+    //   const $row = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
+    //   const $childSub = $row.find(".easyel-condition-child-sub");
 
-      let selectedVal = $subSelect.val();
+    //   let selectedVal = $subSelect.val();
 
-      const needsChild = easyel_builder_obj.needs_child_sub || [];
-      const noChild = easyel_builder_obj.no_child_sub || [];
+    //   const needsChild = easyel_builder_obj.needs_child_sub || [];
+    //   const noChild = easyel_builder_obj.no_child_sub || [];
 
-      const subValue = String($subSelect.val() || '');
+    //   const subValue = String($subSelect.val() || '');
 
-      if (noChild.map(String).includes(subValue)) {
-        $childSub.hide().empty();
-        return;
-      }
+    //   if (noChild.map(String).includes(subValue)) {
+    //     $childSub.hide().empty();
+    //     return;
+    //   }
 
-      $childSub.show().empty();
+    //   $childSub.show().empty();
 
-      // $childSub.append(
-      //   $("<option>", { value: "child_all", text: "All" })
-      // );
+    //   // $childSub.append(
+    //   //   $("<option>", { value: "child_all", text: "All" })
+    //   // );
 
-      $.ajax({
-        url: easyel_builder_obj.ajax_url,
-        method: "POST",
-        data: {
-          action: "easyel_get_child_sub_options",
-          type: selectedVal,
-          nonce: easyel_builder_obj.nonce,
-        },
-        success: function (response) {
-          if (!response.success || !Array.isArray(response.data)) {
-            // nothing to show
-            $childSub.hide().empty();
+    //   $.ajax({
+    //     url: easyel_builder_obj.ajax_url,
+    //     method: "POST",
+    //     data: {
+    //       action: "easyel_get_child_sub_options",
+    //       type: selectedVal,
+    //       nonce: easyel_builder_obj.nonce,
+    //     },
+    //     success: function (response) {
+    //       if (!response.success || !Array.isArray(response.data)) {
+    //         // nothing to show
+    //         $childSub.hide().empty();
+    //         return;
+    //       }
+
+    //       response.data.forEach(function (item) {
+    //         $childSub.append(
+    //           $("<option>", {
+    //             value: item.value,
+    //             text: item.label,
+    //           })
+    //         );
+    //       });
+
+    //       if (selectedChild) {
+    //         $childSub.val(selectedChild);
+    //       }
+
+    //     },
+    //     error: function () {
+    //       $childSub.hide().empty();
+    //     },
+    //   });
+    // },
+
+      
+      populateChildSubOptions: function ($subSelect, selectedChild = "") {
+        const $row      = $subSelect.closest(".easyel-condition-row, .easyel-condition-row-edit");
+        const $childSub = $row.find(".easyel-condition-child-sub");
+        const type      = String($subSelect.val() || "");
+
+        const noChild = (easyel_builder_obj.no_child_sub || []).map(String);
+
+        if (noChild.includes(type)) {
+            if ($childSub.hasClass("select2-hidden-accessible")) {
+                $childSub.select2("destroy");
+            }
+
+            $childSub.prop("disabled", true).val("").hide();
             return;
-          }
+        }
 
-          response.data.forEach(function (item) {
-            $childSub.append(
-              $("<option>", {
-                value: item.value,
-                text: item.label,
-              })
-            );
-          });
+        if ($childSub.hasClass("select2-hidden-accessible")) {
+            $childSub.select2("destroy");
+        }
 
-          if (selectedChild) {
-            $childSub.val(selectedChild);
-          }
+        $childSub.prop("disabled", false).show().empty();
 
-        },
-        error: function () {
-          $childSub.hide().empty();
-        },
-      });
+        $childSub.select2({
+            width: "300px",
+            dropdownParent: $row.closest(".easyel-template-modal, .easyel-edit-template-condition"),
+            placeholder: "Search...",
+            allowClear: true,
+            minimumInputLength: 0,
+            ajax: {
+                url: easyel_builder_obj.ajax_url,
+                type: "POST",
+                delay: 250,
+                data: function (params) {
+                    return {
+                        action: "easyel_get_child_sub_options",
+                        nonce: easyel_builder_obj.nonce,
+                        type: type,
+                        search: params.term || "",
+                    };
+                },
+                processResults: function (res) {
+                    if (selectedChild && Array.isArray(res.results)) {
+                        const selectedOption = res.results.find(item => String(item.id) === String(selectedChild));
+                        if (selectedOption && $childSub.find(`option[value="${selectedChild}"]`).length === 0) {
+                            const option = new Option(selectedOption.text, selectedChild, true, true);
+                            $childSub.append(option).trigger("change");
+                        }
+                    }
+                    return res;
+                },
+                cache: true,
+            },
+        });
+
+        // If value was loaded from DB but label is unknown
+        if (selectedChild && $childSub.find(`option[value="${selectedChild}"]`).length === 0) {
+            $.ajax({
+                url: easyel_builder_obj.ajax_url,
+                type: "POST",
+                data: {
+                    action: "easyel_get_child_sub_options",
+                    nonce: easyel_builder_obj.nonce,
+                    type: type,
+                    search: "", 
+                },
+                success: function (res) {
+                    if (res.results && res.results.length) {
+                        const selectedOption = res.results.find(item => String(item.id) === String(selectedChild));
+                        if (selectedOption) {
+                            const option = new Option(selectedOption.text, selectedChild, true, true);
+                            $childSub.append(option).trigger("change");
+                        }
+                    }
+                },
+            });
+        }
+
+        if (selectedChild) {
+            $childSub.val(selectedChild).trigger("change");
+        }
     },
 
     saveConditions: function () {
