@@ -86,126 +86,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             return $label;
         }
 
-        // function easyel_get_child_sub_options() {
-
-        //     check_ajax_referer('easyel_ajax_nonce', 'nonce');
-
-        //    $type = isset( $_POST['type'] ) ? sanitize_text_field( wp_unslash( $_POST['type'] ) ) : '';
-
-        //     if (in_array($type, ['all', 'front_page', 'not_found404'])) {
-        //         wp_send_json_success($items); 
-        //         return;
-        //     }
-
-        //     $items = [];
-
-        //     if (in_array($type, ['author', 'post_by_author', 'page_by_author', 'product_by_author', 'by_author'])) {
-        //         $authors = get_users(['who' => 'authors']);
-        //         foreach ($authors as $author) {
-        //             $items[] = [
-        //                 'value' => $author->ID,
-        //                 'label' => $author->display_name
-        //             ];
-        //         }
-        //     }
-
-        //     if (in_array($type, ['category', 'child_of_category', 'any_child_of_category', 'in_category', 'in_category_children'])) {
-        //         $cats = get_categories([
-        //             'hide_empty' => false, 
-        //         ]);
-        //         foreach ($cats as $cat) {
-        //             $items[] = [
-        //                 'value' => $cat->term_id,
-        //                 'label' => $this->easyel_get_term_hierarchy_label($cat, 'category'),
-        //             ];
-        //         }
-        //     }
-
-        //     // ---------------- CPT archive categories (dynamic)
-        //     $archive_taxonomies = easyel_get_hierarchical_taxonomies_by_post_type();
-
-        //     foreach ( $archive_taxonomies as $tax_slug => $data ) {
-
-        //         if (
-        //             $type === $tax_slug ||
-        //             $type === 'child_of_' . $tax_slug ||
-        //             $type === 'any_child_of_' . $tax_slug
-        //         ) {
-
-        //             $terms = get_terms([
-        //                 'taxonomy'   => $tax_slug,
-        //                 'hide_empty' => false,
-        //             ]);
-
-        //             if ( ! is_wp_error( $terms ) ) {
-        //                 foreach ( $terms as $term ) {
-        //                     $items[] = [
-        //                         'value' => $term->term_id,
-        //                         'label' => $this->easyel_get_term_hierarchy_label( $term, $tax_slug ),
-        //                     ];
-        //                 }
-        //             }
-
-        //             wp_send_json_success( $items );
-        //         }
-        //     }
-
-        //     // Page options
-        //     if (in_array($type, ['page', 'child_of', 'any_child_of'])) {
-        //         $pages = get_pages();
-        //         foreach ($pages as $page) {
-        //             $items[] = [
-        //                 'value' => $page->ID,
-        //                 'label' => $page->post_title
-        //             ];
-        //         }
-        //     }
-
-        //     // Post options
-        //     if ($type === 'post') {
-        //         $posts = get_posts(['numberposts' => -1]);
-        //         foreach ($posts as $post) {
-        //             $items[] = [
-        //                 'value' => $post->ID,
-        //                 'label' => $post->post_title
-        //             ];
-        //         }
-        //     }
-
-        //    if (in_array($type, ['product', 'product_cat', 'product_tag', 'product_brand', 'in_post_tag','post_tag'])) {
-        //         if ($type === 'product') {
-        //             $products = get_posts(['post_type' => 'product', 'numberposts' => -1]);
-        //             foreach ($products as $prod) {
-        //                 $items[] = [
-        //                     'value' => $prod->ID,
-        //                     'label' => $prod->post_title
-        //                 ];
-        //             }
-        //         } else {
-        //             $taxonomy = $type;
-        //             if ( $type === 'in_post_tag' || $type === 'post_tag' ) {
-        //                 $taxonomy = 'post_tag'; 
-        //             }
-
-        //             $terms = get_terms([
-        //                 'taxonomy' => $taxonomy,
-        //                 'hide_empty' => false
-        //             ]);
-
-        //             foreach ($terms as $term) {
-        //                 $items[] = [
-        //                     'value' => $term->term_id,
-        //                     'label' => $this->easyel_get_term_hierarchy_label($term, $taxonomy),
-        //                 ];
-        //             }
-        //         }
-        //     }
-
-
-        //     wp_send_json_success($items);
-        // }
-
-       function easyel_get_child_sub_options() {
+        function easyel_get_child_sub_options() {
 
             check_ajax_referer( 'easyel_ajax_nonce', 'nonce' );
 
@@ -927,7 +808,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                  */
                 if ( $pt->has_archive ) {
                     $archives['dynamic'][ $group_label ][] = [
-                        'value' => $post_type,
+                        'value' => $post_type."_archive",
                         // translators: %s will be replaced with the post type label (e.g., 'Portfolio')
                         'label' => sprintf( '%s Archive [Pro]', $pt->label ),
                         'pro'   => true,

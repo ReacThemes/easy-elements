@@ -403,6 +403,9 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
             'product_cat',
             'product_tag',
             'product_brand',
+            'post',
+            'page',
+            'page_by_author',
         ];
 
         // Default no_child_sub
@@ -431,7 +434,8 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
                 $needs_child_sub[] = 'any_child_of_' . $tax_slug;
 
                 if ( ! empty($data['post_type']) ) {
-                    $no_child_sub[] = $data['post_type'];
+                    $no_child_sub[] = $data['post_type']."_archive";
+                    $needs_child_sub[] = $data['post_type'];
                 }
             }
         }
