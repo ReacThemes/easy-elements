@@ -663,12 +663,22 @@
       }
     });
 
-    $(document).on("click", "#easyel-add-condition-edit", function (e) {
+   $(document).on("click", "#easyel-add-condition-edit", function (e) {
       e.preventDefault();
-      $(".easyel-conditions-wrapper-edit").append(
-        easyel_render_condition_row()
-      );
+
+      const $wrapper = $(".easyel-conditions-wrapper-edit");
+
+      const $row = $(easyel_render_condition_row());
+      $wrapper.append($row);
+
+      const $mainSelect  = $row.find(".easyel-condition-main");
+      const $subSelect   = $row.find(".easyel-condition-sub");
+
+      EasyEL.populateSubOptions($mainSelect, "all", function () {
+        EasyEL.populateChildSubOptions($subSelect, "");
+      });
     });
+
 
     function easyel_render_condition_row(cond = {}) {
       let include = cond.include || "include";
