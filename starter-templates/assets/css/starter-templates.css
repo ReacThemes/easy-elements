@@ -33,12 +33,12 @@
 }
 .easyel-grid-wrapper .easyel-grid-filters .easyel-grid-category-filter ul button:hover {
   background: #e8f0ff;
-  border-color: #4a70ff;
-  color: #4a70ff;
+  border-color: #7455ff;
+  color: #7455ff;
 }
 .easyel-grid-wrapper .easyel-grid-filters .easyel-grid-category-filter ul button.active {
-  background: #4a70ff;
-  border-color: #4a70ff;
+  background: #7455ff;
+  border-color: #7455ff;
   color: #fff;
 }
 .easyel-grid-wrapper .easyel-grid {
@@ -84,7 +84,8 @@
   width: 100%;
   display: block;
   border-bottom: 1px solid #eee;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-overlay {
   position: absolute;
@@ -106,8 +107,8 @@
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-action-btns a {
   text-decoration: none;
   cursor: pointer;
-  background: #4a70ff;
-  border-color: #4a70ff;
+  background: #7455ff;
+  border-color: #7455ff;
   color: #fff;
   padding: 6px 20px;
   border-radius: 4px;
@@ -119,7 +120,7 @@
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-action-btns a:hover {
   background: #e8f0ff;
   border-color: #e8f0ff;
-  color: #4a70ff;
+  color: #7455ff;
 }
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-badge {
   position: absolute;
@@ -153,7 +154,7 @@
   transition: color 0.2s ease;
 }
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-title:hover h4 {
-  color: #4a70ff;
+  color: #7455ff;
 }
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-groups {
   font-size: 14px;
@@ -253,7 +254,6 @@
 
 .easyel-importer-step {
   width: 100%;
-  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -288,6 +288,11 @@
   background: #f6f8fe;
 }
 
+.easyel-importer-required-plugins-list {
+  max-height: 300px;
+  overflow: auto;
+}
+
 .easyel-importer-step-group-head {
   display: flex;
   justify-content: space-between;
@@ -318,7 +323,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ff7979;
+  background: #7455ff;
 }
 .easyel-importer-step-item-list li .easyel-importer-step-status {
   margin-left: auto;
@@ -346,18 +351,23 @@
 }
 
 .easyel-importer-step-btn-primary {
-  background: #4a70ff;
+  background: #7455ff;
   color: #fff;
   padding: 10px 22px;
   border-radius: 4px;
-  border: 1px solid #4a70ff;
+  border: 1px solid #7455ff;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 .easyel-importer-step-btn-primary:hover {
   background: transparent;
-  border: 1px solid #4a70ff;
-  color: #4a70ff;
+  border: 1px solid #7455ff;
+  color: #7455ff;
+}
+.easyel-importer-step-btn-primary:disabled {
+  background: #7455ff;
+  color: #fff;
+  opacity: 0.5;
 }
 
 .easyel-importer-step-btn-secondary {
@@ -365,14 +375,19 @@
   padding: 10px 22px;
   border-radius: 4px;
   cursor: pointer;
-  border: 1px solid #4a70ff;
-  color: #4a70ff;
+  border: 1px solid #7455ff;
+  color: #7455ff;
   transition: all 0.25s ease;
 }
 .easyel-importer-step-btn-secondary:hover {
-  background: #4a70ff;
-  border: 1px solid #4a70ff;
+  background: #7455ff;
+  border: 1px solid #7455ff;
   color: #fff;
+}
+.easyel-importer-step-btn-secondary:disabled {
+  background: transparent;
+  color: #fff;
+  opacity: 0.5;
 }
 
 .easyel-importer-step-btn-text {
@@ -423,15 +438,30 @@
   width: 100%;
   height: 100%;
   z-index: 100000;
+  display: none;
 }
 
 #easyel-importer-modal .easyel-importer-modal-body {
   display: block;
   margin: auto;
-  width: 520px;
+  width: 630px;
   z-index: 9999;
   position: relative;
   border-radius: 5px 5px 5px 5px;
+}
+
+#easyel-importer-modal .easyel-importer-modal-closer {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  background: red;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  z-index: 2;
 }
 
 #easyel-importer-modal .easyel-importer-modal-overlay {
@@ -534,4 +564,4 @@
 #preloader-skeleton .skeleton-layout-container .skeleton-main-content .skeleton-grid-row .skeleton-stack-right .small-right {
   flex-grow: 1;
   height: 50%;
-}
+}/*# sourceMappingURL=starter-templates.css.map */
