@@ -35,7 +35,12 @@ class Easyel_Theme_Builder_Front {
         if ( $template_id ) {
             $page_template = get_page_template_slug( $template_id );
 
-            if ( is_singular() || is_front_page() || is_404() ) {
+            if ( is_404() ) {
+                return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/archive.php';
+            }
+
+            if ( is_singular() || is_front_page() ) {
+                
                 if ( 'elementor_canvas' === $page_template ) {
                     return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/single-canvas.php';
                 } else {
