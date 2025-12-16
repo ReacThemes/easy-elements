@@ -177,6 +177,15 @@
   color: #d73131;
 }
 
+.select2-container {
+    z-index: 999999 !important;
+}
+
+.select2-container--open {
+    z-index: 999999 !important;
+}
+
+
 /* Animation */
 @keyframes fadeInUp {
   from {

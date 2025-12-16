@@ -312,3 +312,142 @@ add_filter( 'easyel_get_settings_type_footer', 'easyel_translate_hfe_template' )
 add_filter( 'easyel_get_settings_type_easy_topbar', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_easy_after__header', 'easyel_translate_hfe_template' );
 add_filter( 'easyel_get_settings_type_before_footer', 'easyel_translate_hfe_template' );
+
+if ( ! function_exists( 'easyel_get_valid_archive_post_types' ) ) {
+    function easyel_get_valid_archive_post_types() {
+
+        $post_types = get_post_types(
+            [
+                'public'            => true,
+                'show_in_nav_menus' => true,
+            ],
+            'objects'
+        );
+
+        $valid = [];
+
+        foreach ( $post_types as $post_type => $pt ) {
+
+            if ( ! $pt->has_archive || ! get_post_type_archive_link( $post_type ) ) {
+                continue;
+            }
+
+            if ( $post_type === 'page' ) {
+                continue;
+            }
+
+            if (
+                ! empty( $pt->_builtin ) === false &&
+                str_starts_with( $post_type, 'elementor' )
+            ) {
+                continue;
+            }
+
+            if ( ! $pt->publicly_queryable ) {
+                continue;
+            }
+
+            $valid[ $post_type ] = $pt;
+        }
+
+        return $valid;
+    }
+}
+
+if ( ! function_exists( 'easyel_get_hierarchical_taxonomies_by_post_type' ) ) {
+    function easyel_get_hierarchical_taxonomies_by_post_type() {
+
+        $map = [];
+        $post_types = easyel_get_valid_archive_post_types(); 
+
+        foreach ($post_types as $post_type => $pt) {
+            $taxonomies = get_object_taxonomies($post_type, 'objects');
+
+            foreach ($taxonomies as $tax_slug => $tax) {
+                if (!$tax->public) {
+                    continue;
+                }
+
+                $map[$tax_slug] = [
+                    'post_type' => $post_type,
+                    'taxonomy'  => $tax_slug,
+                ];
+            }
+        }
+
+        return $map;
+    }
+}
+
+
+
+if ( ! function_exists('easyel_theme_builder_child_options') ) {
+    /**
+     * Get global condition arrays: needs_child_sub & no_child_sub
+     *
+     * @return array
+     */
+    function easyel_theme_builder_child_options() {
+        // Default needs_child_sub
+        $needs_child_sub = [
+            'author',
+            'category',
+            'child_of_category',
+            'any_child_of_category',
+            'in_category',
+            'in_category_children',
+            'post_tag',
+            'in_post_tag',
+            'child_of',
+            'any_child_of',
+            'product_cat',
+            'product_tag',
+            'product_brand',
+            'post',
+            'page',
+            'page_by_author',
+        ];
+
+        // Default no_child_sub
+        $no_child_sub = [
+            "all",
+            "front_page",
+            "not_found404",
+            "index",
+            "search",
+            "date",
+            "post_archive",
+            "all_product_archive",
+            "product_search",
+            "shop_page",
+        ];
+
+        // Get dynamic archive taxonomies
+        $archive_taxonomies = function_exists('easyel_get_hierarchical_taxonomies_by_post_type') 
+            ? easyel_get_hierarchical_taxonomies_by_post_type() 
+            : [];
+
+        if ( is_array($archive_taxonomies) || is_object($archive_taxonomies) ) {
+            foreach ($archive_taxonomies as $tax_slug => $data) {
+                $needs_child_sub[] = $tax_slug;
+                $needs_child_sub[] = 'child_of_' . $tax_slug;
+                $needs_child_sub[] = 'any_child_of_' . $tax_slug;
+
+                $needs_child_sub[] = 'in_' . $tax_slug;
+                $needs_child_sub[] = 'in_' . $tax_slug . '_children';
+                $needs_child_sub[] = $data['post_type'] . '_by_author';
+
+                if ( ! empty($data['post_type']) ) {
+                    $no_child_sub[] = $data['post_type']."_archive";
+                    $needs_child_sub[] = $data['post_type'];
+                }
+            }
+        }
+
+        return [
+            'needs_child_sub' => $needs_child_sub,
+            'no_child_sub' => $no_child_sub,
+        ];
+    }
+}
+
