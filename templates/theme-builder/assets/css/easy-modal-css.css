@@ -197,3 +197,119 @@
     transform: translateY(0);
   }
 }
+
+
+
+/* ==========================================
+   Select2 – Scoped inside .easyel-conditions-wrapper-edit or .easyel-condition-row
+========================================== */
+
+.easyel-conditions-wrapper-edit .select2-container,
+.easyel-condition-row .select2-container {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* Selection box */
+.easyel-conditions-wrapper-edit .select2-container--default .select2-selection--single,
+.easyel-condition-row .select2-container--default .select2-selection--single {
+    height: 42px;
+    background-color: #fff;
+    border: 1px solid #d5d8dc;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+/* Text / placeholder */
+.easyel-conditions-wrapper-edit .select2-container--default .select2-selection--single .select2-selection__rendered,
+.easyel-condition-row .select2-container--default .select2-selection--single .select2-selection__rendered {
+    line-height: 40px;
+    padding-left: 14px;
+    padding-right: 36px;
+    color: #333;
+}
+
+.easyel-conditions-wrapper-edit .select2-selection__placeholder,
+.easyel-condition-row .select2-selection__placeholder {
+    color: #9aa0a6;
+}
+
+/* Arrow */
+.easyel-conditions-wrapper-edit .select2-container--default .select2-selection--single .select2-selection__arrow,
+.easyel-condition-row .select2-container--default .select2-selection--single .select2-selection__arrow {
+    width: 32px;
+    height: 100%;
+    right: 6px;
+}
+
+.easyel-conditions-wrapper-edit .select2-container--default .select2-selection--single .select2-selection__arrow b,
+.easyel-condition-row .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #555 transparent transparent transparent;
+    border-width: 5px 5px 0 5px;
+}
+
+/* Hover */
+.easyel-conditions-wrapper-edit .select2-container--default .select2-selection--single:hover,
+.easyel-condition-row .select2-container--default .select2-selection--single:hover {
+    border-color: #b0b7c3;
+}
+
+/* Focus / Open */
+.easyel-conditions-wrapper-edit .select2-container--focus .select2-selection--single,
+.easyel-conditions-wrapper-edit .select2-container--open .select2-selection--single,
+.easyel-condition-row .select2-container--focus .select2-selection--single,
+.easyel-condition-row .select2-container--open .select2-selection--single {
+    border-color: #4c7cf3;
+    box-shadow: 0 0 0 2px rgba(76, 124, 243, 0.15);
+}
+
+/* Disabled */
+.easyel-conditions-wrapper-edit .select2-container--disabled .select2-selection--single,
+.easyel-condition-row .select2-container--disabled .select2-selection--single {
+    background-color: #f4f6f8;
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   Dropdown Styling
+========================================== */
+
+.easyel-conditions-wrapper-edit .select2-dropdown,
+.easyel-condition-row .select2-dropdown {
+    border-radius: 6px;
+    border: 1px solid #d5d8dc;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Search input */
+.easyel-conditions-wrapper-edit .select2-search--dropdown .select2-search__field,
+.easyel-condition-row .select2-search--dropdown .select2-search__field {
+    height: 36px;
+    border-radius: 4px;
+    border: 1px solid #d5d8dc;
+    padding: 0 10px;
+}
+
+/* Results */
+.easyel-conditions-wrapper-edit .select2-results__option,
+.easyel-condition-row .select2-results__option {
+    padding: 8px 14px;
+    font-size: 14px;
+}
+
+/* Hover */
+.easyel-conditions-wrapper-edit .select2-results__option--highlighted,
+.easyel-condition-row .select2-results__option--highlighted {
+    background-color: #4c7cf3;
+    color: #fff;
+}
+
+/* Selected */
+.easyel-conditions-wrapper-edit .select2-results__option[aria-selected="true"],
+.easyel-condition-row .select2-results__option[aria-selected="true"] {
+    background-color: #eef2ff;
+    color: #2f3a8f;
+}

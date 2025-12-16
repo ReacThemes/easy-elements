@@ -328,23 +328,40 @@
 
 	// classic widget image animation 
 	$(window).on('elementor/frontend/init', function () {
+
 		function initScrollAnimation($scope) {
-			var animatedEls = $scope.find('.animated');
+
+			var animatedEls = $scope.find('.eel-animate:not(.eel-animated-done)');
 			if (!animatedEls.length) return;
 
 			var observer = new IntersectionObserver(function (entries) {
 					entries.forEach(function (entry) {
-						if (entry.isIntersecting) {
-							var el = entry.target;
-							var $el = jQuery(el);
-							var classes = $el.data('anim-classes') || $el.attr('class');
 
-							$el.removeClass(classes);
-							void el.offsetWidth; // reflow
-							$el.addClass(classes);
+						if (!entry.isIntersecting) return;
 
-							observer.unobserve(el); // animate once
-						}
+						var el  = entry.target;
+						var $el = jQuery(el);
+
+						if ($el.hasClass('eel-animated-done')) return;
+
+						var animClasses = $el.data('anim-classes');
+						if (!animClasses) return;
+
+						var delay = parseFloat($el.data('anim-delay')) || 0;
+
+						// Apply delay BEFORE animation
+						$el.css({
+							'animation-delay': delay + 's',
+							'opacity': 1
+						});
+
+						// Trigger animation
+						$el.addClass(animClasses);
+
+						// Mark done
+						$el.addClass('eel-animated-done');
+
+						observer.unobserve(el);
 					});
 			}, { threshold: 0.3 });
 
@@ -353,8 +370,12 @@
 			});
 		}
 
-		elementorFrontend.hooks.addAction('frontend/element_ready/global', initScrollAnimation);
+		elementorFrontend.hooks.addAction(
+			'frontend/element_ready/global',
+			initScrollAnimation
+		);
 	});
+
 
 })(jQuery);
 

@@ -1136,74 +1136,111 @@ $this->add_control(
 
         $this->end_controls_section();
 
+
+
         $this->start_controls_section(
             'section_feature_style',
             [
                 'label' => esc_html__( 'Features', 'easy-elements' ),
-                'tab' => Controls_Manager::TAB_STYLE,
+                'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
-         $this->add_control(
+
+        $this->start_controls_tabs( 'feature_style_tabs' );
+
+        $this->start_controls_tab(
+            'feature_style_normal',
+            [
+                'label' => esc_html__( 'Normal', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
             'feature_style_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
+                'label' => esc_html__( 'Text Color', 'easy-elements' ),
+                'type'  => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box .feature-item span' => 'color: {{VALUE}};',
                 ],
             ]
         );
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
-            [
-                'name' => 'feature_style_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements' ),
-                'selector' => '{{WRAPPER}} .ee--icon-box .feature-item span',
-            ]
-        );
-        $this->add_responsive_control(
-            'feature_style_margin',
-            [
-                'label' => esc_html__( 'Margin', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em', 'rem' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .feature-item' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        ); 
 
         $this->add_control(
             'feature_icon_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
+                'label' => esc_html__( 'Icon Color', 'easy-elements' ),
+                'type'  => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .feature-item i' => 'color: {{VALUE}}; fill-opacity: 1;',
-                    '{{WRAPPER}} .ee--icon-box .feature-item svg' => 'fill: {{VALUE}}; fill-opacity: 1;',
-                    '{{WRAPPER}} .ee--icon-box .feature-item svg path' => 'fill: {{VALUE}}; fill-opacity: 1;',
+                    '{{WRAPPER}} .ee--icon-box .feature-item i'        => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .ee--icon-box .feature-item svg'      => 'fill: {{VALUE}};',
+                    '{{WRAPPER}} .ee--icon-box .feature-item svg path' => 'fill: {{VALUE}};',
                 ],
             ]
         );
 
-        $this->add_group_control(
-            \Elementor\Group_Control_Typography::get_type(),
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'feature_style_hover',
             [
-                'name' => 'feature_icon_size_typography',
-                'label' => esc_html__( 'Icon Typography', 'easy-elements' ),
+                'label' => esc_html__( 'Hover', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'feature_style_color_hover',
+            [
+                'label' => esc_html__( 'Text Color', 'easy-elements' ),
+                'type'  => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .feature-item .eel-info-icon' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .feature-item svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .feature-item svg path' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .ee--icon-box:hover .feature-item span' => 'color: {{VALUE}};',
                 ],
             ]
         );
+
+        $this->add_control(
+            'feature_icon_color_hover',
+            [
+                'label' => esc_html__( 'Icon Color', 'easy-elements' ),
+                'type'  => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box:hover .feature-item i'        => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .ee--icon-box:hover .feature-item svg'      => 'fill: {{VALUE}};',
+                    '{{WRAPPER}} .ee--icon-box:hover .feature-item svg path' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'feature_style_typography',
+                'selector' => '{{WRAPPER}} .ee--icon-box .feature-item span',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'feature_style_margin',
+            [
+                'label' => esc_html__( 'Margin', 'easy-elements' ),
+                'type'  => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .feature-item' =>
+                        'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_responsive_control(
             'feature_icon_gap',
             [
                 'label' => esc_html__( 'Icon Gap', 'easy-elements' ),
-                'type' => Controls_Manager::SLIDER,
-                'size_units' => [ 'px', '%', 'em' ],
+                'type'  => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
                         'min' => 0,
@@ -1211,13 +1248,35 @@ $this->add_control(
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .feature-item .eel-info-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .ee--icon-box .feature-item svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .feature-item .eel-info-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .feature-item svg'            => 'margin-right: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'feature_icon_size',
+            [
+                'label' => esc_html__( 'Icon Size', 'easy-elements' ),
+                'type'  => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .feature-item .eel-info-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .feature-item svg'            => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
 
         $this->end_controls_section();
+
+
+
+
+
 
         $this->start_controls_section(
             'section_button_style',

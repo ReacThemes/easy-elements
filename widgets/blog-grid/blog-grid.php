@@ -783,18 +783,18 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'eel_classic_animate',
             [
-                'label' => esc_html__( 'Select Animation', 'easy-elements' ),
+                'label' => esc_html__( 'Animation', 'easy-elements' ),
                 'type' => Controls_Manager::SELECT,
-                'default' => 'none',
+                'default' => '',
                 'options' => [
-                    'none'           => esc_html__( 'None', 'easy-elements' ),
-                    'fadeIn'            => esc_html__( 'Fade In', 'easy-elements' ),
-                    'fadeInUp'          => esc_html__( 'Fade In Up', 'easy-elements' ),
-                    'fadeInDown'        => esc_html__( 'Fade In Down', 'easy-elements' ),
-                    'fadeInLeft'        => esc_html__( 'Fade In Left', 'easy-elements' ),
-                    'fadeInRight'       => esc_html__( 'Fade In Right', 'easy-elements' ),
-                    'scaleIn'           => esc_html__( 'Scale In', 'easy-elements' ),
-                    'zoomIn'            => esc_html__( 'Zoom In', 'easy-elements' ),
+                    ''            => esc_html__( 'None', 'easy-elements' ),
+                    'fadeIn'      => esc_html__( 'Fade In', 'easy-elements' ),
+                    'fadeInUp'    => esc_html__( 'Fade In Up', 'easy-elements' ),
+                    'fadeInDown'  => esc_html__( 'Fade In Down', 'easy-elements' ),
+                    'fadeInLeft'  => esc_html__( 'Fade In Left', 'easy-elements' ),
+                    'fadeInRight' => esc_html__( 'Fade In Right', 'easy-elements' ),
+                    'scaleIn'     => esc_html__( 'Scale In', 'easy-elements' ),
+                    'zoomIn'      => esc_html__( 'Zoom In', 'easy-elements' ),
                 ],              
             ]
         );
@@ -809,7 +809,10 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                     'animated-normal'    => esc_html__( 'Normal', 'easy-elements' ),
                     'animated-slow'      => esc_html__( 'Slow', 'easy-elements' ),
                     'animated-fast'      => esc_html__( 'Fast', 'easy-elements' ),
-                ],              
+                ],  
+                'condition' => [
+                    'eel_classic_animate!' => ''
+                ]            
             ]
         );
 
@@ -822,6 +825,9 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'step'    => 0.1, // optional: step for editor input
                 'min'     => 0,   // optional: min value
                 'max'     => 10000,   // optional: max value
+                'condition' => [
+                    'eel_classic_animate!' => ''
+                ] 
             ]
         );
 
@@ -2083,37 +2089,61 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             $query->post_count = count( $query->posts );
         }
         
-        // classic animation class inject condition
-        $eel_classic_animation = '';
-        if ( ! empty( $settings['eel_classic_animate'] ) && $settings['eel_classic_animate'] !== 'default' ) {
+        /* --------------------------
+        * Animation Settings
+        * -------------------------- */
+        $thumb_anim = ( $settings['thumb_animation'] ?? 'yes' ) === 'yes' ? 'eel--animate' : '';
+        $anim_style = ( $settings['eel_animation_style'] ?? 'left_right' ) === 'left_right' ? 'left_right' : 'top_bottom';
 
-            $eel_classic_animation = ' animated ' . esc_attr( $settings['eel_classic_animate'] );
-        }
+        $has_animation = ! empty( $settings['eel_classic_animate'] );
 
-        // classic animation duration time 
-        $eel_classic_animation_duration = '';
-        if ( ! empty( $settings['eel_classic_animate_duration'] ) 
-            && $settings['eel_classic_animate_duration'] !== 'animated-normal' ) {
-
-            $eel_classic_animation_duration = ' ' . esc_attr( $settings['eel_classic_animate_duration'] );
-        }
-
-        // classic animation delay
-        $eel_classic_animation_delay = ! empty( $settings['eel_classic_animate_delay'] ) 
-            ? floatval( $settings['eel_classic_animate_delay'] ) 
-            : 0;
-
-        $eel_animation_delay = $eel_classic_animation_delay 
-            ? 'style="_animation_delay:' . esc_attr( $eel_classic_animation_delay ) . ';"' 
+        $eel_animation_class = $has_animation
+            ? esc_attr( $settings['eel_classic_animate'] )
             : '';
+
+        $eel_animation_duration = (
+            $has_animation &&
+            ! empty( $settings['eel_classic_animate_duration'] ) &&
+            $settings['eel_classic_animate_duration'] !== 'animated-normal'
+        )
+            ? esc_attr( $settings['eel_classic_animate_duration'] )
+            : '';
+
+        $base_delay = $has_animation && ! empty( $settings['eel_classic_animate_delay'] )
+            ? floatval( $settings['eel_classic_animate_delay'] )
+            : 0;
 
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
+            
+            $item_index = 0;
+            $delay_step = 0.2;
+
             while ( $query->have_posts() ) : $query->the_post();
+
                 $trimmed_title = wp_trim_words( get_the_title(), $title_trim ?: 100, '...' );                
                 $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim ?: 20, '...' );           
                 $style_transparent = ($settings['style_transparent'] === 'yes') ? 'eel--transparent-post' : '' ;
 
+                $item_index++;
+                $delay_step  = 0.2;
+                $final_delay = $base_delay + ( $item_index - 1 ) * $delay_step;
+
+                $thumbnail_attrs = [];
+
+                if ( $has_animation ) {
+
+                    $thumbnail_attrs = [
+                        'class' => 'eel-animate',
+                        'data-anim-classes' => trim(
+                            'animated ' . $eel_animation_class . ' ' . $eel_animation_duration
+                        ),
+                    ];
+
+                    if ( $final_delay > 0 ) {
+                        $thumbnail_attrs['data-anim-delay'] = esc_attr( $final_delay );
+                    }
+                }
             ?>
                 <div class="grid-item <?php echo esc_attr( $anim_style ); ?>">
                     <div class="grid-item-inner <?php echo esc_attr( $style_transparent ); ?>">
@@ -2123,14 +2153,9 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 <?php
                                     if ( has_post_thumbnail() ) {
                                         the_post_thumbnail(
-                                            $thumbnail_size,
-                                            [
-                                                'class' => trim( 'eel-classic-animate' . $eel_classic_animation . $eel_classic_animation_duration ),
-                                                'style' => $eel_animation_delay,
-                                            ]
+                                            $thumbnail_size, $thumbnail_attrs
                                         );
-                                    }
-                                                                    ?>                                
+                                    } ?>                                
                                 <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
                                     <div class="eel--overlay-all"></div>
                                 <?php } ?>
