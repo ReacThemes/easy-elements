@@ -103,14 +103,14 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 wp_send_json( [ 'results' => [] ] );
             }
 
-            /* -------------------------------------------------
-            * Author based
-            * ------------------------------------------------- */
-            if ( in_array( $type, ['author','post_by_author','page_by_author','product_by_author','by_author'], true ) ) {
+            /* ---------------------------------------
+            * Dynamic *_by_author 
+            * --------------------------------------- */
+            if ( str_ends_with( $type, '_by_author' ) || $type === 'author' || $type === 'by_author' ) {
 
                 $authors = get_users([
-                    'search'         => '*' . esc_attr($search) . '*',
-                    'search_columns' => ['display_name'],
+                    'search'         => '*' . esc_attr( $search ) . '*',
+                    'search_columns' => [ 'display_name', 'user_login' ],
                 ]);
 
                 foreach ( $authors as $author ) {
@@ -119,6 +119,8 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         'text' => $author->display_name,
                     ];
                 }
+
+                wp_send_json( [ 'results' => $items ] );
             }
 
             /* -------------------------------------------------
@@ -191,13 +193,13 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 }
             }
 
-            /* -------------------------------------------------
-            * Posts
-            * ------------------------------------------------- */
-            if ( $type === 'post' ) {
+            /* ---------------------------------------
+            * Dynamic post_type handler (ONE PLACE)
+            * --------------------------------------- */
+            if ( post_type_exists( $type ) ) {
 
                 $posts = get_posts([
-                    'post_type'      => 'post',
+                    'post_type'      => $type,
                     'posts_per_page' => 20,
                     's'              => $search,
                 ]);
@@ -208,6 +210,8 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         'text' => $post->post_title,
                     ];
                 }
+
+                wp_send_json( [ 'results' => $items ] );
             }
 
             /* -------------------------------------------------
@@ -216,46 +220,62 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             if ( in_array( $type, ['product','product_cat','product_tag','product_brand','in_post_tag','post_tag'], true ) ) {
 
                 // Products
-                if ( $type === 'product' ) {
+                $taxonomy = $type;
+                if ( in_array( $type, ['in_post_tag','post_tag'], true ) ) {
+                    $taxonomy = 'post_tag';
+                }
 
-                    $products = get_posts([
-                        'post_type'      => 'product',
-                        'posts_per_page' => 20,
-                        's'              => $search,
+                if ( taxonomy_exists( $taxonomy ) ) {
+
+                    $terms = get_terms([
+                        'taxonomy'   => $taxonomy,
+                        'hide_empty' => false,
+                        'search'     => $search,
                     ]);
 
-                    foreach ( $products as $prod ) {
-                        $items[] = [
-                            'id'   => $prod->ID,
-                            'text' => $prod->post_title,
-                        ];
+                    if ( ! is_wp_error($terms) ) {
+                        foreach ( $terms as $term ) {
+                            $items[] = [
+                                'id'   => $term->term_id,
+                                'text' => $this->easyel_get_term_hierarchy_label( $term, $taxonomy ),
+                            ];
+                        }
                     }
+                }
+            }
 
-                } else {
+            /* -------------------------------------------------
+            * Dynamic CPT taxonomies (singular in_ rules)
+            * ------------------------------------------------- */
 
-                    // Normalize taxonomy
-                    $taxonomy = $type;
-                    if ( in_array( $type, ['in_post_tag','post_tag'], true ) ) {
-                        $taxonomy = 'post_tag';
-                    }
+            foreach ( $archive_taxonomies as $tax_slug => $data ) {
 
-                    if ( taxonomy_exists( $taxonomy ) ) {
+                if (
+                    $type === 'in_' . $tax_slug ||
+                    $type === 'in_' . $tax_slug . '_children'
+                ) {
+
+                    if ( taxonomy_exists( $tax_slug ) ) {
 
                         $terms = get_terms([
-                            'taxonomy'   => $taxonomy,
+                            'taxonomy'   => $tax_slug,
                             'hide_empty' => false,
                             'search'     => $search,
                         ]);
 
-                        if ( ! is_wp_error($terms) ) {
+                        if ( ! is_wp_error( $terms ) ) {
                             foreach ( $terms as $term ) {
                                 $items[] = [
                                     'id'   => $term->term_id,
-                                    'text' => $this->easyel_get_term_hierarchy_label( $term, $taxonomy ),
+                                    'text' => $this->easyel_get_term_hierarchy_label( $term, $tax_slug ),
                                 ];
                             }
                         }
                     }
+
+                    wp_send_json([
+                        'results' => $items,
+                    ]);
                 }
             }
 

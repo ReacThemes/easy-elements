@@ -433,6 +433,10 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
                 $needs_child_sub[] = 'child_of_' . $tax_slug;
                 $needs_child_sub[] = 'any_child_of_' . $tax_slug;
 
+                $needs_child_sub[] = 'in_' . $tax_slug;
+                $needs_child_sub[] = 'in_' . $tax_slug . '_children';
+                $needs_child_sub[] = $data['post_type'] . '_by_author';
+
                 if ( ! empty($data['post_type']) ) {
                     $no_child_sub[] = $data['post_type']."_archive";
                     $needs_child_sub[] = $data['post_type'];
