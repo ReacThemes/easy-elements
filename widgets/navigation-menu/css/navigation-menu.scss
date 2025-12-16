@@ -1352,10 +1352,6 @@ header{
 
 /* Tablet */
 @media only screen and ( max-width: 1024px ) {
-
-    .eel-nav-menu__layout-horizontal, .eel-nav-menu__layout-horizontal .eel-nav-menu{
-        display: block;
-    }
     .eel-nav-menu__breakpoint-tablet .eel-nav-menu__layout-horizontal li,
     .eel-nav-menu__breakpoint-tablet .eel-nav-menu{
         width: 100%;

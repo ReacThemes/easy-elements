@@ -118,7 +118,7 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 						'type'    => Controls_Manager::URL,
 						'default' => [
 							'url'         => '#',
-							'is_external' => true,
+							'is_external' => false,
 							'nofollow'    => false,
 						],
 					],

@@ -69,14 +69,14 @@ if( ! class_exists( 'Easy_Live_Copy_Paste' )) {
 
         /**
          * Register visibility controls in Elementor panel
-         */
+        */
         public function easy_live_copy_register_controls( $element, $args ) {
             if(  ! class_exists( 'Easy_Elements_Pro' ) ) {
 
                 require_once EASYELEMENTS_DIR_PATH . 'inc/extension/live-copy-paste/includes/controls/class-copy-paste-advanced-control.php';
                 Easy_Live_Copy_Paste_Section::register_controls( $element );
             } else {
-                if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) ) {
+                if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( 'Easy_Live_Copy_Paste_Pro' ) ) {
                     Easy_Live_Copy_Paste_Pro::easy_live_copy_register_controls_pro( $element, $args );
                 }
             }

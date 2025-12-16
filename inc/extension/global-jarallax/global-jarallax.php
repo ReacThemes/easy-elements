@@ -93,58 +93,48 @@ class EasyEls_Global_Jarallax {
     }
 
     public function easyel_jarallax_print_template( $template, $element ) {
-
-         if ( ! $template && 'widget' === $element->get_type() ) {
-            return;
-        }
-
+        if ( ! $template && 'widget' === $element->get_type() ) return;
         $before_template = $template;
         ob_start();
         ?>
         <#
-            // Get settings directly from the widget
             var bg  = settings.eel_jarallax_bg ? settings.eel_jarallax_bg.url : '';
             var spd = settings.eel_jarallax_speed ? settings.eel_jarallax_speed.size : 0.5;
 
             if ( bg ) {
+                var wrapper_class = 'eele-has-jarallax, eele-inner-jarallax';
+                if ( elementorFrontend.isEditMode() ) {
+                    wrapper_class += ' eele-editor-bg-wrap';
+                }
 
-                // Add wrapper attributes including jarallax data
-                view.addRenderAttribute( 'jarallax_data', {
-                    'id': 'eele-jarallax-data-' + view.getID(),
-                    'class': 'eele-has-jarallax',
+                view.addRenderAttribute('jarallax_data', {
+                    'class': wrapper_class,
                     'data-jarallax-bg': bg,
                     'data-jarallax-speed': spd
-                } );
+                });
         #>
-                <div {{{ view.getRenderAttributeString( 'jarallax_data' ) }}}></div>
+                <div {{{ view.getRenderAttributeString('jarallax_data') }}}></div>
         <#
             }
         #>
         <?php
         $jarallax_content = ob_get_clean();
-
         $template = $jarallax_content . $before_template;
-
         return $template;
     }
 
     public function easyel_jarallax_before_render( $element ) {
-
     $settings = $element->get_settings_for_display();
 
-        if ( empty( $settings['eel_jarallax_bg']['url'] ) ) {
-            return;
-        }
+    if ( empty( $settings['eel_jarallax_bg']['url'] ) ) return;
 
-        $bg  = $settings['eel_jarallax_bg']['url'];
-        $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
+    $bg  = $settings['eel_jarallax_bg']['url'];
+    $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
+    $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
 
-        // Add the wrapper class
-        $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
-
-        // Add custom data attributes to the wrapper
-        $element->add_render_attribute( '_wrapper', 'data-jarallax-bg', esc_url($bg) );
-        $element->add_render_attribute( '_wrapper', 'data-jarallax-speed', esc_attr($spd) );
+    // background & speed data
+    $element->add_render_attribute( '_wrapper', 'data-jarallax-bg', esc_url($bg) );
+    $element->add_render_attribute( '_wrapper', 'data-jarallax-speed', esc_attr($spd) );
     }
 }
 

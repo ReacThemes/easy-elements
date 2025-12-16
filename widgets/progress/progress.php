@@ -73,7 +73,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'easy_percent',
 			[
-				 'label' => __( 'easy_Percent', 'easy-elements' ),
+				 'label' => __( 'Percent', 'easy-elements' ),
 				 'type' => \Elementor\Controls_Manager::NUMBER,
 				 'min' => 0,
 				 'max' => 100,
@@ -186,7 +186,7 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'easy_percent_styles',
 			[
-				'label' => esc_html__( 'easy_Percent', 'easy-elements' ),
+				'label' => esc_html__( 'Percent', 'easy-elements' ),
 				'tab' => Controls_Manager::TAB_STYLE,
 			]
 		);

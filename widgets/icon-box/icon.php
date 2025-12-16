@@ -1142,6 +1142,12 @@ $this->add_control(
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
+
+        $this->start_controls_tabs('feature_style');
+
+
+        
+
          $this->add_control(
             'feature_style_color',
             [
@@ -1152,6 +1158,7 @@ $this->add_control(
                 ],
             ]
         );
+
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
             [

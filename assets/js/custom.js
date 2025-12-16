@@ -297,49 +297,65 @@
 
 
 	$(window).on("elementor/frontend/init", function ($) {
-
 		var EasyJarallax = function ($scope, $) {
+			var $wrappers = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax, .eele-inner-jarallax');
+			if (!$wrappers.length) return;
+			$wrappers.each(function () {
+				var $wrapper = $(this);
+				var bg = $wrapper.data('jarallax-bg');
+				var speed = $wrapper.data('jarallax-speed') || 0.5;
+				if (!bg) return;
+				// Check if jarallax div already exists
+				var $jarallaxDiv = $wrapper.find('.jarallax');
+				if ($jarallaxDiv.length === 0) {
+					var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
+											<img class="jarallax-img" src="' + bg + '" alt="">\
+										</div>';
+					$wrapper.append(jarallaxMarkup);
+					$jarallaxDiv = $wrapper.find('.jarallax');
+				}
 
-			var $wrapper = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax');
-
-			if (!$wrapper.length) return;
-
-			var $enableWrapper = $wrapper.closest('.easy-enable-jarallax-yes');
-
-			if (!$enableWrapper.length) return;
-
-			var bg = $wrapper.data('jarallax-bg');
-			var speed = $wrapper.data('jarallax-speed') || 0.5;
-
-			$enableWrapper.attr('data-jarallax-bg', bg);
-			$enableWrapper.attr('data-jarallax-speed', speed);
-
-			var $jarallaxDiv = $enableWrapper.find('.jarallax');
-
-			if ($jarallaxDiv.length) {
-				
-				$jarallaxDiv.attr('data-speed', speed);
-				$jarallaxDiv.find('.jarallax-img').attr('src', bg);
-			} else if (bg) {
-				
-				var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
-										<img class="jarallax-img" src="' + bg + '" alt="">\
-									</div>';
-				$enableWrapper.append(jarallaxMarkup);
-				$jarallaxDiv = $enableWrapper.find('.jarallax');
-			}
-
-			$jarallaxDiv.each(function () {
-				jarallax(this, {
-					speed: $(this).data('speed')
+				// Initialize jarallax
+				$jarallaxDiv.each(function () {
+					jarallax(this, {
+						speed: $(this).data('speed')
+					});
 				});
 			});
-
 		};
-
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
+	});
 
-	});	
+	// classic widget image animation 
+	$(window).on('elementor/frontend/init', function () {
+		function initScrollAnimation($scope) {
+			var animatedEls = $scope.find('.animated');
+			if (!animatedEls.length) return;
+
+			var observer = new IntersectionObserver(function (entries) {
+					entries.forEach(function (entry) {
+						if (entry.isIntersecting) {
+							var el = entry.target;
+							var $el = jQuery(el);
+							var classes = $el.data('anim-classes') || $el.attr('class');
+
+							$el.removeClass(classes);
+							void el.offsetWidth; // reflow
+							$el.addClass(classes);
+
+							observer.unobserve(el); // animate once
+						}
+					});
+			}, { threshold: 0.3 });
+
+			animatedEls.each(function () {
+					observer.observe(this);
+			});
+		}
+
+		elementorFrontend.hooks.addAction('frontend/element_ready/global', initScrollAnimation);
+	});
+
 })(jQuery);
 
 

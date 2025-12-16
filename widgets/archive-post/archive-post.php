@@ -364,7 +364,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             [
                 'label'       => esc_html__( 'Offset', 'easy-elements' ),
                 'type'        => Controls_Manager::NUMBER,
-                'default'     => 0,
                 'min'         => 0,
                 'max'         => 100,
                 'description' => esc_html__( 'Skip posts from the top of the query.', 'easy-elements' ),
@@ -1612,7 +1611,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $posts_per_page = $settings['posts_per_page'];
         $orderby = $settings['orderby'];
         $order = $settings['order'];
-        $offset = $settings['offset'] ?? 0;
+        $offset = $settings['offset'] ?? '';
         $thumbnail_size = $settings['thumbnail_size'];
         $title_trim = $settings['title_trim'];
         $excerpt_trim = $settings['excerpt_trim'];

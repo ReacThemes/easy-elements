@@ -129,158 +129,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                ],
                'default' => 'h3',
            ]
-        );
-
-        $this->add_control(
-            'show_thumbnail',
-            [
-                'label' => esc_html__( 'Show Thumbnail', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-                'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'default' => 'yes',
-            ]
-        );
-
-        $this->add_control(
-            'thumb_animation',
-            [
-                'label' => esc_html__( 'Image Animation', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-                'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'default' => 'no',
-                'condition' => [
-                    'show_thumbnail' => 'yes',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eel_animation_style',[
-                'label' => esc_html__( 'Animation', 'easy-elements' ),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'left_right',
-                'options' => [
-                    'left_right' => esc_html__( 'Left to Right', 'easy-elements' ),
-                    'top_bottom' => esc_html__( 'Top to Bottom', 'easy-elements' ),
-                ],
-                'condition' => [
-                    'show_thumbnail' => 'yes',
-                    'thumb_animation' => 'yes',
-                ],
-            ]
-        );
-        
-
-        $this->add_group_control(
-           Group_Control_Image_Size::get_type(),
-           [
-               'name' => 'thumbnail',
-               'default' => 'medium',
-           ]
-        );
-
-        $this->add_responsive_control(
-            'post_image_height',
-            [
-                'label' => esc_html__( 'Image Height', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', 'em', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                    ],
-                    'em' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'flex_item_width',
-            [
-                'label' => esc_html__( 'image Width', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ '%', 'px', 'vw' ],
-                'range' => [
-                    '%' => [
-                        'min' => 1,
-                        'max' => 100,
-                    ],
-                    'px' => [
-                        'min' => 50,
-                        'max' => 1200,
-                    ],
-                    'vw' => [
-                        'min' => 1,
-                        'max' => 100,
-                    ],
-                ],
-                'default' => [
-                    'unit' => '%',
-                    'size' => 100,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel--blog-img' => 'flex: 0 0 {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'image_border_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img, {{WRAPPER}} .grid-item-inner.eel--transparent-post .eel--overlay-all' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'post_image_alignment',
-            [
-                'label' => esc_html__( 'Image Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'row' => [
-                        'title' => esc_html__( 'Left', 'easy-elements' ),
-                        'icon'  => 'eicon-h-align-left',
-                    ],
-                    'row-reverse' => [
-                        'title' => esc_html__( 'Right', 'easy-elements' ),
-                        'icon'  => 'eicon-h-align-right',
-                    ],
-                    'column' => [
-                        'title' => esc_html__( 'Top', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-top',
-                    ],
-                    'column-reverse' => [
-                        'title' => esc_html__( 'Bottom', 'easy-elements' ),
-                        'icon'  => 'eicon-v-align-bottom',
-                    ],
-                ],
-                'default' => 'column',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .grid-item-inner' => 'display:inline-flex; flex-direction: {{VALUE}}; align-items: center; gap: 40px;',
-                ],
-            ]
-        );
+        );       
 
         $this->add_responsive_control(
             'flex_gap',
@@ -469,7 +318,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             [
                 'label'       => esc_html__( 'Offset', 'easy-elements' ),
                 'type'        => Controls_Manager::NUMBER,
-                'default'     => 0,
                 'min'         => 0,
                 'max'         => 100,
                 'description' => esc_html__( 'Skip posts from the top of the query.', 'easy-elements' ),
@@ -791,7 +639,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-
         $this->add_responsive_control(
             'meta_margin',
             [
@@ -803,7 +650,210 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+        $this->end_controls_section();
 
+        $this->start_controls_section(
+            'section_post_thumbnail',
+            [
+                'label' => esc_html__( 'Post Thumbnail', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'show_thumbnail',
+            [
+                'label' => esc_html__( 'Show Thumbnail', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'default' => 'yes',
+            ]
+        );       
+        
+        $this->add_group_control(
+           Group_Control_Image_Size::get_type(),
+           [
+               'name' => 'thumbnail',
+               'default' => 'medium',
+           ]
+        );
+
+        $this->add_responsive_control(
+            'flex_item_width',
+            [
+                'label' => esc_html__( 'Width', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ '%', 'px', 'vw' ],
+                'range' => [
+                    '%' => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                    'px' => [
+                        'min' => 50,
+                        'max' => 1200,
+                    ],
+                    'vw' => [
+                        'min' => 1,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-img' => 'flex: 0 0 {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'post_image_height',
+            [
+                'label' => esc_html__( 'Height', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'image_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img, {{WRAPPER}} .grid-item-inner.eel--transparent-post .eel--overlay-all' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-img img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'post_image_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'row' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-left',
+                    ],
+                    'row-reverse' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon'  => 'eicon-h-align-right',
+                    ],
+                    'column' => [
+                        'title' => esc_html__( 'Top', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                    'column-reverse' => [
+                        'title' => esc_html__( 'Bottom', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'default' => 'column',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .grid-item-inner' => 'display:inline-flex; flex-direction: {{VALUE}}; align-items: center; gap: 40px;',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eel_classic_animate',
+            [
+                'label' => esc_html__( 'Select Animation', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'none',
+                'options' => [
+                    'none'           => esc_html__( 'None', 'easy-elements' ),
+                    'fadeIn'            => esc_html__( 'Fade In', 'easy-elements' ),
+                    'fadeInUp'          => esc_html__( 'Fade In Up', 'easy-elements' ),
+                    'fadeInDown'        => esc_html__( 'Fade In Down', 'easy-elements' ),
+                    'fadeInLeft'        => esc_html__( 'Fade In Left', 'easy-elements' ),
+                    'fadeInRight'       => esc_html__( 'Fade In Right', 'easy-elements' ),
+                    'scaleIn'           => esc_html__( 'Scale In', 'easy-elements' ),
+                    'zoomIn'            => esc_html__( 'Zoom In', 'easy-elements' ),
+                ],              
+            ]
+        );
+
+        $this->add_control(
+            'eel_classic_animate_duration',
+            [
+                'label' => esc_html__( 'Animation Duration', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'animated-normal',
+                'options' => [
+                    'animated-normal'    => esc_html__( 'Normal', 'easy-elements' ),
+                    'animated-slow'      => esc_html__( 'Slow', 'easy-elements' ),
+                    'animated-fast'      => esc_html__( 'Fast', 'easy-elements' ),
+                ],              
+            ]
+        );
+
+        $this->add_control(
+            'eel_classic_animate_delay',
+            [
+                'label'   => esc_html__( 'Animation Delay', 'easy-elements' ),
+                'type'    => Controls_Manager::NUMBER,
+                'default' => 0.3, // numeric value
+                'step'    => 0.1, // optional: step for editor input
+                'min'     => 0,   // optional: min value
+                'max'     => 10000,   // optional: max value
+            ]
+        );
+
+        $this->add_control(
+            'thumb_animation',
+            [
+                'label' => esc_html__( 'Hover Animation', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'default' => 'no',
+                'condition' => [
+                    'show_thumbnail' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eel_animation_style',[
+                'label' => esc_html__( 'Animation', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'left_right',
+                'options' => [
+                    'left_right' => esc_html__( 'Left to Right', 'easy-elements' ),
+                    'top_bottom' => esc_html__( 'Top to Bottom', 'easy-elements' ),
+                ],
+                'condition' => [
+                    'show_thumbnail' => 'yes',
+                    'thumb_animation' => 'yes',
+                ],
+            ]
+        );
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -1992,7 +2042,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $posts_per_page = $settings['posts_per_page'];
         $orderby = $settings['orderby'];
         $order = $settings['order'];
-        $offset = $settings['offset'] ?? 0; 
+        $offset = $settings['offset'] ?? ''; 
         $thumbnail_size = $settings['thumbnail_size'];
         $thumb_anim = ($settings['thumb_animation'] ?? 'yes') === 'yes' ? 'eel--animate' : '';
         $anim_style = ($settings['eel_animation_style'] ?? 'left_right') === 'left_right' ? 'left_right' : 'top_bottom';
@@ -2000,17 +2050,17 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $date_options = ($settings['show_date_on_top'] === 'yes') ? 'd-block' : '';
         $excerpt_trim = $settings['excerpt_trim'];
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
-        $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;
-        
-
+        $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;      
+       
         $args = [
-            'post_type' => $post_type,
-            'posts_per_page' => $settings['posts_per_page'],
-            'paged'          => $paged, 
+            'post_type'      => $post_type,
+            'posts_per_page' => $posts_per_page,
+            'paged'          => $paged,
             'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
             'order'          => ! empty( $order ) ? $order : 'DESC',
-            'offset'           => $offset, 
+            'offset'         => $offset,
         ];
+
 
         // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
@@ -2019,8 +2069,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             $args['post__in'] = $settings['post__in'];
             $args['orderby'] = 'post__in'; // Preserve selected order
         }
-
-       
 
         $query = new \WP_Query( $args );
 
@@ -2034,6 +2082,30 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             // Update post_count after filtering
             $query->post_count = count( $query->posts );
         }
+        
+        // classic animation class inject condition
+        $eel_classic_animation = '';
+        if ( ! empty( $settings['eel_classic_animate'] ) && $settings['eel_classic_animate'] !== 'default' ) {
+
+            $eel_classic_animation = ' animated ' . esc_attr( $settings['eel_classic_animate'] );
+        }
+
+        // classic animation duration time 
+        $eel_classic_animation_duration = '';
+        if ( ! empty( $settings['eel_classic_animate_duration'] ) 
+            && $settings['eel_classic_animate_duration'] !== 'animated-normal' ) {
+
+            $eel_classic_animation_duration = ' ' . esc_attr( $settings['eel_classic_animate_duration'] );
+        }
+
+        // classic animation delay
+        $eel_classic_animation_delay = ! empty( $settings['eel_classic_animate_delay'] ) 
+            ? floatval( $settings['eel_classic_animate_delay'] ) 
+            : 0;
+
+        $eel_animation_delay = $eel_classic_animation_delay 
+            ? 'style="_animation_delay:' . esc_attr( $eel_classic_animation_delay ) . ';"' 
+            : '';
 
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
@@ -2041,6 +2113,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 $trimmed_title = wp_trim_words( get_the_title(), $title_trim ?: 100, '...' );                
                 $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim ?: 20, '...' );           
                 $style_transparent = ($settings['style_transparent'] === 'yes') ? 'eel--transparent-post' : '' ;
+
             ?>
                 <div class="grid-item <?php echo esc_attr( $anim_style ); ?>">
                     <div class="grid-item-inner <?php echo esc_attr( $style_transparent ); ?>">
@@ -2049,9 +2122,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 <a href="<?php the_permalink(); ?>">
                                 <?php
                                     if ( has_post_thumbnail() ) {
-                                        the_post_thumbnail( $thumbnail_size );
+                                        the_post_thumbnail(
+                                            $thumbnail_size,
+                                            [
+                                                'class' => trim( 'eel-classic-animate' . $eel_classic_animation . $eel_classic_animation_duration ),
+                                                'style' => $eel_animation_delay,
+                                            ]
+                                        );
                                     }
-                                ?>                                
+                                                                    ?>                                
                                 <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
                                     <div class="eel--overlay-all"></div>
                                 <?php } ?>
@@ -2158,5 +2237,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         else :
             echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
         endif;
+        ?>
+    <?php
     }
 } ?>

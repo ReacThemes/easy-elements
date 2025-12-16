@@ -151,7 +151,9 @@
     &.left {
         display: flex;
         gap: 20px;
-
+        @media screen and (max-width: 575px) {
+            flex-wrap: wrap;
+        }
         .eel-icon {
             margin-bottom: 0;
             margin-top: 4px;
@@ -208,7 +210,6 @@
         }
     }
 }
-
 
 // image animation
 .hover-jelly .elementor-image-box-img {
