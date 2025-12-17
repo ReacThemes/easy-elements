@@ -45,17 +45,24 @@ class StarterTemplates {
         });
     }
     showModal() {
-        const modal = document.querySelector('#easyel-importer-modal').style.display = 'flex';
+        document.querySelector('#easyel-importer-modal').style.display = 'flex';
+        // activate first step
+        document.querySelector('.easyel-importer-modal-step-1').style.display = 'flex';
+        document.querySelector('.easyel-importer-modal-step-2').style.display = 'none';
+        document.querySelector('.easyel-importer-modal-step-3').style.display = 'none';
     }
     closeModal() {
-        const modal = document.querySelector('#easyel-importer-modal').style.display = 'none';
+        document.querySelector('#easyel-importer-modal').style.display = 'none';
     }
     initImporterModal() {
         document.querySelectorAll('.easyel-import-btn').forEach((btn) => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
                 this.currentTemplate = {
-                    importFileUrl: btn.getAttribute('data-import-file-url')
+                    importFileUrl: btn.getAttribute('data-import-file-url'),
+                    importFileKitUrl: btn.getAttribute('data-import-file-kit-url'),
+                    importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
+                    defaultHomepage: btn.getAttribute('data-default-homepage')
                 };
                 this.showModal();
             })
@@ -125,9 +132,14 @@ class StarterTemplates {
             const isActive = plugin.getAttribute('data-active') === 'true';
 
             if (!isActive) {
-                updateProgress(10 + (current * step), `Installing ${slug}...`);
+                const isInstalled = plugin.getAttribute('data-installed') === 'true';
+
                 try {
-                    await this.installPlugin(slug, source);
+                    if (!isInstalled) {
+                        updateProgress(10 + (current * step), `Installing ${slug}...`);
+                        await this.installPlugin(slug, source);
+                    }
+
                     updateProgress(10 + (current * step) + (step / 2), `Activating ${slug}...`);
                     await this.activatePlugin(slug);
                 } catch (e) {
@@ -152,8 +164,14 @@ class StarterTemplates {
             const slug = themeCheckbox.value;
             const source = themeCheckbox.getAttribute('data-source');
 
-            updateProgress(45, `Installing Theme ${slug}...`);
-            await this.installTheme(slug, source);
+            const isInstalled = themeCheckbox.getAttribute('data-installed') === 'true';
+
+            if (!isInstalled) {
+                updateProgress(45, `Installing Theme ${slug}...`);
+                await this.installTheme(slug, source);
+            }
+
+            updateProgress(50, `Activating Theme ${slug}...`);
             await this.activateTheme(slug);
         }
     }
@@ -169,7 +187,20 @@ class StarterTemplates {
     async importContent(updateProgress) {
         if (this.currentTemplate.importFileUrl) {
             updateProgress(70, "Importing Content...");
-            await this.ajaxRequest('easyel_import_content', { import_file_url: this.currentTemplate.importFileUrl });
+
+            let activatedTheme = '';
+            const themeCheckbox = document.querySelector('input[name="recommened-theme"]');
+            if (themeCheckbox && themeCheckbox.checked) {
+                activatedTheme = themeCheckbox.value;
+            }
+
+            await this.ajaxRequest('easyel_import_content', {
+                import_file_url: this.currentTemplate.importFileUrl,
+                import_file_kit_url: this.currentTemplate.importFileKitUrl,
+                import_file_easyel_settings_url: this.currentTemplate.importFileEasyelSettingsUrl,
+                default_homepage: this.currentTemplate.defaultHomepage,
+                activated_theme: activatedTheme
+            });
         }
     }
 

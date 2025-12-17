@@ -258,6 +258,10 @@
   justify-content: center;
   align-items: center;
 }
+.easyel-importer-step.easyel-importer-modal-step-3 .easyel-importer-step-card {
+  display: flex;
+  flex-direction: column;
+}
 
 .easyel-importer-step-card {
   width: 100%;
@@ -358,6 +362,8 @@
   border: 1px solid #7455ff;
   cursor: pointer;
   transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
 }
 .easyel-importer-step-btn-primary:hover {
   background: transparent;
@@ -378,6 +384,8 @@
   border: 1px solid #7455ff;
   color: #7455ff;
   transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
 }
 .easyel-importer-step-btn-secondary:hover {
   background: #7455ff;

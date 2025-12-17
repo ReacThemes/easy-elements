@@ -327,6 +327,13 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
   display: flex;
   justify-content: center;
   align-items: center;
+
+  &.easyel-importer-modal-step-3 {
+    .easyel-importer-step-card {
+      display: flex;
+      flex-direction: column;
+    }
+  }
 }
 
 .easyel-importer-step-card {
@@ -345,6 +352,7 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
     margin-top: 0px;
   }
 }
+
 
 .easyel-importer-step-subtext {
   margin-bottom: 25px;
@@ -436,6 +444,8 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
   border: 1px solid $easyel-tmpl-color-primary;
   cursor: pointer;
   transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
 
   &:hover {
     background: transparent;
@@ -458,6 +468,8 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
   border: 1px solid$easyel-tmpl-color-primary;
   color: $easyel-tmpl-color-primary;
   transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
 
   &:hover {
     background: $easyel-tmpl-color-primary;
