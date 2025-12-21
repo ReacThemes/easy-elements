@@ -459,4 +459,3 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
         ];
     }
 }
-

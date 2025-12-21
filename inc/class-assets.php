@@ -55,3 +55,118 @@ class Easy_Elements_Assets {
 }
 
 Easy_Elements_Assets::instance();
+
+
+
+
+/**
+ * Check if the current page has a specific Elementor widget
+ */
+function easyel_page_has_widget( $widget_name ) {
+    if ( ! is_singular() ) return false;
+
+    $post_id = get_the_ID();
+    if ( ! $post_id ) return false;
+
+    if ( ! class_exists( '\Elementor\Plugin' ) ) return false;
+
+    $document = \Elementor\Plugin::instance()->documents->get( $post_id );
+    if ( ! $document ) return false;
+
+    $data = $document->get_elements_data();
+    if ( empty( $data ) ) return false;
+
+    return easyel_recursive_widget_search( $data, $widget_name );
+}
+
+/**
+ * Recursive search for widget
+ */
+function easyel_recursive_widget_search( $elements, $widget_name ) {
+    foreach ( $elements as $element ) {
+        if ( isset( $element['widgetType'] ) && $element['widgetType'] === $widget_name ) {
+            return true;
+        }
+
+        if ( ! empty( $element['elements'] ) ) {
+            if ( easyel_recursive_widget_search( $element['elements'], $widget_name ) ) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+/**
+ * Conditionally enqueue multiple CSS/JS files for Elementor widgets
+ */
+function easyel_enqueue_widget_assets() {
+
+    if ( ! class_exists( '\Elementor\Plugin' ) ) return;
+
+    $widgets_assets = [
+        'eel-blog-grid' => [
+            'css' => ['widgets/blog-grid/css/blog-grid.min.css'],
+        ],
+		'eel-tab' => [
+			'css' => ['widgets/tab/css/tab.min.css'],
+			'js' => ['widgets/tab/js/tab.js'],
+		],
+    ];
+
+    foreach ( $widgets_assets as $widget => $assets ) {
+        if ( easyel_page_has_widget( $widget ) ) {
+
+            // Enqueue CSS
+            if ( ! empty( $assets['css'] ) ) {
+                foreach ( $assets['css'] as $css_file ) {
+                    $css_path = EASYELEMENTS_DIR_PATH . $css_file;
+                    $css_url  = EASYELEMENTS_DIR_URL . $css_file;
+
+                    if ( file_exists( $css_path ) && ! wp_style_is( $widget . '-style', 'enqueued' ) ) {
+                        wp_enqueue_style(
+                            $widget . '-style',
+                            $css_url,
+                            [],
+                            filemtime( $css_path )
+                        );
+                    }
+                }
+            }
+
+            // Enqueue JS
+            if ( ! empty( $assets['js'] ) ) {
+                foreach ( $assets['js'] as $js_file ) {
+                    $js_path = EASYELEMENTS_DIR_PATH . $js_file;
+                    $js_url  = EASYELEMENTS_DIR_URL . $js_file;
+
+                    if ( file_exists( $js_path ) && ! wp_script_is( $widget . '-script', 'enqueued' ) ) {
+                        wp_enqueue_script(
+                            $widget . '-script',
+                            $js_url,
+                            ['jquery'],
+                            filemtime( $js_path ),
+                            true // footer
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+add_action( 'elementor/frontend/before_enqueue_styles', 'easyel_enqueue_widget_assets' );
+
+/**
+ * Optional: Add 'defer' to all Elementor widget scripts for better PageSpeed
+ */
+function easyel_add_defer_attribute( $tag, $handle ) {
+    $defer_handles = [
+        'eel-tab-script',
+    ];
+
+    if ( in_array( $handle, $defer_handles ) ) {
+        return str_replace( ' src', ' defer="defer" src', $tag );
+    }
+    return $tag;
+}
+add_filter( 'script_loader_tag', 'easyel_add_defer_attribute', 10, 2 );

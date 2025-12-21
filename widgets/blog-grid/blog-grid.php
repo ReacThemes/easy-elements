@@ -6,16 +6,7 @@ use Elementor\Group_Control_Image_Size;
 
 defined( 'ABSPATH' ) || die();
 
-class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
-
-    public function get_style_depends() {
-	    $handle = 'eel-blog-grid-style';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/blog-grid.min.css';	    
-	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/blog-grid.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
-	    }
-	    return [ $handle ];
-	}    
+class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {   
     protected function get_all_posts() {
        $posts = get_posts( [ 'numberposts' => -1 ] );
        $options = [];
@@ -2095,55 +2086,14 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $thumb_anim = ( $settings['thumb_animation'] ?? 'yes' ) === 'yes' ? 'eel--animate' : '';
         $anim_style = ( $settings['eel_animation_style'] ?? 'left_right' ) === 'left_right' ? 'left_right' : 'top_bottom';
 
-        $has_animation = ! empty( $settings['eel_classic_animate'] );
-
-        $eel_animation_class = $has_animation
-            ? esc_attr( $settings['eel_classic_animate'] )
-            : '';
-
-        $eel_animation_duration = (
-            $has_animation &&
-            ! empty( $settings['eel_classic_animate_duration'] ) &&
-            $settings['eel_classic_animate_duration'] !== 'animated-normal'
-        )
-            ? esc_attr( $settings['eel_classic_animate_duration'] )
-            : '';
-
-        $base_delay = $has_animation && ! empty( $settings['eel_classic_animate_delay'] )
-            ? floatval( $settings['eel_classic_animate_delay'] )
-            : 0;
-
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
-            
-            $item_index = 0;
-            $delay_step = 0.2;
-
+        
             while ( $query->have_posts() ) : $query->the_post();
 
                 $trimmed_title = wp_trim_words( get_the_title(), $title_trim ?: 100, '...' );                
                 $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim ?: 20, '...' );           
                 $style_transparent = ($settings['style_transparent'] === 'yes') ? 'eel--transparent-post' : '' ;
-
-                $item_index++;
-                $delay_step  = 0.2;
-                $final_delay = $base_delay + ( $item_index - 1 ) * $delay_step;
-
-                $thumbnail_attrs = [];
-
-                if ( $has_animation ) {
-
-                    $thumbnail_attrs = [
-                        'class' => 'eel-animate',
-                        'data-anim-classes' => trim(
-                            'animated ' . $eel_animation_class . ' ' . $eel_animation_duration
-                        ),
-                    ];
-
-                    if ( $final_delay > 0 ) {
-                        $thumbnail_attrs['data-anim-delay'] = esc_attr( $final_delay );
-                    }
-                }
             ?>
                 <div class="grid-item <?php echo esc_attr( $anim_style ); ?>">
                     <div class="grid-item-inner <?php echo esc_attr( $style_transparent ); ?>">
@@ -2153,7 +2103,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 <?php
                                     if ( has_post_thumbnail() ) {
                                         the_post_thumbnail(
-                                            $thumbnail_size, $thumbnail_attrs
+                                            $thumbnail_size
                                         );
                                     } ?>                                
                                 <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
