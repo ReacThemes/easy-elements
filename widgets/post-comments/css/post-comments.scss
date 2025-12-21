@@ -8,10 +8,14 @@
     font-size: 24px;
 }
 
-.eel-post-comments-widget #comments .comment-form input, .eel-post-comments-widget #comments .comment-form textarea{
+.eel-post-comments-widget input, .eel-post-comments-widget textarea{
     border: 1px solid #ddd;
-    border-radius: 0;
+    border-radius: 5px;
     padding: .5rem 1rem;
+}
+
+.eel-post-comments-widget label{
+    margin-bottom: 12px;
 }
 
 @media (max-width: 767px) {

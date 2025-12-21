@@ -2027,8 +2027,6 @@ body{
     overflow-x: hidden;
 }
 
-
-
 @-webkit-keyframes scaleIn {
   from {
     opacity: 0;
