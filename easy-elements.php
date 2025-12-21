@@ -16,7 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'EASYELEMENTS_VER', '1.2.4' );
+
+define( 'EASY_ELEMENTS_DEV', true );
+if ( defined( 'EASY_ELEMENTS_DEV' ) && true == EASY_ELEMENTS_DEV ) {
+	define('EASYELEMENTS_VER', '1.0.5' . time() );
+} else {
+	define( 'EASYELEMENTS_VER', '1.2.4' );
+}
 
 // Define constants
 define( 'EASYELEMENTS_FILE', __FILE__ );

@@ -146,6 +146,15 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-smoother/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/scroll-smoother/',
         ],
+        'enable_bounce_animation' => [
+            'label'   => __('Bounce Animation', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'is_pro'  => true,
+            'setting' => true,
+            'group' => 'GSAP Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/bounce-animation/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/bounce-animation/',
+        ],
         
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
