@@ -23,6 +23,12 @@ class Easyel_Theme_Builder_Front {
         add_action('easyel_builder_archive_content', [$this, 'easyel_archive_content_elementor'], 999 );
         add_action('easyel_builder_singular_content', [$this, 'easyel_singular_content_elementor'], 999 );
         add_filter( 'body_class', [ $this, 'easyel_body_class' ] );
+
+        add_action(
+            'elementor/editor/before_enqueue_scripts',
+            [ $this, 'easyel_force_latest_post_context' ]
+        );
+
     }
 
     public function easyel_load_templates( $template ) {
@@ -165,6 +171,33 @@ class Easyel_Theme_Builder_Front {
             the_content();
         }
     }
+
+    public function easyel_force_latest_post_context() {
+
+        if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+            return;
+        }
+
+        global $post;
+
+        if ( $post && $post instanceof \WP_Post && $post->post_type === 'post' ) {
+            return;
+        }
+
+        $latest = get_posts([
+            'post_type'      => 'post',
+            'posts_per_page' => 1,
+            'post_status'    => 'publish',
+        ]);
+
+        if ( empty( $latest ) ) {
+            return;
+        }
+
+        $post = $latest[0];
+        setup_postdata( $post );
+    }
+
 
     public function easyel_singular_content_elementor( $post_id = null ) {
         if ( !$post_id ) {
