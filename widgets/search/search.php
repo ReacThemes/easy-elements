@@ -27,7 +27,7 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 		}
 		return [ $handle ];
 	}
-
+	
 	public function get_name() {
 		return 'eel-search';
 	}

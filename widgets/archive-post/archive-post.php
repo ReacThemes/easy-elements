@@ -11,17 +11,6 @@ if( class_exists("Easyel_Free_Archive_Post__Widget")) {
 }
 
 class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
-
-    public function get_style_depends() {
-        $handle = 'eel-archive-post-style';
-        $css_path = plugin_dir_path( __FILE__ ) . 'css/archive-post.min.css';
-        
-        if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-            wp_register_style( $handle, plugins_url( 'css/archive-post.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
-        }
-        return [ $handle ];
-    }
-
     protected function get_all_posts() {
        $posts = get_posts( [ 'numberposts' => -1 ] );
        $options = [];

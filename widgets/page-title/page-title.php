@@ -8,16 +8,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 
-	public function get_style_depends() {
-		$handle = 'eel-page-title-style';
-		$css_path = plugin_dir_path( __FILE__ ) . 'css/page-title.css';
-		
-		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style( $handle, plugins_url( 'css/page-title.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
-		}	
-		return [ $handle ];
-	}
-
 	public function get_name() {
 		return 'page-title';
 	}

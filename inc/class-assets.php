@@ -59,6 +59,7 @@ Easy_Elements_Assets::instance();
 
 
 
+
 /**
  * Check if the current page has a specific Elementor widget
  */
@@ -96,6 +97,7 @@ function easyel_recursive_widget_search( $elements, $widget_name ) {
     }
     return false;
 }
+
 
 /**
  * Conditionally enqueue multiple CSS/JS files for Elementor widgets
@@ -294,17 +296,56 @@ function easyel_enqueue_widget_assets() {
 }
 add_action( 'elementor/frontend/before_enqueue_styles', 'easyel_enqueue_widget_assets' );
 
+
 /**
- * Optional: Add 'defer' to all Elementor widget scripts for better PageSpeed
+ * Add defer to ALL Easy Elements Free JS scripts
  */
-function easyel_add_defer_attribute( $tag, $handle ) {
+function easyel_add_defer_attribute_free( $tag, $handle ) {
+
     $defer_handles = [
+
+        // Global / Framework Scripts (Free)
+        'swiper',
+        'jarallax',
+        'eel-custom-js',
+        'easy-wrapper-link',
+
+        // Animation (Free)
+        'gsap',
+        'scrolltrigger',
+        'splittext',
+        'splittype',
+        'eel-easyel-animation',
+
+        // Smooth scroll (if used)
+        'smooth-scroll',
+
+        // Free Widget Scripts
+        'eel-countdown-script',
+        'eel-counter-script',
+        'eel-faq-accordion-script',
+        'eel-gallery-script',
+        'eel-login-register-script',
+        'eel-navigation-menu-script',
+        'eel-navigation-menu-sticky-script',
+        'eel-offcanvas-script',
+        'eel-scroll-to-top-script',
+        'eel-search-script',
         'eel-tab-script',
+        'eel-table-script',
+        'eel-team-grid-script',
+        'eel-testimonials-script',
+
+        // Simple gallery / isotope support (if present)
+        'eel-simple-gallery-filter-script',
+        'eel-isotope-pkgd-script',
+
     ];
 
-    if ( in_array( $handle, $defer_handles ) ) {
-        return str_replace( ' src', ' defer="defer" src', $tag );
+    if ( in_array( $handle, $defer_handles, true ) ) {
+        return str_replace( ' src', ' defer src', $tag );
     }
+
     return $tag;
 }
-add_filter( 'script_loader_tag', 'easyel_add_defer_attribute', 10, 2 );
+add_filter( 'script_loader_tag', 'easyel_add_defer_attribute_free', 10, 2 );
