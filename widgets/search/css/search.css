@@ -157,7 +157,6 @@ body.logged-in .eel-search-close-btn {
   right: 15px;
   top: 50%;
   transform: translateY(-50%);
-  min-width: -moz-max-content;
   min-width: max-content;
   padding: 0;
 }

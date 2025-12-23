@@ -70,7 +70,6 @@
   display: inline-block;
 }
 .ee--tstml-inner-wrap .eel-picture {
-  min-width: -moz-max-content;
   min-width: max-content;
   margin-right: 24px;
 }
@@ -78,8 +77,7 @@
   width: 100px;
   height: 100px;
   border-radius: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .ee--tstml-inner-wrap .eel-name {
   font-size: 20px;
@@ -181,7 +179,6 @@
   display: block;
 }
 .ee--tstml-inner-wrap.skin3 .eel-picture {
-  min-width: -moz-max-content;
   min-width: max-content;
   margin-right: 15px;
 }
@@ -340,7 +337,6 @@
   padding: 12px 24px;
   cursor: pointer;
   text-align: center;
-  max-width: -moz-max-content;
   max-width: max-content;
   margin: 30px auto 0;
   position: relative;

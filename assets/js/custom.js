@@ -15,7 +15,7 @@
   	    var spaceBetween = parseInt($slider.data('space-between'), 10) || 0;
   	    var slidesPerViewTablet = parseInt($slider.data('slides-per-view-tablet'), 10) || 2;
   	    var slidesPerViewMobile = parseInt($slider.data('slides-per-view-mobile'), 10) || 1;
-  	    	    	    var paginationType = $slider.data('pagination') !== 'none' ? $slider.data('pagination') : false;
+  	    var paginationType = $slider.data('pagination') !== 'none' ? $slider.data('pagination') : false;
 	    var navigation = $slider.data('navigation') === true || $slider.data('navigation') === 'true';
 	    var effect = $slider.data('effect') || 'slide';
 	    var cubeShadow = $slider.data('cube-shadow') === true || $slider.data('cube-shadow') === 'true';

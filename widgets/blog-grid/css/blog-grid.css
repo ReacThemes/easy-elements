@@ -30,8 +30,7 @@
 
 .eel--blog-img img {
   display: block;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   width: 100%;
 }
 .eel--blog-img.eel--animate {
@@ -51,8 +50,7 @@
   max-width: 100%;
   height: auto;
   display: block;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   transition: transform 0.5s ease;
 }
 
@@ -290,8 +288,7 @@
 
 .eel--transparent-post .eel--blog-img img {
   height: 400px;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   object-fit: cover;
   width: 100%;
 }

@@ -26,38 +26,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	 * 
 	 * @return array Array of style handles
 	*/
-	public function get_style_depends() {
-		$handle = 'eel-login-register';
-		$css_path = plugin_dir_path( __FILE__ ) . 'css/login-register.min.css';
-		
-		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style( $handle, plugins_url( 'css/login-register.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
-        }
-        return [ $handle ];
-    }
-
-	public function get_script_depends() {
-		
-		$handle  = 'eel-login-register-script';
-		$js_path = plugin_dir_path( __FILE__ ) . 'js/login-register.js';
-
-		if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-			wp_register_script(
-				$handle,
-				plugins_url( 'js/login-register.js', __FILE__ ),
-				[ 'jquery' ],
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $js_path ) : '1.0.0',
-				true
-			);
-		}
-		// Localize script with all necessary data
-        wp_localize_script($handle, 'eelLoginRegister', [
-            'ajaxurl' => admin_url('admin-ajax.php'),
-            'nonce'   => wp_create_nonce('easy_elements_nonce'),
-        ]);
-		return [ $handle ];
-	}
-
 	/**
 	 * Get widget name
 	 * 

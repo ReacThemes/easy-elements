@@ -7,9 +7,7 @@
   display: inline-flex;
 }
 .eel-author-info .eel-author-image {
-  max-width: -moz-max-content;
   max-width: max-content;
-  min-width: -moz-max-content;
   min-width: max-content;
 }
 .eel-author-info .eel-author-image img {

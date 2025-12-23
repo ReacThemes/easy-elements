@@ -10,16 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 
-	public function get_style_depends() {
-	    $handle = 'eel-heading-style';
-	    $css_path = plugin_dir_path( __FILE__ ) . 'css/heading.min.css';
-	    
-	    if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-	        wp_register_style( $handle, plugins_url( 'css/heading.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : '1.0.0' );
-	    }
-	    return [ $handle ];
-	}
-
 	public function get_name() {
 		return 'eel-heading';
 	}
