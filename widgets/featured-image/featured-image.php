@@ -137,62 +137,60 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$image_size = isset($settings['image_size']) ? $settings['image_size'] : 'full';
-		// Show preview in Elementor editor
-		$editor_mode = ( \Elementor\Plugin::instance()->editor->is_edit_mode() );
-		$wrapper_classes = 'eel-featured-image-wrapper';
-		if ( $editor_mode ) {
-			$wrapper_classes .= ' eel-featured-image-editor-preview';
+		$image_size = $settings['image_size'] ?? 'full';
+		$editor_mode = \Elementor\Plugin::instance()->editor->is_edit_mode();
+		$wrapper_classes = 'eel-featured-image-wrapper' . ( $editor_mode ? ' ' : '' );
+
+		$post_id = function_exists('easyel_get_prepared_post_id') 
+			? easyel_get_prepared_post_id() 
+			: ( isset($GLOBALS['post']->ID) ? $GLOBALS['post']->ID : 0 );
+
+		if ( !$post_id && isset($_GET['preview_id']) ) {
+			$post_id = intval(sanitize_text_field(wp_unslash($_GET['preview_id'])));
 		}
-		global $post;
-		$post_id = 0;
-		if ( isset( $post ) && isset( $post->ID ) ) {
-			$post_id = $post->ID;
-		} elseif ( isset( $_GET['preview_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$preview_id = sanitize_text_field( wp_unslash( $_GET['preview_id'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$post_id = intval(  $preview_id );
-		}
+
+		$image_url = '';
+		$image_alt = '';
+		$post_link = '';
+
 		if ( $post_id && has_post_thumbnail( $post_id ) ) {
 			$image_url = get_the_post_thumbnail_url( $post_id, $image_size );
 			$image_alt = get_the_title( $post_id );
 			$post_link = get_permalink( $post_id );
-		} else {
-			
 		}
+
 		?>
 		<div class="<?php echo esc_attr( $wrapper_classes ); ?>">
 			<div class="eel-featured-image-inner">
-			<?php if ( !empty($image_url) ) : ?>
-				<?php if ( !empty($settings['show_image_link']) && $settings['show_image_link'] === 'yes' && !empty($post_link) ) : ?>
-					<a href="<?php echo esc_url( $post_link ); ?>" class="eel-featured-image-link">
+				<?php if ( !empty($image_url) ) : ?>
+					<?php if ( ($settings['show_image_link'] ?? '') === 'yes' && !empty($post_link) ) : ?>
+						<a href="<?php echo esc_url( $post_link ); ?>" class="eel-featured-image-link">
+							<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ?: __('Featured Image', 'easy-elements') ); ?>" class="eel-featured-image-img" loading="lazy" />
+						</a>
+					<?php else : ?>
 						<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ?: __('Featured Image', 'easy-elements') ); ?>" class="eel-featured-image-img" loading="lazy" />
-					</a>
-				<?php else : ?>
-					<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $image_alt ?: __('Featured Image', 'easy-elements') ); ?>" class="eel-featured-image-img" loading="lazy" />
-				<?php endif; ?>
-			<?php else : ?>
-				<?php if ( $editor_mode ) { ?>
-				<div class="eel-featured-image-placeholder">
-					<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="eel-featured-image-placeholder-icon">
-						<defs>
-							<linearGradient id="imgGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-								<stop stop-color="#7fd7ff"/>
-								<stop offset="1" stop-color="#0073e6"/>
-							</linearGradient>
-						</defs>
-						<rect x="8" y="14" width="48" height="36" rx="5" fill="#f0f6ff" stroke="url(#imgGradient)" stroke-width="2.5"/>
-						<circle cx="22" cy="28" r="5" fill="#b3d4fc" />
-						<path d="M14 44L26 32L36 42L44 34L52 42" stroke="#b3d4fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-					</svg>
-					<div class="eel-featured-image-placeholder-title">No Featured Image</div>
-					<div class="eel-featured-image-placeholder-desc">Please add a featured image to display here.</div>
-					<?php if ( $editor_mode ) : ?>
-						<a href="#" class="eel-featured-image-placeholder-btn" tabindex="-1">Set Featured Image</a>
 					<?php endif; ?>
-				</div>
-			<?php } endif; ?>
+				<?php elseif ( $editor_mode ) : ?>
+					<div class="eel-featured-image-placeholder">
+						<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="eel-featured-image-placeholder-icon">
+							<defs>
+								<linearGradient id="imgGradient" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+									<stop stop-color="#7fd7ff"/>
+									<stop offset="1" stop-color="#0073e6"/>
+								</linearGradient>
+							</defs>
+							<rect x="8" y="14" width="48" height="36" rx="5" fill="#f0f6ff" stroke="url(#imgGradient)" stroke-width="2.5"/>
+							<circle cx="22" cy="28" r="5" fill="#b3d4fc" />
+							<path d="M14 44L26 32L36 42L44 34L52 42" stroke="#b3d4fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+						<div class="eel-featured-image-placeholder-title"><?php esc_html_e('No Featured Image', 'easy-elements'); ?></div>
+						<div class="eel-featured-image-placeholder-desc"><?php esc_html_e('Please add a featured image to display here.', 'easy-elements'); ?></div>
+						<a href="#" class="eel-featured-image-placeholder-btn" tabindex="-1"><?php esc_html_e('Set Featured Image', 'easy-elements'); ?></a>
+					</div>
+				<?php endif; ?>
 			</div>
 		</div>
 		<?php
 	}
+
 }

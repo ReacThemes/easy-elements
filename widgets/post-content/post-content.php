@@ -65,23 +65,44 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 
 	}
 
-protected function render() {
-    global $post;
+	protected function render() {
+		global $post;
 
-    if ( ! $post ) {
-        return;
-    }
+		$is_editor = defined('ELEMENTOR_VERSION') && \Elementor\Plugin::$instance->editor->is_edit_mode();
 
-    $content = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( get_the_ID() );
+		$post_id = function_exists('easyel_get_prepared_post_id') ? easyel_get_prepared_post_id() : get_the_ID();
 
-    if ( empty( $content ) ) {
-        $content = apply_filters( 'the_content', $post->post_content );
-    }
+		$post_obj = get_post($post_id);
+		if ( ! $post_obj instanceof WP_Post ) {
+			echo $is_editor 
+				? '<p>' . esc_html__('Post content will appear here on the frontend.', 'easy-elements') . '</p>'
+				: '';
+			return;
+		}
 
-    echo '<div class="eel-post-content">';
-        echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-    echo '</div>';
-}
+		$original_post = $post;
+		$post = $post_obj;
+		setup_postdata($post);
+
+		echo '<div class="eel-post-content">';
+		if ($is_editor) {
+			echo apply_filters('the_content', $post->post_content);
+		} else {
+			$content = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display($post_id);
+			if (empty($content)) {
+			
+				$content = apply_filters('the_content', $post->post_content);
+			}
+			echo $content;
+		}
+		echo '</div>';
+
+		// Restore original $post
+		wp_reset_postdata();
+		$post = $original_post;
+	}
+
+
 
 
 }

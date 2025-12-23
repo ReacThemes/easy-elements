@@ -40,7 +40,7 @@ class Easyel_Theme_Builder_Front {
                 return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/archive.php';
             }
 
-            if ( is_singular() || is_front_page() || is_singular('easy_theme_builder') ) {
+            if ( is_singular() || is_front_page()  ) {
                 
                 if ( 'elementor_canvas' === $page_template ) {
                     return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/single-canvas.php';

@@ -133,30 +133,53 @@ class Easyel_Free_Post_Pagination_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$is_editor = ( defined( 'ELEMENTOR_VERSION' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() );
 
-		if ( is_singular( 'post' ) || $is_editor ) {
-			echo '<nav class="eel-pagination" aria-label="Post Navigation"><ul>';
-			if ( $settings['show_prev_next'] === 'yes' ) {
-				
-				if ( $is_editor ) {
-					echo '<li><a href="#"><span class="eel-nav-label"><i class="unicon-arrow-left"></i> ' . esc_html( $settings['prev_label'] ) . '</span><span class="eel-nav-title">Sample Previous Post</span></a></li>';
-					echo '<li><a href="#"><span class="eel-nav-label">' . esc_html( $settings['next_label'] ) . ' <i class="unicon-arrow-right"></i></span><span class="eel-nav-title">Sample Next Post</span></a></li>';
-				} else {
-					$prev = get_previous_post_link(
-						'<li>%link</li>',
-						'<span class="eel-nav-label"><i class="unicon-arrow-left"></i> ' . esc_html( $settings['prev_label'] ) . '</span><span class="eel-nav-title">%title</span>'
-					);
-					$next = get_next_post_link(
-						'<li>%link</li>',
-						'<span class="eel-nav-label">' . esc_html( $settings['next_label'] ) . ' <i class="unicon-arrow-right"></i></span><span class="eel-nav-title">%title</span>'
-					);
-					if ( $prev ) echo wp_kses_post( $prev );
-					if ( $next ) echo wp_kses_post( $next );
-				}
-			}
-			echo '</ul></nav>';
+		// Get the proper post ID (editor or frontend)
+		$post_id = function_exists('easyel_get_prepared_post_id') 
+				? easyel_get_prepared_post_id() 
+				: get_the_ID();
+
+		if ( ! $post_id ) {
+			return; // No post to show
 		}
-		// Do nothing on other page types
+
+		$post_obj = get_post( $post_id );
+		if ( ! $post_obj instanceof WP_Post ) {
+			return;
+		}
+
+		global $post;
+		$original_post = $post;
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		echo '<nav class="eel-pagination" aria-label="Post Navigation"><ul>';
+
+		if ( ($settings['show_prev_next'] ?? '') === 'yes' ) {
+
+			// Previous post link
+			$prev = get_previous_post_link(
+				'<li>%link</li>',
+				'<span class="eel-nav-label"><i class="unicon-arrow-left"></i> ' 
+				. esc_html( $settings['prev_label'] ?? 'Previous' ) 
+				. '</span><span class="eel-nav-title">%title</span>'
+			);
+
+			// Next post link
+			$next = get_next_post_link(
+				'<li>%link</li>',
+				'<span class="eel-nav-label">' 
+				. esc_html( $settings['next_label'] ?? 'Next' ) 
+				. ' <i class="unicon-arrow-right"></i></span><span class="eel-nav-title">%title</span>'
+			);
+
+			if ( $prev ) echo wp_kses_post( $prev );
+			if ( $next ) echo wp_kses_post( $next );
+		}
+
+		echo '</ul></nav>';
+
+		wp_reset_postdata();
+		$post = $original_post;
 	}
 } 
