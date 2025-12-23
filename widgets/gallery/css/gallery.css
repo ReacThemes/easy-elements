@@ -23,8 +23,7 @@
   height: auto;
   display: block;
   transition: transform 0.4s ease;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 
 .eel-gallery-item:hover img {
@@ -134,4 +133,4 @@
 
 .eel-next {
   right: 40px;
-}/*# sourceMappingURL=gallery.css.map */
+}

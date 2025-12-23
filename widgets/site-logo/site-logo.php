@@ -11,7 +11,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {	
 
-
 	public function get_name() {
 		return 'eel-site-logo';
 	}

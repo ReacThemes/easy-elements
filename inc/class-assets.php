@@ -58,26 +58,127 @@ Easy_Elements_Assets::instance();
 
 
 
+/**
+ * Check if header/footer templates have a specific Elementor widget
+ */
+function easyel_header_footer_has_widget( $widget_name ) {
+    if ( ! class_exists( '\Elementor\Plugin' ) ) return false;
 
+    // Check header template
+    if ( function_exists( 'get_ee_easy_header_id' ) ) {
+        $header_id = get_ee_easy_header_id();
+        if ( $header_id ) {
+            $document = \Elementor\Plugin::instance()->documents->get( $header_id );
+            if ( $document ) {
+                $data = $document->get_elements_data();
+                if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    // Check footer template
+    if ( function_exists( 'get_ee_easy_footer_id' ) ) {
+        $footer_id = get_ee_easy_footer_id();
+        if ( $footer_id ) {
+            $document = \Elementor\Plugin::instance()->documents->get( $footer_id );
+            if ( $document ) {
+                $data = $document->get_elements_data();
+                if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    // Check before header template
+    if ( function_exists( 'hfe_get_before_header_id' ) ) {
+        $before_header_id = hfe_get_before_header_id();
+        if ( $before_header_id ) {
+            $document = \Elementor\Plugin::instance()->documents->get( $before_header_id );
+            if ( $document ) {
+                $data = $document->get_elements_data();
+                if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    // Check before footer template
+    if ( function_exists( 'ee_hfe_get_before_footer_id' ) ) {
+        $before_footer_id = ee_hfe_get_before_footer_id();
+        if ( $before_footer_id ) {
+            $document = \Elementor\Plugin::instance()->documents->get( $before_footer_id );
+            if ( $document ) {
+                $data = $document->get_elements_data();
+                if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+                    return true;
+                }
+            }
+        }
+    }
+
+    return false;
+}
+
+/**
+ * Check if easy-offcanvas post type has a specific Elementor widget
+ */
+function easyel_offcanvas_has_widget( $widget_name ) {
+    if ( ! class_exists( '\Elementor\Plugin' ) ) return false;
+
+    // Get all published easy-offcanvas posts
+    $offcanvas_posts = get_posts([
+        'post_type' => 'any',
+        'posts_per_page' => -1,
+        'post_status' => 'publish',
+    ]);
+
+    foreach ( $offcanvas_posts as $post ) {
+        $document = \Elementor\Plugin::instance()->documents->get( $post->ID );
+        if ( $document ) {
+            $data = $document->get_elements_data();
+            if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
 
 /**
  * Check if the current page has a specific Elementor widget
  */
 function easyel_page_has_widget( $widget_name ) {
-    if ( ! is_singular() ) return false;
+    if ( ! class_exists( '\Elementor\Plugin' ) ) return false;
 
+    // Check header/footer templates first
+    if ( easyel_header_footer_has_widget( $widget_name ) ) {
+        return true;
+    }
+
+    // Check easy-offcanvas post type
+    if ( easyel_offcanvas_has_widget( $widget_name ) ) {
+        return true;
+    }
+
+    // Check current page/post - check all post types that have Elementor document
     $post_id = get_the_ID();
     if ( ! $post_id ) return false;
 
-    if ( ! class_exists( '\Elementor\Plugin' ) ) return false;
-
+    // Try to get Elementor document for any post type
     $document = \Elementor\Plugin::instance()->documents->get( $post_id );
-    if ( ! $document ) return false;
+    if ( $document ) {
+        $data = $document->get_elements_data();
+        if ( ! empty( $data ) && easyel_recursive_widget_search( $data, $widget_name ) ) {
+            return true;
+        }
+    }
 
-    $data = $document->get_elements_data();
-    if ( empty( $data ) ) return false;
-
-    return easyel_recursive_widget_search( $data, $widget_name );
+    return false;
 }
 
 /**
@@ -97,13 +198,10 @@ function easyel_recursive_widget_search( $elements, $widget_name ) {
     }
     return false;
 }
-
-
 /**
- * Conditionally enqueue multiple CSS/JS files for Elementor widgets
+ * Enqueue assets only for widgets used on current page/post
  */
 function easyel_enqueue_widget_assets() {
-
     if ( ! class_exists( '\Elementor\Plugin' ) ) return;
 
     $widgets_assets = [
@@ -255,40 +353,34 @@ function easyel_enqueue_widget_assets() {
     ];
 
     foreach ( $widgets_assets as $widget => $assets ) {
-        if ( easyel_page_has_widget( $widget ) ) {
 
-            // Enqueue CSS
-            if ( ! empty( $assets['css'] ) ) {
-                foreach ( $assets['css'] as $css_file ) {
-                    $css_path = EASYELEMENTS_DIR_PATH . $css_file;
-                    $css_url  = EASYELEMENTS_DIR_URL . $css_file;
+        if ( ! easyel_page_has_widget( $widget ) ) continue;
 
-                    if ( file_exists( $css_path ) && ! wp_style_is( $widget . '-style', 'enqueued' ) ) {
-                        wp_enqueue_style(
-                            $widget . '-style',
-                            $css_url,
-                            [],
-                            filemtime( $css_path )
-                        );
-                    }
+        if ( ! empty( $assets['css'] ) ) {
+            foreach ( $assets['css'] as $css ) {
+                $path = EASYELEMENTS_DIR_PATH . $css;
+                if ( file_exists( $path ) ) {
+                    wp_enqueue_style(
+                        $widget . '-style',
+                        EASYELEMENTS_DIR_URL . $css,
+                        [],
+                        filemtime( $path )
+                    );
                 }
             }
+        }
 
-            // Enqueue JS
-            if ( ! empty( $assets['js'] ) ) {
-                foreach ( $assets['js'] as $js_file ) {
-                    $js_path = EASYELEMENTS_DIR_PATH . $js_file;
-                    $js_url  = EASYELEMENTS_DIR_URL . $js_file;
-
-                    if ( file_exists( $js_path ) && ! wp_script_is( $widget . '-script', 'enqueued' ) ) {
-                        wp_enqueue_script(
-                            $widget . '-script',
-                            $js_url,
-                            ['jquery'],
-                            filemtime( $js_path ),
-                            true // footer
-                        );
-                    }
+        if ( ! empty( $assets['js'] ) ) {
+            foreach ( $assets['js'] as $js ) {
+                $path = EASYELEMENTS_DIR_PATH . $js;
+                if ( file_exists( $path ) ) {
+                    wp_enqueue_script(
+                        $widget . '-script',
+                        EASYELEMENTS_DIR_URL . $js,
+                        ['jquery'],
+                        filemtime( $path ),
+                        true
+                    );
                 }
             }
         }
@@ -297,37 +389,25 @@ function easyel_enqueue_widget_assets() {
 add_action( 'elementor/frontend/before_enqueue_styles', 'easyel_enqueue_widget_assets' );
 
 
+
 /**
- * Add defer to ALL Easy Elements Free JS scripts
+ * ------------------------------------------------------------
+ * Add defer attribute
+ * ------------------------------------------------------------
  */
 function easyel_add_defer_attribute_free( $tag, $handle ) {
 
     $defer_handles = [
-
-        // Global / Framework Scripts (Free)
         'swiper',
         'jarallax',
         'eel-custom-js',
         'easy-wrapper-link',
-
-        // Animation (Free)
-        'gsap',
-        'scrolltrigger',
-        'splittext',
-        'splittype',
-        'eel-easyel-animation',
-
-        // Smooth scroll (if used)
-        'smooth-scroll',
-
-        // Free Widget Scripts
         'eel-countdown-script',
         'eel-counter-script',
         'eel-faq-accordion-script',
         'eel-gallery-script',
         'eel-login-register-script',
         'eel-navigation-menu-script',
-        'eel-navigation-menu-sticky-script',
         'eel-offcanvas-script',
         'eel-scroll-to-top-script',
         'eel-search-script',
@@ -335,11 +415,6 @@ function easyel_add_defer_attribute_free( $tag, $handle ) {
         'eel-table-script',
         'eel-team-grid-script',
         'eel-testimonials-script',
-
-        // Simple gallery / isotope support (if present)
-        'eel-simple-gallery-filter-script',
-        'eel-isotope-pkgd-script',
-
     ];
 
     if ( in_array( $handle, $defer_handles, true ) ) {

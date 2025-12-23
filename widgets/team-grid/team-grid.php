@@ -49,6 +49,7 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                         'default'   => esc_html__('Default', 'easy-elements'),
                         'skin1' => esc_html__('Skin 01', 'easy-elements'),
                         'skin2' => esc_html__('Skin 02', 'easy-elements'),
+                        'skin3' => esc_html__('Skin 03', 'easy-elements'),
                     ],
                 ]
             );
@@ -714,6 +715,167 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
             );
 
         $this->end_controls_section();
+
+$this->start_controls_section(
+    'section_description',
+    [
+        'label' => esc_html__( 'Description', 'easy-elements' ),
+        'tab'   => Controls_Manager::TAB_STYLE,
+        'condition' => [
+            'team_skin' => 'skin3',
+        ],
+    ]
+);
+
+
+$this->start_controls_tabs( 'description_colors' );
+
+// Normal Tab
+$this->start_controls_tab(
+    'description_colors_normal',
+    [
+        'label' => esc_html__( 'Normal', 'easy-elements' ),
+    ]
+);
+
+$this->add_control(
+    'description_color',
+    [
+        'label' => esc_html__( 'Color', 'easy-elements' ),
+        'type' => Controls_Manager::COLOR,
+        'selectors' => [
+            '{{WRAPPER}} .eel-image-content .eel-description' => 'color: {{VALUE}};',
+        ],
+    ]
+);
+
+$this->add_group_control(
+    \Elementor\Group_Control_Background::get_type(),
+    [
+        'name' => 'description_background',
+        'label' => esc_html__( 'Background Color', 'easy-elements' ),
+        'types' => [ 'classic', 'gradient' ],
+        'selector' => '{{WRAPPER}} .eel-image-content',
+    ]
+);
+
+$this->end_controls_tab();
+
+// Hover Tab
+$this->start_controls_tab(
+    'description_colors_hover',
+    [
+        'label' => esc_html__( 'Hover', 'easy-elements' ),
+    ]
+);
+
+$this->add_control(
+    'description_color_hover',
+    [
+        'label' => esc_html__( 'Color', 'easy-elements' ),
+        'type' => Controls_Manager::COLOR,
+        'selectors' => [
+            '{{WRAPPER}} .eel-image-content:hover .eel-description' => 'color: {{VALUE}};',
+        ],
+    ]
+);
+
+$this->add_group_control(
+    \Elementor\Group_Control_Background::get_type(),
+    [
+        'name' => 'description_background_hover',
+        'label' => esc_html__( 'Background Color', 'easy-elements' ),
+        'types' => [ 'classic', 'gradient' ],
+        'selector' => '{{WRAPPER}} .eel-image-content:hover:before',
+    ]
+);
+
+$this->add_control(
+    'description_background_hover_opacity',
+    [
+        'label' => esc_html__( 'Opacity', 'easy-elements' ),
+        'type' => \Elementor\Controls_Manager::SLIDER,
+        'range' => [
+            '' => [
+                'min' => 0,
+                'max' => 1,
+                'step' => 0.1,
+            ],
+        ],
+        'default' => [
+            'size' => 0.5,
+        ],
+        'selectors' => [
+            '{{WRAPPER}} .eel-image-content:hover::before' => 'opacity: {{SIZE}};',
+        ],
+    ]
+);
+
+
+$this->end_controls_tab();
+
+$this->end_controls_tabs();
+
+// Typography control (applies to both normal and hover states)
+$this->add_group_control(
+    \Elementor\Group_Control_Typography::get_type(),
+    [
+        'name' => 'description_typography',
+        'label' => esc_html__( 'Typography', 'easy-elements' ),
+        'selector' => '{{WRAPPER}} .eel-image-content .eel-description',
+    ]
+);
+
+$this->add_control(
+    'description_hover_transition',
+    [
+        'label' => esc_html__( 'Transition Duration', 'easy-elements' ),
+        'type' => Controls_Manager::SLIDER,
+        'size_units' => [ 's', 'ms' ],
+        'range' => [
+            's' => [
+                'min' => 0,
+                'max' => 3,
+                'step' => 0.1,
+            ],
+            'ms' => [
+                'min' => 0,
+                'max' => 3000,
+                'step' => 100,
+            ],
+        ],
+        'default' => [
+            'unit' => 's',
+            'size' => 0.3,
+        ],
+        'selectors' => [
+            '{{WRAPPER}} .eel-image-content' => 'transition-duration: {{SIZE}}{{UNIT}};',
+        ],
+    ]
+);
+
+$this->add_responsive_control(
+    'description_padding',
+    [
+        'label' => esc_html__( 'Padding', 'easy-elements' ),
+        'type' => Controls_Manager::DIMENSIONS,
+        'size_units' => [ 'px', '%', 'em' ],
+        'selectors' => [
+            '{{WRAPPER}} .eel-image-content' => 'padding: {{TOP}}{{UNIT}}} {{RIGHT}}{{UNIT}}} {{BOTTOM}}{{UNIT}}} {{LEFT}}{{UNIT}};',
+        ],
+    ]
+);
+
+$this->add_control(
+    'image_descripiton_overlay_note',
+    [
+        'type' => \Elementor\Controls_Manager::RAW_HTML,
+        'raw' => '<div class="eel-popup-note">' . esc_html__('Note: This style only workable when description added for style 3.', 'easy-elements') . '</div>',
+        'separator' => 'before',
+    ]
+);
+
+$this->end_controls_section();
 
         // Social Item
         $this->start_controls_section(

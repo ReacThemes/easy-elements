@@ -49,9 +49,7 @@
   font-family: inherit;
   text-align: center;
   vertical-align: middle;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
+  user-select: none;
   transition: all 0.5s ease;
   position: relative;
   overflow: hidden;
@@ -144,8 +142,7 @@
 .elementor-widget-eel-button .eel-button .eel-button-icon-after img {
   width: 1em;
   height: 1em;
-  -o-object-fit: contain;
-     object-fit: contain;
+  object-fit: contain;
   vertical-align: middle;
 }
 .elementor-widget-eel-button .eel-button .eel-button-icon-before svg,
@@ -239,4 +236,4 @@
 .eel-button.eel-button-border-gradient:hover {
   color: #fff;
   background: linear-gradient(90deg, #A53E1B, #173998);
-}/*# sourceMappingURL=button.css.map */
+}

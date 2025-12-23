@@ -39,8 +39,7 @@
 .eel-service-list .eel-icon-img-wrap img {
   border-radius: 2px;
   display: block;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
 }
 .eel-service-list .eel-icon-img-wrap.eel-image-only {
   padding: 0;
@@ -319,4 +318,4 @@
   .eel-service-list-skin2 .eel-readmore-area {
     display: none;
   }
-}/*# sourceMappingURL=service-list.css.map */
+}

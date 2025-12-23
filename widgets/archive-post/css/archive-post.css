@@ -22,8 +22,7 @@
 
 .eel--blog-img img {
   display: block;
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   width: 100%;
 }
 
@@ -36,8 +35,7 @@
   height: auto;
   display: block;
   transform: scale(1.2);
-  -o-object-fit: cover;
-     object-fit: cover;
+  object-fit: cover;
   transition: transform 0.5s ease;
 }
 
@@ -278,10 +276,6 @@
   background: #fff;
 }
 
-.eel-search-field::-moz-placeholder {
-  color: #999;
-}
-
 .eel-search-field::placeholder {
   color: #999;
 }
@@ -303,4 +297,4 @@
   font-size: 22px;
   margin: 0;
   top: 0;
-}/*# sourceMappingURL=archive-post.css.map */
+}

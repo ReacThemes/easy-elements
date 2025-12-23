@@ -76,9 +76,10 @@
 
 @media screen and (max-width: 767px) {
   .eel--process-list {
+    display: -ms-inline-grid;
     display: inline-grid;
   }
   .eel-pro-number {
     text-align: left;
   }
-}/*# sourceMappingURL=process-list.css.map */
+}
