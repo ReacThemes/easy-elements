@@ -459,3 +459,31 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
         ];
     }
 }
+
+if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
+    function easyel_get_prepared_post_id() {
+
+        if ( is_singular( 'post' ) ) {
+            return get_the_ID();
+        }
+
+        global $wpdb;
+
+        $cache_key = 'easyel_latest_post_id';
+        $post_id   = wp_cache_get( $cache_key, 'easyel' );
+
+        if ( ! $post_id || get_post_status( $post_id ) !== 'publish' ) {
+            $post_id = $wpdb->get_var(
+                "SELECT ID FROM {$wpdb->posts}
+                 WHERE post_type = 'post'
+                 AND post_status = 'publish'
+                 ORDER BY post_date DESC
+                 LIMIT 1"
+            );
+
+            wp_cache_set( $cache_key, $post_id, 'easyel', 12 * HOUR_IN_SECONDS );
+        }
+
+        return $post_id;
+    }
+}
