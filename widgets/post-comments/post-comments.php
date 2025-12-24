@@ -285,45 +285,57 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		// Always show the comment form in Elementor editor mode
+		global $post;
+		$original_post = $post;
+
+		// Get post object: editor mode uses prepared post, frontend uses current post
 		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
-			echo '<div class="eel-post-comments-widget">';
-
-			global $post;
-			$has_comments_form = false;
-
-			if ( $post && post_type_supports( $post->post_type, 'comments' ) ) {
-				ob_start();
-				comments_template();
-				$output = ob_get_clean();
-				if ( trim( wp_strip_all_tags( $output ) ) ) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo $output;
-					$has_comments_form = true;
-				}
-			}
-
-			if ( ! $has_comments_form ) {
-				// Show only a message for preview				
-				echo '<p>' . esc_html__( 'Comments form will appear here on the frontend.', 'easy-elements' ) . '</p>';				
-			}
-
-			echo '</div>';
-			return;
-		}
-
-		if ( 'yes' === $settings['show_comments'] ) {
-			if ( post_password_required() ) {
-				echo '<p>' . esc_html__( 'This post is password protected. Enter the password to view comments.', 'easy-elements' ) . '</p>';
+			if ( ($settings['show_comments'] ?? 'no') !== 'yes' ) {
+				// Editor mode: show nothing if 'show_comments' is not 'yes'
+				echo '<p>' . esc_html__( 'Comments are disabled in editor preview.', 'easy-elements' ) . '</p>';
 				return;
 			}
 
-			// Output the comments template
-			echo '<div class="eel-post-comments-widget">';
-			comments_template();
-			echo '</div>';
+			$post_id = function_exists('easyel_get_prepared_post_id') 
+				? easyel_get_prepared_post_id() 
+				: get_the_ID();
+			$post_obj = get_post( $post_id );
+
 		} else {
-			
+			if ( ($settings['show_comments'] ?? 'no') !== 'yes' ) {
+				// Frontend: comments disabled in settings
+				return;
+			}
+
+			$post_obj = $post;
+			if ( ! $post_obj instanceof WP_Post ) {
+				echo '<p>' . esc_html__( 'Invalid post object.', 'easy-elements' ) . '</p>';
+				return;
+			}
 		}
+
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		echo '<div class="eel-post-comments-widget">';
+
+		if ( post_type_supports( $post->post_type, 'comments' ) ) {
+			if ( post_password_required() ) {
+				echo '<p>' . esc_html__( 'This post is password protected. Enter the password to view comments.', 'easy-elements' ) . '</p>';
+			} else {
+				comments_template();
+			}
+		} else {
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+				echo '<p>' . esc_html__( 'Comments are not enabled for this post type.', 'easy-elements' ) . '</p>';
+			}
+		}
+
+		echo '</div>';
+
+		wp_reset_postdata();
+		$post = $original_post;
+
 	}
+
 } 

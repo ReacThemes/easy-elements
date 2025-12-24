@@ -131,26 +131,56 @@ class Easyel_Free_Post_Title_Widget extends \Elementor\Widget_Base {
 	}
 
 	protected function render() {
+
 		$settings = $this->get_settings_for_display();
-		$tag = !empty($settings['title_tag']) ? $settings['title_tag'] : 'h1';
-		$align = !empty($settings['align']) ? $settings['align'] : 'left';
-		$link = !empty($settings['link_to_post']);
-		$title = '';
-		if ( isset($easy_elements_original_post) && $easy_elements_original_post instanceof WP_Post ) {
-			$title = get_the_title( $easy_elements_original_post );
-			$post_url = get_permalink( $easy_elements_original_post );
-		} else {
-			$title = get_the_title();
-			$post_url = get_permalink();
+		$tag      = $settings['title_tag'] ?? 'h1';
+		$align    = $settings['align'] ?? 'left';
+		$link     = ! empty( $settings['link_to_post'] );
+		$post_id = null;
+		$post_id = function_exists('easyel_get_prepared_post_id')
+       ? easyel_get_prepared_post_id()
+       : null;
+			
+
+		if ( ! $post_id ) {
+			return;
 		}
+
+		$post_obj = get_post( $post_id );
+		if ( ! $post_obj instanceof WP_Post ) {
+			return;
+		}
+
+		global $post;
+		$original_post = $post;
+
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		$title    = get_the_title();
+		$post_url = get_permalink();
 		?>
-		<<?php echo esc_attr($tag); ?> class="eel-post-title" style="text-align:<?php echo esc_attr($align); ?>;">
-		<?php if ( $link ) : ?>
-			<a href="<?php echo esc_url($post_url); ?>"><?php echo esc_html($title); ?></a>
-		<?php else : ?>
-			<?php echo esc_html($title); ?>
-		<?php endif; ?>
-		</<?php echo esc_attr($tag); ?>>
+
+		<<?php echo esc_attr( $tag ); ?>
+			class="eel-post-title"
+			style="text-align:<?php echo esc_attr( $align ); ?>;">
+
+			<?php if ( $link ) : ?>
+				<a href="<?php echo esc_url( $post_url ); ?>">
+					<?php echo esc_html( $title ); ?>
+				</a>
+			<?php else : ?>
+				<?php echo esc_html( $title ); ?>
+			<?php endif; ?>
+
+		</<?php echo esc_attr( $tag ); ?>>
+
 		<?php
+
+		$post = $original_post;
+		wp_reset_postdata();
 	}
+
+
+
 }

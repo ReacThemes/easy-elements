@@ -220,21 +220,38 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 	}
 
 	protected function render() {
+		// Password protected post check
 		if ( post_password_required() ) {
 			return;
 		}
 
 		$settings = $this->get_settings_for_display();
 
-		$tags = get_the_tags();
+		$post_id = function_exists('easyel_get_prepared_post_id') 
+			? easyel_get_prepared_post_id() 
+			: get_the_ID();
 
+		$post_obj = get_post( $post_id );
+		if ( ! $post_obj instanceof WP_Post ) {
+			return;
+		}
+
+		// Setup global post for template functions
+		global $post;
+		$original_post = $post;
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		$tags = get_the_tags();
 		if ( ! $tags || is_wp_error( $tags ) ) {
+			wp_reset_postdata();
+			$post = $original_post;
 			return;
 		}
 
 		echo '<div class="eel-post-tags-widget">';
 		
-		if ( 'yes' === $settings['show_label'] && ! empty( $settings['label_text'] ) ) {
+		if ( 'yes' === ( $settings['show_label'] ?? 'no' ) && ! empty( $settings['label_text'] ) ) {
 			echo '<span class="eel-tags-label">' . esc_html( $settings['label_text'] ) . '</span> ';
 		}
 
@@ -244,5 +261,10 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 		}
 
 		echo '</div>';
+
+		// Reset global post
+		wp_reset_postdata();
+		$post = $original_post;
 	}
+
 }

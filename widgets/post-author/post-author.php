@@ -221,27 +221,38 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 	}
 
 	protected function render() {
-		if ( ! is_singular('post') ) return;
-
-		global $post;
-		$author_id = $post->post_author;
 		$settings = $this->get_settings_for_display();
 
+		$post_id = function_exists('easyel_get_prepared_post_id') 
+			? easyel_get_prepared_post_id() 
+			: get_the_ID();
+
+		$post_obj = get_post( $post_id );
+		if ( ! $post_obj instanceof WP_Post ) {
+			echo '<p>' . esc_html__('No valid post found.', 'easy-elements') . '</p>';
+			return;
+		}
+
+		global $post;
+		$original_post = $post;
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		$author_id   = $post->post_author;
 		$author_name = get_the_author_meta( 'display_name', $author_id );
 
 		echo '<div class="eel-author-info">';
 
 		echo '<div class="eel-author-image">';
-		// Avatar
 		if ( 'yes' === $settings['show_avatar'] ) {
-			echo get_avatar( $author_id, 96, '', get_the_author_meta('display_name', $author_id), ['class' => 'eel-author-avatar'] );
+			echo get_avatar( $author_id, 96, '', $author_name, ['class' => 'eel-author-avatar'] );
 		}
 		echo '</div>';
+
 		echo '<div class="eel-author-description">';
-		// Name
+		
 		echo '<h4 class="eel-author-name">' . esc_html( $author_name ) . '</h4>';
 
-		// Bio
 		if ( 'yes' === $settings['show_bio'] ) {
 			$bio = get_the_author_meta('description', $author_id);
 			if ( $bio ) {
@@ -249,17 +260,19 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 			}
 		}
 
-		// Total Posts
+		// Total posts
 		if ( 'yes' === $settings['show_post_count'] ) {
 			$post_count = (int) count_user_posts( $author_id, 'post' );
-
 			echo '<span class="eel-author-post-count">' .
-				/* translators: %d: Number of posts written by the author */
 				esc_html( sprintf( _n( '%d post', '%d posts', $post_count, 'easy-elements' ), $post_count ) ) .
 				'</span>';
 		}
 
-		echo '</div>';
-		echo '</div>';
+		echo '</div>'; 
+		echo '</div>'; 
+
+		wp_reset_postdata();
+		$post = $original_post;
 	}
+
 }

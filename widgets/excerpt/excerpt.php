@@ -209,28 +209,41 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
-		$editor_mode = ( \Elementor\Plugin::instance()->editor->is_edit_mode() );
 		$excerpt_length = !empty($settings['excerpt_length']) ? intval($settings['excerpt_length']) : 55;
 		$read_more_text = !empty($settings['read_more_text']) ? $settings['read_more_text'] : esc_html__('Read More', 'easy-elements');
 		$display_button = !isset($settings['display_button']) || $settings['display_button'] === 'yes';
-		
-		if ( $editor_mode ) {
-			// Show a sample excerpt in editor mode
-			$excerpt = esc_html__('This is a preview of the post excerpt. The actual excerpt will appear here on the frontend.', 'easy-elements');
-			$post_url = '#';
-		} else {
-			$excerpt = get_the_excerpt();
-			$post_url = get_permalink();
+
+		$post_id = function_exists('easyel_get_prepared_post_id') 
+			? easyel_get_prepared_post_id() 
+			: get_the_ID();
+
+		$post_obj = get_post( $post_id );
+		if ( ! $post_obj instanceof WP_Post ) {
+			echo '<p>' . esc_html__('No valid post found.', 'easy-elements') . '</p>';
+			return;
 		}
-		// Trim excerpt to desired length
+
+		global $post;
+		$original_post = $post;
+		$post = $post_obj;
+		setup_postdata( $post );
+
+		$excerpt = get_the_excerpt();
+		$post_url = get_permalink();
+
 		$excerpt = wp_trim_words( $excerpt, $excerpt_length, '...' );
+
 		?>
 		<div class="eel-excerpt">
 			<div class="eel-excerpt-text"><?php echo esc_html($excerpt); ?></div>
 			<?php if ( !empty($read_more_text) && $display_button ) : ?>
-				<a href="<?php echo esc_url($post_url); ?>" class="eel-excerpt-readmore"> <?php echo esc_html($read_more_text); ?> </a>
+				<a href="<?php echo esc_url($post_url); ?>" class="eel-excerpt-readmore"><?php echo esc_html($read_more_text); ?></a>
 			<?php endif; ?>
 		</div>
 		<?php
+
+		wp_reset_postdata();
+		$post = $original_post;
 	}
+
 }

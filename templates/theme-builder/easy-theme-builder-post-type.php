@@ -396,11 +396,24 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'exclude_from_search'   => true,
                 'publicly_queryable'    => true,
                 'capability_type'       => 'post',
-              //  'rewrite'            => [ 'slug' => 'theme-template' ],
+                'rewrite'            => [
+                    'slug'       => 'easy_theme_builder',
+                    'pages'      => false,
+                    'with_front' => true,
+                    'feeds'      => false,
+                ],
                 'show_in_rest'          => true,
             );
 
             register_post_type( self::EASYEL_BUILDER_CPT, $args );
+            $this->flush_rewrite_rules();
+        }
+
+        public function flush_rewrite_rules() {
+            if ( get_option( 'easyelements_permalinks_flushed', 'no' ) !== 'yes' ) {
+                flush_rewrite_rules();
+                update_option( 'easyelements_permalinks_flushed', 'yes' );
+            }
         }
 
          /**
@@ -552,6 +565,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 ? wp_json_encode( sanitize_conditions_array($_POST['conditions']) )
                 : '';
 
+                if ( empty( $template_type ) ) {
+                    wp_send_json_error( [
+                        'message' => __( 'Please select a template type.', 'easy-elements' )
+                    ] );
+                }
+
                 //phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow query with meta_query is intentional.
                 $existing_posts = get_posts( [
                     'post_type'  => 'easy_theme_builder',
@@ -575,6 +594,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         'message' => 'A template with the same type and conditions already exists!'
                     ]);
                 }
+
 
                 $new_post = [
                     'post_title'    => $template_name,
@@ -670,8 +690,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         $child_sub    = $cond['child_sub'] ?? '';
                         $child_sub_label = '';
 
-                        if ( class_exists('EasyEL_Free_Pro_Unlock') ) {
-                            $child_sub_label = EasyEL_Free_Pro_Unlock::instance()->easyel_get_label_from_child_sub( $sub, $child_sub );
+                        if ( class_exists( 'EasyEL_Free_Pro_Unlock' ) ) {
+                            $instance = EasyEL_Free_Pro_Unlock::instance();
+
+                            if ( is_callable( [ $instance, 'easyel_get_label_from_child_sub' ] ) ) {
+                                $child_sub_label = $instance->easyel_get_label_from_child_sub( $sub, $child_sub );
+                            }
                         }
 
                         echo '<div>';
@@ -1131,6 +1155,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 wp_send_json_error(['message' => 'Invalid post ID']);
             }
 
+            if ( empty( $template_type ) ) {
+                wp_send_json_error( [
+                    'message' => __( 'Please select a template type.', 'easy-elements' )
+                ] );
+            }
+
             $easyel_conditions = wp_json_encode($conditions);
 
             $existing_posts = get_posts( [
@@ -1168,7 +1198,6 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 'post_title' => $template_name,
             ]);
 
-            
 
             // Update meta
             update_post_meta( $post_id, 'easyel_template_type', $template_type );
