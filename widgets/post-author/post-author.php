@@ -264,6 +264,7 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 		if ( 'yes' === $settings['show_post_count'] ) {
 			$post_count = (int) count_user_posts( $author_id, 'post' );
 			echo '<span class="eel-author-post-count">' .
+				/* translators: %d: number of posts */
 				esc_html( sprintf( _n( '%d post', '%d posts', $post_count, 'easy-elements' ), $post_count ) ) .
 				'</span>';
 		}

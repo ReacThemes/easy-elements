@@ -144,8 +144,9 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 		$post_id = function_exists('easyel_get_prepared_post_id') 
 			? easyel_get_prepared_post_id() 
 			: ( isset($GLOBALS['post']->ID) ? $GLOBALS['post']->ID : 0 );
-
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( !$post_id && isset($_GET['preview_id']) ) {
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			$post_id = intval(sanitize_text_field(wp_unslash($_GET['preview_id'])));
 		}
 

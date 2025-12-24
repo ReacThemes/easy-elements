@@ -262,6 +262,20 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_control(
+            'exclude_categories',
+            [
+                'label' => esc_html__( 'Exclude Categories', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT2,
+                'multiple' => true,
+                'options' => $this->get_all_categories(),
+                'label_block' => true,
+                'condition' => [
+                    'source_type' => 'category',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'post__in',
             [
                 'label' => esc_html__( 'Select Specific Posts', 'easy-elements' ),
@@ -2036,10 +2050,13 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $settings = $this->get_settings_for_display();
         $post_type = $settings['post_type']?? '';
         $title_tag = $settings['title_tag'];
-        $posts_per_page = $settings['posts_per_page'];
+        $posts_per_page = isset($settings['posts_per_page']) ? (int) $settings['posts_per_page'] : 6;
+
         $orderby = $settings['orderby'];
         $order = $settings['order'];
-        $offset = $settings['offset'] ?? ''; 
+        $offset = isset($settings['offset']) ? (int) $settings['offset'] : 0;
+
+        $exclude_categories = $settings['exclude_categories'] ?? []; 
         $thumbnail_size = $settings['thumbnail_size'];
         $thumb_anim = ($settings['thumb_animation'] ?? 'yes') === 'yes' ? 'eel--animate' : '';
         $anim_style = ($settings['eel_animation_style'] ?? 'left_right') === 'left_right' ? 'left_right' : 'top_bottom';
@@ -2058,6 +2075,17 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             'offset'         => $offset,
         ];
 
+        // Only calculate offset for pages > 1
+        if ( $paged > 1 ) {
+            $args['offset'] = $offset + ( ($paged - 1) * $posts_per_page );
+        } else {
+            $args['offset'] = $offset;
+        }
+
+        if ($posts_per_page <= 0) {
+            $posts_per_page = 6; 
+        }
+
 
         // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
@@ -2065,6 +2093,10 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
             $args['post__in'] = $settings['post__in'];
             $args['orderby'] = 'post__in'; // Preserve selected order
+        }
+
+        if (!empty($exclude_categories)) {
+            $args['category__not_in'] = $exclude_categories;
         }
 
         $query = new \WP_Query( $args );
@@ -2191,16 +2223,20 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
             echo '</div>'; 
                 if ( $settings['show_pagination'] === 'yes' ) {
-                    $big = 999999999;
-                    $pagination = paginate_links( [
-                        'base'      => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+
+                    $total_posts = wp_count_posts($post_type)->publish;
+                    $total_posts -= $offset; 
+                    $total_pages = ceil( $total_posts / $posts_per_page );
+
+                    $pagination = paginate_links([
+                        'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
                         'format'    => '?paged=%#%',
                         'current'   => $paged,
-                        'total'     => $query->max_num_pages,
+                        'total'     => $total_pages,
                         'prev_text' => '&laquo;',
                         'next_text' => '&raquo;',
                         'type'      => 'list',
-                    ] );
+                    ]);
 
                     if ( $pagination ) {
                         echo '<nav class="eel-blog-pagination">';
