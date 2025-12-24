@@ -124,3 +124,29 @@ add_action( 'plugins_loaded', function() {
    		Easy_Header_Footer_Elementor::instance();
 	}
 });
+
+
+
+add_action( 'admin_enqueue_scripts', function() {
+    wp_enqueue_script( 'easyel-admin-notice', '', [], false, true ); // Empty JS just to attach inline script
+    wp_localize_script( 'easyel-admin-notice', 'easyel_ajax', [
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('easyel_promo_notice_dismiss_nonce')
+    ]);
+
+    wp_add_inline_script( 'easyel-admin-notice', "
+        jQuery(document).on('click', '.easyel-promo-notice.is-dismissible .notice-dismiss', function() {
+            jQuery.post(easyel_ajax.ajax_url, {
+                action: 'easyel_dismiss_promo_notice',
+                nonce: easyel_ajax.nonce
+            });
+        });
+    ");
+});
+
+// AJAX handler
+add_action('wp_ajax_easyel_dismiss_promo_notice', function() {
+    check_ajax_referer('easyel_promo_notice_dismiss_nonce', 'nonce');
+    update_option( 'easyel_admin_promo_notice_dismissed1', 1 );
+    wp_send_json_success();
+});
