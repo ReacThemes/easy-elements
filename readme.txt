@@ -194,8 +194,8 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 == Changelog ==
 
 = 1.2.5 =
-* Fixed: Css fix
-* Fixed: Builder fix
+* Fixed: Css loading issue fix
+* Fixed: Builder widget Editor Visibility fix
 
 = 1.2.4 =
 * Fixed: Theme builder issue fix
