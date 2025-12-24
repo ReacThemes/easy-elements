@@ -565,6 +565,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                 ? wp_json_encode( sanitize_conditions_array($_POST['conditions']) )
                 : '';
 
+                if ( empty( $template_type ) ) {
+                    wp_send_json_error( [
+                        'message' => __( 'Please select a template type.', 'easy-elements' )
+                    ] );
+                }
+
                 //phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Slow query with meta_query is intentional.
                 $existing_posts = get_posts( [
                     'post_type'  => 'easy_theme_builder',
@@ -1147,6 +1153,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
             if ( !$post_id ) {
                 wp_send_json_error(['message' => 'Invalid post ID']);
+            }
+
+            if ( empty( $template_type ) ) {
+                wp_send_json_error( [
+                    'message' => __( 'Please select a template type.', 'easy-elements' )
+                ] );
             }
 
             $easyel_conditions = wp_json_encode($conditions);
