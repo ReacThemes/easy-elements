@@ -86,13 +86,15 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 
 		echo '<div class="eel-post-content">';
 		if ($is_editor) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo apply_filters('the_content', $post->post_content);
 		} else {
 			$content = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display($post_id);
 			if (empty($content)) {
-			
+				
 				$content = apply_filters('the_content', $post->post_content);
 			}
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo $content;
 		}
 		echo '</div>';
@@ -101,8 +103,4 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 		wp_reset_postdata();
 		$post = $original_post;
 	}
-
-
-
-
 }
