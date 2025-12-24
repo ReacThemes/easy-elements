@@ -22,7 +22,8 @@
 
 .eel--blog-img img {
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   width: 100%;
 }
 
@@ -34,17 +35,13 @@
   max-width: 100%;
   height: auto;
   display: block;
-  transform: scale(1.2);
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   transition: transform 0.5s ease;
 }
 
 .eel-post-grid-wrap .grid-item-inner {
   overflow: hidden;
-}
-
-.eel-post-grid-wrap .eel--blog-img:hover img {
-  transform: scale(1.2) translateX(10px);
 }
 
 .eel-post-grid-wrap .post-title {
@@ -274,6 +271,10 @@
   outline: none;
   font-size: 16px;
   background: #fff;
+}
+
+.eel-search-field::-moz-placeholder {
+  color: #999;
 }
 
 .eel-search-field::placeholder {

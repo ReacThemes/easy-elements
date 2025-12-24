@@ -77,7 +77,8 @@
 
 .eel-video-popup-wrapper iframe,
 .eel-video-popup-wrapper video {
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 
 .eel-vicon-hide-show .eel-video-popup-btn {

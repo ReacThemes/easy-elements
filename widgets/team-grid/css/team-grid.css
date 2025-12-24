@@ -29,7 +29,8 @@
   position: relative;
   transition: all 0.5s ease;
   z-index: 0;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .eel-team-grid .grid-item .ee--team-img .eel-team-img-area .eel-image-below-bg {
   position: absolute;
@@ -230,7 +231,9 @@
   color: #333;
   line-height: 1.6;
   margin-top: 10px;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 
 .eel-popup-header {
@@ -248,7 +251,9 @@
   font-size: 15px;
   color: #888;
   margin-bottom: 6px;
-  user-select: none;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
 }
 
 .eel-team-grid.skin3 .eel-team-img-box .eel-image-content {

@@ -39,7 +39,8 @@
 .eel-service-list .eel-icon-img-wrap img {
   border-radius: 2px;
   display: block;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .eel-service-list .eel-icon-img-wrap.eel-image-only {
   padding: 0;

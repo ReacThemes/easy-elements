@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	
 	public function get_name() {
-		return 'page-title';
+		return 'eel-page-title';
 	}
 
 	public function get_title() {
