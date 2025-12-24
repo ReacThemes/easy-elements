@@ -255,3 +255,42 @@
      -moz-user-select: none;
           user-select: none;
 }
+
+.eel-team-grid.skin3 .eel-team-img-box .eel-image-content {
+  position: absolute;
+  padding: 30px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  display: flex;
+  border-radius: inherit;
+  align-items: end;
+  overflow: hidden;
+}
+.eel-team-grid.skin3 .eel-team-img-box .eel-image-content .eel-description {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.eel-team-grid.skin3 .eel-team-img-box .eel-image-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.eel-team-grid.skin3 .eel-team-img-box:hover .eel-image-content .eel-description {
+  opacity: 1;
+}
+.eel-team-grid.skin3 .eel-team-deg-content .eel-name-deg-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}

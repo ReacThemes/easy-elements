@@ -1085,6 +1085,15 @@ class Easyel_Elements {
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
+            'portfolio_filter' => [
+                'icon'        => 'easyelIcon-marquee-logo',
+                'title'       => 'Portfolio Filter',
+                'description' => 'Portfolio filter',
+                'demo_url'    => 'https://wpeasyelements.com/portfolio-filter/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/portfolio-filter/',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
             'protected_content' => [
                 'icon'        => 'easyelIcon-protected-content',
                 'title'       => 'Protected Content',

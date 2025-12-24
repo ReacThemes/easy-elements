@@ -145,6 +145,15 @@
 .ee--icon-box.right .eel-icon {
   order: 2;
 }
+.ee--icon-box.right .eel-icon, .ee--icon-box.left .eel-icon {
+  margin: 0;
+}
+.ee--icon-box.right .eel-info-heading {
+  justify-content: flex-end;
+}
+.ee--icon-box.top .eel-info-heading {
+  display: block;
+}
 
 .eel-read-more-text svg path,
 .eel-read-more-text svg,

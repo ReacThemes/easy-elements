@@ -146,6 +146,15 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-smoother/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/scroll-smoother/',
         ],
+        'enable_bounce_animation' => [
+            'label'   => __('Bounce Animation', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'is_pro'  => true,
+            'setting' => true,
+            'group' => 'GSAP Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/bounce-animation/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/bounce-animation/',
+        ],
         
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
@@ -448,5 +457,35 @@ if ( ! function_exists('easyel_theme_builder_child_options') ) {
             'needs_child_sub' => $needs_child_sub,
             'no_child_sub' => $no_child_sub,
         ];
+    }
+}
+
+if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
+    function easyel_get_prepared_post_id() {
+
+        if ( is_singular( 'post' ) ) {
+            return get_the_ID();
+        }
+
+        $cache_key = 'easyel_latest_post_id';
+        $post_id   = wp_cache_get( $cache_key, 'easyel' );
+
+        if ( ! $post_id || get_post_status( $post_id ) !== 'publish' ) {
+
+            $latest_post = get_posts([
+                'post_type'      => 'post',
+                'post_status'    => 'publish',
+                'posts_per_page' => 1,
+                'orderby'        => 'date',
+                'order'          => 'DESC',
+                'fields'         => 'ids',
+            ]);
+
+            $post_id = !empty($latest_post) ? $latest_post[0] : 0;
+
+            wp_cache_set( $cache_key, $post_id, 'easyel', 12 * HOUR_IN_SECONDS );
+        }
+
+        return $post_id;
     }
 }

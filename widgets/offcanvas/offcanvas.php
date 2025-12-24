@@ -10,31 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Easyel_Offcanvas_Widget extends Widget_Base {
 
-	public function get_style_depends() {
-		$handle   = 'eel-offcanvas-style'; 
-		$css_path = plugin_dir_path( __FILE__ ) . 'css/offcanvas.min.css';
-
-		if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-			wp_register_style(
-				$handle,
-				plugins_url( 'css/offcanvas.min.css', __FILE__ ),
-				[],
-				defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER
-			);
-		}	
-		return [ $handle ];
-	}
-
-	public function get_script_depends() {
-		$handle = 'eel-offcanvas-script';
-		$js_path = plugin_dir_path( __FILE__ ) . 'js/offcanvas.js';
-	
-		if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-			wp_register_script( $handle, plugins_url( 'js/offcanvas.js', __FILE__ ), [ 'jquery' ], filemtime( $js_path ), true );
-		}
-	
-		return [ $handle ];
-	}
 	public function get_name() {
 		return 'eel-offcanvas';
 	}

@@ -93,3 +93,7 @@
 {
     display: none !important;
 }
+
+.easyel-bounce-wrapper {
+  position: absolute !important;
+}

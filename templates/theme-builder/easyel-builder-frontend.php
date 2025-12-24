@@ -23,6 +23,7 @@ class Easyel_Theme_Builder_Front {
         add_action('easyel_builder_archive_content', [$this, 'easyel_archive_content_elementor'], 999 );
         add_action('easyel_builder_singular_content', [$this, 'easyel_singular_content_elementor'], 999 );
         add_filter( 'body_class', [ $this, 'easyel_body_class' ] );
+
     }
 
     public function easyel_load_templates( $template ) {
@@ -39,7 +40,7 @@ class Easyel_Theme_Builder_Front {
                 return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/archive.php';
             }
 
-            if ( is_singular() || is_front_page() ) {
+            if ( is_singular() || is_front_page() || is_singular('easy_theme_builder') ) {
                 
                 if ( 'elementor_canvas' === $page_template ) {
                     return EASYELEMENTS_DIR_PATH . 'templates/theme-builder/elementor-canvas/single-canvas.php';
@@ -103,9 +104,14 @@ class Easyel_Theme_Builder_Front {
 
     public function check_conditions( $type, $conditions ) {
        
-        if ( class_exists('Easy_Elements_Pro') ) {
-            return EasyEL_Free_Pro_Unlock::instance()->check_conditions_pro( $type, $conditions );
+        if ( class_exists( 'Easy_Elements_Pro' ) ) {
+            $instance = EasyEL_Free_Pro_Unlock::instance();
+
+            if ( is_callable( [ $instance, 'check_conditions_pro' ] ) ) {
+                return $instance->check_conditions_pro( $type, $conditions );
+            }
         }
+
 
         foreach ( $conditions as $cond ) {
             $main = $cond['main'] ?? '';

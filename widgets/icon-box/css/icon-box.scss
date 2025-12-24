@@ -141,12 +141,10 @@
                 }
             }
         }
-    }
-   
+    }   
     .eel-pro-number {
         display: inline-block;
     }
-
     &.right,
     &.left {
         display: flex;
@@ -163,6 +161,22 @@
         .eel-pro-number,
         .eel-icon {
             order: 2;
+        }
+    }
+    &.right,
+    &.left {
+        .eel-icon {
+            margin: 0;
+        }
+    }
+    &.right{
+        .eel-info-heading{
+            justify-content: flex-end;
+        }
+    }
+    &.top{
+        .eel-info-heading{
+            display: block;
         }
     }
 }

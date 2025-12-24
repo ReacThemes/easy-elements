@@ -7,31 +7,6 @@ defined('ABSPATH') || die();
 
 class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	
-	public function get_style_depends() {
-		$handles = [];
-		// Counter CSS
-		$counter_handle = 'eel-counter-style';
-		$counter_css_path = plugin_dir_path( __FILE__ ) . 'css/counter.min.css';
-		if ( file_exists( $counter_css_path ) && ! wp_style_is( $counter_handle, 'registered' ) ) {
-			wp_register_style(
-					$counter_handle,
-					plugins_url( 'css/counter.min.css', __FILE__ ),
-					[],
-					defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $counter_css_path ) : EASYELEMENTS_VER
-			);
-			$handles[] = $counter_handle;
-		}
-		return $handles;
-	}
-
-	public function get_script_depends() {
-		$handle = 'eel-cnt-script';
-		$js_path = plugin_dir_path( __FILE__ ) . 'js/counter.js';	
-		if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-			wp_register_script( $handle, plugins_url( 'js/counter.js', __FILE__ ), [ 'jquery' ], filemtime( $js_path ), true );
-		}	
-		return [ $handle ];
-	}
 
 	public function get_name() {
 		return 'eel-counter';

@@ -15,25 +15,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 	class Easyel_Table_Elementor_Widget extends \Elementor\Widget_Base {
 
-		public function get_style_depends() {
-			$handle = 'eel-table-style';
-			$css_path = plugin_dir_path( __FILE__ ) . 'css/table.min.css';	    
-			if ( ! wp_style_is( $handle, 'registered' ) && file_exists( $css_path ) ) {
-				wp_register_style( $handle, plugins_url( 'css/table.min.css', __FILE__ ), [], defined( 'WP_DEBUG' ) && WP_DEBUG ? filemtime( $css_path ) : EASYELEMENTS_VER );
-			}
-			return [ $handle ];
-		}  
-
-		public function get_script_depends() {
-			$handle = 'eel-table-script';
-			$js_path = plugin_dir_path( __FILE__ ) . 'js/table.js';
-		
-			if ( ! wp_script_is( $handle, 'registered' ) && file_exists( $js_path ) ) {
-				wp_register_script( $handle, plugins_url( 'js/table.js', __FILE__ ), [ 'jquery' ], filemtime( $js_path ), true );
-			}
-		
-			return [ $handle ];
-		}
 
 		public function get_name() {
 			return 'eel-table';
