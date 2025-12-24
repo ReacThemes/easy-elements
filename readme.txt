@@ -194,9 +194,9 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 == Changelog ==
 
 = 1.2.5 =
-* Added: Bounce animation extension added
 * Improved: Animated title settings added
 * Improved: Animated text settings added
+* Improved: Post grid settings update
 * Fixed: Css loading issue fix
 * Fixed: Builder widget Elementor Editor Visibility fix
 
