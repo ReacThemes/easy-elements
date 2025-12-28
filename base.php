@@ -35,7 +35,7 @@ final class Easyel_Elements_Elementor_Extension {
 		}
 
 		$dismiss_url = wp_nonce_url(
-			add_query_arg( 'easyel_promo_notice_dismiss1', '1' ),
+			add_query_arg( 'easyel_promo_notice_dismiss', '1' ),
 			'easyel_promo_notice_dismiss_nonce'
 		);
 		?>
@@ -43,7 +43,7 @@ final class Easyel_Elements_Elementor_Extension {
 		<div class="notice easyel-promo-notice is-dismissible">
 			<div class="easyel-promo-content">
 				<div class="easyel-promo-left">
-					<span class="orange">Easy Elements Black Friday Sale</span> • <span>Early Bird Sale</span> Discount Up To 
+					<span class="orange">Holiday & New Year Sale</span> • <span></span> Discount Up To 
 					<span style="color:#ff7dcb;">65%</span> OFF
 					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
 						Grab the Deal →
@@ -56,7 +56,7 @@ final class Easyel_Elements_Elementor_Extension {
 	}
 
 	function easyel_admin_promo_notice_dismiss_handler() {
-		if ( isset( $_GET['easyel_promo_notice_dismiss1'] ) ) {
+		if ( isset( $_GET['easyel_promo_notice_dismiss'] ) ) {
 
 			// Safely get the nonce
 			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
@@ -68,12 +68,10 @@ final class Easyel_Elements_Elementor_Extension {
 
 			update_option( 'easyel_admin_promo_notice_dismissed1', 1 );
 
-			wp_redirect( remove_query_arg( [ 'easyel_promo_notice_dismiss1', '_wpnonce' ] ) );
+			wp_redirect( remove_query_arg( [ 'easyel_promo_notice_dismiss', '_wpnonce' ] ) );
 			exit;
 		}
 	}
-
-
 
 	public function init() {
 		// Safety checks
