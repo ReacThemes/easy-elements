@@ -74,6 +74,18 @@ if( !class_exists("Easyel_Table_Elementor_Widget") ) {
 		public function get_keywords() {
 	        return [ 'table', 'simple', 'data', 'click', 'text' ];
 	    }
+
+		public function get_style_depends() {
+			return [
+				'eel-table',
+			];
+		}
+
+		public function get_script_depends() {
+			return [
+				'eel-table',
+			];
+		}
 	    
 		protected function register_controls() {
 

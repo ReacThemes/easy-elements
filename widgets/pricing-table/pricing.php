@@ -29,6 +29,13 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		return [ 'pricing', 'pricing-table', 'table', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-pricing',
+        ];
+    }
+
+
 	protected function register_controls() {
 		$this->start_controls_section('section_settings', [
 			'label' => __('Pricing Settings', 'easy-elements'),

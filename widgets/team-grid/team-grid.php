@@ -30,6 +30,18 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
         return [ 'member', 'team', 'brand', 'partner', 'image', 'text' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-team-grid',
+        ];
+    }
+
+    public function get_script_depends() {
+        return [
+            'eel-team-grid',
+        ];
+    }
+
     protected function register_controls() {
 
         $this->start_controls_section(

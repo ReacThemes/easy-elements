@@ -33,6 +33,13 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 		return [ 'tags', 'post tags', 'meta', 'taxonomy', 'blog', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-post-tags',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 		$this->start_controls_section(

@@ -32,6 +32,13 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
         return [ 'post', 'content', 'link', 'click', 'text' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-post-content',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

@@ -29,6 +29,18 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
         return [ 'scroll', 'top', 'back', 'to', 'text' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-scroll-to-top',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-scroll-to-top',
+        ];
+    }
+
 	protected function register_controls() {
 		// Example: Style section for button
 		$this->start_controls_section(

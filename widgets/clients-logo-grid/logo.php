@@ -28,6 +28,12 @@ class Easyel_Clients_Logo__Widget extends \Elementor\Widget_Base {
         return [ 'logo', 'clients', 'brand', 'partner', 'image' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-clients-logo-grid',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_logo',

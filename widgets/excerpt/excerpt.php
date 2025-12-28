@@ -33,6 +33,12 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
         return [ 'excerpt', 'content', 'link', 'text', 'post-excerpt' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-excerpt',
+        ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

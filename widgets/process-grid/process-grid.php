@@ -30,6 +30,13 @@ if ( ! class_exists( 'Easyel_Process_Grid_Widget' ) ) {
             return [ 'process', 'sevice', 'icon', 'process-box', 'text' ];
         }
 
+        public function get_style_depends() {
+            return [
+                'eel-process',
+            ];
+        }
+
+
         protected function register_controls() {
             $this->start_controls_section(
                 '_section_logo',

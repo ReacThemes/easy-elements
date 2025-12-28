@@ -27,6 +27,13 @@ class Easyel_Icon_Box__Widget extends \Elementor\Widget_Base {
         return [ 'box', 'sevice', 'icon', 'icon-box', 'text' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-icon-box',
+        ];
+    }
+
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_logo',

@@ -27,6 +27,15 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	public function get_keywords() {
         return [ 'page', 'link', 'title', 'text' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-page-title',
+        ];
+    }
+
+
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

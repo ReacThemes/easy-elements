@@ -31,6 +31,13 @@ class Easyel_Social_Share_Widget extends \Elementor\Widget_Base {
         return [ 'social', 'icon', 'link', 'click', 'share' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-social-share',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

@@ -31,6 +31,13 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 		return [ 'author', 'meta', 'post', 'blog', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-post-author-info',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 		$this->start_controls_section(

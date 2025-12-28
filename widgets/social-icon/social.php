@@ -68,6 +68,13 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 		return [ 'easyelements_category' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-social-icon',
+        ];
+    }
+
+
 	/**
 	 * Register widget controls
 	 * 

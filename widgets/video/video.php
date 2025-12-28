@@ -29,6 +29,15 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 	public function get_keywords() {
         return [ 'video', 'popup', 'link', 'click' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-video-popup',
+        ];
+    }
+
+
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_video',

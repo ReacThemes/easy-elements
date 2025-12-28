@@ -68,6 +68,14 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
     public function get_keywords() {
         return [ 'contact', 'form', 'input', 'text' ];
     }
+
+    public function get_style_depends() {
+        return [
+            'eel-cf7',
+        ];
+    }
+
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'_section_cf7',
