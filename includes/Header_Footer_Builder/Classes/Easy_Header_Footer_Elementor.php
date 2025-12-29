@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Header_Footer_Builder\Classes;
 use EASY_EHF\Lib\EASY_EHF_Target_Rules_Fields;
 
 if (!defined('ABSPATH')) {
@@ -54,7 +55,7 @@ class Easy_Header_Footer_Elementor {
 		}
 
 		if ( $is_elementor_callable ) {
-			self::$elementor_instance = Elementor\Plugin::instance();
+			self::$elementor_instance = \Elementor\Plugin::instance();
 
 			$this->file_includes();
 
@@ -87,13 +88,13 @@ class Easy_Header_Footer_Elementor {
 	 */
 	public function file_includes() {
 
-		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/admin/easy-ehf-admin.php';
-		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/easy-functions.php';
-		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/easy-ehf-canvas-compat.php';
-		require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/classes/core/conditions/easy-conditions-rules-fields.php';
+		require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/admin/easy-ehf-admin.php';
+		require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder//Classes/easy-functions.php';
+		require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/Classes/easy-ehf-canvas-compat.php';
+		require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/Classes/core/conditions/easy-conditions-rules-fields.php';
 
 		if ( defined( 'ICL_SITEPRESS_VERSION' ) || defined( 'POLYLANG_BASENAME' ) ) {
-			require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/compatibility/class-wpml-compatibility.php';
+			require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/compatibility/class-wpml-compatibility.php';
 		}
 	}
 
@@ -134,10 +135,10 @@ class Easy_Header_Footer_Elementor {
 
 			if ( '1' === $hfe_compatibility_option ) {
 				if ( ! class_exists( 'EE_HFE_Default_Compat' ) ) {
-					require_once EASYELEMENTS_DIR_PATH . 'header-footer-builder/compat/theme/easy-hfe-default-compat.php';
+					require_once EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/compat/theme/easy-hfe-default-compat.php';
 				}
 			} elseif ( '2' === $hfe_compatibility_option ) {
-				require EASYELEMENTS_DIR_PATH . 'header-footer-builder/compat/theme/easy-global-theme-compatibility.php';
+				require EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/compat/theme/easy-global-theme-compatibility.php';
 			}
 		}
 	}

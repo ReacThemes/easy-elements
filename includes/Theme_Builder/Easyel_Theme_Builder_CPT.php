@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Theme_Builder;
 /**
  * Easy Theme Builder - Custom Post Type Registration (Singleton)
  */
@@ -294,7 +295,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
          */
         public function easy_builder_enqueue_assets( $hook ) {
 
-            $assetsUrl = '/templates/theme-builder/assets/';
+            $assetsUrl = 'includes/Theme_Builder/assets/';
 
             wp_enqueue_style(
                 'easyel-builder-style',
@@ -326,7 +327,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
             wp_enqueue_script(
                 'easyel-builder-script',
-                EASYELEMENTS_DIR_URL . $assetsUrl. 'js/modal-popup.js',
+                EASYELEMENTS_DIR_URL  . $assetsUrl. 'js/modal-popup.js',
                 [ 'jquery' ],
                 EASYELEMENTS_VER,
                 true
@@ -539,7 +540,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
             $screen = get_current_screen();
             
 			ob_start();
-            require_once EASYELEMENTS_DIR_PATH . '/templates/theme-builder/popup-content.php';
+            require_once EASYELEMENTS_DIR_PATH . '/includes/Theme_Builder/popup-content.php';
 			$template = ob_get_clean();
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe because output is intended HTML.
 			echo $template;
@@ -688,12 +689,14 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         $main         = $cond['main'] ?? '';
                         $sub          = $cond['sub'] ?? '';
                         $child_sub    = $cond['child_sub'] ?? '';
+
                         $child_sub_label = '';
 
-                        if ( class_exists( 'EasyEL_Free_Pro_Unlock' ) ) {
-                            $instance = EasyEL_Free_Pro_Unlock::instance();
+                        if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyEL_Free_Pro_Unlock' ) ) {
 
-                            if ( is_callable( [ $instance, 'easyel_get_label_from_child_sub' ] ) ) {
+                            $instance = \EasyEL_Free_Pro_Unlock::instance();
+
+                            if ( $instance && method_exists( $instance, 'easyel_get_label_from_child_sub' ) ) {
                                 $child_sub_label = $instance->easyel_get_label_from_child_sub( $sub, $child_sub );
                             }
                         }
@@ -1207,7 +1210,5 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
         }
 
     }
-
-    // Initialize single instance
-    Easyel_Theme_Builder_CPT::instance();
+   
 }

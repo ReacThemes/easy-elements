@@ -9,6 +9,7 @@
  * @package Easy_Header_Footer
  */
 namespace EASY_EHF\Themes;
+use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
@@ -36,20 +37,20 @@ class EASY_EHF_Theme_Compatibility {
 			// Replace header.php.
 			add_action( 'get_header', [ $this, 'easyop_override_header' ] );
 
-			add_action( 'wp_body_open', [ 'Easy_Header_Footer_Elementor', 'get_header_content' ] );
-			add_action( 'hfe_fallback_header', [ 'Easy_Header_Footer_Elementor', 'get_header_content' ] );
+			add_action( 'wp_body_open', [ Easy_Header_Footer_Elementor::class, 'get_header_content' ] );
+			add_action( 'hfe_fallback_header', [ Easy_Header_Footer_Elementor::class, 'get_header_content' ] );
 		}
 
 		if ( ee_easy_header_enabled() && hfe_is_before_header_enabled() ) {
-			add_action( 'easy_header_before', [ 'Easy_Header_Footer_Elementor', 'get_before_header_content' ], 20 );
+			add_action( 'easy_header_before', [ Easy_Header_Footer_Elementor::class, 'get_before_header_content' ], 20 );
 		}
 
 		if ( ee_hfe_is_before_footer_enabled() ) {
-			add_action( 'wp_footer', [ 'Easy_Header_Footer_Elementor', 'get_before_footer_content' ], 20 );
+			add_action( 'wp_footer', [ Easy_Header_Footer_Elementor::class, 'get_before_footer_content' ], 20 );
 		}
 
 		if ( ee_easy_footer_enabled() ) {
-			add_action( 'wp_footer', [ 'Easy_Header_Footer_Elementor', 'get_footer_content' ], 50 );
+			add_action( 'wp_footer', [ Easy_Header_Footer_Elementor::class, 'get_footer_content' ], 50 );
 		}
 
 		if ( ee_easy_header_enabled() || ee_easy_footer_enabled() ) {

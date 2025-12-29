@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Widgets;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }

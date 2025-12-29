@@ -1,4 +1,5 @@
 <?php
+use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor;
 /**
  * Easy Elements Header Footer Builder Functions
  *

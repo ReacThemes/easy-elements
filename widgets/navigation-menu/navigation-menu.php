@@ -1,9 +1,11 @@
-<?php			
+<?php	
+namespace Easyel\EasyElements\Widgets;	
 use Elementor\Controls_Manager;
 use Elementor\Utils;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;   // Exit if accessed directly.
@@ -1941,7 +1943,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		'menu_id'     => 'menu-' . $this->get_nav_menu_index() . '-' . $this->get_id(),
 		'fallback_cb' => '__return_empty_string',
 		'container'   => '',
-		'walker'      => new Easyel_Menu_Walker(),
+		'walker'      => new \Easyel_Menu_Walker(),
 		'menu_last_item' => $settings['menu_last_item'],
 	];
 

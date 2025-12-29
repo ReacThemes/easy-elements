@@ -23,7 +23,6 @@ class Easy_Elements_Loader {
         });
     }
 
-    
     /**
      * Include necessary files
      */
@@ -32,7 +31,7 @@ class Easy_Elements_Loader {
         $includes = [
             'helpers' => [
                 'inc/class-assets.php',
-                'inc/helper.php',
+               // 'inc/helper.php',
                 'inc/canvas-content.php',
                 'inc/extension/class-easy-promo-helper.php',
                 'inc/extension/class-wrapper-link.php',
@@ -40,7 +39,6 @@ class Easy_Elements_Loader {
                 'inc/extension/global-jarallax/global-jarallax.php',
                 'inc/jaralax-control.php',
                 'inc/custom-code/easy-custom-code.php',
-                'easy-template-library/class-easy-elements-template-library.php',
                 'inc/extension/duplicator/easy-duplicator.php',
                 'inc/extension/pagepostexport/pagepostexport.php',
                 'inc/extension/visibility-control/class-easy-visibility-module.php',
@@ -48,19 +46,12 @@ class Easy_Elements_Loader {
                 'inc/extension/extension-hook/class-extension-hook.php',
                 'inc/class-custom-select2-ajax.php',
             ],
-            'admin' => [
-                'admin/settings.php',
-            ],
             'frontend' => [
                 'base.php',
-                'templates/theme-builder/easyel-builder-frontend.php',
             ],
-            'addons' => [
-               'header-footer-builder/classes/easy-header-footer.php',
-            ],
-            'cpt' => [
-               'templates/theme-builder/easy-theme-builder-post-type.php',
-            ],
+            // 'addons' => [
+            //    'includes/header-footer-builder/classes/easy-header-footer.php',
+            // ],
         ];
 
         foreach ( $includes as $group ) {

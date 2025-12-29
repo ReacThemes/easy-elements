@@ -1,9 +1,10 @@
 <?php
+namespace Easyel\EasyElements\Admin;
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class Easyel_Elements {
+class Admin_Settings {
 
     // Singleton instance
     private static $instance = null;
@@ -115,6 +116,15 @@ class Easyel_Elements {
             'manage_options',                          
             'edit.php?post_type=easy-offcanvas'
         );
+
+        $flush_needed = get_option( 'easyel_flush_rewrite_rules', true );
+
+        if ( $flush_needed ) {
+            flush_rewrite_rules(); // Flush permalink
+            update_option( 'easyel_flush_rewrite_rules', false ); // Mark as flushed
+        }
+
+
     }
 
     public function easyel_elements_register_settings() {
@@ -322,7 +332,7 @@ class Easyel_Elements {
 
         ?>
         <div class="easyel-overview-header">
-            <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'admin/img/easy-logo.png' ); ?>" alt="<?php echo esc_attr( 'logo' ); ?>">
+            <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'includes/Admin/img/easy-logo.png' ); ?>" alt="<?php echo esc_attr( 'logo' ); ?>">
 
         </div>
         <div class=" easyel-plugin-settings-wrapper">
@@ -381,10 +391,17 @@ class Easyel_Elements {
                             include $tab_file; 
                         } 
                        
-                        if ( class_exists('Easyel_License_Manager') &&  $tab_slug === 'activate_license'  ) {
-                            $manager = new Easyel_License_Manager();
-                            $manager->license_page_html();
+                        if (
+                            did_action( 'plugins_loaded' ) &&
+                            class_exists( '\Easyel_License_Manager' ) &&
+                            $tab_slug === 'activate_license'
+                        ) {
+                            $manager = new \Easyel_License_Manager();
+                            if ( method_exists( $manager, 'license_page_html' ) ) {
+                                $manager->license_page_html();
+                            }
                         }
+
 
                         ?>
                     </div>
@@ -407,7 +424,7 @@ class Easyel_Elements {
         // Enqueue admin JavaScript
         wp_enqueue_script(
             'easy-elements-admin',
-            plugin_dir_url(__DIR__) . 'assets/js/admin.js',
+            EASYELEMENTS_DIR_URL . 'assets/js/admin.js',
             ['jquery'],
             '1.0.0',
             true
@@ -1376,4 +1393,4 @@ class Easyel_Elements {
 }
 
 // Initialize the plugin
-Easyel_Elements::get_instance();
+Admin_Settings::get_instance();

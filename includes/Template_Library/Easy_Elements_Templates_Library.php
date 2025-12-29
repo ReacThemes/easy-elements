@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Template_Library;
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class Easy_Elements_Templates_Library {
@@ -13,7 +14,7 @@ class Easy_Elements_Templates_Library {
 	public function __construct() {
 
 		// get current module's url.
-		$this->assets_url = EASYELEMENTS_DIR_URL . 'easy-template-library/assets/';
+		$this->assets_url = EASYELEMENTS_DIR_URL . 'includes/Template_Library/assets/';
 
         // get current module's url.
 		$this->rest_url = self::SITE_URL . '/wp-json/rtTemplates/v1/templates';
@@ -63,12 +64,16 @@ class Easy_Elements_Templates_Library {
 
 	public function easy_editor_footer_script() { 
 
-		if ( class_exists('Easyel_License_Manager') ) {
-			$license_manager = new Easyel_License_Manager();
-			$status = $license_manager->check_license_validity();
-		} else {
-			$status = 'invalid';
+		$license_status = 'invalid';
+
+		if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
+			$license_manager = new \Easyel_License_Manager();
+
+			if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
+				$license_status = $license_manager->check_license_validity();
+			}
 		}
+
 		$is_pro = class_exists('Easy_Elements_Pro');
 		$license_page_url = admin_url('admin.php?page=easy-elements-license');
 		
@@ -85,7 +90,7 @@ class Easy_Elements_Templates_Library {
                 "apiUrl": "<?php echo esc_url( $this->rest_url); ?>",
                 "thumbnailPlaceholderUrl": "<?php echo  esc_url( $this->assets_url . 'img/about-img.jpg' ); ?>",
                 "templatesContainer": document.querySelector('#rtElementsTemplatesLibrary #elementor-template-library-templates-container'),
-				"licenseStatus": "<?php echo esc_js($status); ?>",
+				"licenseStatus": "<?php echo esc_js($license_status); ?>",
 				"proActive": "<?php echo $is_pro ? true : false; ?>",
 				"licensePageUrl": "<?php echo esc_url($license_page_url); ?>" 
             };
@@ -94,5 +99,3 @@ class Easy_Elements_Templates_Library {
 		<?php
 	}
 }
-
-Easy_Elements_Templates_Library::getInstance();

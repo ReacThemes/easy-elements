@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Repeater;
 use Elementor\Icons_Manager;

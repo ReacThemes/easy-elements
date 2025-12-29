@@ -5,7 +5,7 @@ $tab_slug = isset($current_tab) ? $current_tab : 'user_data';
 
 
 // assume this file is in the plugin root and fields/ is sibling
-include EASYELEMENTS_DIR_PATH . "admin/settings-framework/init.php";
+include EASYELEMENTS_DIR_PATH . "includes/Admin/settings-framework/init.php";
 $fields_dir = __DIR__ . '../settings-framework/fields';
 
 $fm = new Easyel_FieldManager($fields_dir);
@@ -79,7 +79,7 @@ $settings_fields = [
                         <?php 
                         } else {
                             
-                            // ✅ Single Field Support
+                            //  Single Field Support
                             $name = $field['name'];
                             $value = $settings[$name] ?? ($field['default'] ?? '');
                             $field['full_name'] = $name;

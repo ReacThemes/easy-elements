@@ -4,6 +4,7 @@
  */
 
 namespace EASY_EHF\Themes;
+use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
@@ -33,7 +34,7 @@ class EE_HFE_Default_Compat {
 		}
 
 		if ( ee_easy_header_enabled() && hfe_is_before_header_enabled() ) {
-			add_action( 'easy_header_before', [ 'Easy_Header_Footer_Elementor', 'get_before_header_content' ], 20 );
+			add_action( 'easy_header_before', [ Easy_Header_Footer_Elementor::class, 'get_before_header_content' ], 20 );
 		}
 
 		if ( ee_easy_footer_enabled() || ee_hfe_is_before_footer_enabled() ) {
@@ -47,7 +48,7 @@ class EE_HFE_Default_Compat {
 		}
 
 		if ( ee_hfe_is_before_footer_enabled() ) {
-			add_action( 'easy_footer_before', [ 'Easy_Header_Footer_Elementor', 'get_before_footer_content' ] );
+			add_action( 'easy_footer_before', [ Easy_Header_Footer_Elementor::class, 'get_before_footer_content' ] );
 		}
 	}
 
@@ -59,7 +60,7 @@ class EE_HFE_Default_Compat {
 	 * @return void
 	 */
 	public function easy_override_header() {
-		require EASYELEMENTS_DIR_PATH . 'header-footer-builder/compat/theme/easy-header.php';
+		require EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/compat/theme/easy-header.php';
 		$templates   = [];
 		$templates[] = 'header.php';
 		// Avoid running wp_head hooks again.
@@ -77,7 +78,7 @@ class EE_HFE_Default_Compat {
 	 * @return void
 	 */
 	public function easy_override_footer() {
-		require EASYELEMENTS_DIR_PATH . 'header-footer-builder/compat/theme/easy-footer.php';
+		require EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/compat/theme/easy-footer.php';
 		$templates   = [];
 		$templates[] = 'footer.php';
 		// Avoid running wp_footer hooks again.

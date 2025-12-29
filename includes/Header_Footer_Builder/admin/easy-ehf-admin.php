@@ -1,5 +1,6 @@
 <?php
 use EASY_EHF\Lib\EASY_EHF_Target_Rules_Fields;
+use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -40,8 +41,8 @@ class Easy_EHF_Admin {
 
 	/** Enqueue admin styles after Elementor editor loads. */
 	public static function easy_admin_enqueue_scripts( $hook ) {
-        $css_file_url = EASYELEMENTS_ASSETS_ADMIN . 'header-footer-builder/admin/assets/css/ehf-admin.css';
-        $css_file_path = EASYELEMENTS_DIR_PATH . 'header-footer-builder/admin/assets/css/ehf-admin.css';
+        $css_file_url = EASYELEMENTS_ASSETS_ADMIN . 'includes/Header_Footer_Builder/admin/assets/css/ehf-admin.css';
+        $css_file_path = EASYELEMENTS_DIR_PATH . 'includes/Header_Footer_Builder/admin/assets/css/ehf-admin.css';
         $version = file_exists($css_file_path) ? filemtime($css_file_path) : null;        
         wp_enqueue_style('easy-hfe-admin-styles', $css_file_url, array(), $version );
 	}
@@ -72,9 +73,9 @@ class Easy_EHF_Admin {
 	 */
 	public function easy_ehf_admin_scripts() {
 		// Absolute path to the CSS file
-		$css_file = EASYELEMENTS_PATH . 'header-footer-builder/admin/assets/css/ehf-admin.css';
+		$css_file = EASYELEMENTS_PATH . 'includes/Header_Footer_Builder/admin/assets/css/ehf-admin.css';
 		// URL to the CSS file
-		$css_url  = EASYELEMENTS_ASSETS_ADMIN . 'header-footer-builder/admin/assets/css/ehf-admin.css';
+		$css_url  = EASYELEMENTS_ASSETS_ADMIN . 'includes/Header_Footer_Builder/admin/assets/css/ehf-admin.css';
 		// Generate version from file modified time to avoid cache issues
 		$version = file_exists( $css_file ) ? filemtime( $css_file ) : '1.0.0';
 
