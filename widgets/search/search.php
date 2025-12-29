@@ -28,6 +28,19 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
         return [ 'search', 'input', 'field', 'click', 'text' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-search',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-search',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

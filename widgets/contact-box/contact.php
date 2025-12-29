@@ -29,6 +29,12 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
         return [ 'contact', 'text', 'info', 'address' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-contact-box',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_logo',

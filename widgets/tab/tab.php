@@ -22,6 +22,18 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
     public function get_keywords() {
         return [ 'tab', 'link', 'click', 'text' ];
     }
+
+    public function get_style_depends() {
+        return [
+            'eel-tab',
+        ];
+    }
+
+    public function get_script_depends() {
+        return [
+            'eel-tab',
+        ];
+    }
     
     protected function register_controls() {
 

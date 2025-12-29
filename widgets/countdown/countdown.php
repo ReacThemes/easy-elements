@@ -26,6 +26,18 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
       return [ 'Countdown', 'timer', 'schedule', 'time', 'day', 'hour', 'minute', 'second' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-countdown',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-countdown',
+        ];
+    }
+
 	protected function register_controls() {
 
 		$this->start_controls_section(

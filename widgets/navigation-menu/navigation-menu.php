@@ -16,6 +16,37 @@ require_once plugin_dir_path( __FILE__ ) . 'menu-walker.php';
  * Class Nav Menu.
  */
 class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
+
+	protected $script_handles = [];
+	public function __construct( $data = [], $args = null ) {
+		parent::__construct( $data, $args );
+
+		$js_files = [
+			'widgets/navigation-menu/js/navigation-menu.min.js',
+			'widgets/navigation-menu/js/eel-sticky-header.js',
+		];
+
+		foreach ( $js_files as $js ) {
+
+			$path = EASYELEMENTS_DIR_PATH . $js;
+
+			if ( file_exists( $path ) ) {
+
+				$handle = 'easyel-' . md5( $js );
+
+				wp_register_script(
+					$handle,
+					EASYELEMENTS_DIR_URL . $js,
+					[ 'jquery' ],
+					filemtime( $path ),
+					true
+				);
+
+				$this->script_handles[] = $handle;
+			}
+		}
+	}
+
 	/**
 	 * Menu index.
 	 *
@@ -76,6 +107,16 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 */
 	public function get_categories() {
 		return [ 'easyelements_header_footer_category' ];
+	}
+
+	public function get_style_depends() {
+        return [
+            'eel-navigation-menu',
+        ];
+    }
+
+	public function get_script_depends() {
+		return $this->script_handles;
 	}
 
 	/**

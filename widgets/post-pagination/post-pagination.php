@@ -36,6 +36,13 @@ class Easyel_Free_Post_Pagination_Widget extends \Elementor\Widget_Base {
 		return [ 'pagination', 'posts', 'next', 'prev', 'page', 'blog' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-post-pagination',
+        ];
+    }
+
+
 	protected function register_controls() {
 		// Content Tab
 		$this->start_controls_section(

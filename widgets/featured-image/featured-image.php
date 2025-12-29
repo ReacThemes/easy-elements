@@ -30,6 +30,13 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 	public function get_keywords() {
         return [ 'image', 'thumbnail', 'link', 'featured' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-featured-image',
+        ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

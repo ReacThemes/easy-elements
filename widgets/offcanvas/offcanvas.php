@@ -29,6 +29,19 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 	public function get_keywords() {
         return [ 'offcanvas', 'text', 'link', 'image' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-offcanvas',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-offcanvas',
+        ];
+    }
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_offcanvas',

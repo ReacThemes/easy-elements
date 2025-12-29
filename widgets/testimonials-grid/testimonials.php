@@ -29,6 +29,18 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         return [ 'testimonials', 'clients', 'feedback', 'partner', 'text' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-testimonials',
+        ];
+    }
+
+    public function get_script_depends() {
+        return [
+            'eel-testimonials',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_layout',

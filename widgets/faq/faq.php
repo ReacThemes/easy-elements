@@ -30,6 +30,19 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		return [ 'faq', 'accordion', 'question', 'answer', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-faq-accordion',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-faq-accordion',
+        ];
+    }
+
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_faq_content',

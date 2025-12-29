@@ -66,6 +66,19 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
         return [ 'login', 'register', 'from', 'text', 'form'  ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-login-register',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-login-register',
+        ];
+    }
+
+
 	/**
 	 * Register widget controls
 	 * 

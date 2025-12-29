@@ -29,6 +29,13 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
         return [ 'heading', 'title', 'link', 'click', 'text' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-heading',
+        ];
+    }
+
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'content_section',

@@ -28,6 +28,18 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
       return [ 'counter', 'funfact', 'counterup', 'count', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-counter',
+        ];
+    }
+
+	public function get_script_depends() {
+        return [
+            'eel-counter',
+        ];
+    }
+
 	protected function register_controls()
 	{
 		$this->start_controls_section(

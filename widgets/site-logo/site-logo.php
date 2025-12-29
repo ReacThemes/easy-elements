@@ -30,6 +30,13 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 	public function get_keywords() {
         return [ 'site', 'logo', 'link', 'image', 'text' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-site-logo',
+        ];
+    }
+
     
 	protected function register_controls() {
 		$this->start_controls_section( 'section_logo', [

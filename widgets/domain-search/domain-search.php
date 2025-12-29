@@ -56,6 +56,12 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
         return [ 'search', 'domain', 'input', 'click', 'text' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-domain-search',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             'domain_section',

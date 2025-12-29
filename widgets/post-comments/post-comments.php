@@ -33,6 +33,13 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		return [ 'comments', 'posts', 'next', 'prev', 'page', 'blog' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-post-comments',
+        ];
+    }
+
+
 	protected function register_controls() {
 		// button style
 		$this->start_controls_section(

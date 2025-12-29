@@ -27,6 +27,12 @@ class Easyel_Button_Widget extends \Elementor\Widget_Base {
         return [ 'button', 'link', 'click', 'text' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-button',
+        ];
+    }
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

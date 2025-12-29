@@ -31,6 +31,14 @@ class Easyel_Free_Post_Title_Widget extends \Elementor\Widget_Base {
 	public function get_keywords() {
         return [ 'post', 'title', 'link', 'click', 'text', 'heading' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'eel-post-title',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 	    $this->start_controls_section(

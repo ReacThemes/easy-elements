@@ -32,6 +32,13 @@ class Easyel_Service_List_Widget extends \Elementor\Widget_Base {
         return [ 'service', 'image', 'link', 'click', 'text' ];
     }
 
+	public function get_style_depends() {
+        return [
+            'eel-service-list',
+        ];
+    }
+
+
 	protected function register_controls() {
 
 		$this->start_controls_section(

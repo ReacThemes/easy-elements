@@ -64,6 +64,12 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         return [ 'blog', 'grid', 'post', 'news' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-blog-grid',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_grid',

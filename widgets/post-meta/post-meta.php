@@ -38,6 +38,13 @@ class Easyel_Free_Post_Meta_Widget extends \Elementor\Widget_Base {
 		return [ 'post', 'meta', 'author', 'date', 'category', 'comments', 'blog' ];
 	}
 
+	public function get_style_depends() {
+        return [
+            'eel-post-meta',
+        ];
+    }
+
+
 	protected function register_controls() {
 		// Content Tab
 		$this->register_content_controls();

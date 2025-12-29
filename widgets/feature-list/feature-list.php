@@ -26,6 +26,13 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
         return [ 'feature', 'list', 'icon', 'icon-box', 'text' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-feature-list',
+        ];
+    }
+
+
     protected function register_controls() {
 
         $this->start_controls_section(

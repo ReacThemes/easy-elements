@@ -26,6 +26,14 @@ class Easyel_Progress_Widget extends \Elementor\Widget_Base {
     public function get_keywords() {
         return [ 'progress', 'text', 'link', 'circle', 'text' ];
     }
+
+	public function get_style_depends() {
+        return [
+            'easyel-progress-bar',
+        ];
+    }
+
+
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_progress',

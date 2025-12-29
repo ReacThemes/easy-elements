@@ -69,6 +69,12 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         return [ 'blog', 'grid', 'post', 'news' ];
     }
 
+    public function get_style_depends() {
+        return [
+            'eel-archive-post',
+        ];
+    }
+
     protected function register_controls() {
         $this->start_controls_section(
             '_section_grid',
