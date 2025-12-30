@@ -1390,6 +1390,63 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     color: #fff;
 }
 
+/*custom font*/
+
+.easyel-custom-font {
+  font-family: "Inter", sans-serif;
+  color: #1e293b;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.easyel-custom-font-banner {
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+  color: #fff;
+  padding: 50px 40px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 40px;
+}
+
+.easyel-custom-font-banner h1 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.easyel-custom-font-banner p {
+  font-size: 15px;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.easyel-upgrade-btn-custom-font {
+  background: #fff;
+  color: #6d28d9;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.easyel-upgrade-btn-custom-font:hover {
+  background: #ede9fe;
+  color: #4c1d95;
+}
+
+.easyel-custom-font-page {
+    font-family: "Inter", sans-serif;
+    color: #1e293b;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
 /****************************/
    /* End Settings Area  */
 /****************************/

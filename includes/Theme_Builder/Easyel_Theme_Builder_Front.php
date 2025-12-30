@@ -8,7 +8,7 @@ class Easyel_Theme_Builder_Front {
 
     public static $instance = null;
 
-    public static function instance() {
+    public static function get_instance() {
         if ( null === self::$instance ) {
             self::$instance = new self();
         }

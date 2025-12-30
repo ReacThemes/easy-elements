@@ -28,6 +28,76 @@ final class Easyel_Elements_Elementor_Extension {
 
 		add_action( 'plugins_loaded', [ $this, "easyel_plugin_loaded" ] );
 
+		register_activation_hook( EASYELEMENTS_PATH, [ __CLASS__, 'easy_elements_activate' ] );
+
+		add_action('elementor/controls/register', function( $controls_manager ) {
+			$controls_manager->register(
+				new \Easyel\EasyElements\Utils\SearchSelect2()
+			);
+		});
+
+		\Easyel\EasyElements\Extensions\WrapperLink\EasyelWrapperLink::get_instance();
+
+	}
+
+	public static function easy_elements_activate() {
+
+		if ( class_exists( '\Easyel\EasyElements\Admin\Admin_Settings' ) ) {
+
+			$option_key_extension = 'easy_element_extensions';
+			$settings = get_option( $option_key_extension, [] );
+
+			$include_extension = array(
+				"enable_wrapper_link",
+				"enable_post_duplicator",
+				"enable_dynamic_content",
+			);
+
+			$fields2 = [];
+
+			if ( function_exists('easyel_get_extension_fields') ) {
+				$fields2 = easyel_get_extension_fields();
+			}
+
+			foreach ( $fields2 as $key => $data ) {
+
+				if ( array_key_exists( $key, $settings ) ) {
+					continue;
+				}
+
+				$settings[$key] = in_array( $key, $include_extension, true ) ? 1 : 0;
+			}
+
+			update_option( $option_key_extension, $settings );
+
+			$include_widget = array(
+				"easy_table",
+				"bmi_calculator",
+			);
+
+			$available_elements = \Easyel\EasyElements\Admin\Admin_Settings::get_instance()->easyel_elements_get_available_widgets();
+			$tab = 'widget';
+
+			foreach ( $available_elements as $key => $widget ) {
+
+				if ( isset( $widget['tab'] ) && $widget['tab'] === $tab ) {
+
+					$option_name = 'easy_element_' . $tab . '_' . $key;
+
+					$existing_value = get_option( $option_name, null );
+
+					if ( $existing_value !== null ) {
+						continue; 
+					}
+
+					if ( in_array( $key, $include_widget, true ) ) {
+						add_option( $option_name, '0' );
+					}
+				}
+			}
+		}
+
+		flush_rewrite_rules();
 	}
 
 	function easyel_admin_promo_notice() {
@@ -84,24 +154,35 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'easy_footer', [ $this, 'easyel_after_content_container_hfe' ], 5 );
 
 		add_action( 'admin_notices', [ $this, 'easyelements_admin_notice_missing_elementor' ] );
-
-		\Easyel\EasyElements\Admin\Admin_Settings::get_instance();	
-
 	}
 
 	public function easyel_plugin_loaded () {
+
+		\Easyel\EasyElements\Utils\Enqueue::get_instance();
+		\Easyel\EasyElements\Utils\QueryHelper::get_instance();
 
 		if( is_admin() ) {
 			\Easyel\EasyElements\Admin\Admin_Settings::get_instance();	
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
-			\Easyel\EasyElements\Template_Library\Easy_Elements_Templates_Library::getInstance();	
-			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::instance();
+			\Easyel\EasyElements\Template_Library\Easyel_Templates_Library::get_instance();	
+			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::get_instance();
 		}
 
-		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_CPT::instance();
-		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_Front::instance();
+		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_CPT::get_instance();
+		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_Front::get_instance();
+
+		\Easyel\EasyElements\PostType\OffcanvasPostType::get_instance();
+		\Easyel\EasyElements\CustomCode\Easyel_Custom_Code::get_instance();
+		\Easyel\EasyElements\Extensions\ExtensionHook\ExtensionModule::get_instance();
+		\Easyel\EasyElements\Extensions\CustomCss\EasyelCustomCss::get_instance()->init();
+		\Easyel\EasyElements\Extensions\Duplicator\EasyelDuplicator::get_instance();
+		\Easyel\EasyElements\Extensions\SettingExport\EasyelExport::get_instance();
+		\Easyel\EasyElements\Extensions\LiveCopy\CopyPaste::get_instance();
+		\Easyel\EasyElements\Extensions\VisibilityControl\VisibilityModule::get_instance();
+		\Easyel\EasyElements\Extensions\Jarallax\JaralaxControl::get_instance()->init();
+		\Easyel\EasyElements\Extensions\Jarallax\GlobalJarallax::get_instance();;
 
 		if ( ! class_exists( '\Appsero\Client' ) ) {
 			return;

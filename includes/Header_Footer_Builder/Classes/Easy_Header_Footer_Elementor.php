@@ -31,7 +31,7 @@ class Easy_Header_Footer_Elementor {
 	 *
 	 * @return Easy_Header_Footer_Elementor Instance of Easy_Header_Footer_Elementor
 	 */
-	public static function instance() {
+	public static function get_instance() {
 		if ( ! isset( self::$instance ) ) {
 			self::$instance = new self();
 		}

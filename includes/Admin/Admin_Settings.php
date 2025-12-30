@@ -87,7 +87,10 @@ class Admin_Settings {
         $submenu[$slug][] = [ __('Overview', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#overview' ];
         $submenu[$slug][] = [ __('Widgets', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#widget' ];
         $submenu[$slug][] = [ __('All Extensions', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#extensions' ];
-        $submenu[$slug][] = [ __('Activate License', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#activate_license' ];
+
+        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : 
+            $submenu[$slug][] = [ __('Activate License', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#activate_license' ];
+        endif;
 
         // Header & Footer Submenu
         add_submenu_page(
@@ -342,7 +345,9 @@ class Admin_Settings {
                     <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                     <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
                     <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-setting"></i><?php esc_html_e('API Settings','easy-elements'); ?></a>
-                     <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
+                    <?php if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : ?>
+                    <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
+                    <?php endif; ?>
                     <div class="easyel-tab-pro-link">
                         <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
                             <i class="easyelIcon-crown"></i>
@@ -385,7 +390,7 @@ class Admin_Settings {
                         <?php endif; ?>
                         <?php 
 
-                        $tab_file = EASYELEMENTS_DIR_PATH . '/admin/settingstab/tab-' . $tab_slug . '.php';
+                        $tab_file = EASYELEMENTS_DIR_PATH . 'includes/Admin/settingstab/tab-' . $tab_slug . '.php';
                        
                         if ( file_exists( $tab_file ) ) {
                             include $tab_file; 
@@ -1239,11 +1244,31 @@ class Admin_Settings {
     function easyel_custom_fonts_page_html() {
         if ( ! current_user_can( 'manage_options' ) ) return;
 
-        if ( ! defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) || ! EASY_ELEMENTS_PRO_ACTIVE ) {
-            echo '<div class="wrap"><h1>' . esc_html__( 'Upload Custom Fonts', 'easy-elements' ) . '</h1>';
-            echo '<p>' . esc_html__( 'This feature is available in Easy Elements Pro. Please install and activate the Pro version to use it.', 'easy-elements' ) . '</p>';
-            echo '</div>';
-            return;
+        if ( ! defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) || ! EASY_ELEMENTS_PRO_ACTIVE ) { ?>
+        <div class="easyel-custom-font-page">
+            <div class="easyel-custom-font-banner">
+                <div class="easyel-custom-font-banner-content">
+                    <h1><?php esc_html_e( 'Custom Fonts', 'easy-elements' ); ?></h1>
+
+                    <p>
+                        <?php esc_html_e(
+                            'Upload and manage custom fonts.',
+                            'easy-elements'
+                        ); ?>
+                    </p>
+                    <p>Upload TTF, OTF, WOFF</p>
+                    <a
+                        href="https://wpeasyelements.com/pricing/"
+                        target="_blank"
+                        class="easyel-upgrade-btn-custom-font"
+                    >
+                        <?php esc_html_e( 'Upgrade to Pro', 'easy-elements' ); ?>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <?php 
+        return;
         }
 
         easyel_pro_custom_fonts_page();

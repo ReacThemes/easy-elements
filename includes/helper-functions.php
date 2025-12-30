@@ -80,49 +80,49 @@ function easyel_get_extension_fields() {
     $fields = [
         'enable_cursor' => [
             'label'   => __('Magic Cursor', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/magic-cursor.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/magic-cursor.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_sticky_elements' => [
             'label'   => __('Sticky Elements', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/sticky-elements.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/sticky-elements.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_cursor_hover_effect' => [
             'label'   => __('Cursor Hover Effect', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/cursor-hover-effect.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/cursor-hover-effect.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_cursor_move_effect' => [
             'label'   => __('Cursor Move Effect', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/cursor-move-effect.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/cursor-move-effect.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_scroll_trigger' => [
             'label'   => __('ScrollTrigger', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/scrolltrigger.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/scrolltrigger.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_parallax_image' => [
             'label'   => __('Background Parallax', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/background-parallax.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/background-parallax.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_drawsvg' => [
             'label'   => __('DrawSVG', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/drawsvg.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/drawsvg.svg',
             'is_pro'  => true,
             'upcoming' => true,
             'group' => 'GSAP Extensions',
@@ -130,7 +130,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_image_3d_effect' => [
             'label'   => __('Image 3D Effect', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/image-3d-effect.svg',
             'is_pro'  => true,
             'upcoming' => true,
             'group' => 'GSAP Extensions',
@@ -139,7 +139,7 @@ function easyel_get_extension_fields() {
 
         'enable_smooth_scroller' => [
             'label'   => __('Scroll Smoother', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/image-3d-effect.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'GSAP Extensions',
@@ -148,7 +148,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_bounce_animation' => [
             'label'   => __('Bounce Animation', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/image-3d-effect.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/image-3d-effect.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'GSAP Extensions',
@@ -158,7 +158,7 @@ function easyel_get_extension_fields() {
         
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/wrapper-link.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/wrapper-link.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/wrapper-link/',
@@ -167,7 +167,7 @@ function easyel_get_extension_fields() {
 
         'enable_post_duplicator' => [
             'label'   => __('Duplicator', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/duplicator.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/duplicator.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/docs/post-page-duplicate/',
@@ -176,7 +176,7 @@ function easyel_get_extension_fields() {
 
         'enable_postpage_export' => [
             'label'   => __('Easy Export', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/duplicator.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/duplicator.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
@@ -185,35 +185,35 @@ function easyel_get_extension_fields() {
 
         'enable_visibility_control' => [
             'label'   => __('Visibility Control', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/visibility-control.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/visibility-control.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_dynamic_content' => [
             'label'   => __('Dynamic Content', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/dynamic-content.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/dynamic-content.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_live_copy_paste' => [
             'label'   => __('Live Copy Paste', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_easy_custom_css' => [
             'label'   => __('Custom CSS', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/easy-custom-css.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/easy-custom-css.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/',
         ],
         'enable_global_badge' => [
             'label'   => __('Global Badge', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/global-badge/',
@@ -387,8 +387,6 @@ if ( ! function_exists( 'easyel_get_hierarchical_taxonomies_by_post_type' ) ) {
         return $map;
     }
 }
-
-
 
 if ( ! function_exists('easyel_theme_builder_child_options') ) {
     /**

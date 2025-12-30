@@ -30,7 +30,7 @@ define( 'EASYELEMENTS_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'EASYELEMENTS_DIR_URL', plugin_dir_url( __FILE__ ) );
 define( 'EASYELEMENTS_ASSETS_URL', EASYELEMENTS_DIR_URL . 'assets/' );
 define( 'EASYELEMENTS_URL', plugins_url( '/', __FILE__ ) );
-define( 'EASYELEMENTS_PATH', plugin_basename( __FILE__ ) );
+define( 'EASYELEMENTS_PATH', plugin_basename( EASYELEMENTS_FILE ) );
 define( 'EASYELEMENTS_DOMAIN', trailingslashit( 'https://wpeasyelements.com/' ) );
 define( 'EASYELEMENTS_URL_ADMIN', plugin_dir_url( __FILE__ ) );
 define( 'EASYELEMENTS_ASSETS_ADMIN', trailingslashit( EASYELEMENTS_URL_ADMIN ) );
@@ -41,66 +41,4 @@ if ( ! defined( 'EASY_EXTENSION_BADGE' ) ) {
 
 require_once __DIR__ . '/vendor/autoload.php';
 
-require_once EASYELEMENTS_DIR_PATH  . 'inc/class-loader.php';
-
-register_activation_hook( EASYELEMENTS_FILE, 'easy_elements_activate' );
-
-function easy_elements_activate() {
-
-    if ( class_exists( 'Easyel_Elements' ) ) {
-
-        $option_key_extension = 'easy_element_extensions';
-        $settings = get_option( $option_key_extension, [] );
-
-        $include_extension = array(
-            "enable_wrapper_link",
-            "enable_post_duplicator",
-            "enable_dynamic_content",
-        );
-
-        $fields2 = [];
-
-        if ( function_exists('easyel_get_extension_fields') ) {
-            $fields2 = easyel_get_extension_fields();
-        }
-
-        foreach ( $fields2 as $key => $data ) {
-
-            if ( array_key_exists( $key, $settings ) ) {
-                continue;
-            }
-
-            $settings[$key] = in_array( $key, $include_extension, true ) ? 1 : 0;
-        }
-
-        update_option( $option_key_extension, $settings );
-
-        $include_widget = array(
-            "easy_table",
-            "bmi_calculator",
-        );
-
-        $available_elements = Easyel_Elements::get_instance()->easyel_elements_get_available_widgets();
-        $tab = 'widget';
-
-        foreach ( $available_elements as $key => $widget ) {
-
-            if ( isset( $widget['tab'] ) && $widget['tab'] === $tab ) {
-
-                $option_name = 'easy_element_' . $tab . '_' . $key;
-
-                $existing_value = get_option( $option_name, null );
-
-                if ( $existing_value !== null ) {
-                    continue; 
-                }
-
-                if ( in_array( $key, $include_widget, true ) ) {
-                    add_option( $option_name, '0' );
-                }
-            }
-        }
-    }
-
-    flush_rewrite_rules();
-}
+require_once EASYELEMENTS_DIR_PATH  . 'base.php';
