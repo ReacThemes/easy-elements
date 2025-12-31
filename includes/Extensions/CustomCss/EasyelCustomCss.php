@@ -51,7 +51,13 @@ class EasyelCustomCss {
             self::easy_add_free_promo_section( $element );
         } else {
             if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_easy_custom_css' ) ) {
-                \Easy_Elements_Custom_CSS_Module_Pro::easy_add_custom_css_section( $element );
+
+                if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                            
+        	    } else {
+                    \Easy_Elements_Custom_CSS_Module_Pro::easy_add_custom_css_section( $element );
+                }
+                
             }
             
         }

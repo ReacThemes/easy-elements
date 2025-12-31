@@ -692,12 +692,16 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
                         $child_sub_label = '';
 
-                        if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyEL_Free_Pro_Unlock' ) ) {
+                        if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                            
+                        } else {
+                            if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyEL_Free_Pro_Unlock' ) ) {
 
-                            $instance = \EasyEL_Free_Pro_Unlock::instance();
+                                $instance = \EasyEL_Free_Pro_Unlock::instance();
 
-                            if ( $instance && method_exists( $instance, 'easyel_get_label_from_child_sub' ) ) {
-                                $child_sub_label = $instance->easyel_get_label_from_child_sub( $sub, $child_sub );
+                                if ( $instance && method_exists( $instance, 'easyel_get_label_from_child_sub' ) ) {
+                                    $child_sub_label = $instance->easyel_get_label_from_child_sub( $sub, $child_sub );
+                                }
                             }
                         }
 

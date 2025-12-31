@@ -75,9 +75,15 @@ class CopyPaste {
 
             HookControl::register_controls( $element, "live_copy_promo_key" );
         } else {
-            if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( 'Easy_Live_Copy_Paste_Pro' ) ) {
-                \Easy_Live_Copy_Paste_Pro::easy_live_copy_register_controls_pro( $element, $args );
+
+            if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                            
+        	} else {
+                if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( 'Easy_Live_Copy_Paste_Pro' ) ) {
+                    \Easy_Live_Copy_Paste_Pro::easy_live_copy_register_controls_pro( $element, $args );
+                }
             }
+           
         }
     } 
 }

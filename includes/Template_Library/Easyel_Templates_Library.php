@@ -66,12 +66,16 @@ class Easyel_Templates_Library {
 
 		$license_status = 'invalid';
 
-		if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
-			$license_manager = new \Easyel_License_Manager();
+		if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                            
+        } else {
+			if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
+				$license_manager = new \Easyel_License_Manager();
 
-			if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
-				$license_status = $license_manager->check_license_validity();
-			}
+				if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
+					$license_status = $license_manager->check_license_validity();
+				}
+			} 
 		}
 
 		$is_pro = class_exists('Easy_Elements_Pro');

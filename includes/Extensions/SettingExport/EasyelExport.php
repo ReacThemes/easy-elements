@@ -16,9 +16,9 @@ final class EasyelExport {
 
 	private function __construct() {
 
-        // if ( function_exists( 'easy_element_is_enabled' ) &&  ! easy_element_is_enabled( 'enable_postpage_export' ) ) {
-        //     return;
-        // }
+        if ( function_exists( 'easy_element_is_enabled' ) &&  ! easy_element_is_enabled( 'enable_postpage_export' ) ) {
+            return;
+        }
 
 		add_action( 'admin_bar_menu', [ $this, 'easyel_add_export_button' ], 100 );
 

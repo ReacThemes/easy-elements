@@ -54,7 +54,13 @@ class VisibilityModule {
 			HookControl::register_controls( $element ,"easyel_visibility_control_sec");
 		} else {
 			if ( did_action( 'plugins_loaded' ) &&  function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_visibility_control' ) ) {
-				\Easy_Visibility_Module_Pro::easy_add_visibility_section_control( $element, $args );
+
+				if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                            
+        		} else {
+					\Easy_Visibility_Module_Pro::easy_add_visibility_section_control( $element, $args );
+				}
+				
 			}
 		}
 	}
