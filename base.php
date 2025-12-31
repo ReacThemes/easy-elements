@@ -26,6 +26,8 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'admin_notices', [ $this, 'easyel_admin_promo_notice' ] , 0 );
 		add_action( 'admin_init', [ $this, 'easyel_admin_promo_notice_dismiss_handler' ] );
 
+		add_filter('plugin_action_links_'.EASYELEMENTS_PATH,[ $this,'easyel_setting_page_link' ] );
+
 		add_action( 'plugins_loaded', [ $this, "easyel_plugin_loaded" ] );
 
 		register_activation_hook( EASYELEMENTS_PATH, [ __CLASS__, 'easy_elements_activate' ] );
@@ -556,6 +558,12 @@ final class Easyel_Elements_Elementor_Extension {
 				}
 			}
 		}
+	}
+
+	public function easyel_setting_page_link( $links ) {
+		$action_link = sprintf("<a href='%s'>%s</a>",admin_url('admin.php?page=easy-elements-dashboard'),__('Settings','easy-elements'));
+		array_push( $links,$action_link );
+		return $links;
 	}
 
 }
