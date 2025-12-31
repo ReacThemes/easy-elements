@@ -7,9 +7,6 @@ use Elementor\Group_Control_Box_Shadow;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-if( class_exists("\Easyel_Free_Post_Author_Info_Widget")) {
-	return;
-}
 
 class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 	public function get_name() {

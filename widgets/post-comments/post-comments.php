@@ -8,10 +8,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("\Easyel_Free_Post_Comments_Widget")) {
-	return;
-}
-
 class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 
 	public function get_name() {

@@ -7,10 +7,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("\Easyel_free_Featured_Image_Widget")) {
-	return;
-}
-
 class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 
 	public function get_name() {

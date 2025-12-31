@@ -7,10 +7,6 @@ use Elementor\Group_Control_Image_Size;
 
 defined( 'ABSPATH' ) || die();
 
-if( class_exists("\Easyel_Free_Archive_Post__Widget")) { 
-    return;
-}
-
 class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
     protected function get_all_posts() {
        $posts = get_posts( [ 'numberposts' => -1 ] );

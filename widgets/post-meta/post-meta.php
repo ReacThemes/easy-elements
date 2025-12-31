@@ -13,10 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("\Easyel_Free_Post_Meta_Widget")) {
-	return;
-}
-
 class Easyel_Free_Post_Meta_Widget extends \Elementor\Widget_Base {
 
 	public function get_name() {

@@ -10,10 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("\Easyel_Free_Post_Pagination_Widget")) {
-	return;
-}
-
 class Easyel_Free_Post_Pagination_Widget extends \Elementor\Widget_Base {
 
 
