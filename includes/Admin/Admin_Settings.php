@@ -334,85 +334,90 @@ class Admin_Settings {
         $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
 
         ?>
-        <div class="easyel-overview-header">
-            <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'includes/Admin/img/easy-logo.png' ); ?>" alt="<?php echo esc_attr( 'logo' ); ?>">
+        <div class="easyel-plugin-main-settings-page">
+            <div class="easyel-saving-indicator">
+                Saving...
+            </div>
+            <div class="easyel-overview-header">
+                <img src="<?php echo esc_url( EASYELEMENTS_DIR_URL . 'includes/Admin/img/easy-logo.png' ); ?>" alt="<?php echo esc_attr( 'logo' ); ?>">
 
-        </div>
-        <div class=" easyel-plugin-settings-wrapper">
-            <div class="easyel-nav-tab-item">
-                <div class="easyel-nav-tab-wrapper easyel-border-radius-20">
-                    <a href="#overview" class="easyel-nav-tab easyel-nav-tab-active" data-tab="overview"><i class="easyelIcon-home"></i> <?php esc_html_e ('Overview','easy-elements'); ?></a>
-                    <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
-                    <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
-                    <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-setting"></i><?php esc_html_e('API Settings','easy-elements'); ?></a>
-                    <?php if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : ?>
-                    <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
-                    <?php endif; ?>
-                    <div class="easyel-tab-pro-link">
-                        <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
-                            <i class="easyelIcon-crown"></i>
-                            <?php esc_html_e('Go Premium','easy-elements'); ?>
-                        </a>
+            </div>
+            <div class=" easyel-plugin-settings-wrapper">
+                <div class="easyel-nav-tab-item">
+                    <div class="easyel-nav-tab-wrapper easyel-border-radius-20">
+                        <a href="#overview" class="easyel-nav-tab easyel-nav-tab-active" data-tab="overview"><i class="easyelIcon-home"></i> <?php esc_html_e ('Overview','easy-elements'); ?></a>
+                        <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
+                        <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
+                        <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-setting"></i><?php esc_html_e('API Settings','easy-elements'); ?></a>
+                        <?php if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : ?>
+                        <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
+                        <?php endif; ?>
+                        <div class="easyel-tab-pro-link">
+                            <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
+                                <i class="easyelIcon-crown"></i>
+                                <?php esc_html_e('Go Premium','easy-elements'); ?>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <!-- Status Messages -->
-            <div id="bulk-action-message" class="notice" style="display: none;"></div>
+                <!-- Status Messages -->
+                <div id="bulk-action-message" class="notice" style="display: none;"></div>
 
-            <!-- Tab Content -->
-            <div id="easyel-tab-content">
-                <?php foreach ( $easyel_tabs as $tab_slug => $tab_label ) : ?>
-                    <div id="tab-<?php echo esc_attr($tab_slug); ?>" 
-                        class="easyel-tab-panel easyel-border-radius-20 <?php echo esc_attr($tab_slug); ?>" 
-                        style="<?php echo $tab_slug === 'overview' ? '' : 'display:none;'; ?>">
+                <!-- Tab Content -->
+                <div id="easyel-tab-content">
+                    <?php foreach ( $easyel_tabs as $tab_slug => $tab_label ) : ?>
+                        <div id="tab-<?php echo esc_attr($tab_slug); ?>" 
+                            class="easyel-tab-panel easyel-border-radius-20 <?php echo esc_attr($tab_slug); ?>" 
+                            style="<?php echo $tab_slug === 'overview' ? '' : 'display:none;'; ?>">
 
-                        <?php 
-                        if ( $tab_slug === 'widget' ) : ?>
-                            <div class="easyel-addon-search easyel-dflex easyel-justify-between">
-                                <div class="easyel-widget-filter">
-                                    <h1 class="easyel-dashboard-heading"><?php esc_html_e('Widgets','easy-elements');?></h1>
-                                    <div class="easyel-widget-filter-button">
-                                        <button type="button" id="easyel_all" class="easyel-action-btn active" data-filter="easyel_all"><?php esc_html_e('All', 'easy-elements'); ?></button>
-                                        <button type="button" id="easyel_free" class="easyel-action-btn" data-filter="easyel_free"><?php esc_html_e('Free', 'easy-elements'); ?></button>
-                                        <button type="button" id="easyel_pro" class="easyel-action-btn" data-filter="easyel_pro"><?php esc_html_e('Pro', 'easy-elements'); ?></button>
+                            <?php 
+                            if ( $tab_slug === 'widget' ) : ?>
+                                <div class="easyel-addon-search easyel-dflex easyel-justify-between">
+                                    <div class="easyel-widget-filter">
+                                        <h1 class="easyel-dashboard-heading"><?php esc_html_e('Widgets','easy-elements');?></h1>
+                                        <div class="easyel-widget-filter-button">
+                                            <button type="button" id="easyel_all" class="easyel-action-btn active" data-filter="easyel_all"><?php esc_html_e('All', 'easy-elements'); ?></button>
+                                            <button type="button" id="easyel_free" class="easyel-action-btn" data-filter="easyel_free"><?php esc_html_e('Free', 'easy-elements'); ?></button>
+                                            <button type="button" id="easyel_pro" class="easyel-action-btn" data-filter="easyel_pro"><?php esc_html_e('Pro', 'easy-elements'); ?></button>
+                                        </div>
+                                    </div>
+                                    <div class="easyel-widget-search-enable">
+                                        <div class="easyel-widget-activeDeactivate-button">
+                                            <button type="button" id="activate-all-btn"><?php esc_html_e('Activate All', 'easy-elements'); ?></button>
+                                            <button type="button" id="deactivate-all-btn"><?php esc_html_e('Deactivate All', 'easy-elements'); ?></button>
+                                        </div>
+                                        <?php if ( $tab_slug === 'widget' ) { ?>
+                                            <input type="text" id="element-search" placeholder="<?php esc_attr_e('Search widgets...', 'easy-elements'); ?>">
+                                        <?php } ?>
                                     </div>
                                 </div>
-                                <div class="easyel-widget-search-enable">
-                                    <div class="easyel-widget-activeDeactivate-button">
-                                        <button type="button" id="activate-all-btn"><?php esc_html_e('Activate All', 'easy-elements'); ?></button>
-                                        <button type="button" id="deactivate-all-btn"><?php esc_html_e('Deactivate All', 'easy-elements'); ?></button>
-                                    </div>
-                                    <?php if ( $tab_slug === 'widget' ) { ?>
-                                        <input type="text" id="element-search" placeholder="<?php esc_attr_e('Search widgets...', 'easy-elements'); ?>">
-                                    <?php } ?>
-                                </div>
-                            </div>
-                        <?php endif; ?>
-                        <?php 
+                            <?php endif; ?>
+                            <?php 
 
-                        $tab_file = EASYELEMENTS_DIR_PATH . 'includes/Admin/settingstab/tab-' . $tab_slug . '.php';
-                       
-                        if ( file_exists( $tab_file ) ) {
-                            include $tab_file; 
-                        } 
-                       
-                        if (
-                            did_action( 'plugins_loaded' ) &&
-                            class_exists( '\Easyel_License_Manager' ) &&
-                            $tab_slug === 'activate_license'
-                        ) {
-                            $manager = new \Easyel_License_Manager();
-                            if ( method_exists( $manager, 'license_page_html' ) ) {
-                                $manager->license_page_html();
+                            $tab_file = EASYELEMENTS_DIR_PATH . 'includes/Admin/settingstab/tab-' . $tab_slug . '.php';
+                        
+                            if ( file_exists( $tab_file ) ) {
+                                include $tab_file; 
+                            } 
+                        
+                            if (
+                                did_action( 'plugins_loaded' ) &&
+                                class_exists( '\Easyel_License_Manager' ) &&
+                                $tab_slug === 'activate_license'
+                            ) {
+                                $manager = new \Easyel_License_Manager();
+                                if ( method_exists( $manager, 'license_page_html' ) ) {
+                                    $manager->license_page_html();
+                                }
                             }
-                        }
 
 
-                        ?>
-                    </div>
-                <?php endforeach; ?>
+                            ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+
             </div>
-
         </div>
 
         <!-- JavaScript functionality is handled by admin.js -->
