@@ -6,7 +6,7 @@ use Elementor\Responsive_Control;
 use Elementor\Group_Control_Image_Size;
 
 defined( 'ABSPATH' ) || die();
-if ( ! class_exists( 'Easyel_Process_lists_Widget' ) ) {
+if ( ! class_exists( '\Easyel_Process_lists_Widget' ) ) {
     class Easyel_Process_lists_Widget extends \Elementor\Widget_Base {
 
         public function get_name() {

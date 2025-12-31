@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Free_Post_Meta_Widget")) {
+if( class_exists("\Easyel_Free_Post_Meta_Widget")) {
 	return;
 }
 

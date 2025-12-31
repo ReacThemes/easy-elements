@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Free_Post_Title_Widget")) {
+if( class_exists("\Easyel_Free_Post_Title_Widget")) {
 	return;
 }
 

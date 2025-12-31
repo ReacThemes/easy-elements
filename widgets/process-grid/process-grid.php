@@ -8,7 +8,7 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
 defined( 'ABSPATH' ) || die();
-if ( ! class_exists( 'Easyel_Process_Grid_Widget' ) ) {
+if ( ! class_exists( '\Easyel_Process_Grid_Widget' ) ) {
     class Easyel_Process_Grid_Widget extends \Elementor\Widget_Base {
 
         public function get_name() {

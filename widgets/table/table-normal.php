@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @since 1.0.0
  */
-if( !class_exists("Easyel_Table_Elementor_Widget") ) {
+if( !class_exists("\Easyel_Table_Elementor_Widget") ) {
 	class Easyel_Table_Elementor_Widget extends \Elementor\Widget_Base {
 
 

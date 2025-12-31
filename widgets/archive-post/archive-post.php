@@ -7,7 +7,7 @@ use Elementor\Group_Control_Image_Size;
 
 defined( 'ABSPATH' ) || die();
 
-if( class_exists("Easyel_Free_Archive_Post__Widget")) {
+if( class_exists("\Easyel_Free_Archive_Post__Widget")) { 
     return;
 }
 

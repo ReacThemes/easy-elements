@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if( class_exists("Easyel_Free_Post_Pagination_Widget")) {
+if( class_exists("\Easyel_Free_Post_Pagination_Widget")) {
 	return;
 }
 
