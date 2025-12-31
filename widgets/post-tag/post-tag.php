@@ -23,7 +23,7 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_categories() {
-		return [ 'easyelements_category_pro' ];
+		return [ 'easyelements_category' ];
 	}
 
 	public function get_keywords() {

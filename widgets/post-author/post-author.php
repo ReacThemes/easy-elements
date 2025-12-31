@@ -22,7 +22,7 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return [ 'easyelements_category_pro' ];
+		return [ 'easyelements_category' ];
 	}
 
 	public function get_keywords() {

@@ -532,12 +532,12 @@ final class Easyel_Elements_Elementor_Extension {
 			],
 			'login_register' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Login_Register_Widget',
-				'file'  => __DIR__ . '/widgets/login-register/login-register.php',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/login-register/login-register.php',
 				'tab'   => 'widget',
 			],
 			'feature_list' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Feature_List__Widget',
-				'file'  => __DIR__ . '/widgets/feature-list/feature-list.php',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/feature-list/feature-list.php',
 				'tab'   => 'widget',
 			],
 		];
