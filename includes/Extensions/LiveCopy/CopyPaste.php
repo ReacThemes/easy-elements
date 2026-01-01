@@ -77,7 +77,10 @@ class CopyPaste {
         } else {
 
             if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
-                            
+                if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( '\EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro' ) ) {
+                    $instance = \EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro::get_instance();
+                    $instance->easy_live_copy_register_controls_pro( $element, $args );
+                }
         	} else {
                 if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( 'Easy_Live_Copy_Paste_Pro' ) ) {
                     \Easy_Live_Copy_Paste_Pro::easy_live_copy_register_controls_pro( $element, $args );

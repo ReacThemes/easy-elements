@@ -693,7 +693,15 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
                         $child_sub_label = '';
 
                         if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
-                            
+                            if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro' ) ) {
+
+                                $instance = \EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro::get_instance();
+
+                                if ( $instance && method_exists( $instance, 'easyel_get_label_from_child_sub' ) ) {
+                                    $child_sub_label = $instance->easyel_get_label_from_child_sub( $sub, $child_sub );
+                                }
+                            }
+
                         } else {
                             if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyEL_Free_Pro_Unlock' ) ) {
 

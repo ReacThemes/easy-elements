@@ -106,6 +106,15 @@ class Easyel_Theme_Builder_Front {
     public function check_conditions( $type, $conditions ) {
 
         if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+
+            if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro' ) ) {
+
+                $instance = \EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro::get_instance();
+
+                if ( $instance && method_exists( $instance, 'check_conditions_pro' ) ) {
+                   return $instance->check_conditions_pro( $type, $conditions );
+                }
+            }
                             
         } else {
             if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyEL_Free_Pro_Unlock' ) ) {

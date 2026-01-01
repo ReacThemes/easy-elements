@@ -53,7 +53,11 @@ class EasyelCustomCss {
             if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_easy_custom_css' ) ) {
 
                 if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
-                            
+
+                    if(  class_exists( '\EasyElements_Elementor\Pro\Extension\CustomCss\CustomCssPro' ) ) {
+                        \EasyElements_Elementor\Pro\Extension\CustomCss\CustomCssPro::get_instance()->easy_add_custom_css_section(  $element );
+                    }
+      
         	    } else {
                     \Easy_Elements_Custom_CSS_Module_Pro::easy_add_custom_css_section( $element );
                 }

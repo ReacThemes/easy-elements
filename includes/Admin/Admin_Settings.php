@@ -14,7 +14,8 @@ class Admin_Settings {
         
         // Custom Font Load Free
 
-        add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu' ) );
+        add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu' )  );
+        add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu2' ) ,999 );
         add_action( 'admin_init', array( $this, 'easyel_elements_register_settings' ) );
 
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
@@ -88,10 +89,6 @@ class Admin_Settings {
         $submenu[$slug][] = [ __('Widgets', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#widget' ];
         $submenu[$slug][] = [ __('All Extensions', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#extensions' ];
 
-        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : 
-            $submenu[$slug][] = [ __('Activate License', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#activate_license' ];
-        endif;
-
         // Header & Footer Submenu
         add_submenu_page(
             'easy-elements-dashboard',
@@ -128,6 +125,26 @@ class Admin_Settings {
         }
 
 
+    }
+
+    public function easyel_elements_settings_menu2() {
+
+        global $submenu;
+
+        // Main slug
+        $slug = 'easy-elements-dashboard';
+        /**
+         * ----------------------------------------
+         * Activate License
+         * ----------------------------------------
+         */
+        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) {
+            $submenu[ $slug ][] = [
+                __( 'Activate License', 'easy-elements' ),
+                'manage_options',
+                'admin.php?page=' . $slug . '#activate_license',
+            ];
+        }
     }
 
     public function easyel_elements_register_settings() {
@@ -326,10 +343,9 @@ class Admin_Settings {
            
         ];
 
-        if ( class_exists('Easyel_License_Manager') ) {
+        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) {
             $easyel_tabs['activate_license'] = __('Activate License', 'easy-elements');
         }
-
 
         $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
 
@@ -399,17 +415,34 @@ class Admin_Settings {
                             if ( file_exists( $tab_file ) ) {
                                 include $tab_file; 
                             } 
-                        
-                            if (
-                                did_action( 'plugins_loaded' ) &&
-                                class_exists( '\Easyel_License_Manager' ) &&
-                                $tab_slug === 'activate_license'
-                            ) {
-                                $manager = new \Easyel_License_Manager();
-                                if ( method_exists( $manager, 'license_page_html' ) ) {
-                                    $manager->license_page_html();
+
+                            if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                                if (
+                                    did_action( 'plugins_loaded' ) &&
+                                    class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) &&
+                                    $tab_slug === 'activate_license'
+                                ) {
+                                    $manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
+
+                                    if ( method_exists( $manager, 'license_page_html' ) ) {
+                                        $manager->license_page_html();
+                                    }
+                                }
+
+                            } else {
+                                if (
+                                    did_action( 'plugins_loaded' ) &&
+                                    class_exists( '\Easyel_License_Manager' ) &&
+                                    $tab_slug === 'activate_license'
+                                ) {
+                                    $manager = new \Easyel_License_Manager();
+                                    if ( method_exists( $manager, 'license_page_html' ) ) {
+                                        $manager->license_page_html();
+                                    }
                                 }
                             }
+                        
+                           
 
 
                             ?>
@@ -1276,7 +1309,20 @@ class Admin_Settings {
         return;
         }
 
-        easyel_pro_custom_fonts_page();
+        if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+            if (
+                did_action( 'plugins_loaded' ) &&
+                class_exists( '\EasyElements_Elementor\Pro\CustomFont\FontUploader' ) ) {
+                $manager = \EasyElements_Elementor\Pro\CustomFont\FontUploader::get_instance();
+
+                if ( method_exists( $manager, 'easyel_pro_custom_fonts_page' ) ) {
+                    $manager->easyel_pro_custom_fonts_page();
+                }
+            }
+        } else {
+             easyel_pro_custom_fonts_page();
+        }
+
     }
 
     /**

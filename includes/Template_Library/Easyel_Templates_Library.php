@@ -67,6 +67,17 @@ class Easyel_Templates_Library {
 		$license_status = 'invalid';
 
 		if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+
+			if (
+				did_action( 'plugins_loaded' ) &&
+				class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) 
+			) {
+				$manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
+
+				if ( method_exists( $manager, 'check_license_validity' ) ) {
+					$license_status = $manager->check_license_validity();
+				}
+			}
                             
         } else {
 			if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
