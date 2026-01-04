@@ -326,6 +326,7 @@
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
 	});
 
+
 	
 	jQuery(window).on('elementor/frontend/init', function() {
 
