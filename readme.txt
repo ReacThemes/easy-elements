@@ -197,8 +197,11 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 * Improved: Namespace added and structure Improved
 * Improved: Settings page saving opitons improved
+* Improved: Video Widget improved
 * Fixed: Elementor free widget category pro to free moved
 * Fixed: Page title widget issue fix
+* Fixed: Admin notice issue fix
+
 
 = 1.2.5 - 12/28/25 =
 * Improved: Animated title settings added
