@@ -988,7 +988,7 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
         public function easyel_get_singulars_func() {
 
-             $singulars = [];
+            $singulars = [];
 
             $singulars[] = [
                 'value' => 'all',
