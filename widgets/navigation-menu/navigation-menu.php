@@ -426,7 +426,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'icon'  => 'eicon-h-align-stretch',
 					],
 				],
-				'default'   => 'left',
+				'default'   => '',
 				'condition'    => [
 					'layout' => [ 'vertical' ],
 				],
@@ -468,7 +468,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'icon_alignment_vertical',
 			[
-				'label'     => __( 'Icon Alignment', 'easy-elements' ),
+				'label'     => __( 'Alignment', 'easy-elements' ),
 				'type'      => \Elementor\Controls_Manager::CHOOSE,
 				'options'   => [
 					'0' => [
@@ -486,6 +486,18 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				],
 				'selectors' => [
 					'{{WRAPPER}} .eel-layout-vertical .eel-nav-menu li>.eel-menu-item .eel-menu-dynamic-icon' => 'order: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_margin_vertical',
+			[
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-layout-vertical .eel-nav-menu li>.eel-menu-item .eel-menu-dynamic-icon' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
