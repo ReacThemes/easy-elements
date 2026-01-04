@@ -692,7 +692,12 @@ if ( ! class_exists( 'Easyel_Theme_Builder_CPT' ) ) {
 
                         $child_sub_label = '';
 
-                        if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+                        $pro_version = easyel_get_pro_clean_version();
+
+                        if (
+                                $pro_version &&
+                                version_compare( $pro_version, '1.0.8', '>=' )
+                            ) {
                             if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro' ) ) {
 
                                 $instance = \EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro::get_instance();

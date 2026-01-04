@@ -76,7 +76,10 @@ class CopyPaste {
             HookControl::register_controls( $element, "live_copy_promo_key" );
         } else {
 
-            if ( defined('EASYELEMENTS_PRO_VER') && version_compare(EASYELEMENTS_PRO_VER, '1.0.8', '>=') ) {
+            if (
+                $pro_version &&
+                version_compare( $pro_version, '1.0.8', '>=' )
+            ) {
                 if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( '\EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro' ) ) {
                     $instance = \EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro::get_instance();
                     $instance->easy_live_copy_register_controls_pro( $element, $args );

@@ -3,6 +3,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+if ( ! function_exists( 'easyel_get_pro_clean_version' ) ) {
+    function easyel_get_pro_clean_version() {
+
+        if ( ! defined( 'EASYELEMENTS_PRO_FILE' ) ) {
+            return null;
+        }
+
+        if ( ! function_exists( 'get_file_data' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+
+        $data = get_file_data(
+            EASYELEMENTS_PRO_FILE,
+            [ 'Version' => 'Version' ]
+        );
+
+        return $data['Version'] ?? null;
+    }
+}
+
 if ( ! function_exists( 'easyel_enable_svg_upload' ) ) {
     function easyel_enable_svg_upload( $mimes ) {
         $mimes['svg']  = 'image/svg+xml';
