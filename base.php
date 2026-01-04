@@ -189,6 +189,7 @@ final class Easyel_Elements_Elementor_Extension {
 		}
 
 		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_CPT::get_instance();
+
 		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_Front::get_instance();
 
 		\Easyel\EasyElements\PostType\OffcanvasPostType::get_instance();
