@@ -47,6 +47,18 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	        ]
 	    );
 
+		$this->add_control(
+	        'custom_title_show_hide',
+	        [
+	            'label' => esc_html__('Show Page Title', 'easy-elements'),
+	            'type' => Controls_Manager::SWITCHER,
+	            'default' => 'yes',
+	            'label_on' => esc_html__('Show', 'easy-elements'),
+	            'label_off' => esc_html__('Hide', 'easy-elements'),
+	            'return_value' => 'yes',
+	        ]
+	    );
+
 	    $this->add_control(
 	        'custom_title',
 	        [
@@ -58,18 +70,6 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	            'condition' => [
 	                'custom_title_show_hide' => 'yes',
 	            ],
-	        ]
-	    );
-
-		$this->add_control(
-	        'custom_title_show_hide',
-	        [
-	            'label' => esc_html__('Show Page Title', 'easy-elements'),
-	            'type' => Controls_Manager::SWITCHER,
-	            'default' => 'yes',
-	            'label_on' => esc_html__('Show', 'easy-elements'),
-	            'label_off' => esc_html__('Hide', 'easy-elements'),
-	            'return_value' => 'yes',
 	        ]
 	    );
 
@@ -380,7 +380,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		?>
 		<div class="eel-page-title-wrapper eel-title-size-<?php echo esc_attr($title_size); ?> eel-border-position-<?php echo esc_attr($border_position); ?>">
 			
-		<?php if ($settings['custom_title_show_hide'] === 'yes'){ ?>
+		<?php if ( isset( $settings['custom_title_show_hide']) && !empty( $settings['custom_title_show_hide'] ) && $settings['custom_title_show_hide'] === 'yes' ){ ?>
 			<<?php echo esc_attr($tag); ?> class="eel-page-title">
 				<?php if ($border_show_hide == 'yes') { ?>
 					<span class="eel-border-left"></span>
