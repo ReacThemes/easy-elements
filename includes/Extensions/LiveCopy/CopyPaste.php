@@ -76,6 +76,8 @@ class CopyPaste {
             HookControl::register_controls( $element, "live_copy_promo_key" );
         } else {
 
+            $pro_version = easyel_get_pro_clean_version();
+
             if (
                 $pro_version &&
                 version_compare( $pro_version, '1.0.8', '>=' )

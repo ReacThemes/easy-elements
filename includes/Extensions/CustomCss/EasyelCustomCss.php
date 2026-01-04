@@ -52,6 +52,8 @@ class EasyelCustomCss {
         } else {
             if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_easy_custom_css' ) ) {
 
+                $pro_version = easyel_get_pro_clean_version();
+                
                 if (
                     $pro_version &&
                     version_compare( $pro_version, '1.0.8', '>=' )
