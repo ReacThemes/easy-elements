@@ -193,16 +193,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.2.6 =
-* Added: Composer Autoloading system added
-* Added: Plugin Settings page link added
+= 1.2.6 - 01/04-26=
+
 * Improved: Namespace added and structure Improved
 * Improved: Settings page saving opitons improved
 * Fixed: Elementor free widget category pro to free moved
-* Fixed: Marquee Logo Bug fix
 * Fixed: Page title widget issue fix
 
-= 1.2.5 =
+= 1.2.5 - 12/28/25 =
 * Improved: Animated title settings added
 * Improved: Animated text settings added
 * Improved: Post grid settings update
@@ -210,38 +208,43 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Fixed: Builder widget Elementor Editor Visibility fix
 
 
-= 1.2.4 =
+= 1.2.4 - 12/16/25 =
 * Fixed: Theme builder issue fix
 
-= 1.2.3 =
+= 1.2.3 -12/09/25 =
 * Added: Feature List 
 * Added: Image Hotspot
 
-= 1.2.2 =
+= 1.2.2 - 12/04/25 =
 * Improved: Code Optimize
 
-= 1.2.1 =
+= 1.2.1 - 12/02/25 =
 * Added: Background Jarallax new added
 * Fixed: Scroll Smoother Settings fixed
 
-= 1.2.0 =
+= 1.2.0 - 11/30/25 =
 * Added: BMI Calculator
 * Fixed: Duplicator Issue fixed
 
-= 1.1.0 =
+= 1.1.0 - 11/23/25 =
 * Added: Login/Register Widget
 * Fixed: Settings Page Free & Pro filter Activate / deactivate all filter fix
 * Added: Settings enable /disable added
 
-= 1.0.9 =
+= 1.0.9 - 11/19/25 =
 * Added: Content ScrollTrigger
 * Improved: Settings Page Improved
 
-= 1.0.8 =
+= 1.0.8 - 11/18/25 =
 * Added: WPML & Polylang Multilanguage support header & footer builder
 * Improved: Css Minify Version added
 
-= 1.0.6 =
+= 1.0.7 - 11/17/25 =
+* Code Issue Fixing
+* Improved: Plugin Code
+* Improved: Clean Code
+
+= 1.0.6 - 11/16/25 =
 * New: Counter New Added
 * New: Countdown New Added
 * New: Post Title new added
@@ -251,28 +254,28 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * New: Post Feature Image new added
 * Improved: Widget doc url added
 
-= 1.0.5 =
+= 1.0.5 - 11/15/25 =
 * Improved: Settings Page link update.
 * Fixed: Menu Issue fixed
 * Dashboard Css Fix
 
 
-= 1.0.4 =
+= 1.0.4 - 11/09/25 =
 * New: Easy Export.
 * Improved: Admin Text update.
 * Improved: Icon Changes.
 * Improved: Dashicon Changes.
 * Fixed: Admin css fixed.
 
-= 1.0.3 =
+= 1.0.3 - 11/02/25 =
 * Fix: Menu Fix.
 * New: Settings Page Update.
 
-= 1.0.2 =
+= 1.0.2 - 10/26/25 =
 * Fix: Plugin Review Fix.
 * Added: Post Duplicator.
 
-= 1.0.1 =
+= 1.0.1 - 10/19/25 =
 * Fix: Plugin Review Fix.
 * Added: Image Hover Effect new added.
 * Added: Parallax Image New Added.
@@ -280,7 +283,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Added: Animated Heading.
 
 
-= 1.0.0 =
+= 1.0.0 - 09/30/25 =
 * Initial release with core widgets and basic structure.
 
 == Upgrade Notice ==
