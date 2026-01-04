@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Widgets;
 /**
  * Easy Elements Login Register Widget
  * @package EasyElements

@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Widgets;
 use Elementor\Utils;
 use Elementor\Controls_Manager;
 

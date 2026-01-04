@@ -23,6 +23,7 @@ jQuery(window).on("elementor:init", function () {
 					taxonomy: this.model.get("taxonomy"),
 					query_type: this.model.get("query_type"),
 					id: ids,
+					security: easyel_custom_select_obj.security,
 				},
 				success: (results) => {
 					this.isSearch = true;
@@ -72,7 +73,7 @@ jQuery(window).on("elementor:init", function () {
 							post_type: self.model.get("post_type"),
 							taxonomy: self.model.get("taxonomy"),
 							query_type: self.model.get("query_type"),
-							security: self.model.get("security"),
+							security: easyel_custom_select_obj.security,
 						};
 					},
 					processResults(data) {
