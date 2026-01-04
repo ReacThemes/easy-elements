@@ -22,36 +22,64 @@
                 $(this).prop('checked', false).prop('disabled', true);
             });
 
-            $('.widget-toggle-checkbox').on('change', function() {
-                var checkbox = $(this);
+
+            $('.widget-toggle-checkbox').on('change', function () {
+
+                var checkbox   = $(this);
                 var widgetItem = checkbox.closest('.easy-widget-item');
+                var mainWrap   = $('.easyel-plugin-main-settings-page');
+                var indicator  = mainWrap.find('.easyel-saving-indicator');
 
                 if (widgetItem.hasClass('easyel-pro-enable')) {
-                   
                     checkbox.prop('checked', false).prop('disabled', true);
-                    return false; 
+                    return false;
                 }
 
                 var widgetKey = checkbox.data('widget-key');
-                var status = checkbox.is(':checked') ? '1' : '0';
+                var status    = checkbox.is(':checked') ? '1' : '0';
 
                 if (!widgetKey) return;
 
-                $.post(ajaxurl, {
-                    action: 'easy_elements_save_widget_setting',
-                    widget_key: widgetKey,
-                    status: status,
-                    nonce: easyElementsData.widget_settings_nonce
-                })
-                .done(function(response) {
-                    if (!response.success) {
-                        checkbox.prop('checked', !checkbox.is(':checked')); 
+                indicator.text('Saving...');
+                mainWrap.addClass('is-saving');
+
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'easy_elements_save_widget_setting',
+                        widget_key: widgetKey,
+                        status: status,
+                        nonce: easyElementsData.widget_settings_nonce
+                    },
+
+                    success: function (response) {
+
+                        if (response.success) {
+
+                            indicator.text('Saved');
+
+                            setTimeout(function () {
+                                mainWrap.removeClass('is-saving');
+                                indicator.text('Saving...');
+                            }, 500 );
+
+                        } else {
+                            mainWrap.removeClass('is-saving');
+                            checkbox.prop('checked', !checkbox.is(':checked'));
+                        }
+                    },
+
+                    error: function () {
+                        mainWrap.removeClass('is-saving');
+                        checkbox.prop('checked', !checkbox.is(':checked'));
                     }
-                })
-                .fail(function() {
-                    checkbox.prop('checked', !checkbox.is(':checked')); 
                 });
             });
+
+
+
+
         },
 
         initSearchFunctionality: function() {
@@ -116,7 +144,13 @@
             var btn = action === 'activate_all' ? $('#activate-all-btn') : $('#deactivate-all-btn');
             var originalText = btn.text();
 
+            let mainWrap   = $('.easyel-plugin-main-settings-page');
+            let indicator  = mainWrap.find('.easyel-saving-indicator');
+
             btn.prop('disabled', true).text(easyElementsData.strings.processing);
+
+            indicator.text('Saving...');
+            mainWrap.addClass('is-saving');
 
             $.post(ajaxurl, {
                 action: 'easy_elements_bulk_action',
@@ -172,7 +206,18 @@
                         groupCheckbox.prop('checked', allChecked);
                         groupCheckbox.closest('.easyel-toggle-switch-widget').find('.easyel-enable-all-widget').text(allChecked ? 'Disable All' : 'Enable All');
                     });
+
+                    indicator.text('Saved');
+
+                    setTimeout(function() {
+                        mainWrap.removeClass('is-saving');
+                        indicator.text('Saving...');
+                    }, 700);
                 }
+            })
+            .fail(function() {
+                // Error fallback
+                mainWrap.removeClass('is-saving');
             })
             .always(function() {
                 btn.prop('disabled', false).text(originalText);
@@ -248,6 +293,12 @@
                 let tab = checkbox.data('tab');
                 let status = checkbox.is(':checked') ? 1 : 0;
 
+                let mainWrap   = $('.easyel-plugin-main-settings-page');
+                let indicator  = mainWrap.find('.easyel-saving-indicator');
+
+                indicator.text('Saving...');
+                mainWrap.addClass('is-saving');
+
                 $.post(ajaxurl, {
                     action: 'easy_elements_save_global_extensions',
                     tab: tab,
@@ -255,7 +306,21 @@
                     status: status,
                     nonce: easyElementsData.widget_settings_nonce
                 })
+                .done(function(response) {
+                    if (response.success) {
+                        indicator.text('Saved');
+                    } else {
+                        indicator.text('Failed');
+                        checkbox.prop('checked', !checkbox.is(':checked'));
+                    }
+
+                    setTimeout(function() {
+                        mainWrap.removeClass('is-saving');
+                        indicator.text('Saving...'); 
+                    }, 500);
+                })
                 .fail(function () {
+                    mainWrap.removeClass('is-saving');
                     checkbox.prop('checked', !checkbox.is(':checked'));
                 });
             });
@@ -295,6 +360,12 @@
 
                 hiddenField.val(status);
 
+                let mainWrap   = $('.easyel-plugin-main-settings-page');
+                let indicator  = mainWrap.find('.easyel-saving-indicator');
+
+                indicator.text('Saving...');
+                mainWrap.addClass('is-saving');
+
                 let keys = [];
                 groupWrapper.find('.easyel-extension-toggle').each(function() { keys.push($(this).data('key')); });
                 if (keys.length) {
@@ -305,7 +376,31 @@
                         status: status,
                         group: groupSlug, 
                         nonce: easyElementsData.widget_settings_nonce
+                    }).done(function(response) {
+                        if (response.success) {
+                            indicator.text('Saved');
+                        } else {
+                            indicator.text('Failed');
+                        }
+
+                        setTimeout(function() {
+                            mainWrap.removeClass('is-saving');
+                            indicator.text('Saving...'); 
+                        }, 500 );
+                    })
+                    .fail(function() {
+                        indicator.text('Failed');
+                        setTimeout(function() {
+                            mainWrap.removeClass('is-saving');
+                            indicator.text('Saving...');
+                        }, 700);
                     });
+                }
+                else {
+                    setTimeout(function() {
+                        mainWrap.removeClass('is-saving');
+                        indicator.text('Saving...');
+                    }, 500);
                 }
             });
         },
@@ -321,7 +416,7 @@
                     let tab = 'overview';
                     if (href.includes('#widget')) tab = 'widget';
                     if (href.includes('#extensions')) tab = 'extensions';
-                    if (href.includes('#activate_license')) tab = 'activate_license'; // FIXED ✔
+                    if (href.includes('#activate_license')) tab = 'activate_license'; 
 
                     activateTab(tab);
                     history.replaceState(null, null, '#' + tab);

@@ -2163,3 +2163,6 @@ body::-webkit-scrollbar-thumb,
 .swiper-pagination .swiper-pagination-bullet-active {
   width: 30px;
 }
+.swiper-button-next:after, .swiper-button-prev:after {
+    font-size: 14px;
+}

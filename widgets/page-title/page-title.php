@@ -1,4 +1,5 @@
 <?php
+namespace Easyel\EasyElements\Widgets;
 use Elementor\Controls_Manager;
 use Elementor\Widget_Base;
 
@@ -379,7 +380,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		?>
 		<div class="eel-page-title-wrapper eel-title-size-<?php echo esc_attr($title_size); ?> eel-border-position-<?php echo esc_attr($border_position); ?>">
 			
-		<?php if ( ! empty($settings['custom_title_show_hide']) && $settings['custom_title_show_hide'] === 'yes' ) { ?>
+		<?php if ( isset( $settings['custom_title_show_hide']) && !empty( $settings['custom_title_show_hide'] ) && $settings['custom_title_show_hide'] === 'yes' ){ ?>
 			<<?php echo esc_attr($tag); ?> class="eel-page-title">
 				<?php if ($border_show_hide == 'yes') { ?>
 					<span class="eel-border-left"></span>
