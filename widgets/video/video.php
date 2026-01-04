@@ -165,26 +165,30 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
-		    'popup_icon_spacing',
-		    [
-		        'label' => __( 'Text Spacing', 'easy-elements' ),
-		        'type' => \Elementor\Controls_Manager::SLIDER,
-		        'range' => [
-		            'px' => [
-		                'min' => 0,
-		                'max' => 100,
-		            ],
-		        ],
-		        'selectors' => [
-		            '{{WRAPPER}} .eel-video-popup-btn .eel-icon-wrap + .eel-trigger-text' => 'margin-left: {{SIZE}}{{UNIT}};',
-		            '{{WRAPPER}} .eel-video-popup-btn .eel-trigger-text + .eel-icon-wrap' => 'margin-left: {{SIZE}}{{UNIT}};',
-		        ],
-		        'condition' => [
-		            'display_type' => 'popup',
-		        ],
-		    ]
+			'popup_icon_spacing',
+			[
+				'label' => __( 'Text Spacing', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'default' => [
+					'size' => 8,
+					'unit' => 'px',
+				],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-btn .eel-icon-wrap + .eel-trigger-text' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-video-popup-btn .eel-trigger-text + .eel-icon-wrap' => 'margin-left: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'display_type' => 'popup',
+				],
+			]
 		);
-
 
 		$this->add_control(
 		    'popup_text_color',
@@ -712,6 +716,19 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'lightbox_animation',
+			[
+				'label' => __( 'Animation', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::ANIMATION,
+				'default' => '',
+				'condition' => [
+					'overlay_lightbox' => 'yes',
+					'show_image_overlay' => 'yes',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -763,24 +780,78 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
-			'lightbox_settings_style',
+			'video_icon_settings_style',
 			[
-				'label' => __( 'Lightbox', 'easy-elements' ),
+				'label' => __( 'Video Overlay Style', 'easy-elements' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'overlay_lightbox' => 'yes',
+					'display_type' => 'normal',
 				],
 			]
 		);
 
 		$this->add_control(
-			'lightbox_animation',
+			'icon_color',
 			[
-				'label' => __( 'Animation', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::ANIMATION,
-				'default' => '',
-				'condition' => [
-					'overlay_lightbox' => 'yes',
+				'label' => esc_html__('Icon Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-overlay-play-icon' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-overlay-play-icon svg path' => 'fill: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'video_border',
+				'selector' => '{{WRAPPER}} .eel-overlay-play-icon',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name' => 'video_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-overlay-play-icon',
+			]
+		);
+		$this->add_responsive_control(
+			'video_border_radius',
+			[
+				'label' => esc_html__('Border Radius', 'easy-elements'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-overlay-play-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'custom_circle_normal_size',
+			[
+				'label' => esc_html__('Circle Size', 'easy-elements'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range' => [
+					'px' => [
+						'min' => 10,
+						'max' => 300,
+					],
+					'em' => [
+						'min' => 0.5,
+						'max' => 20,
+					],
+					'%' => [
+						'min' => 5,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-overlay-play-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -925,7 +996,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 			$label = ! empty( $settings['popup_trigger_text'] ) ? wp_strip_all_tags( $settings['popup_trigger_text'] ) : 'Play Video';
 			?>
 
-			<button class="eel-video-popup-btn entro-all-video-popup <?php echo esc_attr($circle_glow); ?>"
+			<div class="eel-video-popup-btn entro-all-video-popup <?php echo esc_attr($circle_glow); ?>"
 				data-video-type="<?php echo esc_attr( $embed_type ); ?>"
 				data-video-src="<?php echo esc_url( $video_url ); ?>"
 				data-popup-id="<?php echo esc_attr( $video_id ); ?>"
@@ -945,7 +1016,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 					<?php endif; ?>
 					</span>
 				<?php endif; ?>
-			</button>			
+			</div>			
 			<div id="<?php echo esc_attr( $video_id ); ?>" class="eel-video-popup-overlay">
 				<div class="eel-video-popup-content">
 					<span class="eel-video-popup-close">&times;</span>
@@ -956,5 +1027,4 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		}
 		echo '</div>';
 	}
-
 } ?>
