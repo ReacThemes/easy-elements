@@ -16,7 +16,6 @@ final class Easyel_Elements_Elementor_Extension {
 		return self::$_instance;
 	}
 
-
 	public function __construct() {
 
 		add_action( 'init', [ $this, 'init' ] );
@@ -102,26 +101,35 @@ final class Easyel_Elements_Elementor_Extension {
 		flush_rewrite_rules();
 	}
 
-	function easyel_admin_promo_notice() {
+	public function easyel_admin_promo_notice() {
 
-		// Check if dismissed
-		if ( get_option( 'easyel_admin_promo_notice_dismissed1' ) ) {
+		// Already dismissed
+		if ( get_option( 'easyel_admin_promo_notice_dismissed2' ) ) {
 			return;
 		}
 
 		$dismiss_url = wp_nonce_url(
-			add_query_arg( 'easyel_promo_notice_dismiss', '1' ),
+			add_query_arg(
+				[ 'easyel_promo_notice_dismiss' => '1' ],
+				admin_url()
+			),
 			'easyel_promo_notice_dismiss_nonce'
 		);
 		?>
 
-		<div class="notice easyel-promo-notice is-dismissible">
+		<div class="notice notice-info easyel-promo-notice">
 			<div class="easyel-promo-content">
 				<div class="easyel-promo-left">
 					<span class="orange">Holiday & New Year Sale</span> • <span></span> Discount Up To 
 					<span style="color:#ff7dcb;">65%</span> OFF
 					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
 						Grab the Deal →
+					</a>
+
+				</div>
+				<div class="easyel-promo-right">
+					<a href="<?php echo esc_url( $dismiss_url ); ?>" style="text-decoration:none;">
+						✕ Dismiss
 					</a>
 				</div>
 			</div>
@@ -130,22 +138,30 @@ final class Easyel_Elements_Elementor_Extension {
 		<?php
 	}
 
-	function easyel_admin_promo_notice_dismiss_handler() {
-		if ( isset( $_GET['easyel_promo_notice_dismiss'] ) ) {
+	public function easyel_admin_promo_notice_dismiss_handler() {
 
-			// Safely get the nonce
-			$nonce = isset( $_GET['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ) : '';
-
-			// Verify nonce
-			if ( ! wp_verify_nonce( $nonce, 'easyel_promo_notice_dismiss_nonce' ) ) {
-				return;
-			}
-
-			update_option( 'easyel_admin_promo_notice_dismissed1', 1 );
-
-			wp_redirect( remove_query_arg( [ 'easyel_promo_notice_dismiss', '_wpnonce' ] ) );
-			exit;
+		if ( ! is_admin() ) {
+			return;
 		}
+
+		if ( empty( $_GET['easyel_promo_notice_dismiss'] ) ) {
+			return;
+		}
+
+		$nonce = isset( $_GET['_wpnonce'] )
+			? sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) )
+			: '';
+
+		if ( ! wp_verify_nonce( $nonce, 'easyel_promo_notice_dismiss_nonce' ) ) {
+			return;
+		}
+
+		update_option( 'easyel_admin_promo_notice_dismissed2', 1 );
+
+		wp_safe_redirect(
+			remove_query_arg( [ 'easyel_promo_notice_dismiss', '_wpnonce' ] )
+		);
+		exit;
 	}
 
 	public function init() {

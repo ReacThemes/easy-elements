@@ -1488,6 +1488,11 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     padding: 0 15px;
 }
 
+.easyel-promo-right a {
+  color: #fff;
+  font-size: 18px;
+}
+
 /****************************/
    /* End Settings Area  */
 /****************************/

@@ -96,3 +96,8 @@
 .easyel-plugin-main-settings-page.is-saving .easyel-saving-indicator {
     opacity: 1;
 }
+
+.easyel-promo-right a {
+  color: #fff;
+  font-size: 18px;
+}
