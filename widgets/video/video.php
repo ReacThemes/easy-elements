@@ -803,6 +803,33 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'video_icon_size',
+			[
+				'label' => esc_html__('Icon Size', 'easy-elements'),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => ['px', 'em', '%'],
+				'range' => [
+					'px' => [
+						'min' => 10,
+						'max' => 200,
+					],
+					'em' => [
+						'min' => 0.5,
+						'max' => 10,
+					],
+					'%' => [
+						'min' => 10,
+						'max' => 200,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-overlay-play-icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-overlay-play-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
