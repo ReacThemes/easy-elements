@@ -22,7 +22,7 @@ ul.eel-nav-menu,
 }
 
 .eel-layout-vertical .eel-nav-menu li > .eel-menu-item {
-  display: flex !important;
+  display: flex;
   gap: 6px;
 }
 .eel-layout-vertical .eel-nav-menu li > .eel-menu-item .eel-menu-dynamic-icon {
