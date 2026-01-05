@@ -47,7 +47,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 	protected function register_controls() {
 		$this->start_controls_section(
 			'section_faq_content',
-			[ 'label' => esc_html__( 'Easy FAQ Items', 'easy-elements' ) ]
+			[ 'label' => esc_html__( 'FAQ Items', 'easy-elements' ) ]
 		);
 
 		$repeater = new Repeater();
@@ -72,18 +72,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			'label_off' => esc_html__( 'No', 'easy-elements' ),
 			'return_value' => 'yes',
 			'default' => 'no',
-		] );
-
-		$repeater->add_control( 'icon_open', [
-			'label' => esc_html__( 'Open Icon', 'easy-elements' ),
-			'type' => Controls_Manager::ICONS,
-			'default' => [ '' ],
-		] );
-
-		$repeater->add_control( 'icon_close', [
-			'label' => esc_html__( 'Close Icon', 'easy-elements' ),
-			'type' => Controls_Manager::ICONS,
-			'default' => [ '' ],
 		] );
 
 		$this->add_control( 'faq_items', [
@@ -131,11 +119,23 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'p' => 'p',
 			],
 		] );
+		
+		$this->add_control( 'icon_open', [
+			'label' => esc_html__( 'Open Icon', 'easy-elements' ),
+			'type' => Controls_Manager::ICONS,
+			'default' => [ '' ],
+		] );
+
+		$this->add_control( 'icon_close', [
+			'label' => esc_html__( 'Close Icon', 'easy-elements' ),
+			'type' => Controls_Manager::ICONS,
+			'default' => [ '' ],
+		] );
 
 		$this->add_control(
 			'icon_position',
 			[
-				'label' => esc_html__( 'Icon Position', 'easy-elements' ),
+				'label' => esc_html__( 'Position', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
 				'options' => [
 					'row-reverse' => [
@@ -154,7 +154,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
-
 
 		$this->add_control( 'open_all_toggle', [
 			'label' => esc_html__( 'Open All FAQs by Default', 'easy-elements' ),
@@ -189,10 +188,163 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
+			'item_box_style_section',
+			[
+				'label' => esc_html__( 'Items', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);		
+
+		$this->start_controls_tabs( 'item_style_tabs' );
+
+		$this->start_controls_tab(
+			'item_style_normal',
+			[
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
+			]
+		);
+
+		$this->add_group_control(
+		    Group_Control_Background::get_type(),
+		    [
+		        'name' => 'faq_background',
+		        'label' => esc_html__( 'Background Type', 'easy-elements' ),
+		        'types' => [ 'classic', 'gradient' ],
+		        'selector' => '{{WRAPPER}} .eel-faq-item',
+		    ]
+		);
+
+		// Border Radius
+		$this->add_responsive_control( 'item_border_radius', [
+			'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%', 'em' ],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-faq-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
+
+		// Border
+		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+			'name'     => 'item_border',
+			'label'    => esc_html__( 'Border', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-item',
+		] );		
+
+		$this->add_responsive_control(
+			'item_padding',
+			[
+				'label' => esc_html__('Padding', 'easy-elements'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		// Shadow
+		$this->add_group_control( \Elementor\Group_Control_Box_Shadow::get_type(), [
+			'name'     => 'item_shadow',
+			'label'    => esc_html__( 'Box Shadow', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-item',
+		] );
+
+		$this->add_responsive_control(
+			'item_margin',
+			[
+				'label' => esc_html__('Items Space', 'easy-elements'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-accordion' => 'gap: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);	
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'item_style_hover',
+			[
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'item_bg_hover',
+				'types'    => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-faq-item:hover',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'item_border_hover',
+				'selector' => '{{WRAPPER}} .eel-faq-item:hover',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'item_shadow_hover',
+				'selector' => '{{WRAPPER}} .eel-faq-item:hover',
+			]
+		);
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'item_style_active',
+			[
+				'label' => esc_html__( 'Active', 'easy-elements' ),
+			]
+		);
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'item_bg_active',
+				'types'    => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-faq-item.active',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'item_border_active',
+				'selector' => '{{WRAPPER}} .eel-faq-item.active',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'item_shadow_active',
+				'selector' => '{{WRAPPER}} .eel-faq-item.active',
+			]
+		);
+
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'title_style_section',
 			[
 				'label' => esc_html__( 'Title', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->start_controls_tabs( 'title_style_tabs' );
+
+		$this->start_controls_tab(
+			'title_style_normal',
+			[
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
 			]
 		);
 
@@ -211,13 +363,53 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			'label'    => esc_html__( 'Typography', 'easy-elements' ),
 			'selector' => '{{WRAPPER}} .eel-faq-title',
 		] );
+		$this->end_controls_tab();
 
+		$this->start_controls_tab(
+			'title_style_hover',
+			[
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
+			]
+		);
+		$this->add_control( 'title_color_hover', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-title' => 'color: {{VALUE}};',
+			],
+		] );
+		$this->end_controls_tab();
+		$this->start_controls_tab(
+			'title_style_active',
+			[
+				'label' => esc_html__( 'Active', 'easy-elements' ),
+			]
+		);
+		$this->add_control( 'title_color_active', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-title' => 'color: {{VALUE}};',
+			],
+		] );
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
 		$this->end_controls_section();
+
 		$this->start_controls_section(
 			'description_style_section',
 			[
 				'label' => esc_html__( 'Description', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->start_controls_tabs( 'description_style_tabs' );
+
+		$this->start_controls_tab(
+			'description_style_normal',
+			[
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
 			]
 		);
 
@@ -237,13 +429,57 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			'selector' => '{{WRAPPER}} .eel-faq-answer',
 		] );
 
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'description_style_hover',
+			[
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control( 'description_color_hover', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-answer' => 'color: {{VALUE}};',
+			],
+		] );
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'description_style_active',
+			[
+				'label' => esc_html__( 'Active', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control( 'description_color_active', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-answer' => 'color: {{VALUE}};',
+			],
+		] );
+
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'icon_style_section',
 			[
-				'label' => esc_html__( 'Icon', 'easy-elements' ),
+				'label' => esc_html__( 'Accordion Icon', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->start_controls_tabs( 'icon_style_tabs' );
+		$this->start_controls_tab(
+			'icon_style_normal',
+			[
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
 			]
 		);
 
@@ -281,11 +517,42 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'icon_style_hover',
+			[
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
+			]
+		);
+		$this->add_control( 'icon_color_hover', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-icon, {{WRAPPER}} .eel-faq-item:hover .eel-faq-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
+			],
+		] );
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'icon_style_active',
+			[
+				'label' => esc_html__( 'Active', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control( 'icon_color_active', [
+			'label'     => esc_html__( 'Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-icon, {{WRAPPER}} .eel-faq-item.active .eel-faq-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
+			],
+		] );
 
 		$this->add_responsive_control(
 			'icon_position_y_active',
 			[
-				'label' => esc_html__( 'Vertical Position Active', 'easy-elements' ),
+				'label' => esc_html__( 'Vertical Position', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range' => [
@@ -309,75 +576,8 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->end_controls_section();
-
-		$this->start_controls_section(
-			'item_box_style_section',
-			[
-				'label' => esc_html__( 'Items', 'easy-elements' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
-			]
-		);
-
-		$this->add_group_control(
-		    Group_Control_Background::get_type(),
-		    [
-		        'name' => 'faq_background',
-		        'label' => esc_html__( 'Background Type', 'easy-elements' ),
-		        'types' => [ 'classic', 'gradient' ],
-		        'selector' => '{{WRAPPER}} .eel-faq-item',
-		    ]
-		);
-
-		// Border Radius
-		$this->add_responsive_control( 'item_border_radius', [
-			'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
-			'type'       => Controls_Manager::DIMENSIONS,
-			'size_units' => [ 'px', '%', 'em' ],
-			'selectors'  => [
-				'{{WRAPPER}} .eel-faq-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-			],
-		] );
-
-		// Border
-		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
-			'name'     => 'item_border',
-			'label'    => esc_html__( 'Border', 'easy-elements' ),
-			'selector' => '{{WRAPPER}} .eel-faq-item',
-		] );
-
-		// Shadow
-		$this->add_group_control( \Elementor\Group_Control_Box_Shadow::get_type(), [
-			'name'     => 'item_shadow',
-			'label'    => esc_html__( 'Box Shadow', 'easy-elements' ),
-			'selector' => '{{WRAPPER}} .eel-faq-item',
-		] );
-
-		$this->add_responsive_control(
-			'item_padding',
-			[
-				'label' => esc_html__('Padding', 'easy-elements'),
-				'type' => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .eel-faq-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'item_margin',
-			[
-				'label' => esc_html__('Space Between Items', 'easy-elements'),
-				'type' => Controls_Manager::SLIDER,
-				'size_units' => ['px'],
-				'selectors' => [
-					'{{WRAPPER}} .eel-faq-accordion' => 'gap: {{SIZE}}{{UNIT}};',
-				],
-			]
-		);
-		
-
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
 		$this->end_controls_section();
 	}
 
@@ -419,8 +619,8 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				$is_active = ( ! empty( $item['active_toggle'] ) && $item['active_toggle'] === 'yes' ) ? 'active' : '';
 				$title = isset( $item['title'] ) ? $item['title'] : '';
 				$description = isset( $item['description'] ) ? $item['description'] : '';
-				$icon_open = isset( $item['icon_open'] ) ? $item['icon_open'] : array();
-				$icon_close = isset( $item['icon_close'] ) ? $item['icon_close'] : array();
+				$icon_open = isset( $settings['icon_open'] ) ? $settings['icon_open'] : array();
+				$icon_close = isset( $settings['icon_close'] ) ? $settings['icon_close'] : array();
 				?>
 				<div class="eel-faq-item <?php echo esc_attr( $is_active ); ?>">
 					<div class="eel-faq-question">
