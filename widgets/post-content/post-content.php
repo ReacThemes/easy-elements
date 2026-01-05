@@ -554,7 +554,7 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 		$post_id = function_exists('easyel_get_prepared_post_id') ? easyel_get_prepared_post_id() : get_the_ID();
 
 		$post_obj = get_post($post_id);
-		if ( ! $post_obj instanceof WP_Post ) {
+		if ( ! $post_obj instanceof \WP_Post ) {
 			echo $is_editor 
 				? '<p>' . esc_html__('Post content will appear here on the frontend.', 'easy-elements') . '</p>'
 				: '';

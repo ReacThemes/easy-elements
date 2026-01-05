@@ -24,7 +24,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 		$js_files = [
 			'widgets/navigation-menu/js/navigation-menu.min.js',
-			'widgets/navigation-menu/js/eel-sticky-header.js',
 		];
 
 		foreach ( $js_files as $js ) {
@@ -1946,6 +1945,15 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	$menu_close_icons = [];
 	$menu_close_icons = $this->get_menu_close_icon( $settings );	
 
+	if ( isset( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
+		wp_enqueue_script(
+			'eel-sticky-header',
+			plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'widgets/navigation-menu/js/eel-sticky-header.js',
+			[ 'jquery' ],
+			null,
+			true
+		);
+	}
 
 	$args = [
 		'echo'        => false,

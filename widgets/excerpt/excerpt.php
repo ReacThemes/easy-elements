@@ -221,7 +221,7 @@ class Easyel_Free_Excerpt_Widget extends \Elementor\Widget_Base {
 			: get_the_ID();
 
 		$post_obj = get_post( $post_id );
-		if ( ! $post_obj instanceof WP_Post ) {
+		if ( ! $post_obj instanceof \WP_Post ) {
 			echo '<p>' . esc_html__('No valid post found.', 'easy-elements') . '</p>';
 			return;
 		}
