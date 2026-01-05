@@ -196,9 +196,9 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 = 1.2.7 - 01/05-26=
 * Fixed: archive builder post bug fix
 * Fixed: Accordion widget fixed
-* Post title widget Fixing
-* post author widget Fixing
-* Sticky Widget Fixing
+* Fixed: Post title widget Fixing
+* Fixed: post author widget Fixing
+* Fixed: Sticky Widget Fixing
 
 = 1.2.6 - 01/04-26=
 
@@ -208,8 +208,6 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Fixed: Elementor free widget category pro to free moved
 * Fixed: Page title widget issue fix
 * Fixed: Admin notice issue fix
-
-
 
 = 1.2.5 - 12/28/25 =
 * Improved: Animated title settings added
