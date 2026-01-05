@@ -1383,13 +1383,13 @@ class Admin_Settings {
             </div>
 
             <div class="wrapper">
-                <h2 class="easyel-smooth-scroll-heading">Smooth Scroll Settings</h2>
+                <h2 class="easyel-smooth-scroll-heading"><?php echo esc_html__("Smooth Scroll Settings","easy-elements"); ?></h2>
                 <form method="post" action="">
                     <div class="easyel-smooth-scroll-settings-main-wrapper">
 
                         <!-- Smooth Speed -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Speed (2.0–5):</span>
+                            <span class="easy-field-label"><?php echo esc_html__("Speed (2.0–5):","easy-elements"); ?></span>
                             <label class="easy-field-item">
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
@@ -1400,7 +1400,7 @@ class Admin_Settings {
 
                         <!-- Normalize Scroll -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Normalize Scroll</span>
+                            <span class="easy-field-label"><?php echo esc_html__("Normalize Scroll","easy-elements"); ?></span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
                                     name="smooth_scroll_normalize" 
@@ -1412,7 +1412,7 @@ class Admin_Settings {
 
                         <!-- Enable on Mobile -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Enable on Mobile Devices</span>
+                            <span class="easy-field-label"><?php echo esc_html__("Enable on Mobile Devices","easy-elements"); ?></span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
                                     name="smooth_scroll_enable_mobile" 
@@ -1424,7 +1424,7 @@ class Admin_Settings {
 
                         <!-- Disable on Editor Mode -->
                         <div class="easyel-smooth-scroll-item">
-                            <span class="easy-field-label">Disable on Editor Mode</span>
+                            <span class="easy-field-label"><?php echo esc_html__("Disable on Editor Mode","easy-elements"); ?></span>
                             <label class="easy-field-item easy-toggle-switch">
                                 <input type="checkbox" 
                                     name="smooth_scroll_disable_editor_mode" 

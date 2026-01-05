@@ -25,7 +25,7 @@ foreach ( $available_elements as $key => $widget ) {
                         name ="easyel-toggle-switch-widget"
                         data-group="<?php echo esc_attr($group_slug); ?>" 
                         <?php checked(1, $group_enabled); ?> /> 
-                <span class="easyel-enable-all-widget">Enable All</span>
+                <span class="easyel-enable-all-widget"><?php echo esc_html__("Enable All", "easy-elements");?></span>
                 <span class="slider"></span>
             </label>
             <input type="hidden" name="easy_element_group_<?php echo esc_attr($group_slug); ?>" 
