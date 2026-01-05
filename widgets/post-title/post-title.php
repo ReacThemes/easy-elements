@@ -153,7 +153,7 @@ class Easyel_Free_Post_Title_Widget extends \Elementor\Widget_Base {
 		}
 
 		$post_obj = get_post( $post_id );
-		if ( ! $post_obj instanceof WP_Post ) {
+		if ( ! $post_obj instanceof \WP_Post ) {
 			return;
 		}
 

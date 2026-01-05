@@ -312,7 +312,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			}
 
 			$post_obj = $post;
-			if ( ! $post_obj instanceof WP_Post ) {
+			if ( ! $post_obj instanceof \WP_Post ) {
 				echo '<p>' . esc_html__( 'Invalid post object.', 'easy-elements' ) . '</p>';
 				return;
 			}
