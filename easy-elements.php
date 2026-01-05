@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'EASY_ELEMENTS_DEV', false );
 if ( defined( 'EASY_ELEMENTS_DEV' ) && true == EASY_ELEMENTS_DEV ) {
-	define('EASYELEMENTS_VER', '1.2.7' . time() );
+	define('EASYELEMENTS_VER', '1.2.8' . time() );
 } else {
-	define( 'EASYELEMENTS_VER', '1.2.7' );
+	define( 'EASYELEMENTS_VER', '1.2.8' );
 }
 
 // Define constants
