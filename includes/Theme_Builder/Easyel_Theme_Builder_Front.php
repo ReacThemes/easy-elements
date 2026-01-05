@@ -196,26 +196,15 @@ class Easyel_Theme_Builder_Front {
 
         if ( ! $post_id ) {
             global $post;
+            if ( ! $post ) return;
             $post_id = $post->ID;
         }
 
-        $elementor_content = '';
-
-        if ( \Elementor\Plugin::$instance->db->is_built_with_elementor( $post_id ) ) {
-            $elementor_content = \Elementor\Plugin::instance()->frontend->get_builder_content( $post_id, true );
-        }
-
-        if ( ! empty( $elementor_content ) ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe because output is intended HTML.
-            echo $elementor_content;
-            return;
-        }
-
         $template_id = $this->easyel_match_template();
-
         if ( $template_id ) {
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe because output is intended HTML.
-            echo $this->get_builder_content_for_display( $template_id );
+            echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
+            the_content();
             return;
         }
 

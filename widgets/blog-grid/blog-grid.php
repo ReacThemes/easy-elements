@@ -2116,11 +2116,14 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             $posts_per_page = 6; 
         }
 
-        // if ( apply_filters( 'easyel/pro_enabled', false ) ) {
-        //     if ( $settings['source_type'] === 'user' && ! empty( $settings['easyel_users'] ) ) {
-        //         $args['category__in'] = $settings['easyel_users'];
-        //     }
-        // }
+        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+
+            $args = apply_filters(
+                'easyel/apply_user_source_query',
+                $args,
+                $settings
+            );
+        }
 
         // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
