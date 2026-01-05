@@ -236,7 +236,7 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 			: get_the_ID();
 
 		$post_obj = get_post( $post_id );
-		if ( ! $post_obj instanceof WP_Post ) {
+		if ( ! $post_obj instanceof \WP_Post ) {
 			return;
 		}
 

@@ -34,7 +34,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         return $options;
     }
 
-
     protected function get_all_categories() {
        $cats = get_categories( [ 'hide_empty' => false ] );
        $options = [];
@@ -240,19 +239,40 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $options = [
+            'category' => esc_html__( 'Category', 'easy-elements' ),
+            'post'     => esc_html__( 'Specific Posts', 'easy-elements' ),
+            'user'     => esc_html__( 'User', 'easy-elements' ),
+            'userrole'     => esc_html__( 'UserRole', 'easy-elements' ),
+        ];
+
+        if ( ! apply_filters('easyel/pro_enabled', false) ) {
+            $options['user']   = __('User (Pro)', 'easy-elements');
+            $options['userrole']     = __('UserRole (Pro)', 'easy-elements');
+        }
+
         $this->add_control(
             'source_type',
             [
                 'label' => esc_html__( 'Source Type', 'easy-elements' ),
                 'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'category' => esc_html__( 'Category', 'easy-elements' ),
-                    'post'     => esc_html__( 'Specific Posts', 'easy-elements' ),
-                ],
+                'options' => $options,
                 'default' => 'category',
             ]
         );
 
+        if (!apply_filters('easyel/pro_enabled', false)) {
+		    $this->add_control(
+			    'easyel_pro_not_available_warning',
+			    [
+				    'label' => sprintf( '<a target="_blank" href="https://wpeasyelements.com/pricing/">%s</a>', esc_html__('Only Available in Pro Version!', 'easy-elements')),
+				    'type' => Controls_Manager::RAW_HTML,
+				    'condition' => [
+					    'source_type' => ['user','userrole'],
+				    ],
+			    ]
+		    );
+	    }
 
         $this->add_control(
             'categories',
@@ -297,7 +317,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-
         $this->add_control(
             'exclude_posts',
             [
@@ -308,11 +327,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'label_block' => true,
                 'description' =>  '',
                 'condition' => [
-                    'source_type!' => 'post',
+                    'source_type' => 'post',
                 ],
             ]
         );
 
+        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+
+           do_action( 'easyel/userdata/source/control', $this );
+        }
 
         $this->add_control(
             'posts_per_page',
@@ -2093,6 +2116,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             $posts_per_page = 6; 
         }
 
+        // if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+        //     if ( $settings['source_type'] === 'user' && ! empty( $settings['easyel_users'] ) ) {
+        //         $args['category__in'] = $settings['easyel_users'];
+        //     }
+        // }
 
         // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {

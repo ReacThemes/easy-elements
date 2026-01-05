@@ -51,11 +51,60 @@ class QueryHelper {
             case 'single_posts_term_id':
                 $results = $this->get_terms_by_search($search);
                 break;
+            case 'user_id':
+                $results = $this->get_users_by_search( $search );
+                break;
+
+            case 'user_role':
+                $results = $this->get_user_roles_by_search( $search );
+        break;
             default:
                 $results = $this->get_posts_by_search($post_type, $search);
         }
 
         wp_send_json($results);
+    }
+
+    private function get_users_by_search( $search = '' ) {
+
+        $results = [];
+
+        $args = [
+            'number' => 20,
+            'search' => '*' . esc_attr( $search ) . '*',
+            'search_columns' => [ 'user_login', 'user_email', 'display_name' ],
+        ];
+
+        $users = get_users( $args );
+
+        foreach ( $users as $user ) {
+            $results[] = [
+                'id'   => $user->ID,
+                'text' => $user->display_name,
+            ];
+        }
+
+        return $results;
+    }
+
+    private function get_user_roles_by_search( $search = '' ) {
+
+        global $wp_roles;
+        $results = [];
+
+        foreach ( $wp_roles->roles as $role_key => $role ) {
+
+            if ( $search && stripos( $role['name'], $search ) === false ) {
+                continue;
+            }
+
+            $results[] = [
+                'id'   => $role_key,
+                'text' => $role['name'],
+            ];
+        }
+
+        return $results;
     }
 
     public function get_posts_title_by_id() {
@@ -100,6 +149,25 @@ class QueryHelper {
                     if($term && !is_wp_error($term)) $results[$id]=$term->name;
                 }
                 break;
+
+            case 'user_id':
+                foreach ( $ids as $id ) {
+                    $user = get_user_by( 'id', $id );
+                    if ( $user ) {
+                        $results[ $id ] = $user->display_name;
+                    }
+                }
+                break;
+
+            case 'user_role':
+                global $wp_roles;
+                foreach ( $ids as $id ) {
+                    if ( isset( $wp_roles->roles[ $id ] ) ) {
+                        $results[ $id ] = $wp_roles->roles[ $id ]['name'];
+                    }
+                }
+                break;
+
             default:
                 $query = new \WP_Query(['post_type'=>$post_type,'post__in'=>$ids,'posts_per_page'=>-1,'orderby'=>'post__in']);
                 foreach($query->posts as $post) $results[$post->ID]=$post->post_title;
