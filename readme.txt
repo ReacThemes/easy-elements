@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -192,6 +192,13 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.7 - 01/05-26=
+* Fixed: archive builder post bug fix
+* Fixed: Accordion widget fixed
+* Post title widget Fixing
+* post author widget Fixing
+* Sticky Widget Fixing
 
 = 1.2.6 - 01/04-26=
 
