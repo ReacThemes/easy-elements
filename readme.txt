@@ -1,14 +1,14 @@
-=== Easy Elements for Elementor - Elementor Addons & Website Templates Powered by GSAP ===
+=== Easy Elements for Elementor - Addons & Website Templates ===
 Contributors: themewant
 Tags: elementor, elementor widgets, custom elements,elementor addons,page builder
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Best Elementor Addons: A lightweight, powerful addon with beautifully designed widgets and extensions to build creative, animated websites.
+Modern Elementor Addons: A lightweight, powerful addon with beautifully designed widgets and extensions to build creative, animated websites.
 
 == Description ==
 
@@ -192,6 +192,10 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.2.8 - 01/05-26 =
+* Fixed: Site Logo Widget bug fix
+* Fixed: Header & footer builder buffer issue fix
 
 = 1.2.7 - 01/05-26=
 * Fixed: archive builder post bug fix
