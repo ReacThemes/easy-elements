@@ -499,7 +499,6 @@ class Easy_EHF_Admin {
 
 		if ( class_exists( '\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor' ) ) {
 			$header_id = Easy_Header_Footer_Elementor::get_settings( 'type_header', '' );
-			error_log( print_r( $header_id, true ) );
 			if ( $header_id && '1' === get_post_meta( $header_id, '_easyel_fixed_header', true ) ) {
 				$classes[] = 'easyel-fixed-header';
 			}
