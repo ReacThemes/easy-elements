@@ -237,8 +237,8 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 
 		// 2. Kirki logo (entro_logo)
 		$kirki_logo = null;
-		if ( class_exists( 'Kirki' ) ) {
-			$kirki_logo = Kirki::get_option( 'entro', 'site_logo' );
+		if ( class_exists( '\Kirki' ) ) {
+			$kirki_logo = \Kirki::get_option( 'entro', 'site_logo' );
 		}
 		if ( is_array( $kirki_logo ) && ! empty( $kirki_logo['url'] ) ) {
 			return [ 'type' => 'image', 'url' => $kirki_logo['url'] ];
@@ -257,9 +257,9 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		// 4. Kirki site title and tagline fallback
 		$kirki_title = null;
 		$kirki_tagline = null;
-		if ( class_exists( 'Kirki' ) ) {
-			$kirki_title = Kirki::get_option( 'entro', 'site_title' );
-			$kirki_tagline = Kirki::get_option( 'entro', 'site_tagline' );
+		if ( class_exists( '\Kirki' ) ) {
+			$kirki_title = \Kirki::get_option( 'entro', 'site_title' );
+			$kirki_tagline = \Kirki::get_option( 'entro', 'site_tagline' );
 		}
 		if ( ! empty( $kirki_title ) ) {
 			return [
