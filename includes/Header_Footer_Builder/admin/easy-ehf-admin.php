@@ -556,20 +556,21 @@ class Easy_EHF_Admin {
 	 * @param int    $post_id Current post ID.
 	 */
 	function easy_rnd_shortcode_column( $column, $post_id ) {
-		switch ( $column ) {
-			case 'shortcode':
-				ob_start();
-				?>
-				<span class="easy-shortcode-ehf-col-wrap">
-					<input type="text" onfocus="this.select();" readonly="readonly" value="[easyhfe_template id='<?php echo esc_attr( $post_id ); ?>']" class="hfe-large-text code">
-				</span>
-
-				<?php
-
-				ob_get_contents();
-				break;
+		if ( 'shortcode' === $column ) {
+			?>
+			<span class="easy-shortcode-ehf-col-wrap">
+				<input
+					type="text"
+					onfocus="this.select();"
+					readonly="readonly"
+					value="[easyhfe_template id='<?php echo esc_attr( $post_id ); ?>']"
+					class="hfe-large-text code"
+				>
+			</span>
+			<?php
 		}
 	}
+
 }
 
 Easy_EHF_Admin::instance();
