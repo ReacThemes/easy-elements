@@ -306,4 +306,3 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
         <?php
     }
 }
-?>

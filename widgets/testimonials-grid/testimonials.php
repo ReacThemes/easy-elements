@@ -925,6 +925,6 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         </div>
         <?php
     }
-} ?>
+}
 
 

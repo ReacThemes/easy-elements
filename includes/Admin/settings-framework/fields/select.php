@@ -6,4 +6,3 @@ function easyel_field_select($sub_field, $value){
     }
     echo '</select>';
 }
-?>

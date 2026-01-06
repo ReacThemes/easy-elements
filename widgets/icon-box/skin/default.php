@@ -1,4 +1,4 @@
-    <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?> eel-info-<?php echo esc_attr($info_skin); ?>">
+<div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?> eel-info-<?php echo esc_attr($info_skin); ?>">
         <?php if ( isset( $settings['icon']['value'] ) && $settings['icon']['value'] ) : ?>
             <span class="eel-icon">
                 <?php 

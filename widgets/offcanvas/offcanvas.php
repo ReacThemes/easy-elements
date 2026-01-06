@@ -452,4 +452,3 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 		<?php
 	}
 }
-?>

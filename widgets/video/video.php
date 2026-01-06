@@ -1055,4 +1055,4 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		}
 		echo '</div>';
 	}
-} ?>
+} 

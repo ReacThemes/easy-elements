@@ -776,4 +776,4 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
         echo '</div>'; // wrapper end
     }
 
-} ?>
+} 

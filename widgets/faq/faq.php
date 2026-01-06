@@ -634,4 +634,3 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		<?php
 	}
 }
-?>

@@ -2125,4 +2125,3 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		<?php									
 	}
 }
-?>

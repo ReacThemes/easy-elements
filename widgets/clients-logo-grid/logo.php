@@ -530,4 +530,4 @@ class Easyel_Clients_Logo__Widget extends \Elementor\Widget_Base {
         </div>
         <?php
     }
-} ?>
+} 
