@@ -591,27 +591,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		$enable_sticky = ( $settings['enable_sticky'] === 'yes' ) ? 'eel-faq-sticky' : '';
 		
 
-		// FAQ Schema Output
-		if ( isset( $settings['enable_faq_schema'] ) && $settings['enable_faq_schema'] === 'yes' && ! empty( $settings['faq_items'] ) ) {
-
-			$schema = [
-				'@context'   => 'https://schema.org',
-				'@type'      => 'FAQPage',
-				'mainEntity' => array_map( function ( $item ) {
-					return [
-						'@type'          => 'Question',
-						'name'           => isset( $item['title'] ) ? wp_strip_all_tags( $item['title'] ) : '',
-						'acceptedAnswer' => [
-							'@type' => 'Answer',
-							'text'  => isset( $item['description'] ) ? wp_kses_post( $item['description'] ) : '',
-						],
-					];
-				}, $settings['faq_items'] ),
-			];
-		
-			echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>';
-		}
-		
 		?>
 
 		<div class="eel-faq-accordion <?php echo esc_attr( $open_all_class ); ?> <?php echo esc_attr( $enable_sticky ); ?>" id="<?php echo esc_attr( $this->get_id() ); ?>">

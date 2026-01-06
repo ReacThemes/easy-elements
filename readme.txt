@@ -23,12 +23,12 @@ Beyond widgets, Easy Elements includes **ready-made page templates**, a full **H
 https://www.youtube.com/watch?v=ZyPREswphJo
 
 
-== 🌟 Key Features of Easy Elelments ==
+== 🌟 Key Features of Easy Elements ==
 
 ### Lightweight and fast
 A lightweight and fast Elementor addon that adds powerful custom widgets and GSAP-enhanced animations.
 
-### Unique Eelementor Widgets
+### Unique Elementor Widgets
 A fast and lightweight addon offering unique Elementor widgets for creative designs.
 
 ### Clean, extendable code
@@ -43,35 +43,35 @@ Fully compatible with both Elementor Free and Pro for a seamless building experi
 
 ### Ideal for developers and designers who want to save time and stay in control.
 
-### 70+ FREE & PRO ELEMENTOR ADDONS AND COUNTING
+### 70+ Free & Pro Elementor Addons — and Counting
 
 Get access to 70+ beautifully designed, high-impact widgets that elevate your Elementor design capabilities.
 
 
 1. [Heading](https://wpeasyelements.com/heading/) - Style Your Headings Beautifully with Easy Elements
 2. [Button](https://wpeasyelements.com/button/) - Button Widget helps you create visually appealing buttons
-3. [Clients Logo Grid](https://wpeasyelements.com/clients-logo-grid/ ) - The Logo Grid plugin makes it easy to showcase client, sponsor, or partner logos
+3. [Clients Logo Grid](https://wpeasyelements.com/clients-logo-grid/) - The Logo Grid plugin makes it easy to showcase client, sponsor, or partner logos
 4. [Tab](https://wpeasyelements.com/tab/) - Design stylish, eye-catching Tab effortlessly with Easy Elements
 5. [Testimonials Grid](https://wpeasyelements.com/testimonials-grid/) - Create engaging testimonial grid widgets in WordPress to showcase client feedback beautifully.
 6. [Info Box](https://wpeasyelements.com/info-box) - Create stylish information boxes in WordPress using icons, links, and text.
 7. [Team Grid](https://wpeasyelements.com/team-grid) - Showcase your team with style using the team widget.
-8. [Contact Box](https://wpeasyelements.com/contact-box) - Build your contact box With Easy Elements
-9. [Contact Form 7](https://wpeasyelements.com/contact-form-7/) - Build your Contact Form 7 Design With Easy Elements
+8. [Contact Box](https://wpeasyelements.com/contact-box) - Build your contact box with Easy Elements
+9. [Contact Form 7](https://wpeasyelements.com/contact-form-7/) - Build your Contact Form 7 Design with Easy Elements
 10. [FAQ](https://wpeasyelements.com/faq) - Help visitors find answers instantly with a stylish FAQ section in WordPress.
 11. [Post Grid](https://wpeasyelements.com/post-grid/) - Create engaging post grid layouts in WordPress to showcase your latest articles, portfolio items, or news.
-12. [Video](https://wpeasyelements.com/video/) - Showcase your video With Easy Elements
+12. [Video](https://wpeasyelements.com/video/) - Showcase your video with Easy Elements
 13. [Pricing Table](https://wpeasyelements.com/pricing-table/) - Create clean and modern pricing table with titles, descriptions, and prices.
-14. [Service List](https://wpeasyelements.com/docs/service-list/) - Create clean and modern services list with titles, descriptions and button.
-15. [Social Share](https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link) - Design beautiful info box from predefined styles
+14. [Service List](https://wpeasyelements.com/docs/service-list/) - Create clean and modern service list with titles, descriptions and button.
+15. [Social Share](https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link) - Design beautiful info boxs from predefined styles
 16. [Breadcrumb](https://wpeasyelements.com/breadcrumb) - Enhance navigation on your WordPress site with the breadcrumb widget.
 17. [Simple Gallery](https://wpeasyelements.com/simple-gallery/) - Visualize your workflow beautifully! Create sleek Simple Gallery in WordPress to highlight every step of your service or project journey with icons, titles, and smooth animations all with Easy Elements.
 18. [Social Icon](https://wpeasyelements.com/social-icon/) - Boost visibility with quick, one-click social sharing.
 19. [Offcanvas](https://wpeasyelements.com/offcanvas/) - Add modern off-canvas panels to your WordPress site for menus, sidebars, or extra content.
 20. [Site Logo](https://wpeasyelements.com/site-logo/) - You can show your site logo easily
 21. [Simple Search](https://wpeasyelements.com/search/) - Add your site search any where
-22. [Progcess Grid](https://wpeasyelements.com/process-grid/) - Create clean and modern process grid with titles, descriptions and button. 
-22. [Progcess List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
-24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can show your scroll to top
+22. [Process Grid](https://wpeasyelements.com/process-grid/) - Create clean and modern process grid with titles, descriptions and button. 
+23. [Process List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
+24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can display a Scroll to Top button
 25. [Table](https://wpeasyelements.com/table/) - Create clean and modern table with titles, descriptions, and prices.
 26. [Counter](https://wpeasyelements.com/counter/) - Create amazing Counter Up effects with Easy Elements. Preview the Counter Up addon on this page.
 27. [Countdown Timer](https://wpeasyelements.com/countdown/) - Create stunning Countdown timers with Easy Elements. Preview the Countdown Timer addon on this page.
@@ -85,27 +85,27 @@ Extensions (Free):
 3. [Easy Export](https://wpeasyelements.com/extensions/docs/easy-export/) - You can export any page or page developed by elementor 
 4. [Background Jarallax](https://wpeasyelements.com/simple-jarallax/) - Apply engaging jarallax effects to background images in a section, column, or container, adding depth and smooth motion as users scroll.
 
-### More Elelments on [Premium Version](https://wpeasyelements.com/pricing) 
+### More Elements on [Premium Version](https://wpeasyelements.com/pricing) 
 
 1. [Clients Logo Slider](https://wpeasyelements.com/clients-logo-slider/) - The Logo Slider plugin makes it easy to showcase client, sponsor, or partner logos in a clean, responsive grid.
 2. [Advanced Tab](https://wpeasyelements.com/advanced-tab/) -Design stylish, eye-catching Tab effortlessly with Easy Elements. 
 3. [Testimonial Slider](https://wpeasyelements.com/testimonials-slider/) - Share customer reviews with sliders view
 4. [Image Carousel](https://wpeasyelements.com/docs/image-carousel) - Display your images beautifully with a fully customizable, smooth, and responsive carousel.
-5. [Reveal Image](https://wpeasyelements.com/reveal-image/ ) - Reveal Animation applies only to images — adding motion and impact without affecting text or other content
-6. [Rotate Text](https://wpeasyelements.com/docs/rotate-text/) - Build your rotate text With Easy Elements 
+5. [Reveal Image](https://wpeasyelements.com/reveal-image/) - Reveal Animation applies only to images — adding motion and impact without affecting text or other content
+6. [Rotate Text](https://wpeasyelements.com/docs/rotate-text/) - Build your rotate text with Easy Elements 
 7. [Process Slider](https://wpeasyelements.com/process-slider/) - The Process Slider lets you showcase workflows, timelines, instructions, or step-by-step journeys in a stylish, animated slider.
 8. [Team Slider](https://wpeasyelements.com/team-slider) - Showcase your team in style! Create elegant team member boxes in WordPress with photos, roles, and social links.
-9. [Info Box Slider](https://wpeasyelements.com/info-box-slider/) - reate stylish information boxes in WordPress using icons, links, and text.
-10. [Timelien Slider](https://wpeasyelements.com/timeline-slider/) - Showcase your story or project milestones with an interactive timeline slider. 
-11. [Post Slider](https://wpeasyelements.com/post-slider/) - Create engaging post Slider layouts in WordPress to showcase your latest articles, portfolio items, or news.
+9. [Info Box Slider](https://wpeasyelements.com/info-box-slider/) - Create stylish information boxes in WordPress using icons, links, and text.
+10. [Timeline Slider](https://wpeasyelements.com/timeline-slider/) - Showcase your story or project milestones with an interactive Timeline Slider. 
+11. [Post Slider](https://wpeasyelements.com/post-slider/) - Create engaging Post Slider layouts in WordPress to showcase your latest articles, portfolio items, or news.
 12. [Pricing List](https://wpeasyelements.com/pricing-list/) - Showcase your services and prices in a clean, modern layout.
 13. [Pricing Tab](https://wpeasyelements.com/pricing-tab/) - Let users compare pricing plans with a seamless tab switch.
 14. [Marquee](https://wpeasyelements.com/marquee/) - Create eye-catching scrolling text for announcements, highlights, and promotions.
 15. [Slider](https://wpeasyelements.com/slider/) - The Hero Slider highlights key content through dynamic, full-width slides with smooth transitions.
 16. [Image Accordion](https://wpeasyelements.com/image-accordion/) - Showcase images with an engaging hover-to-reveal accordion effect.
-17. [Advance Button](https://wpeasyelements.com/advance-button/) - The Elementor Advance Button Widget helps you create visually appealing buttons.
+17. [Advance Button](https://wpeasyelements.com/advance-button/) - The Elementor Advanced Button Widget helps you create visually appealing buttons.
 18. [Horizontal Scroll](https://wpeasyelements.com/horizontal-scroll/) - The Image Horizontal Scroll effect showcases multiple images side by side with smooth horizontal movement.
-19. [Advance Image](https://wpeasyelements.com/advance-image/) - Build your Advance Image With Easy Elements
+19. [Advance Image](https://wpeasyelements.com/advance-image/) - Build your Advanced Image with Easy Elements
 20. [Hover Image Box](https://wpeasyelements.com/hover-image-box/) - Showcase your WordPress images beautifully with the Image Hover Effect widget.
 21. [Image Hotspot](https://wpeasyelements.com/image-hotspot/) - Add interactive hotspots to images with tooltips and annotations for an engaging visual experience.
 22. [BMI Calculator](https://wpeasyelements.com/bmi-calculator/) - Quickly calculate your BMI by entering your height and weight, and see your weight category..
@@ -122,8 +122,8 @@ Extensions (Pro):
 7. [Visibility Control](https://wpeasyelements.com/extensions/visibility-control/)- Display Elements Intelligently with Custom Rules
 8. [Live Copy Paste](https://wpeasyelements.com/extensions/live-copy/)-  Copy any design from the Easy Elements demo site directly into your Elementor editor with one click.
 9. [Custom CSS](https://wpeasyelements.com/docs/custom-css/)-  You can add custom css to your element from Elementor
-10. [Daynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
-11. [Smroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
+10. [Dynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
+11. [Scroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
 12. [Global Badge](https://wpeasyelements.com/extensions/global-badge/) - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
 
 
@@ -192,112 +192,113 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
-
-= 1.2.8 - 01/05-26 =
-* Fixed: Site Logo Widget bug fix
-* Fixed: Header & footer builder buffer issue fix
-
-= 1.2.7 - 01/05-26=
-* Fixed: archive builder post bug fix
-* Fixed: Accordion widget fixed
-* Fixed: Post title widget Fixing
-* Fixed: post author widget Fixing
-* Fixed: Sticky Widget Fixing
-
-= 1.2.6 - 01/04-26=
-
-* Improved: Namespace added and structure Improved
-* Improved: Settings page saving opitons improved
-* Improved: Video Widget new option improved
-* Fixed: Elementor free widget category pro to free moved
-* Fixed: Page title widget issue fix
-* Fixed: Admin notice issue fix
-
-= 1.2.5 - 12/28/25 =
-* Improved: Animated title settings added
-* Improved: Animated text settings added
-* Improved: Post grid settings update
-* Fixed: Css loading issue fix
-* Fixed: Builder widget Elementor Editor Visibility fix
+= 1.2.9 – 01/06/26 =
+* Fixed: Readme file spelling issues
+* Fixed: Plugin whitespace remove
+* Fixed: Faq Widget escaping issues
+* Fixed: Team Grid Widget whitespace remove
 
 
-= 1.2.4 - 12/16/25 =
-* Fixed: Theme builder issue fix
+= 1.2.8 – 01/05/26 =
+* Fixed: Site Logo widget issues
+* Fixed: Header & Footer Builder buffer issue
 
-= 1.2.3 -12/09/25 =
-* Added: Feature List 
-* Added: Image Hotspot
+= 1.2.7 – 01/05/26 =
+* Fixed: Archive Builder post display issue
+* Fixed: Accordion widget issues
+* Fixed: Post Title widget issues
+* Fixed: Post Author widget issues
+* Fixed: Sticky widget issues
 
-= 1.2.2 - 12/04/25 =
-* Improved: Code Optimize
+= 1.2.6 – 01/04/26 =
+* Improved: Code structure with namespaces
+* Improved: Settings page option saving
+* Improved: Video widget with new options
+* Fixed: Elementor Free widgets incorrectly marked as Pro
+* Fixed: Page Title widget issue
+* Fixed: Admin notice issues
 
-= 1.2.1 - 12/02/25 =
-* Added: Background Jarallax new added
-* Fixed: Scroll Smoother Settings fixed
+= 1.2.5 – 12/28/25 =
+* Improved: Animated Title settings
+* Improved: Animated Text settings
+* Improved: Post Grid settings
+* Fixed: CSS loading issue
+* Fixed: Builder widget visibility issue in Elementor Editor
 
-= 1.2.0 - 11/30/25 =
-* Added: BMI Calculator
-* Fixed: Duplicator Issue fixed
+= 1.2.4 – 12/16/25 =
+* Fixed: Theme Builder issues
 
-= 1.1.0 - 11/23/25 =
-* Added: Login/Register Widget
-* Fixed: Settings Page Free & Pro filter Activate / deactivate all filter fix
-* Added: Settings enable /disable added
+= 1.2.3 – 12/09/25 =
+* Added: Feature List widget
+* Added: Image Hotspot widget
 
-= 1.0.9 - 11/19/25 =
-* Added: Content ScrollTrigger
-* Improved: Settings Page Improved
+= 1.2.2 – 12/04/25 =
+* Improved: Overall code optimization
 
-= 1.0.8 - 11/18/25 =
-* Added: WPML & Polylang Multilanguage support header & footer builder
-* Improved: Css Minify Version added
+= 1.2.1 – 12/02/25 =
+* Added: Background Jarallax extension
+* Fixed: Scroll Smoother settings issues
 
-= 1.0.7 - 11/17/25 =
-* Code Issue Fixing
-* Improved: Plugin Code
-* Improved: Clean Code
+= 1.2.0 – 11/30/25 =
+* Added: BMI Calculator widget
+* Fixed: Post Duplicator issues
 
-= 1.0.6 - 11/16/25 =
-* New: Counter New Added
-* New: Countdown New Added
-* New: Post Title new added
-* New: Post pagination new added
-* New: Post tag new added
-* New: Post meta new added
-* New: Post Feature Image new added
-* Improved: Widget doc url added
+= 1.1.0 – 11/23/25 =
+* Added: Login/Register widget
+* Fixed: Activate / Deactivate All filter issues on settings page
+* Added: Enable / Disable controls for widgets and extensions
 
-= 1.0.5 - 11/15/25 =
-* Improved: Settings Page link update.
-* Fixed: Menu Issue fixed
-* Dashboard Css Fix
+= 1.0.9 – 11/19/25 =
+* Added: Content ScrollTrigger extension
+* Improved: Settings page UI and performance
 
+= 1.0.8 – 11/18/25 =
+* Added: WPML & Polylang multilingual support for Header & Footer Builder
+* Improved: CSS minification handling
 
-= 1.0.4 - 11/09/25 =
-* New: Easy Export.
-* Improved: Admin Text update.
-* Improved: Icon Changes.
-* Improved: Dashicon Changes.
-* Fixed: Admin css fixed.
+= 1.0.7 – 11/17/25 =
+* Fixed: General code issues
+* Improved: Plugin code quality
+* Improved: Overall code cleanliness
 
-= 1.0.3 - 11/02/25 =
-* Fix: Menu Fix.
-* New: Settings Page Update.
+= 1.0.6 – 11/16/25 =
+* Added: Counter widget
+* Added: Countdown widget
+* Added: Post Title widget
+* Added: Post Pagination widget
+* Added: Post Tags widget
+* Added: Post Meta widget
+* Added: Post Featured Image widget
+* Improved: Widget documentation links
 
-= 1.0.2 - 10/26/25 =
-* Fix: Plugin Review Fix.
-* Added: Post Duplicator.
+= 1.0.5 – 11/15/25 =
+* Improved: Settings page links
+* Fixed: Admin menu issues
+* Fixed: Dashboard CSS issues
 
-= 1.0.1 - 10/19/25 =
-* Fix: Plugin Review Fix.
-* Added: Image Hover Effect new added.
-* Added: Parallax Image New Added.
-* Added: Animated Title.
-* Added: Animated Heading.
+= 1.0.4 – 11/09/25 =
+* Added: Easy Export feature
+* Improved: Admin text and labels
+* Improved: Icons and Dashicons
+* Fixed: Admin CSS issues
 
+= 1.0.3 – 11/02/25 =
+* Fixed: Admin menu issues
+* Improved: Settings page layout
 
-= 1.0.0 - 09/30/25 =
-* Initial release with core widgets and basic structure.
+= 1.0.2 – 10/26/25 =
+* Fixed: WordPress plugin review issues
+* Added: Post Duplicator feature
+
+= 1.0.1 – 10/19/25 =
+* Fixed: WordPress plugin review issues
+* Added: Image Hover Effect widget
+* Added: Parallax Image widget
+* Added: Animated Title widget
+* Added: Animated Heading widget
+
+= 1.0.0 – 09/30/25 =
+* Initial release with core widgets and basic plugin structure
 
 == Upgrade Notice ==
 
