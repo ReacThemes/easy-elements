@@ -182,13 +182,13 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
-
+        
         $this->end_controls_section();
 
         $this->start_controls_section(
-			'section_image_style',
+			'section_item_style',
 			[
-				'label' => esc_html__('Images', 'easy-elements'),
+				'label' => esc_html__('Items', 'easy-elements'),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -208,6 +208,16 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+			'section_image_style',
+			[
+				'label' => esc_html__('Images', 'easy-elements'),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
 
         $this->add_responsive_control(
             'image_height',
@@ -243,18 +253,6 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
                 'size_units' => [ 'px', '%' ],
                 'selectors' => [
                     '{{WRAPPER}} .eel-gallery-item img, {{WRAPPER}} .eel-gallery-item' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'image_border_padding',
-            [
-                'label' => esc_html__( 'Padding', 'easy-elements' ),
-                'type' => Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-gallery-item img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -487,7 +485,7 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
         // === Lightbox ===
         if ( $popup_enabled ) :
             ?>
-            <div class="eel-lightbox">
+            <div class="eel-lightbox-gallery">
                 <span class="eel-close">&times;</span>
                 <img class="eel-lightbox-image" src="" alt="">
                 <button class="eel-prev">&#10094;</button>

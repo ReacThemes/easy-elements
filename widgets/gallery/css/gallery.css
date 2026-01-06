@@ -88,7 +88,7 @@
 }
 
 /* === Lightbox === */
-.eel-lightbox {
+.eel-lightbox-gallery {
   display: none;
   position: fixed;
   z-index: 9999;
@@ -102,13 +102,13 @@
   place-items: center;
 }
 
-.eel-lightbox img {
+.eel-lightbox-gallery img {
   max-width: 90%;
   max-height: 80%;
   border-radius: 10px;
 }
 
-.eel-lightbox .eel-close {
+.eel-lightbox-gallery .eel-close {
   position: absolute;
   top: 15px;
   right: 25px;
@@ -117,7 +117,7 @@
   cursor: pointer;
 }
 
-.eel-lightbox button {
+.eel-lightbox-gallery button {
   background: none;
   border: none;
   color: white;

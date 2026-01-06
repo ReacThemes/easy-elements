@@ -7,7 +7,7 @@
         if (!$gallery.length) return;
 
         let currentIndex = 0;
-        const $lightbox = $scope.find('.eel-lightbox');
+        const $lightbox = $scope.find('.eel-lightbox-gallery');
         const $lightboxImg = $lightbox.find('.eel-lightbox-image');
         const $galleryLinks = $gallery.find('.eel-popup-link');
 
@@ -41,7 +41,7 @@
         });
 
         $lightbox.off('click').on('click', function (e) {
-            if ($(e.target).is('.eel-lightbox, .eel-close')) {
+            if ($(e.target).is('.eel-lightbox-gallery, .eel-close')) {
                 $lightbox.fadeOut(200);
             }
         });
