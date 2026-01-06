@@ -193,6 +193,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 = 1.2.9 – 01/06/26 =
+* Improved: Gallery widget improvements
 * Fixed: Readme file spelling issues
 * Fixed: Plugin whitespace remove
 * Fixed: Faq Widget escaping issues
