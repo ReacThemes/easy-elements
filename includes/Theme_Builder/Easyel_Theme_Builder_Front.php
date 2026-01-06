@@ -45,7 +45,6 @@ class Easyel_Theme_Builder_Front {
 
                     
                 if ( 'elementor_canvas' === $page_template ) {
-                     error_log( print_r("hello farid checking22334466", true ) );
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/single-canvas.php';
                 } else {
                    
@@ -231,12 +230,14 @@ class Easyel_Theme_Builder_Front {
         }
 
         if ( $template_id && 'before' === $builder_position ) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo \Elementor\Plugin::instance()
                 ->frontend
                 ->get_builder_content_for_display( $template_id );
         }
 
         if ( $template_id && 'after' === $builder_position ) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo \Elementor\Plugin::instance()
                 ->frontend
                 ->get_builder_content_for_display( $template_id );

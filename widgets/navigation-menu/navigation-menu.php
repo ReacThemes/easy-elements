@@ -1950,7 +1950,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'eel-sticky-header',
 			plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'widgets/navigation-menu/js/eel-sticky-header.js',
 			[ 'jquery' ],
-			null,
+			EASYELEMENTS_VER,
 			true
 		);
 	}

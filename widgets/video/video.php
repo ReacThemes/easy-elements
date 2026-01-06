@@ -942,7 +942,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 					data-video-type="' . esc_attr( $embed_type ) . '"
 					data-video-url="' . esc_url( $video_url ) . '"
 					data-popup-id="' . esc_attr( $video_id ) . '"
-					data-animation="' . $lightbox_animation . '">';					
+					data-animation="' . esc_attr( $lightbox_animation ) . '">';					
 				if ( ! empty( $settings['overlay_play_icon'] ) && $settings['overlay_play_icon'] === 'yes' ) {
 					$icon_html = '';
 					if ( ! empty( $settings['overlay_icon']['value'] ) ) {
@@ -950,6 +950,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 					} else {
 						$icon_html = '<i class="unicon-play"></i>';
 					}
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo '<span class="eel-overlay-play-icon">' . $icon_html . '</span>';
 				}
 
@@ -958,8 +959,8 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				// Create lightbox overlay structure if lightbox is enabled
 				if ( $overlay_lightbox === 'yes' ) {
 					$animation_class = ! empty( $lightbox_animation ) ? ' animated ' . $lightbox_animation : '';
-					echo '<div id="' . esc_attr( $video_id ) . '" class="eel-video-popup-overlay" data-animation="' . $lightbox_animation . '">';
-					echo '<div class="eel-video-popup-content ' . $animation_class . '">';
+					echo '<div id="' . esc_attr( $video_id ) . '" class="eel-video-popup-overlay" data-animation="' . esc_attr( $lightbox_animation ) . '">';
+					echo '<div class="eel-video-popup-content ' . esc_attr( $animation_class ) . '">';
 					echo '<span class="eel-video-popup-close">&times;</span>';
 					echo '<div class="eel-video-popup-iframe-wrapper"></div>';
 					echo '</div>';
@@ -980,6 +981,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				if ( ! empty( $settings['self_hosted_controls'] ) ) $attrs[] = 'controls';
 				$attrs[] = 'playsinline';
 				$attrs[] = 'preload="none"';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo '<video class="eel-normal-video" src="' . esc_url( $video_url ) . '" ' . implode( ' ', $attrs ) . '></video>';
 			} else {
 				// YouTube/Vimeo

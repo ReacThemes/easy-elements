@@ -198,7 +198,8 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Fixed: Plugin whitespace remove
 * Fixed: Faq Widget escaping issues
 * Fixed: Team Grid Widget whitespace remove
-* Fixed: Builder issues fixed
+* Fixed: Builder issues fixes
+* Fixed: Navigation menu escaping fixes
 
 
 = 1.2.8 – 01/05/26 =
