@@ -498,4 +498,4 @@ class Easyel__Gallery_Widget extends \Elementor\Widget_Base {
     }
 
 
-} ?>
+} 

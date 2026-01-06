@@ -13,4 +13,3 @@ function easyel_field_group($field, $settings){
     }
     echo '</div>';
 }
-?>

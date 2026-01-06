@@ -825,4 +825,3 @@ class Easyel_Tab_Widget extends \Elementor\Widget_Base {
         }
     }
 }
-?>

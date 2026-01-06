@@ -2289,4 +2289,4 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         ?>
     <?php
     }
-} ?>
+} 

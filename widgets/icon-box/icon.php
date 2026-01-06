@@ -1720,4 +1720,4 @@ $this->add_control(
         </div>
     <?php
     }
-} ?>
+} 

@@ -115,4 +115,3 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 		<?php
 	}
 }
-?>

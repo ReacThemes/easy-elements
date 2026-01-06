@@ -4,8 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-
-
 class Easyel_Custom_Code {
 
 	private static $instance = null;

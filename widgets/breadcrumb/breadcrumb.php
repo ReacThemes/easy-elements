@@ -640,4 +640,3 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
         }
     }
 }
-?>

@@ -368,4 +368,3 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		echo '</div>';
 	}
 }
-?>

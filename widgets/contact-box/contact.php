@@ -696,4 +696,4 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
         }
     }
 
-} ?>
+} 

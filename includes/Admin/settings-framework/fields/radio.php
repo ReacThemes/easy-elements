@@ -4,4 +4,3 @@ function easyel_field_radio($sub_field, $value){
         echo '<label><input type="radio" name="'.esc_attr($sub_field['full_name']).'" value="'.esc_attr($val).'" '.checked($value,$val,false).' /> '.esc_html($label).'</label><br>';
     }
 }
-?>

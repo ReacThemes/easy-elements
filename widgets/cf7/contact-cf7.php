@@ -658,4 +658,3 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
         }
     }
 }
-?>
