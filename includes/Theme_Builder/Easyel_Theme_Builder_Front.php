@@ -42,10 +42,13 @@ class Easyel_Theme_Builder_Front {
             }
 
             if ( is_singular() || is_front_page() || is_singular('easy_theme_builder') ) {
-                
+
+                    
                 if ( 'elementor_canvas' === $page_template ) {
+                     error_log( print_r("hello farid checking22334466", true ) );
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/single-canvas.php';
                 } else {
+                   
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/single.php';
                 }
             }
@@ -196,19 +199,48 @@ class Easyel_Theme_Builder_Front {
 
         if ( ! $post_id ) {
             global $post;
-            if ( ! $post ) return;
+            if ( ! $post ) {
+                return;
+            }
             $post_id = $post->ID;
         }
 
+        $is_built_with_elementor = \Elementor\Plugin::$instance->db
+            ->is_built_with_elementor( $post_id );
+
         $template_id = $this->easyel_match_template();
-        if ( $template_id ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe because output is intended HTML.
-            echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
+
+        /**
+         *  Filters
+         */
+        $builder_position = apply_filters(
+            'easyel_builder_content_position',
+            'before' 
+        );
+
+        $enable_builder_on_elementor = apply_filters(
+            'easyel_enable_builder_on_elementor_page',
+            false 
+        );
+
+        $enable_builder_on_elementor = true;
+
+        if ( $is_built_with_elementor && ! $enable_builder_on_elementor ) {
             the_content();
             return;
         }
 
-        the_content();
+        if ( $template_id && 'before' === $builder_position ) {
+            echo \Elementor\Plugin::instance()
+                ->frontend
+                ->get_builder_content_for_display( $template_id );
+        }
+
+        if ( $template_id && 'after' === $builder_position ) {
+            echo \Elementor\Plugin::instance()
+                ->frontend
+                ->get_builder_content_for_display( $template_id );
+        }
     }
 
 
