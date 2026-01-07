@@ -280,18 +280,40 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $options = [
+            'category' => esc_html__( 'Category', 'easy-elements' ),
+            'post'     => esc_html__( 'Specific Posts', 'easy-elements' ),
+            'user'     => esc_html__( 'User', 'easy-elements' ),
+            'userrole'     => esc_html__( 'UserRole', 'easy-elements' ),
+        ];
+
+        if ( ! apply_filters('easyel/pro_enabled', false) ) {
+            $options['user']   = __('User (Pro)', 'easy-elements');
+            $options['userrole']     = __('UserRole (Pro)', 'easy-elements');
+        }
+
         $this->add_control(
             'source_type',
             [
                 'label' => esc_html__( 'Source Type', 'easy-elements' ),
                 'type' => Controls_Manager::SELECT,
-                'options' => [
-                    'category' => esc_html__( 'Category', 'easy-elements' ),
-                    'post'     => esc_html__( 'Specific Posts', 'easy-elements' ),
-                ],
+                'options' => $options,
                 'default' => 'category',
             ]
         );
+
+        if (!apply_filters('easyel/pro_enabled', false)) {
+		    $this->add_control(
+			    'easyel_pro_not_available_warning',
+			    [
+				    'label' => sprintf( '<a target="_blank" href="https://wpeasyelements.com/pricing/">%s</a>', esc_html__('Only Available in Pro Version!', 'easy-elements')),
+				    'type' => Controls_Manager::RAW_HTML,
+				    'condition' => [
+					    'source_type' => ['user','userrole'],
+				    ],
+			    ]
+		    );
+	    }
 
 
         $this->add_control(
@@ -338,6 +360,25 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+
+        $this->add_control(
+            'exclude_categories',
+            [
+                'label' => esc_html__( 'Exclude Categories', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT2,
+                'multiple' => true,
+                'options' => $this->get_all_categories(),
+                'label_block' => true,
+                'condition' => [
+                    'source_type' => 'category',
+                ],
+            ]
+        );
+
+        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+
+           do_action( 'easyel/userdata/source/control', $this );
+        }
 
 
         $this->add_control(
@@ -1607,6 +1648,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $thumbnail_size = $settings['thumbnail_size'];
         $title_trim = $settings['title_trim'];
         $excerpt_trim = $settings['excerpt_trim'];
+        $exclude_categories = $settings['exclude_categories'] ?? []; 
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
         $paged = max( 1, get_query_var('paged') ? get_query_var('paged') : ( get_query_var('page') ? get_query_var('page') : 1 ) );
 
@@ -1615,14 +1657,31 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             'posts_per_page' => $settings['posts_per_page'],
             'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
             'order'          => ! empty( $order ) ? $order : 'DESC',
-            'offset'           => $offset, 
+           
         ];
+
+        if ( $offset > 0 ) {
+            $args['offset'] = ( $paged - 1 ) * $posts_per_page + $offset;
+        }
+
+        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+
+            $args = apply_filters(
+                'easyel/apply_user_source_query',
+                $args,
+                $settings
+            );
+        }
 
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
             $args['category__in'] = $settings['categories'];
         } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
             $args['post__in'] = $settings['post__in'];
             $args['orderby'] = 'post__in'; // Preserve selected order
+        }
+
+        if (!empty($exclude_categories)) {
+            $args['category__not_in'] = $exclude_categories;
         }
 
         if ( is_archive() || is_home() || is_search() ) {
@@ -1640,6 +1699,16 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             });
 
             $query->post_count = count( $query->posts );
+        }
+
+        if ( $offset > 0 ) {
+            $query->found_posts  = max( 0, $query->found_posts - $offset );
+            $query->max_num_pages = ceil( $query->found_posts / $posts_per_page );
+        }
+
+        if ( ! $query->have_posts() ) {
+            echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
+            return;
         }
 
 
@@ -1736,22 +1805,52 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
             echo '</div>'; 
 
-            if ( $settings['show_pagination'] === 'yes' ) {
-                $big = 999999999;
-                $pagination = paginate_links( [
-                    'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
-                    'format' => '?paged=%#%',
-                    'current' => $paged,
-                    'total' => $query->max_num_pages,
+            // if ( $settings['show_pagination'] === 'yes' ) {
+            //     $big = 999999999;
+            //     $pagination = paginate_links( [
+            //         'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+            //         'format' => '?paged=%#%',
+            //         'current' => $paged,
+            //         'total' => $query->max_num_pages,
+            //         'prev_text' => '&laquo;',
+            //         'next_text' => '&raquo;',
+            //         'type' => 'list',
+            //     ] );
+            //     echo '<nav class="eel-blog-pagination">';
+            //     if ( $pagination ) {
+            //         echo wp_kses_post( $pagination );
+            //     }
+            //     echo '</nav>';
+            // }
+
+            if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
+
+                //  Elementor-safe current page
+                $current_page = max(
+                    1,
+                    get_query_var( 'paged' ),
+                    get_query_var( 'page' ),
+                    isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
+                );
+
+                //  Base URL fix
+                $base = trailingslashit( get_permalink() ) . '%_%';
+
+                $pagination = paginate_links([
+                    'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                    'format'    => '?paged=%#%',
+                    'current'   => $current_page,
+                    'total'     => $query->max_num_pages,
                     'prev_text' => '&laquo;',
                     'next_text' => '&raquo;',
-                    'type' => 'list',
-                ] );
-                echo '<nav class="eel-blog-pagination">';
+                    'type'      => 'list', 
+                ]);
+
                 if ( $pagination ) {
+                    echo '<nav class="eel-blog-pagination">';
                     echo wp_kses_post( $pagination );
+                    echo '</nav>';
                 }
-                echo '</nav>';
             }
 
             wp_reset_postdata();

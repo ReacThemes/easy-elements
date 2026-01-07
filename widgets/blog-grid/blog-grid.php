@@ -2094,22 +2094,26 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $date_options = ($settings['show_date_on_top'] === 'yes') ? 'd-block' : '';
         $excerpt_trim = $settings['excerpt_trim'];
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
-        $paged = get_query_var( 'paged' ) ? get_query_var( 'paged' ) : 1;      
-       
+        
+        
+        $paged = max(
+            1,
+            get_query_var( 'paged' ),
+            get_query_var( 'page' ),
+            isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
+        );
+
         $args = [
             'post_type'      => $post_type,
             'posts_per_page' => $posts_per_page,
             'paged'          => $paged,
-            'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
-            'order'          => ! empty( $order ) ? $order : 'DESC',
-            'offset'         => $offset,
+            'orderby'        => $orderby,
+            'order'          => $order,
         ];
 
         // Only calculate offset for pages > 1
-        if ( $paged > 1 ) {
-            $args['offset'] = $offset + ( ($paged - 1) * $posts_per_page );
-        } else {
-            $args['offset'] = $offset;
+        if ( $offset > 0 ) {
+            $args['offset'] = ( $paged - 1 ) * $posts_per_page + $offset;
         }
 
         if ($posts_per_page <= 0) {
@@ -2149,12 +2153,22 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             // Update post_count after filtering
             $query->post_count = count( $query->posts );
         }
+
+        if ( $offset > 0 ) {
+            $query->found_posts  = max( 0, $query->found_posts - $offset );
+            $query->max_num_pages = ceil( $query->found_posts / $posts_per_page );
+        }
         
         /* --------------------------
         * Animation Settings
         * -------------------------- */
         $thumb_anim = ( $settings['thumb_animation'] ?? 'yes' ) === 'yes' ? 'eel--animate' : '';
         $anim_style = ( $settings['eel_animation_style'] ?? 'left_right' ) === 'left_right' ? 'left_right' : 'top_bottom';
+
+        if ( ! $query->have_posts() ) {
+            echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
+            return;
+        }
 
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
@@ -2260,28 +2274,37 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             endwhile;
 
             echo '</div>'; 
-                if ( $settings['show_pagination'] === 'yes' ) {
+               
+            if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
 
-                    $total_posts = wp_count_posts($post_type)->publish;
-                    $total_posts -= $offset; 
-                    $total_pages = ceil( $total_posts / $posts_per_page );
+                //  Elementor-safe current page
+                $current_page = max(
+                    1,
+                    get_query_var( 'paged' ),
+                    get_query_var( 'page' ),
+                    isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
+                );
 
-                    $pagination = paginate_links([
-                        'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
-                        'format'    => '?paged=%#%',
-                        'current'   => $paged,
-                        'total'     => $total_pages,
-                        'prev_text' => '&laquo;',
-                        'next_text' => '&raquo;',
-                        'type'      => 'list',
-                    ]);
+                //  Base URL fix
+                $base = trailingslashit( get_permalink() ) . '%_%';
 
-                    if ( $pagination ) {
-                        echo '<nav class="eel-blog-pagination">';
-                        echo wp_kses_post( $pagination );
-                        echo '</nav>';
-                    }
+                $pagination = paginate_links([
+                    'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                    'format'    => '?paged=%#%',
+                    'current'   => $current_page,
+                    'total'     => $query->max_num_pages,
+                    'prev_text' => '&laquo;',
+                    'next_text' => '&raquo;',
+                    'type'      => 'list', 
+                ]);
+
+                if ( $pagination ) {
+                    echo '<nav class="eel-blog-pagination">';
+                    echo wp_kses_post( $pagination );
+                    echo '</nav>';
                 }
+            }
+
             wp_reset_postdata();
         else :
             echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
