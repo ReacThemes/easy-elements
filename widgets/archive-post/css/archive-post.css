@@ -6,11 +6,11 @@
 .eel-post-grid-wrap {
   display: flex;
   flex-wrap: wrap;
+  gap: 30px;
 }
 
 .eel-post-grid-wrap .grid-item {
   box-sizing: border-box;
-  padding: 15px;
 }
 
 .eel-post-grid-wrap .eel-blog-img {

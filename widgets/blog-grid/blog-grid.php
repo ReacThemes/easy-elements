@@ -126,37 +126,8 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                ],
                'default' => 'h3',
            ]
-        );       
+        );     
 
-        $this->add_responsive_control(
-            'flex_gap',
-            [
-                'label' => esc_html__( 'Gap', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', 'em', 'rem' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                    'em' => [
-                        'min' => 0,
-                        'max' => 10,
-                    ],
-                    'rem' => [
-                        'min' => 0,
-                        'max' => 10,
-                    ],
-                ],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => 20,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .grid-item-inner' => 'gap: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
         $this->add_control(
             'item_alignment',
             [
@@ -207,13 +178,31 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         );
 
         $this->add_responsive_control(
-            'column_padding',
+            'flex_gap',
             [
-                'label' => esc_html__( 'Column Space', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
+                'label' => esc_html__( 'Column Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                    'rem' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 30,
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -812,57 +801,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .grid-item-inner' => 'display:inline-flex; flex-direction: {{VALUE}}; align-items: center; gap: 40px;',
                 ],
-            ]
-        );
-
-        $this->add_control(
-            'eel_classic_animate',
-            [
-                'label' => esc_html__( 'Animation', 'easy-elements' ),
-                'type' => Controls_Manager::SELECT,
-                'default' => '',
-                'options' => [
-                    ''            => esc_html__( 'None', 'easy-elements' ),
-                    'fadeIn'      => esc_html__( 'Fade In', 'easy-elements' ),
-                    'fadeInUp'    => esc_html__( 'Fade In Up', 'easy-elements' ),
-                    'fadeInDown'  => esc_html__( 'Fade In Down', 'easy-elements' ),
-                    'fadeInLeft'  => esc_html__( 'Fade In Left', 'easy-elements' ),
-                    'fadeInRight' => esc_html__( 'Fade In Right', 'easy-elements' ),
-                    'scaleIn'     => esc_html__( 'Scale In', 'easy-elements' ),
-                    'zoomIn'      => esc_html__( 'Zoom In', 'easy-elements' ),
-                ],              
-            ]
-        );
-
-        $this->add_control(
-            'eel_classic_animate_duration',
-            [
-                'label' => esc_html__( 'Animation Duration', 'easy-elements' ),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'animated-normal',
-                'options' => [
-                    'animated-normal'    => esc_html__( 'Normal', 'easy-elements' ),
-                    'animated-slow'      => esc_html__( 'Slow', 'easy-elements' ),
-                    'animated-fast'      => esc_html__( 'Fast', 'easy-elements' ),
-                ],  
-                'condition' => [
-                    'eel_classic_animate!' => ''
-                ]            
-            ]
-        );
-
-        $this->add_control(
-            'eel_classic_animate_delay',
-            [
-                'label'   => esc_html__( 'Animation Delay', 'easy-elements' ),
-                'type'    => Controls_Manager::NUMBER,
-                'default' => 0.3, // numeric value
-                'step'    => 0.1, // optional: step for editor input
-                'min'     => 0,   // optional: min value
-                'max'     => 10000,   // optional: max value
-                'condition' => [
-                    'eel_classic_animate!' => ''
-                ] 
             ]
         );
 
