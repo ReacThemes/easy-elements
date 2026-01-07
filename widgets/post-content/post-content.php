@@ -548,51 +548,70 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 
 	protected function render() {
 
-    	$post_id = function_exists( 'easyel_get_prepared_post_id' )
-        ? easyel_get_prepared_post_id()
-        : get_the_ID();
+		$post_id = function_exists( 'easyel_get_prepared_post_id' )
+			? easyel_get_prepared_post_id()
+			: get_the_ID();
 
 		if ( ! $post_id ) {
 			return;
 		}
 
-		//  Detect Elementor editor or preview
-		$is_elementor = (
-			\Elementor\Plugin::$instance->editor->is_edit_mode() ||
-			\Elementor\Plugin::$instance->preview->is_preview_mode()
-		);
+		$plugin = \Elementor\Plugin::$instance;
 
-		/**
-		 *  ALWAYS use Elementor renderer
-		 * This is the ONLY safe way for editor + frontend
-		 */
-		$content = \Elementor\Plugin::$instance
-			->frontend
-			->get_builder_content_for_display(
+		$is_editor    = $plugin->editor->is_edit_mode();
+		$is_preview   = $plugin->preview->is_preview_mode();
+		$is_elementor = $is_editor || $is_preview;
+
+		// Prevent recursion
+		static $rendering_post_ids = [];
+		if ( in_array( $post_id, $rendering_post_ids, true ) ) {
+			echo '<div class="easyel-editor-placeholder" style="padding:10px;border:1px dashed #ccc;">
+				Post content will appear on frontend.
+			</div>';
+			return;
+		}
+		$rendering_post_ids[] = $post_id;
+
+		$content = '';
+
+		if ( $is_elementor ) {
+			$content = $plugin->frontend->get_builder_content_for_display(
 				$post_id,
-				$is_elementor // TRUE in editor
-			);
-
-		/**
-		 *  Fallback: normal WP content (NON Elementor post)
-		 *  Only on frontend
-		 */
-		if ( empty( $content ) && ! $is_elementor ) {
-			$content = apply_filters(
-				'the_content',
-				get_post_field( 'post_content', $post_id )
+				true
 			);
 		}
 
 		if ( empty( $content ) ) {
-			echo '<div class="easyel-editor-placeholder">
+			$raw_content = get_post_field( 'post_content', $post_id );
+
+			if ( $is_editor || $is_preview ) {
+				$blocks = parse_blocks( $raw_content );
+				if ( ! empty( $blocks ) ) {
+					$content = '';
+					foreach ( $blocks as $block ) {
+						$content .= render_block( $block );
+					}
+				}
+			} else {
+
+				$content = apply_filters( 'the_content', $raw_content );
+			}
+		}
+
+		if ( empty( $content ) ) {
+			echo '<div class="easyel-editor-placeholder" style="padding:10px;border:1px dashed #ccc;">
 				Post content will appear here.
 			</div>';
+			$key = array_search( $post_id, $rendering_post_ids, true );
+			if ( $key !== false ) unset( $rendering_post_ids[ $key ] );
 			return;
 		}
 
-		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<div class="eel-post-content">' . $content . '</div>';
+
+		$key = array_search( $post_id, $rendering_post_ids, true );
+		if ( $key !== false ) unset( $rendering_post_ids[ $key ] );
 	}
+
 
 }
