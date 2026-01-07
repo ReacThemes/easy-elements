@@ -1805,24 +1805,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
             echo '</div>'; 
 
-            // if ( $settings['show_pagination'] === 'yes' ) {
-            //     $big = 999999999;
-            //     $pagination = paginate_links( [
-            //         'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
-            //         'format' => '?paged=%#%',
-            //         'current' => $paged,
-            //         'total' => $query->max_num_pages,
-            //         'prev_text' => '&laquo;',
-            //         'next_text' => '&raquo;',
-            //         'type' => 'list',
-            //     ] );
-            //     echo '<nav class="eel-blog-pagination">';
-            //     if ( $pagination ) {
-            //         echo wp_kses_post( $pagination );
-            //     }
-            //     echo '</nav>';
-            // }
-
             if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
 
                 //  Elementor-safe current page
