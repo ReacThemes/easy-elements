@@ -547,41 +547,52 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 	}
 
 	protected function render() {
-		global $post;
 
-		$is_editor = defined('ELEMENTOR_VERSION') && \Elementor\Plugin::$instance->editor->is_edit_mode();
+    	$post_id = function_exists( 'easyel_get_prepared_post_id' )
+        ? easyel_get_prepared_post_id()
+        : get_the_ID();
 
-		$post_id = function_exists('easyel_get_prepared_post_id') ? easyel_get_prepared_post_id() : get_the_ID();
-
-		$post_obj = get_post($post_id);
-		if ( ! $post_obj instanceof \WP_Post ) {
-			echo $is_editor 
-				? '<p>' . esc_html__('Post content will appear here on the frontend.', 'easy-elements') . '</p>'
-				: '';
+		if ( ! $post_id ) {
 			return;
 		}
 
-		$original_post = $post;
-		$post = $post_obj;
-		setup_postdata($post);
+		//  Detect Elementor editor or preview
+		$is_elementor = (
+			\Elementor\Plugin::$instance->editor->is_edit_mode() ||
+			\Elementor\Plugin::$instance->preview->is_preview_mode()
+		);
 
-		echo '<div class="eel-post-content">';
-		if ($is_editor) {
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo apply_filters('the_content', $post->post_content);
-		} else {
-			$content = \Elementor\Plugin::$instance->frontend->get_builder_content_for_display($post_id);
-			if (empty($content)) {
-				
-				$content = apply_filters('the_content', $post->post_content);
-			}
-			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo $content;
+		/**
+		 *  ALWAYS use Elementor renderer
+		 * This is the ONLY safe way for editor + frontend
+		 */
+		$content = \Elementor\Plugin::$instance
+			->frontend
+			->get_builder_content_for_display(
+				$post_id,
+				$is_elementor // TRUE in editor
+			);
+
+		/**
+		 *  Fallback: normal WP content (NON Elementor post)
+		 *  Only on frontend
+		 */
+		if ( empty( $content ) && ! $is_elementor ) {
+			$content = apply_filters(
+				'the_content',
+				get_post_field( 'post_content', $post_id )
+			);
 		}
-		echo '</div>';
 
-		// Restore original $post
-		wp_reset_postdata();
-		$post = $original_post;
+		if ( empty( $content ) ) {
+			echo '<div class="easyel-editor-placeholder">
+				Post content will appear here.
+			</div>';
+			return;
+		}
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<div class="eel-post-content">' . $content . '</div>';
 	}
+
 }
