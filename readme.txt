@@ -192,6 +192,11 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.3.0 – 01/07/26 =
+* Fixed: Post content widget Elementor frontend render issues fixed.
+
+
 = 1.2.9 – 01/06/26 =
 * Improved: Gallery widget improvements
 * Fixed: Readme file spelling issues
