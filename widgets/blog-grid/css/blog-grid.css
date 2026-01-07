@@ -4,7 +4,7 @@
 }
 
 .eel-post-grid-wrap {
-  display: flex;
+  display: grid;
   flex-wrap: wrap;
   gap: 30px;
 }

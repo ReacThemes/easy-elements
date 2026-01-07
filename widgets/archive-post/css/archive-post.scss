@@ -3,7 +3,7 @@
     --e-global-color-secondary: #0B3665;
 }
 .eel-post-grid-wrap{
-    display: flex;
+    display: grid;
     flex-wrap: wrap;
     gap: 30px;
 }

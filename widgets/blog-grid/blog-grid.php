@@ -172,10 +172,12 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                     '6' => '6 Columns',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'width: calc(100% / {{VALUE}});',
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 
+                        'grid-template-columns: repeat({{VALUE}}, 1fr);',
                 ],
             ]
         );
+
 
         $this->add_responsive_control(
             'flex_gap',
