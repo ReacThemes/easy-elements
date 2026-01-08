@@ -241,19 +241,38 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                     '6' => '6 Columns',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'width: calc(100% / {{VALUE}});',
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 
+                        'grid-template-columns: repeat({{VALUE}}, 1fr);',
                 ],
             ]
         );
 
         $this->add_responsive_control(
-            'column_padding',
+            'ar_flex_gap',
             [
-                'label' => esc_html__( 'Column Space', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', 'em', '%' ],
+                'label' => esc_html__( 'Column Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                    'rem' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 30,
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 'gap: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );

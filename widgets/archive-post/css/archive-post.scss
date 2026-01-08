@@ -3,12 +3,12 @@
     --e-global-color-secondary: #0B3665;
 }
 .eel-post-grid-wrap{
-    display: flex;
+    display: grid;
     flex-wrap: wrap;
+    gap: 30px;
 }
 .eel-post-grid-wrap .grid-item {    
     box-sizing: border-box;
-    padding: 15px;
 }
 
 .eel-post-grid-wrap .eel-blog-img {
@@ -282,7 +282,7 @@
     color: #999;
   }
   
-  .eel-search-submit {
+.eel-search-submit {
     padding: 17px 20px;
     background: none;
     border: none;
@@ -293,13 +293,11 @@
     align-items: center;
     justify-content: center;
     min-width: 50px;
-  }
+}
 
-  
 .eel-search-submit i {
     font-size: 22px;
     margin: 0;
     top: 0;
-    
 }
  

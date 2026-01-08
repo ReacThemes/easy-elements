@@ -57,8 +57,29 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'default' => '',
 			]
 		);
-		$this->end_controls_section();	
 
+		$this->add_control(
+			'input__color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-respond, {{WRAPPER}} .eel-post-comments-widget .title-comments, {{WRAPPER}} .eel-post-comments-widget .comment-list *' => 'color: {{VALUE}};',
+				],
+			]
+		);
+		$this->add_control(
+			'input__color_link',
+			[
+				'label' => __( 'Link Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-respond a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();	
 
 		$this->start_controls_section(
 			'form_content_label',
@@ -107,18 +128,19 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			'form_content',
 			[
 				'label' => __( 'Input', 'easy-elements' ),
-				'tab' => Controls_Manager::TAB_CONTENT,
+				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
 
-		// Input Color Picker
 		$this->add_control(
 			'input_color',
 			[
 				'label' => __( 'Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
+				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]), 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea'
+						=> 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -126,45 +148,12 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->add_group_control(
 			\Elementor\Group_Control_Background::get_type(),
 			[
-				'name' => 'input_background',
-				'label' => __( 'Background', 'easy-elements' ), 
-				'types' => ['classic', 'gradient'],
-				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
-				'description' => __( 'Customize the background for form input fields', 'easy-elements' ),
-			]
-		);
-
-		$this->add_control(
-			'input_focus_color',
-			[
-				'label' => __( 'Focus Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:focus, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea:focus' => 'color: {{VALUE}};',
-				],
-				'description' => __( 'Select the text color for form fields when focused', 'easy-elements' ),
-			]
-		);
-
-		$this->add_group_control(
-    		\Elementor\Group_Control_Typography::get_type(),
-			[
-				'name' => 'input_form_typography',
-				'label' => __( 'Input Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
-				'description' => __( 'Customize the typography for form field inputs', 'easy-elements' ),
-			]
-		);
-
-		$this->add_control(
-			'placeholder_color',
-			[
-				'label' => __( 'Placeholder Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input::placeholder, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea::placeholder' => 'color: {{VALUE}};',
-				],
-				'description' => __( 'Select the color for placeholder text in form fields', 'easy-elements' ),
+				'name'  => 'input_background',
+				'label' => __( 'Background', 'easy-elements' ),
+				'types' => [ 'classic', 'gradient' ],
+				'selector' =>
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]), 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
 			]
 		);
 
@@ -172,97 +161,100 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			'input_focus_border_color',
 			[
 				'label' => __( 'Focus Border Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
+				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					// Use :focus-visible for better accessibility
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:focus-visible, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea:focus-visible' => 'outline-color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]):focus, 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea:focus'
+						=> 'border-color: {{VALUE}};',
 				],
-				'description' => __( 'Select the border color for form fields when focused via keyboard navigation', 'easy-elements' ),
 			]
 		);
 
 		$this->add_responsive_control(
-			'input_form_padding',[
+			'input_form_padding',
+			[
 				'label' => __( 'Padding', 'easy-elements' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]), 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea'
+						=> 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
+		/* ================= Border Radius ================= */
 		$this->add_responsive_control(
 			'input_border_radius',
 			[
 				'label' => __( 'Border Radius', 'easy-elements' ),
-				'type' => Controls_Manager::DIMENSIONS,
+				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
-					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]), 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea'
+						=> 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
 
+		/* ================= Border ================= */
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
-				'name' => 'input_border',
-				'label' => __( 'Border', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input, {{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
+				'name'     => 'input_border',
+				'selector' =>
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form input:not([type="submit"]), 
+					{{WRAPPER}} .eel-post-comments-widget #comments .comment-form textarea',
 			]
 		);
 
 		$this->end_controls_section();
 
+
 		$this->start_controls_section(
 			'comments_content_button_style',
 			[
 				'label' => __( 'Button', 'easy-elements' ),
-				'tab' => Controls_Manager::TAB_CONTENT,
+				'tab'   => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		/* Tabs start */
+		$this->start_controls_tabs( 'button_style_tabs' );
+
+		/* ================= NORMAL TAB ================= */
+		$this->start_controls_tab(
+			'button_normal_tab',
+			[
+				'label' => __( 'Normal', 'easy-elements' ),
 			]
 		);
 
 		$this->add_control(
-            'button_color',
-            [
-                'label' => esc_html__( 'Color', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .comment-respond .form-submit #submit' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
+			'button_color',
+			[
+				'label' => esc_html__( 'Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .comment-respond .form-submit #submit' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_control(
-            'button_hover_color',
-            [
-                'label' => esc_html__( 'Color (Hover)', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'color: {{VALUE}};',
-                ],
-            ]
-        );
-		$this->add_control(
-            'button_bg_color',
-            [
-                'label' => esc_html__( 'Background', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .comment-respond .form-submit #submit' => 'background: {{VALUE}};',
-                ],
-            ]
-        );
-		$this->add_control(
-            'button_bg_hover_color',
-            [
-                'label' => esc_html__( 'Background (Hover)', 'easy-elements' ),
-                'type' => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'background: {{VALUE}};',
-                ],
-            ]
-        );
+			'button_bg_color',
+			[
+				'label' => esc_html__( 'Background Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .comment-respond .form-submit #submit' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		/* Typography */
 		$this->add_group_control(
 			\Elementor\Group_Control_Typography::get_type(),
 			[
@@ -270,19 +262,72 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit',
 			]
 		);
-		$this->add_responsive_control(
-            'button_padding',
-            [
-                'label' => esc_html__('Padding', 'easy-elements'),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => ['px', 'em', '%'],
-                'selectors' => [
-                    '{{WRAPPER}} .comment-respond .form-submit #submit' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
 
+		/* Padding */
+		$this->add_responsive_control(
+			'button_padding',
+			[
+				'label' => esc_html__( 'Padding', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .comment-respond .form-submit #submit' =>
+						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'button_border',
+				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit',
+			]
+		);
+
+		$this->end_controls_tab();
+
+		/* ================= HOVER TAB ================= */
+		$this->start_controls_tab(
+			'button_hover_tab',
+			[
+				'label' => __( 'Hover', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control(
+			'button_hover_color',
+			[
+				'label' => esc_html__( 'Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'button_bg_hover_color',
+			[
+				'label' => esc_html__( 'Background Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'button_border_hover',
+				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit:hover',
+			]
+		);
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
 		$this->end_controls_section();
+
 	}
 	
 

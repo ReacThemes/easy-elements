@@ -2166,3 +2166,9 @@ body::-webkit-scrollbar-thumb,
 .swiper-button-next:after, .swiper-button-prev:after {
     font-size: 14px;
 }
+
+@media (min-width: 1024px) {
+  	body.elementor-editor-active:not(.elementor-editor-preview) .is-layout-flex {
+      flex-wrap: nowrap;
+  	}
+}

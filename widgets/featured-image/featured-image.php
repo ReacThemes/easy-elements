@@ -44,7 +44,7 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 	        ]
 	    );
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'featured_image_width',
 			[
 				'label' => esc_html__('Width', 'easy-elements'),
@@ -66,7 +66,7 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'featured_image_height',
 			[
 				'label' => esc_html__('Height', 'easy-elements'),
@@ -88,7 +88,7 @@ class Easyel_free_Featured_Image_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'border_radius',
 			[
 				'label' => esc_html__('Border Radius', 'easy-elements'),

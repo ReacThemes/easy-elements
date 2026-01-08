@@ -4,8 +4,9 @@
 }
 
 .eel-post-grid-wrap{
-    display: flex;
+    display: grid;
     flex-wrap: wrap;
+    gap: 30px;
     .grid-item-inner{
         @media screen and (max-width: 575px) {
             flex-wrap: wrap;
@@ -17,7 +18,6 @@
 }
 .eel-post-grid-wrap .grid-item {    
     box-sizing: border-box;
-    padding: 15px;
 }
 
 

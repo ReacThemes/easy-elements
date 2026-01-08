@@ -12,10 +12,19 @@
     border: 1px solid #ddd;
     border-radius: 5px;
     padding: .5rem 1rem;
+    outline: none;
 }
 
 .eel-post-comments-widget label{
     margin-bottom: 12px;
+}
+
+#comments .comment-metadata, #comments .reply{
+    font-size: 14px;
+}
+
+.comment-reply-link{
+    font-weight: 600;
 }
 
 @media (max-width: 767px) {
@@ -39,6 +48,8 @@
     font-size: 14px;
     input[type="checkbox"]{
         width: auto !important;
+        position: relative;
+        top: -3px
     }
     label{
         display: inline-block;

@@ -4,8 +4,9 @@
 }
 
 .eel-post-grid-wrap {
-  display: flex;
+  display: grid;
   flex-wrap: wrap;
+  gap: 30px;
 }
 @media screen and (max-width: 575px) {
   .eel-post-grid-wrap .grid-item-inner {
@@ -18,7 +19,6 @@
 
 .eel-post-grid-wrap .grid-item {
   box-sizing: border-box;
-  padding: 15px;
 }
 
 .eel-post-grid-wrap .eel-blog-img {
