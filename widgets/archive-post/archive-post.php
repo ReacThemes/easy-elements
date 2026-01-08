@@ -399,18 +399,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
            do_action( 'easyel/userdata/source/control', $this );
         }
 
-
-        $this->add_control(
-            'posts_per_page',
-            [
-                'label' => esc_html__( 'Posts Per Page', 'easy-elements' ),
-                'type' => Controls_Manager::NUMBER,
-                'default' => 6,
-                'min' => 1,
-                'max' => 50,
-            ]
-        );
-
         $this->add_control(
             'offset',
             [
@@ -1658,220 +1646,107 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
     protected function render() {
 
         $settings = $this->get_settings_for_display();
-        $post_type = $settings['post_type']?? '';
-        $title_tag = $settings['title_tag'];
-        $posts_per_page = $settings['posts_per_page'];
-        $orderby = $settings['orderby'];
-        $order = $settings['order'];
-        $offset = $settings['offset'] ?? '';
-        $thumbnail_size = $settings['thumbnail_size'];
-        $title_trim = $settings['title_trim'];
-        $excerpt_trim = $settings['excerpt_trim'];
-        $exclude_categories = $settings['exclude_categories'] ?? []; 
-        $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
-        $paged = max( 1, get_query_var('paged') ? get_query_var('paged') : ( get_query_var('page') ? get_query_var('page') : 1 ) );
+        $post_type = !empty($settings['post_type']) ? $settings['post_type'] : 'post';
+        $title_tag = $settings['title_tag'] ?? 'h3';
+        $orderby = $settings['orderby'] ?? 'date';
+        $order = $settings['order'] ?? 'DESC';
+        $offset = $settings['offset'] ?? 0;
+        $thumbnail_size = $settings['thumbnail_size'] ?? 'medium';
+        $title_trim = $settings['title_trim'] ?? 10;
+        $excerpt_trim = $settings['excerpt_trim'] ?? 20;
+        $exclude_categories = $settings['exclude_categories'] ?? [];
+
+        $paged = max(1, get_query_var('paged'), get_query_var('page'));
+
+        $posts_per_page = get_option('posts_per_page'); 
 
         $args = [
             'post_type'      => $post_type,
-            'posts_per_page' => $settings['posts_per_page'],
-            'orderby'        => ! empty( $orderby ) ? $orderby : 'date',
-            'order'          => ! empty( $order ) ? $order : 'DESC',
-           
+            'posts_per_page' => $posts_per_page,
+            'orderby'        => $orderby,
+            'order'          => $order,
+            'paged'          => $paged,
         ];
 
-        if ( $offset > 0 ) {
-            $args['offset'] = ( $paged - 1 ) * $posts_per_page + $offset;
+        if ($offset > 0) {
+            $args['offset'] = ($paged - 1) * $posts_per_page + $offset;
         }
 
-        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
-
-            $args = apply_filters(
-                'easyel/apply_user_source_query',
-                $args,
-                $settings
-            );
-        }
-
-        if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
+        if ($settings['source_type'] === 'category' && !empty($settings['categories'])) {
             $args['category__in'] = $settings['categories'];
-        } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
+        } elseif ($settings['source_type'] === 'post' && !empty($settings['post__in'])) {
             $args['post__in'] = $settings['post__in'];
-            $args['orderby'] = 'post__in'; // Preserve selected order
+            $args['orderby'] = 'post__in';
         }
 
         if (!empty($exclude_categories)) {
             $args['category__not_in'] = $exclude_categories;
         }
 
-        if ( is_archive() || is_home() || is_search() ) {
-            global $wp_query;
-            $query = $wp_query;
-        } else {
-            $query = new \WP_Query( $args );
-        }
+        // Create query
+        $query = new \WP_Query($args);
 
-        if ( ! empty( $settings['exclude_posts'] ) && $query->have_posts() ) {
-            $exclude_ids = (array) $settings['exclude_posts'];
-
-            $query->posts = array_filter( $query->posts, function( $post ) use ( $exclude_ids ) {
-                return ! in_array( $post->ID, $exclude_ids, true );
-            });
-
-            $query->post_count = count( $query->posts );
-        }
-
-        if ( $offset > 0 ) {
-            $query->found_posts  = max( 0, $query->found_posts - $offset );
-            $query->max_num_pages = ceil( $query->found_posts / $posts_per_page );
-        }
-
-        if ( ! $query->have_posts() ) {
-            echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
+        if (!$query->have_posts()) {
+            echo '<p>' . esc_html__('No posts found.', 'easy-elements') . '</p>';
             return;
         }
 
-
-        if ( $query->have_posts() ) :
-            echo '<div class="eel-post-grid-wrap">';
-            while ( $query->have_posts() ) : $query->the_post();
-
-                $trimmed_title = wp_trim_words( get_the_title(), $title_trim, '...' );
-                $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim, '...' );
+        echo '<div class="eel-post-grid-wrap">';
+        while ($query->have_posts()) : $query->the_post();
+            $trimmed_title = wp_trim_words(get_the_title(), $title_trim, '...');
+            $trimmed_excerpt = wp_trim_words(get_the_excerpt(), $excerpt_trim, '...');
             ?>
-                <div class="grid-item">
-                    <div class="grid-item-inner">
-                        <?php if ( 'yes' === $settings['show_thumbnail'] ) { ?>
-                            <div class="eel--blog-img">
-                                <a href="<?php the_permalink(); ?>">
-                                    <?php
-                                        if ( has_post_thumbnail() ) {
-                                            $alt = esc_attr( get_the_title() );
-                                            the_post_thumbnail( $thumbnail_size, array( 'alt' => $alt ) );
-                                        }
-                                    ?>
-                                </a>
-                            </div>
-                        <?php } ?>
-                        <div class="ee--blog-content-wrap">
-                            <div class="ee--blog-content">
-                                <?php if ( 'up_title' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
-
-                                <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">
-                                    <a href="<?php the_permalink(); ?>"><?php echo esc_html( $trimmed_title ); ?></a>
-                                </<?php echo esc_attr( $title_tag ); ?>>
-
-                                <?php if ( 'below_title' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
-                                <?php if ( $settings['show_excerpt'] === 'yes' ) : ?>
-                                <div class="eel--blog-excerpt">
-                                    <?php echo esc_html( $trimmed_excerpt ); ?>
-                                </div>
-                                <?php endif; ?>
-                                <?php if ( 'below_content' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
-                            </div>
-                            
-                            <?php if ( ! empty( $settings['read_more_text'] ) ) : ?>
-                                <div class="eel--read-more">
-                                    <a href="<?php the_permalink(); ?>" class="eel--read-more-link">
-                                        <?php
-                                        if ( isset( $settings['read_more_icon'] ) && ! empty( $settings['read_more_icon']['value'] ) && $settings['read_more_icon_position'] === 'before' ) {
-                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [
-                                                'aria-hidden' => 'true',
-                                                'class' => 'eel--read-more-icon before'
-                                            ] );
-                                        } elseif ( $settings['read_more_icon_position'] === 'before' ) {
-                                            echo '<i class="unicon-chevron-right eel--read-more-icon before"></i>';
-                                        }
-                                        ?>
-
-                                        <?php echo esc_html( $settings['read_more_text'] ); ?>
-
-                                        <?php
-                                        if ( isset( $settings['read_more_icon'] ) && ! empty( $settings['read_more_icon']['value'] ) && $settings['read_more_icon_position'] === 'after' ) {
-                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [
-                                                'aria-hidden' => 'true',
-                                                'class' => 'eel--read-more-icon after'
-                                            ] );
-                                        } elseif ( $settings['read_more_icon_position'] === 'after' ) {
-                                            echo '<i class="unicon-chevron-right eel--read-more-icon after"></i>';
-                                        }
-                                        ?>
-                                    </a>
-                                </div>
-                            <?php endif; 
-                                if ( 'yes' === $settings['only_icon_show'] ) { ?>
-                                    <div class="eel--button-icon">
-                                        <?php
-                                        if ( empty( $settings['only_icon']['value'] ) ) {
-                                            echo '<i class="unicon-chevron-right"></i>';
-                                        } else {
-                                            \Elementor\Icons_Manager::render_icon( $settings['only_icon'], [ 'aria-hidden' => 'true' ] );
-                                        } ?>
-                                    </div>
-                                <?php
-                                }
-                            ?>
+            <div class="grid-item">
+                <div class="grid-item-inner">
+                    <?php if ('yes' === $settings['show_thumbnail']) : ?>
+                        <div class="eel--blog-img">
+                            <a href="<?php the_permalink(); ?>">
+                                <?php if (has_post_thumbnail()) {
+                                    the_post_thumbnail($thumbnail_size, ['alt' => get_the_title()]);
+                                } ?>
+                            </a>
+                        </div>
+                    <?php endif; ?>
+                    <div class="ee--blog-content-wrap">
+                        <div class="ee--blog-content">
+                            <?php if ('up_title' === $settings['meta_position']) $this->render_blog_meta($settings); ?>
+                            <<?php echo esc_attr($title_tag); ?> class="ee--blog-title">
+                                <a href="<?php the_permalink(); ?>"><?php echo esc_html($trimmed_title); ?></a>
+                            </<?php echo esc_attr($title_tag); ?>>
+                            <?php if ('below_title' === $settings['meta_position']) $this->render_blog_meta($settings); ?>
+                            <?php if ('yes' === $settings['show_excerpt']) : ?>
+                                <div class="eel--blog-excerpt"><?php echo esc_html($trimmed_excerpt); ?></div>
+                            <?php endif; ?>
+                            <?php if ('below_content' === $settings['meta_position']) $this->render_blog_meta($settings); ?>
                         </div>
                     </div>
                 </div>
-            <?php
-            endwhile;
-
-            echo '</div>'; 
-
-            if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
-
-                //  Elementor-safe current page
-                $current_page = max(
-                    1,
-                    get_query_var( 'paged' ),
-                    get_query_var( 'page' ),
-                    isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
-                );
-
-                //  Base URL fix
-                $base = trailingslashit( get_permalink() ) . '%_%';
-
-                $pagination = paginate_links([
-                    'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
-                    'format'    => '?paged=%#%',
-                    'current'   => $current_page,
-                    'total'     => $query->max_num_pages,
-                    'prev_text' => '&laquo;',
-                    'next_text' => '&raquo;',
-                    'type'      => 'list', 
-                ]);
-
-                if ( $pagination ) {
-                    echo '<nav class="eel-blog-pagination">';
-                    echo wp_kses_post( $pagination );
-                    echo '</nav>';
-                }
-            }
-
-            wp_reset_postdata();
-
-        else :
-            ?>
-            <div class="eel-no-posts-found">
-                <p><?php esc_html_e( 'Nothing Found', 'easy-elements' ); ?></p>
-                <p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'easy-elements' ); ?></p>
-                
-                <div class="eel-search-form">
-                    <form role="search" method="get" class="eel-search-form" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-                        <input type="search" class="eel-search-field" placeholder="<?php esc_attr_e( 'Search...', 'easy-elements' ); ?>" value="<?php echo get_search_query(); ?>" name="s" />
-                        <button type="submit" class="eel-search-submit">
-                            <i class="unicon-search"></i>
-                        </button>
-                    </form>
-                </div>
             </div>
             <?php
-        endif;
+        endwhile;
+        echo '</div>';
+
+        if ('yes' === $settings['show_pagination'] && $query->max_num_pages > 1) {
+
+            $current_page = max(1, get_query_var('paged'), get_query_var('page'));
+
+            $pagination = paginate_links([
+                'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                'format'    => '?paged=%#%',
+                'current'   => $current_page,
+                'total'     => $query->max_num_pages,
+                'prev_text' => '&laquo;',
+                'next_text' => '&raquo;',
+                'type'      => 'list',
+                'end_size'  => 1,
+            ]);
+
+            if ($pagination) {
+                echo '<nav class="eel-blog-pagination">' . wp_kses_post($pagination) . '</nav>';
+            }
+        }
+
+        wp_reset_postdata();
     }
+
 }
