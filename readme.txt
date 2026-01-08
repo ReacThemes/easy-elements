@@ -190,7 +190,6 @@ Yes! The Pro version includes GSAP ScrollTrigger and advanced scroll effects for
 = Can I display client logos with Easy Elements? =
 Free version includes Logo Grid & Pro version includes Logo Slider.
 
-
 == Changelog ==
 
 = 1.3.0 – 01/08/26 =
