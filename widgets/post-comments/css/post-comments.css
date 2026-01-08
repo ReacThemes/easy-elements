@@ -11,10 +11,19 @@
   border: 1px solid #ddd;
   border-radius: 5px;
   padding: 0.5rem 1rem;
+  outline: none;
 }
 
 .eel-post-comments-widget label {
   margin-bottom: 12px;
+}
+
+#comments .comment-metadata, #comments .reply {
+  font-size: 14px;
+}
+
+.comment-reply-link {
+  font-weight: 600;
 }
 
 @media (max-width: 767px) {
@@ -37,6 +46,8 @@
 }
 .comment-form-cookies-consent input[type=checkbox] {
   width: auto !important;
+  position: relative;
+  top: -3px;
 }
 .comment-form-cookies-consent label {
   display: inline-block;

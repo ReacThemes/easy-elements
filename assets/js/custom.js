@@ -278,23 +278,6 @@
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
    });
 
-	document.addEventListener('DOMContentLoaded', function () {
-		// Remove motion effects inline styles
-		document.querySelectorAll('[data-settings]').forEach(function (element) {
-			let settings = element.getAttribute('data-settings');
-			if (settings.includes('motion_effects')) {
-				element.removeAttribute('data-settings');
-			}
-		});
-
-		// Remove any animation-related stylesheets
-		document.querySelectorAll('link').forEach(function (link) {
-			if (link.href.includes('animations') || link.href.includes('motion')) {
-				link.parentNode.removeChild(link);
-			}
-		});
-	});
-
 
 	$(window).on("elementor/frontend/init", function ($) {
 		var EasyJarallax = function ($scope, $) {
