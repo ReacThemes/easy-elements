@@ -99,6 +99,21 @@ class Enqueue {
 
         $widgets_assets = $this->easyel_enqueue_widget_assets();
 
+        $single_archive_widget = array(
+            'eel-featured-image',
+            'eel-post-content',
+            'eel-excerpt',
+            "eel-post-author-info",
+            'eel-post-comments',
+            'eel-post-meta',
+            'eel-post-pagination',
+            'eel-post-tags',
+            'eel-post-title',
+            "eel-breadcrumb",
+            "eel-navigation-menu",
+            "eel-site-logo",
+        );
+
         foreach ( $widgets_assets as $widget => $assets ) {
 
             /**
@@ -109,13 +124,30 @@ class Enqueue {
 
                     $handle = $widget;
                     $path   = EASYELEMENTS_DIR_PATH . $css;
+                    $url    = EASYELEMENTS_DIR_URL . $css;
 
-                    if ( file_exists( $path ) ) {
+                    if ( ! file_exists( $path ) ) {
+                        continue;
+                    }
+
+                    $version = filemtime( $path );
+
+                    if ( is_singular( 'post' ) && in_array( $handle, $single_archive_widget, true ) ) {
+
+                        wp_enqueue_style(
+                            $handle,
+                            $url,
+                            [],
+                            $version
+                        );
+
+                    } else {
+
                         wp_register_style(
                             $handle,
-                            EASYELEMENTS_DIR_URL . $css,
+                            $url,
                             [],
-                            filemtime( $path )
+                            $version
                         );
                     }
                 }
