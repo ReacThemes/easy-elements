@@ -608,11 +608,9 @@
 	document.addEventListener('click', function (e) {
 		const link = e.target.closest('.eel-single-nav-list .eel-nav-item a');
 		if (!link) return;
-
-		// smooth scroll for anchor links
 		const href = link.getAttribute('href');
 		if (href && href.startsWith('#') && href.length > 1) {
-			e.preventDefault(); // prevent default jump
+			e.preventDefault(); 
 
 			const target = document.querySelector(href);
 			if (target) {
@@ -623,21 +621,17 @@
 			}
 		}
 		
-		// সব li থেকে active remove
 		document.querySelectorAll('.eel-single-nav-list .eel-nav-item').forEach(function (el) {
 			el.classList.remove('active');
 		});
 
-		// clicked a এর parent li তে active add
 		link.closest('.eel-nav-item').classList.add('active');
 	});
 
 
-	// Sticky Navigation
+	// Sticky Navigation single page
 
 	function applyStickyToContainer($container) {
-
-		// এই container এর ভিতরে আমাদের widget আছে কিনা
 		if ($container.find('.elementor-widget-eel-single-nav').length === 0) {
 			return;
 		}
@@ -666,7 +660,6 @@
 			);
 		});
 	}
-
 
 })(jQuery);
 
