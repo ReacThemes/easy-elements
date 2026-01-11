@@ -604,7 +604,63 @@
 
 	});
 
-})(jQuery);
 
+	document.addEventListener('click', function (e) {
+		const link = e.target.closest('.eel-single-nav-list .eel-nav-item a');
+		if (!link) return;
+		const href = link.getAttribute('href');
+		if (href && href.startsWith('#') && href.length > 1) {
+			e.preventDefault(); 
+
+			const target = document.querySelector(href);
+			if (target) {
+				target.scrollIntoView({
+					behavior: 'smooth',
+					block: 'start'
+				});
+			}
+		}
+		
+		document.querySelectorAll('.eel-single-nav-list .eel-nav-item').forEach(function (el) {
+			el.classList.remove('active');
+		});
+
+		link.closest('.eel-nav-item').classList.add('active');
+	});
+
+
+	// Sticky Navigation single page
+
+	function applyStickyToContainer($container) {
+		if ($container.find('.elementor-widget-eel-single-nav').length === 0) {
+			return;
+		}
+
+		$container.addClass('eel-single-nav-sticky-enabled');
+	}
+
+	/* ===== Frontend ===== */
+	$(window).on('elementor/frontend/init', function () {
+		elementorFrontend.hooks.addAction(
+			'frontend/element_ready/container',
+			function ($scope) {
+				applyStickyToContainer($scope);
+			}
+		);
+	});
+
+	/* ===== Editor ===== */
+	if (window.elementor && elementor.isEditMode()) {
+		elementor.hooks.addAction('editor:init', function () {
+			elementorFrontend.hooks.addAction(
+				'frontend/element_ready/container',
+				function ($scope) {
+					applyStickyToContainer($scope);
+				}
+			);
+		});
+	}
+
+})(jQuery);
 
 

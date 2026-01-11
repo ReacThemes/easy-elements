@@ -189,25 +189,6 @@ class Easyel_Site_Logo_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
-
-		// Add Header Edit Button if in Header template
-		if ( function_exists( 'elementor_theme_do_location' ) && elementor_theme_do_location( 'header' ) ) {
-			$this->start_controls_section(
-				'ee_header_edit_section',
-				[
-					'label' => __( 'Header Builder', 'easy-elements' ),
-				]
-			);
-			$this->add_control(
-				'ee_header_edit_button',
-				[
-					'type' => Controls_Manager::RAW_HTML,
-					'raw' => '<a href="http://localhost:10185/wp-admin/edit.php?post_type=ee-elementor-hf" target="_blank" class="elementor-button elementor-button-success" style="margin:10px 0;display:inline-block;">' . __( 'Edit Header Templates', 'easy-elements' ) . '</a>',
-					'content_classes' => 'ee-header-edit-link',
-				]
-			);
-			$this->end_controls_section();
-		}
 	}
 
 	protected function get_logo_or_fallback( $settings ) {

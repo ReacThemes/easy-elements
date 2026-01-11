@@ -292,6 +292,9 @@ class Enqueue {
             ],
             'eel-video-popup' => [
                 'css' => ['widgets/video/css/video.min.css'],
+            ],            
+            'eel-single-nav' => [
+                'css' => ['widgets/single-nav/css/single-nav.min.css'],
             ],
         ];
 
