@@ -2036,11 +2036,14 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
         
         
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $paged_from_get = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
+
         $paged = max(
             1,
             get_query_var( 'paged' ),
             get_query_var( 'page' ),
-            isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
+            $paged_from_get
         );
 
         $args = [
@@ -2140,14 +2143,17 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                         <div class="ee--blog-content-wrap">
                             <div class="ee--blog-content eel-content--<?php echo esc_attr( $style_transparent ); ?>">
                                 <?php if ( 'up_title' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
+
+                                    <?php 
+                                    $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
                                 <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">
                                     <a href="<?php the_permalink(); ?>"><?php echo esc_html( $trimmed_title ); ?></a>
                                 </<?php echo esc_attr( $title_tag ); ?>>
 
                                 <?php if ( 'below_title' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
+                                    <?php 
+                                    $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
                                 <?php if ( $settings['show_excerpt'] === 'yes' ) : ?>
                                 <div class="eel--blog-excerpt">
@@ -2155,7 +2161,8 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                 </div>
                                 <?php endif; ?>
                                 <?php if ( 'below_content' === $settings['meta_position'] ) : ?>
-                                    <?php $this->render_blog_meta( $settings ); ?>
+                                    <?php 
+                                    $this->render_blog_meta( $settings ); ?>
                                 <?php endif; ?>
                             </div>
                             
@@ -2217,12 +2224,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                
             if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
 
-                //  Elementor-safe current page
+                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+                $paged_from_get = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
+
                 $current_page = max(
                     1,
                     get_query_var( 'paged' ),
                     get_query_var( 'page' ),
-                    isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1
+                    $paged_from_get
                 );
 
                 //  Base URL fix

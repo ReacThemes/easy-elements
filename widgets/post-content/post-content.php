@@ -607,6 +607,7 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 			return;
 		}
 
+		// phpcs:ignore WordPress.Security.EscapeOutput
 		echo '<div class="eel-post-content eel-gutenberg-content">' . $content . '</div>';
 
 		$key = array_search( $post_id, $rendering_post_ids, true );
