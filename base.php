@@ -557,6 +557,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/feature-list/feature-list.php',
 				'tab'   => 'widget',
 			],
+			'single_navigation_menu' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Single_Nav_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/single-nav/single-nav.php',
+				'tab'   => 'widget',
+			]
 		];
 
 		foreach ( $widgets as $key => $data ) {
