@@ -934,6 +934,16 @@ class Admin_Settings {
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
             ],
+            'single_navigation_menu' => [
+                'icon'        => 'easyelIcon-navigation',
+                'title'       => 'Single Navigation Menu',
+                'description' => 'SingleNavigation Menu.',
+                'demo_url'    => 'https://wpeasyelements.com/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'is_pro'      => false,
+                'group'       => 'Header & Footer Widget',
+                'tab' => 'widget',
+            ],
             'page_title' => [
                 'icon'        => 'easyelIcon-page-title',
                 'title'       => 'Page Title',

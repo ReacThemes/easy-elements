@@ -476,6 +476,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->start_controls_tabs( 'icon_style_tabs' );
+
 		$this->start_controls_tab(
 			'icon_style_normal',
 			[
@@ -490,6 +491,50 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-icon, {{WRAPPER}} .eel-faq-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 
+			'icon_bg_color', 
+			[
+				'label'     => esc_html__( 'Background', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-icon' => 'background: {{VALUE}};',
+				],
+			] 
+		);
+
+		$this->add_responsive_control(
+			'icon_size',
+			[
+				'label' => esc_html__( 'Size', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'icon_box_size',
+			[
+				'label' => esc_html__( 'Box Size', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'selectors'  => [
+            '{{WRAPPER}} .eel-faq-icon' => implode(
+               '',
+						[
+							'min-width: {{SIZE}}{{UNIT}};',
+							'min-height: {{SIZE}}{{UNIT}};',
+							'width: {{SIZE}}{{UNIT}};',
+							'height: {{SIZE}}{{UNIT}};',
+							'line-height: {{SIZE}}{{UNIT}};',
+						]
+					),
+				]
+			]
+		);
 
 		$this->add_responsive_control(
 			'icon_position_y',
@@ -517,6 +562,24 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+			'name'     => 'icon_border',
+			'label'    => esc_html__( 'Border', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-icon',
+		] );	
+
+		$this->add_responsive_control(
+			'icon_border_radius',
+			[
+				'label' => esc_html__('Border Radius', 'easy-elements'),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px'],
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -532,6 +595,23 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-icon, {{WRAPPER}} .eel-faq-item:hover .eel-faq-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 
+			'icon_hover_bg_color', 
+			[
+				'label'     => esc_html__( 'Background', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-item:hover .eel-faq-icon' => 'background: {{VALUE}};',
+				],
+			] 
+		);
+
+		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+			'name'     => 'icon_hover_border',
+			'label'    => esc_html__( 'Border', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-item:hover .eel-faq-icon',
+		] );	
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -548,6 +628,23 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-item.active .eel-faq-icon, {{WRAPPER}} .eel-faq-item.active .eel-faq-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 
+			'icon_active_bg_color', 
+			[
+				'label'     => esc_html__( 'Background', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-faq-item.active .eel-faq-icon' => 'background: {{VALUE}};',
+				],
+			] 
+		);
+
+		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
+			'name'     => 'icon_active_border',
+			'label'    => esc_html__( 'Border', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-item.active .eel-faq-icon',
+		] );	
 
 		$this->add_responsive_control(
 			'icon_position_y_active',

@@ -1989,16 +1989,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 		$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
 
-		if ( ! empty( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
-			wp_enqueue_script(
-				'eel-sticky-header',
-				plugin_dir_url( __FILE__ ) . 'js/eel-sticky-header.js',
-				array( 'jquery' ),
-				filemtime( plugin_dir_path( __FILE__ ) . 'js/eel-sticky-header.js' ), 
-				true
-			);
-		}	
-
 
 		if ( 'yes' === $settings['fixed_top_sticky'] ) {
 			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
