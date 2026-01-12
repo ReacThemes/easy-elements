@@ -661,6 +661,35 @@
 		});
 	}
 
+	// Mobile Menu Sidebar
+	if ($('.sidebar-on-mobile-single-nav').length) {		
+		// Sidebar toggle
+		$('.eel-nav-menu-icon').on('click', function(e){
+			e.stopPropagation();
+			$('.sidebar-on-mobile-single-nav').toggleClass('easyel-open');
+			$('body').toggleClass('sidebar-on-mobile-single-nav-active');
+		});
+		// Click outside to close sidebar
+		$(document).on('click', function(){
+			$('.sidebar-on-mobile-single-nav').removeClass('easyel-open');
+			$('body').removeClass('sidebar-on-mobile-single-nav-active');
+			$('.sidebar-on-mobile-single-nav ul.sub-menu').slideUp(300);
+			$('.sidebar-on-mobile-single-nav .sub-arrow').removeClass('active').attr('aria-expanded', false);
+		});
+
+		$('.sidebar-on-mobile-single-nav, .eel-nav-menu').on('click', 'li:not(.menu-item-has-children) a', function(e){
+			$('.sidebar-on-mobile-single-nav li a, .eel-nav-menu li a').removeClass('eel-active');
+			$(this).addClass('eel-active');
+			$('.sidebar-on-mobile-single-nav').removeClass('easyel-open');
+			$('body').removeClass('sidebar-on-mobile-single-nav-active');
+		});
+
+		// Prevent closing when clicking inside sidebar
+		$('.sidebar-on-mobile-single-nav').on('click', function(e){
+			e.stopPropagation();
+		});
+	}
+
 })(jQuery);
 
 

@@ -110,6 +110,18 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $repeater->add_control(
+            'nav_icon',
+            [
+                'label'   => esc_html__( 'Menu Icon', 'easy-elements' ),
+                'type'    => \Elementor\Controls_Manager::ICONS,
+                'default' => [
+                    'value'   => '',
+                    'library' => 'solid',
+                ],
+            ]
+        );
+
         $this->add_control(
             'nav_items',
             [
@@ -133,6 +145,78 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'title_field' => '{{{ nav_text }}}',
             ]
         );
+
+        $this->add_responsive_control(
+            'nav_display',
+            [
+                'label' => __( 'Display', 'easy-elements' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'flex'  => [
+                        'title' => __( 'Flex', 'easy-elements' ),
+                        'icon'  => 'eicon-arrow-right',
+                    ],
+                    'block' => [
+                        'title' => __( 'Block', 'easy-elements' ),
+                        'icon'  => 'eicon-flex eicon-wrap',
+                    ],
+                    'none' => [
+                        'title' => __( 'None', 'easy-elements' ),
+                        'icon' => 'eicon-close',
+                    ],
+                ],
+                'default' => '',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list' => 'display: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'nav_alignment',
+            [
+                'label' => __( 'Alignment', 'easy-elements' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-h-align-center',
+                    ],
+                    'right' => [
+                        'title' => __( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'default' => '',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list' => 'justify-content: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'mobile_menu_breakpoint',
+            [
+                'label' => __( 'Mobile Menu Breakpoint', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => '',
+                'options' => [
+                    ''     => __( 'None (Disable Mobile Menu)', 'easy-elements' ),
+                    '480'  => __( '480px - Small devices', 'easy-elements' ),
+                    '576'  => __( '576px - Medium devices', 'easy-elements' ),
+                    '768'  => __( '768px - Tablets', 'easy-elements' ),
+                    '992'  => __( '992px - Desktop small', 'easy-elements' ),
+                ],
+                'description' => __( 'Select the screen width at which the mobile menu will activate.', 'easy-elements' ),
+            ]
+        );
+
 
         $this->add_control(
 			'enable_sticky_header',
@@ -195,7 +279,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 					'enable_sticky_header' => 'yes',
 				],
 			]
-		);
+		);        
         $this->end_controls_tab();
 
         $this->start_controls_tab(
@@ -207,6 +291,22 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 ],
             ]
         );
+        $this->add_control(
+			'text_color_sticky',
+			[
+				'label'     => __( 'Text Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'selectors' => [
+					'header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-sticky-enabled .eel-single-nav-list li a, header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-sticky-enabled *, header.eel-sticky-header-on.eel--fixed-top-sticky .eel-single-nav-sticky-enabled .eel-single-nav-list li a, header.eel-sticky-header-on.eel--fixed-top-sticky eel-single-nav-sticky-enabled *' => 'color: {{VALUE}}',
+                    'header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-sticky-enabled .eel-icon-menu, header.eel-sticky-header-on.eel--fixed-top-sticky .eel-single-nav-sticky-enabled .eel-icon-menu' => 'border-bottom-color: {{VALUE}} !important; transition: none !important;',
+                    'header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-sticky-enabled .eel-single-nav .eel-nav-menu-icon svg path, header.eel-sticky-header-on.eel--fixed-top-sticky .eel-single-nav-sticky-enabled .eel-single-nav .eel-nav-menu-icon svg path' => 'fill: {{VALUE}} !important;',
+				],
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);		
         $this->add_control(
 			'bg_color_sticky',
 			[
@@ -221,25 +321,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
-        $this->end_controls_tab();
-        $this->end_controls_tabs();
-		
-		$this->add_control(
-			'text_color_sticky',
-			[
-				'label'     => __( 'Text Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,
-				'default'   => '',
-				'selectors' => [
-					'header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-list li a, header.eel-sticky-header-on.eel-up-scroll .eel-single-nav-list li a, .header.eel-sticky-header-on.eel-up-scroll *, header.eel-sticky-header-on.eel--fixed-top-sticky .eel-single-nav-list li a, header.eel-sticky-header-on.eel--fixed-top-sticky *' => 'color: {{VALUE}} !important',
-                    'header.eel-sticky-header-on.eel-up-scroll .eel-icon-menu, header.eel-sticky-header-on.eel--fixed-top-sticky .eel-icon-menu' => 'border-bottom-color: {{VALUE}} !important; transition: none !important;',
-				],
-				'condition' => [
-					'enable_sticky_header' => 'yes',
-				],
-			]
-		);
-		$this->add_group_control(
+        $this->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'box_shadow',
@@ -248,7 +330,9 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 					'enable_sticky_header' => 'yes',
 				],
 			]
-		);		
+		);
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
 
 
@@ -294,6 +378,15 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             [
                 'name'     => 'nav_typography',
                 'label'    => esc_html__( 'Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel-single-nav-list .eel-nav-item a',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Text_Shadow::get_type(),
+            [
+                'name'     => 'nav_text_shadow',
+                'label'    => esc_html__( 'Text Shadow', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .eel-single-nav-list .eel-nav-item a',
             ]
         );
@@ -385,6 +478,116 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
         $this->end_controls_tab();
         $this->end_controls_tabs();
         $this->end_controls_section();
+
+        $this->start_controls_section(
+            'nav_icon_style',
+            [
+                'label'     => esc_html__( 'Icon', 'easy-elements' ),
+                'tab'       => Controls_Manager::TAB_STYLE,
+            ]
+        );
+        $this->start_controls_tabs( 'nav_icon_color_tabs' );
+
+        $this->start_controls_tab(
+            'nav_icon_color_normal',
+            [
+                'label' => esc_html__( 'Normal', 'easy-elements' ),
+            ]
+        );
+        $this->add_control(
+            'single_nav_icon_color',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list .eel-nav-item a svg path' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'nav_icon_size',
+            [
+                'label' => __( 'Icon Size', 'easy-elements' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 8,
+                        'max' => 80,
+                    ],
+                ],
+                'default' => [
+                    'size' => 16,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list a' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-single-nav-list a .eel-nav-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'nav_icon_gap',
+            [
+                'label' => __( 'Gap', 'easy-elements' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                ],
+                'default' => [
+                    'size' => 8,
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-nav-item a' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'nav_icon_color_hover',
+            [
+                'label' => esc_html__( 'Hover', 'easy-elements' ),
+            ]
+        );
+        $this->add_control(
+            'single_nav_icon_color_hover',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list .eel-nav-item:hover a svg path' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'nav_icon_color_active',
+            [
+                'label' => esc_html__( 'Active', 'easy-elements' ),
+            ]
+        );
+        $this->add_control(
+            'single_nav_icon_color_active',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav-list .eel-nav-item.active a svg path' => 'fill: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+        $this->end_controls_section();
     }
     protected function render() {
         $settings = $this->get_settings_for_display();
@@ -401,8 +604,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             );
         }
         if ( 'yes' === $settings['fixed_top_sticky'] ) {
-			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
-
+			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );		
 			$inline_js = "
 				document.addEventListener('DOMContentLoaded', function() {
 					var header = document.querySelector('header.easy-site-header');
@@ -411,10 +613,8 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 					}
 				});
 			";
-
 			wp_add_inline_script( 'eel-sticky-header', $inline_js );
-		}
-        
+		}        
         ?>
         <nav class="eel-single-nav">
             <ul class="eel-single-nav-list">
@@ -422,6 +622,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                     $active_class = ( $i === 0 ) ? 'active' : '';
                     $target   = ! empty( $item['nav_link']['is_external'] ) ? '_blank' : '';
                     $nofollow = ! empty( $item['nav_link']['nofollow'] ) ? 'nofollow' : '';
+                    $nav_icon = ! empty( $item['nav_icon']['value'] ) ? 'eel-has-icon-link' : '';
                     ?>
                     <li class="eel-nav-item <?php echo esc_attr( $active_class ); ?>">
                         <a 
@@ -432,13 +633,83 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                             <?php if ( $nofollow ) : ?>
                                 rel="<?php echo esc_attr( $nofollow ); ?>"
                             <?php endif; ?>
-                        >
+                         class="<?php echo esc_attr( $nav_icon ); ?>">
+                        <?php if ( ! empty( $item['nav_icon']['value'] ) ) : ?>
+                            <span class="eel-nav-icon-menu">
+                                <?php \Elementor\Icons_Manager::render_icon(
+                                    $item['nav_icon'],
+                                    [ 'aria-hidden' => 'true' ]
+                                ); ?>
+                            </span>
+                        <?php endif; ?>
                             <?php echo esc_html( $item['nav_text'] ); ?>
                         </a>
                     </li>
                 <?php $i++; endforeach; ?>
             </ul>
+            <?php if ( isset( $settings['mobile_menu_breakpoint'] ) && '' !== $settings['mobile_menu_breakpoint'] ) : ?>
+                <div class="eel-nav-menu-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4H21V6H3V4ZM3 11H15V13H3V11ZM3 18H21V20H3V18Z"></path></svg>
+                </div>
+            <?php endif; ?>
         </nav>
+
+        <?php         
+            $settings = $this->get_settings_for_display(); 
+            if ( isset( $settings['mobile_menu_breakpoint'] ) && '' !== $settings['mobile_menu_breakpoint'] ) :
+            $this->add_render_attribute( 'eel-nav-single-menu-mobile', 'class', 'sidebar-on-mobile-single-nav' );				
+            $widget_instance = $this;
+            add_action( 'wp_footer', function() use ( $widget_instance, $settings ) {
+                ?>
+                <nav <?php $widget_instance->print_render_attribute_string( 'eel-nav-single-menu-mobile' ); ?>>
+                    <span class="eel-nav-menu-icon">
+                        <i class="unicon-close"></i>
+                    </span>
+                    <ul class="eel-single-nav-list eel-single-nav-list-mobile">
+                        <?php 
+                        $nav_items = $settings['nav_items'] ?? [];
+                        foreach ( $nav_items as $i => $item ) :
+                            $active_class = ( $i === 0 ) ? 'active' : '';
+                            $target   = ! empty( $item['nav_link']['is_external'] ) ? '_blank' : '';
+                            $nofollow = ! empty( $item['nav_link']['nofollow'] ) ? 'nofollow' : '';
+                        ?>
+                        <li class="eel-nav-item <?php echo esc_attr( $active_class ); ?>">
+                            <a 
+                                href="<?php echo esc_url( $item['nav_link']['url'] ); ?>"
+                                <?php if ( $target ) : ?> target="<?php echo esc_attr( $target ); ?>" <?php endif; ?>
+                                <?php if ( $nofollow ) : ?> rel="<?php echo esc_attr( $nofollow ); ?>" <?php endif; ?>
+                            >
+                                <?php echo esc_html( $item['nav_text'] ); ?>
+                            </a>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </nav>
+                <?php
+            });
+            endif;
+        ?>
+        
         <?php
+        if ( isset( $settings['mobile_menu_breakpoint'] ) && '' !== $settings['mobile_menu_breakpoint'] ) :
+            $mobile_breakpoint = $settings['mobile_menu_breakpoint'] ?? 768;
+        ?>
+        <style>
+            @media (max-width: <?php echo esc_attr( $mobile_breakpoint ); ?>px) {
+                .eel-single-nav-list { display: none; }
+                .eel-single-nav-list.open { display: block; }
+                .mobile-nav-toggle { display: block; }
+                .eel-single-nav-list.eel-single-nav-list-mobile { display: block; }
+                .eel-single-nav .eel-nav-menu-icon { display: block; }
+            }
+            @media (min-width: <?php echo esc_attr( $mobile_breakpoint + 1 ); ?>px) {
+                .eel-single-nav-list { display: flex; }
+                .mobile-nav-toggle { display: none; }
+                .eel-single-nav .eel-nav-menu-icon { display: none; }
+                .eel-single-nav-list.eel-single-nav-list-mobile { display: block; }
+            }
+        </style>
+        <?php
+        endif;
     }
 }
