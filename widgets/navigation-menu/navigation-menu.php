@@ -293,14 +293,60 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->start_controls_tabs(
+			'sticky_bg_color_tabs',
+			[
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
+
+		$this->start_controls_tab(
+			'sticky_bg_color_normal_tab',
+			[
+				'label' => __( 'Normal', 'easy-elements' ),
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
+		
+		$this->add_control(
+			'bg_color_sticky_normal',
+			[
+				'label'     => __( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '',
+				'description' => __( 'Note: If you are using the Sticky Header background color, Do not set a background color from the Elementor container or section. Please use the Sticky option to set the normal background color to avoid conflicts.', 'easy-elements' ),
+				'selectors' => [
+					'header.eel-sticky-header-on' => 'background-color: {{VALUE}}',
+				],				
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'sticky_bg_color_hover_tab',
+			[
+				'label' => __( 'Sticky', 'easy-elements' ),
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
 		$this->add_control(
 			'bg_color_sticky',
 			[
 				'label'     => __( 'Background Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
-				'default'   => '',
+				'default'   => '',				
 				'selectors' => [
-					'header.eel-sticky-header-on.eel-up-scroll, header.eel-sticky-header-on.eel--fixed-top-sticky, header.eel-sticky-header-on.eel-up-scroll .eel-nav-menu__layout-horizontal .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu)' => 'background-color: {{VALUE}} !important',
+					'header.eel-sticky-header-on.eel-up-scroll, header.eel-sticky-header-on.eel--fixed-top-sticky' => 'background-color: {{VALUE}} !important',
 				],
 				'condition' => [
 					'enable_sticky_header' => 'yes',
@@ -349,6 +395,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				]
 			);
 		}
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
 
 		$this->end_controls_section();
 

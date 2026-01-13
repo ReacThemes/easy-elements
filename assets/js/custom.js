@@ -605,28 +605,94 @@
 	});
 
 
-	document.addEventListener('click', function (e) {
-		const link = e.target.closest('.eel-single-nav-list .eel-nav-item a');
-		if (!link) return;
-		const href = link.getAttribute('href');
-		if (href && href.startsWith('#') && href.length > 1) {
-			e.preventDefault(); 
 
-			const target = document.querySelector(href);
-			if (target) {
+
+	//  Single Page Navigation
+	document.addEventListener('DOMContentLoaded', function () {
+		const navWrappers = document.querySelectorAll('.eel-single-nav-list');
+		if (!navWrappers.length) return;
+
+		navWrappers.forEach(function (wrapper) {
+
+			const navLinks = wrapper.querySelectorAll('.eel-nav-item a');
+			const navItems = wrapper.querySelectorAll('.eel-nav-item');
+
+			if (!navLinks.length) return;
+
+			/* ========= CLICK → SMOOTH SCROLL ========= */
+			wrapper.addEventListener('click', function (e) {
+
+				const link = e.target.closest('.eel-nav-item a');
+				if (!link || !wrapper.contains(link)) return;
+
+				const href = link.getAttribute('href');
+
+				if (!href || href === '#' || !href.startsWith('#') || href.length === 1) {
+					return;
+				}
+
+				const target = document.querySelector(href);
+				if (!target) return;
+
+				e.preventDefault();
+
 				target.scrollIntoView({
 					behavior: 'smooth',
 					block: 'start'
 				});
+			});
+
+			/* ========= SCROLL → ACTIVE CHANGE ========= */
+			const sectionsMap = new Map();
+
+			navLinks.forEach(link => {
+				const href = link.getAttribute('href');
+
+				if (!href || href === '#' || !href.startsWith('#') || href.length === 1) {
+					return;
+				}
+
+				const section = document.querySelector(href);
+				if (section) {
+					sectionsMap.set(section, href);
+				}
+			});
+
+			function setActive(href) {
+				navItems.forEach(item => item.classList.remove('active'));
+
+				navLinks.forEach(link => {
+					if (link.getAttribute('href') === href) {
+						link.closest('.eel-nav-item')?.classList.add('active');
+					}
+				});
 			}
-		}
-		
-		document.querySelectorAll('.eel-single-nav-list .eel-nav-item').forEach(function (el) {
-			el.classList.remove('active');
+
+			const observer = new IntersectionObserver(
+				(entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) {
+							const id = sectionsMap.get(entry.target);
+							if (id) setActive(id);
+						}
+					});
+				},
+				{
+					root: null,
+					rootMargin: '-40% 0px -40% 0px',
+					threshold: 0.1
+				}
+			);
+
+			sectionsMap.forEach((id, section) => {
+				observer.observe(section);
+			});
+
 		});
 
-		link.closest('.eel-nav-item').classList.add('active');
 	});
+
+
 
 
 	// Sticky Navigation single page
