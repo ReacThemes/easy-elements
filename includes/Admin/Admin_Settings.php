@@ -934,16 +934,16 @@ class Admin_Settings {
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
             ],
-            'single_navigation_menu' => [
-                'icon'        => 'easyelIcon-navigation',
-                'title'       => 'Single Navigation Menu',
-                'description' => 'SingleNavigation Menu.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
-                'is_pro'      => false,
-                'group'       => 'Header & Footer Widget',
-                'tab' => 'widget',
-            ],
+            // 'single_navigation_menu' => [
+            //     'icon'        => 'easyelIcon-navigation',
+            //     'title'       => 'Single Navigation Menu',
+            //     'description' => 'SingleNavigation Menu.',
+            //     'demo_url'    => 'https://wpeasyelements.com/',
+            //     'docx_url'    => 'https://wpeasyelements.com/docs/',
+            //     'is_pro'      => false,
+            //     'group'       => 'Header & Footer Widget',
+            //     'tab' => 'widget',
+            // ],
             'page_title' => [
                 'icon'        => 'easyelIcon-page-title',
                 'title'       => 'Page Title',
@@ -1287,6 +1287,16 @@ class Admin_Settings {
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
+            'table_of_content' => [
+                'icon'        => 'easyelIcon-clients-logo-grid',
+                'title'       => 'Table Of Content',
+                'description' => 'This is a widget that counts up.',
+                'demo_url'    => 'https://wpeasyelements.com/table-of-content/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/table-of-content/',
+                'is_pro'      => true,
+                'group'       => 'Creative Widgets',
+                'tab'         => 'widget',
+            ],  
         ];
         return apply_filters( 'easyel_available_widgets', $widgets );
     }
