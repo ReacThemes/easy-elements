@@ -88,6 +88,10 @@ function ee_hfe_render_header() {
 	?>
 	</header>
 	<?php
+
+	if ( easyel_after_header_enabled() ) {
+		easyel_render_after_header();
+	}
 }
 
 /**
@@ -209,6 +213,52 @@ function ee_hfe_render_before_footer() {
 	?>
 		<div class="hfe-before-footer-wrap">
 			<?php Easy_Header_Footer_Elementor::get_before_footer_content(); ?>
+		</div>
+	<?php
+}
+
+
+/**
+ * Get the active before-header template ID.
+ *
+ * @since 1.0.0
+ * @return string|false Before-header ID if set, otherwise false.
+ */
+function easyel_get_after_header_id() {
+
+	$after_header_id = Easy_Header_Footer_Elementor::get_settings( 'type_after_header', '' );
+
+	if ( '' === $after_header_id ) {
+		$after_header_id = false;
+	}
+
+	return apply_filters( 'get_hfe_after_header_id', $after_header_id );
+}
+
+
+function easyel_after_header_enabled() {
+
+	$after_header_id = Easy_Header_Footer_Elementor::get_settings( 'type_after_header', '' );
+	$status           = false;
+
+	if ( '' !== $after_header_id ) {
+		$status = true;
+	}
+
+	return apply_filters( 'easyel_after_header_enabled', $status );
+}
+
+
+function easyel_render_after_header() {
+
+error_log('AFTER HEADER RENDERED');
+	if ( false === apply_filters( 'enable_easyel_render_after_header', true ) ) {
+		return;
+	}
+
+	?>
+		<div class="easyel-after-header-wrap">
+			<?php Easy_Header_Footer_Elementor::get_after_header_content(); ?>
 		</div>
 	<?php
 }

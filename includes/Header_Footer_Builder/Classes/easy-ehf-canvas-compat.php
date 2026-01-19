@@ -43,6 +43,16 @@ class EASY_EHF_Canvas_Compat {
 			}
 		}
 
+		if ( easyel_after_header_enabled() ) {
+			
+			$override_cannvas_template = get_post_meta( easyel_get_after_header_id(), 'display-on-canvas-template', true );
+
+			if ( '1' == $override_cannvas_template ) {
+				add_action( 'elementor/page_templates/canvas/before_content', 'easyel_render_after_header', 11 );
+			}
+			
+		}
+
 		// Footer
 		if ( ee_easy_footer_enabled() ) {
 

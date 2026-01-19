@@ -3,6 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_filter( 'elementor/files/allow_unfiltered_files', '__return_false' );
+
+
 if ( ! function_exists( 'easyel_get_pro_clean_version' ) ) {
     function easyel_get_pro_clean_version() {
 

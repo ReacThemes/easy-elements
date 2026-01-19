@@ -718,7 +718,9 @@ class Easyel_Theme_Builder_CPT {
                         }
                     }
 
-                    echo '<div>';
+                    $style = ( 'exclude' === $include_type ) ? 'style="color: #d63638;"' : '';
+
+                    echo '<div ' . esc_attr( $style ) . '>';
                     echo '<strong>' . esc_html( ucfirst( $include_type ) ) . '</strong> : ';
                     echo esc_html( $main ) . ' → ' . esc_html( $sub );
 
