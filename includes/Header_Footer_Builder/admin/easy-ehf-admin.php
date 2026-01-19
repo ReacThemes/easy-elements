@@ -253,6 +253,7 @@ class Easy_EHF_Admin {
 							<option value="" <?php selected( $template_type, '' ); ?>><?php esc_html_e( 'Select Option', 'easy-elements' ); ?></option>
 							<option value="type_header" <?php selected( $template_type, 'type_header' ); ?>><?php esc_html_e( 'Header', 'easy-elements' ); ?></option>
 							<option value="type_footer" <?php selected( $template_type, 'type_footer' ); ?>><?php esc_html_e( 'Footer', 'easy-elements' ); ?></option>
+							<option value="type_after_header" <?php selected( $template_type, 'type_after_header' ); ?>><?php esc_html_e( 'After Header', 'easy-elements' ); ?></option>
 						</select>
 					</td>
 				</tr>

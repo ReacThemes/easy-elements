@@ -210,6 +210,10 @@ class Easy_Header_Footer_Elementor {
 		self::force_enqueue_css( get_ee_easy_footer_id() );
 		self::force_enqueue_css( ee_hfe_get_before_footer_id() );
 		self::force_enqueue_css( hfe_get_before_header_id() );
+
+		if ( easyel_after_header_enabled() ) {
+			self::force_enqueue_css( easyel_get_after_header_id() );
+		}
 	}
 
 	/**
@@ -220,6 +224,13 @@ class Easy_Header_Footer_Elementor {
 		self::force_enqueue_css( get_ee_easy_footer_id() );
 		self::force_enqueue_css( ee_hfe_get_before_footer_id() );
 		self::force_enqueue_css( hfe_get_before_header_id() );
+
+		if ( easyel_after_header_enabled() ) {
+			self::force_enqueue_css( easyel_get_after_header_id() );
+		}
+
+
+		
 	}
 
 	/**
@@ -260,7 +271,7 @@ class Easy_Header_Footer_Elementor {
 	 * Get option for the plugin settings
 	 */
 	public static function get_settings( $setting = '', $default = '' ) {
-		if ( 'type_header' == $setting || 'type_footer' == $setting) {
+		if ( 'type_header' == $setting || 'type_footer' == $setting || 'type_after_header' == $setting ) {
 			$templates = self::get_template_id( $setting );
 
 			$template = ! is_array( $templates ) ? $templates : $templates[0];
@@ -268,6 +279,12 @@ class Easy_Header_Footer_Elementor {
 
 			return $template;
 		}
+	}
+
+	public static function get_after_header_content() {
+		echo "<div class='easyel-after-header-width-fixer'>";
+		echo self::$elementor_instance->frontend->get_builder_content_for_display( easyel_get_after_header_id() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- If escaped output is not rendered on frontend.
+		echo '</div>';
 	}
 
 	/**
