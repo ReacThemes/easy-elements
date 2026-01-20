@@ -364,7 +364,7 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget'
 			],
 			'simple_tab' => [
-				'class' => '\Easyel\EasyElements\Widgets\EasyElements\Widgets\Easyel_Tab_Widget',
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Tab_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/tab/tab.php',
 				'tab'   => 'widget'
 			],

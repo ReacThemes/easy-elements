@@ -2007,11 +2007,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 	$args = [
 		'echo'        => false,
-		'menu'        => $settings['menu'],
+		'menu'        => $settings['menu'],		
 		'menu_class'  => 'eel-nav-menu',
 		'menu_id'     => 'menu-' . $this->get_nav_menu_index() . '-' . $this->get_id(),
 		'fallback_cb' => '__return_empty_string',
-		'container'   => '',
 		'walker'      => new \Easyel_Menu_Walker(),
 		'menu_last_item' => $settings['menu_last_item'],
 	];

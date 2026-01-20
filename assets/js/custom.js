@@ -692,9 +692,6 @@
 
 	});
 
-
-
-
 	// Sticky Navigation single page
 
 	function applyStickyToContainer($container) {
@@ -756,6 +753,93 @@
 		});
 	}
 
+	jQuery(document).ready(function($){
+		var $sidebar = $('.sidebar-on-mobile-mega-nav');
+		var $body = $('body');
+
+		if(!$sidebar.length) return;
+
+		/* ========== Inject submenu icon ========== */
+		$sidebar.find('li.menu-item-has-children').each(function(){
+			if(!$(this).children('.submenu-parent-icon').length){
+				var svgIcon = '<span class="submenu-parent-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>';
+				$(this).prepend(svgIcon);
+			}
+		});
+
+		// Open sidebar
+		$(document).on('click', '.eel-mega-menu-icon-mobile', function(e){
+			e.preventDefault();
+			e.stopPropagation();
+			$sidebar.addClass('easyel-open');
+			$body.addClass('sidebar-on-mobile-mega-nav-active');
+		});
+
+		// Close sidebar (icon)
+		$(document).on('click', '.eel-mega-menu-icon-close', function(e){
+			e.preventDefault();
+			e.stopPropagation();
+			$sidebar.removeClass('easyel-open');
+			$body.removeClass('sidebar-on-mobile-mega-nav-active');
+		});
+
+		// Click outside sidebar (overlay)
+		$(document).on('click', function(){
+			$sidebar.removeClass('easyel-open');
+			$body.removeClass('sidebar-on-mobile-mega-nav-active');
+		});
+
+		// Prevent sidebar clicks from closing
+		$sidebar.on('click', function(e){
+			if (!$(e.target).closest('.eel-mega-menu-icon-close').length) {
+				e.stopPropagation();
+			}
+		});
+
+		/* ========== Submenu toggle ========== */
+		$('.submenu-parent-icon').on('click', function(e){
+			e.preventDefault();
+			e.stopPropagation();
+
+			var $li = $(this).closest('li.menu-item-has-children');
+			var $submenu = $li.children('ul.sub-menu');
+
+			// close other submenus
+			$li.siblings('li.menu-item-has-children')
+				.removeClass('eel-sub-open')
+				.children('ul.sub-menu').slideUp(300);
+
+			$li.siblings('li.menu-item-has-children')
+				.children('.submenu-parent-icon').removeClass('active');
+
+			// toggle current
+			$submenu.slideToggle(300);
+			$li.toggleClass('eel-sub-open');
+			$(this).toggleClass('active');
+		});
+	});
+
 })(jQuery);
 
+(function ($) {
+    function eelMegaNavigationInit() {
+        $('.elementor-widget-eel-mega-navigation')
+        .parent()
+        .addClass('parant-eel-mega-static');
+    }
+    // Frontend
+    $(window).on('load', function () {
+        eelMegaNavigationInit();
+    });
 
+    // Elementor Editor
+    $(window).on('elementor/frontend/init', function () {
+        if (elementorFrontend.isEditMode()) {
+            eelMegaNavigationInit();
+        }
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-mega-navigation.default',
+            eelMegaNavigationInit
+        );
+    });
+})(jQuery);

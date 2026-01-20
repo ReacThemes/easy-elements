@@ -944,6 +944,16 @@ class Admin_Settings {
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
             ],
+            'mega_menu_widget' => [
+                'icon'        => 'easyelIcon-navigation',
+                'title'       => 'Mega Menu',
+                'description' => 'Mega Menu.',
+                'demo_url'    => 'https://wpeasyelements.com/mega-menu/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/mega-menu/',
+                'is_pro'      => true,
+                'group'       => 'Header & Footer Widget',
+                'tab' => 'widget',
+            ],
             'page_title' => [
                 'icon'        => 'easyelIcon-page-title',
                 'title'       => 'Page Title',
@@ -1092,7 +1102,7 @@ class Admin_Settings {
                 'is_pro'      => true,
                 'group'       => 'Creative Widgets',
                 'tab' => 'widget',
-            ],
+            ],                        
             'typewriter' => [
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Typewriter',
