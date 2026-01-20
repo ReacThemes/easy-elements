@@ -250,6 +250,15 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/megamenu-builder/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/megamenu-builder/',
         ],
+
+        'enable_reading_progress_bar' => [
+            'label'   => __('Reading Progress Bar', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'is_pro'  => false,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/reading-progress-bar/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/reading-progress-bar/',
+        ],
         
     ];
 
