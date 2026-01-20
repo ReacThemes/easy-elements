@@ -24,7 +24,23 @@ class Easyel_Theme_Builder_Front {
         add_action('easyel_builder_archive_content', [$this, 'easyel_archive_content_elementor'], 999 );
         add_action('easyel_builder_singular_content', [$this, 'easyel_singular_content_elementor'], 999 );
         add_filter( 'body_class', [ $this, 'easyel_body_class' ] );
+        add_action('wp_enqueue_scripts', [$this, 'enqueue_template_styles'], 10);
 
+    }
+
+    public function enqueue_template_styles() {
+        if ( ! class_exists( '\Elementor\Plugin' ) ) return;
+
+        $template_id = $this->easyel_match_template();
+        if ( $template_id ) {
+           
+            \Elementor\Plugin::instance()->frontend->enqueue_styles();
+            
+            if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+                $css_file = new \Elementor\Core\Files\CSS\Post( $template_id );
+                $css_file->enqueue();
+            }
+        }
     }
 
     public function easyel_load_templates( $template ) {
@@ -43,8 +59,10 @@ class Easyel_Theme_Builder_Front {
 
             if ( is_singular() || is_front_page() || is_singular('easy_theme_builder') ) {
 
-                    
-                if ( 'elementor_canvas' === $page_template ) {
+                if ( 'elementor_header_footer' === $page_template ) {
+                    return EASYELEMENTS_DIR_PATH.'includes/Theme_Builder/elementor-canvas/single-fullwidth.php';
+                }
+                elseif ( 'elementor_canvas' === $page_template ) {
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/single-canvas.php';
                 } else {
                    
@@ -52,7 +70,10 @@ class Easyel_Theme_Builder_Front {
                 }
             }
             elseif ( is_archive() || is_search() || is_home() || is_date() || is_author() ) {
-                if ( 'elementor_canvas' === $page_template ) {
+                if ( 'elementor_header_footer' === $page_template ) {
+                    return EASYELEMENTS_DIR_PATH.'includes/Theme_Builder/elementor-canvas/archive-fullwidth.php';
+                }
+                elseif ( 'elementor_canvas' === $page_template ) {
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/archive-canvas.php';
                 } else {
                     return EASYELEMENTS_DIR_PATH . 'includes/Theme_Builder/elementor-canvas/archive.php';
@@ -194,56 +215,28 @@ class Easyel_Theme_Builder_Front {
         }
     }
 
-    public function easyel_singular_content_elementor( $post_id = null ) {
-
-        if ( ! $post_id ) {
-            global $post;
-            if ( ! $post ) {
-                return;
-            }
-            $post_id = $post->ID;
-        }
-
-        $is_built_with_elementor = \Elementor\Plugin::$instance->db
-            ->is_built_with_elementor( $post_id );
-
-        $template_id = $this->easyel_match_template();
-
-        /**
-         *  Filters
-         */
-        $builder_position = apply_filters(
-            'easyel_builder_content_position',
-            'before' 
-        );
-
-        $enable_builder_on_elementor = apply_filters(
-            'easyel_enable_builder_on_elementor_page',
-            false 
-        );
-
-        $enable_builder_on_elementor = true;
-
-        if ( $is_built_with_elementor && ! $enable_builder_on_elementor ) {
-            the_content();
-            return;
-        }
-
-        if ( $template_id && 'before' === $builder_position ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo \Elementor\Plugin::instance()
-                ->frontend
-                ->get_builder_content_for_display( $template_id );
-        }
-
-        if ( $template_id && 'after' === $builder_position ) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            echo \Elementor\Plugin::instance()
-                ->frontend
-                ->get_builder_content_for_display( $template_id );
+    public function easyel_get_template_content_by_id( $template_id ) {
+        $template_post = get_post( $template_id );
+        
+        // Check if the post exists and its status is 'publish'
+        if ( $template_post && $template_post->post_status === 'publish' ) {
+            return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
+        } else {
+            return esc_html__( 'Template not published or does not exist', 'easy-elements');
         }
     }
 
+    public function easyel_singular_content_elementor( $post_id = null ) {
+       
+        $template_id = $this->easyel_match_template();
+
+        if( !empty( $template_id ) ){
+            echo $this->easyel_get_template_content_by_id( $template_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        }else{
+            the_content();
+        }
+
+    }
 
     public function easyel_body_class( $classes ) {
        

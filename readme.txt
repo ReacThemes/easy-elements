@@ -192,6 +192,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
+= next update = 
+
+* Added: Header builder after heading new options added
+* Fixed: Custom code page wise css/js condition fixes
+* Fixed: custom code exclude condition fixes
+* fixed: Custom code select2 field css fixes
+
+
 = 1.3.0 – 01/11/26 =
 * Fixed: Post content widget Elementor frontend render issues fixed.
 * Fixed: CSS issue fixed.

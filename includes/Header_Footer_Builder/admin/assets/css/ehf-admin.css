@@ -237,3 +237,7 @@ input.easy-large-text{
     justify-content: center;
     border-radius: 50%;
 }
+
+.target_rule-specific-page-wrap .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    padding: 0 24px;
+}

@@ -25,6 +25,8 @@ final class Easyel_Elements_Elementor_Extension {
 		add_action( 'admin_notices', [ $this, 'easyel_admin_promo_notice' ] , 0 );
 		add_action( 'admin_init', [ $this, 'easyel_admin_promo_notice_dismiss_handler' ] );
 
+		 add_filter( 'plugin_row_meta', [ $this, 'easyel_plugin_row_meta' ], 10, 2 ); 
+
 		add_filter('plugin_action_links_'.EASYELEMENTS_PATH,[ $this,'easyel_setting_page_link' ] );
 
 		add_action( 'plugins_loaded', [ $this, "easyel_plugin_loaded" ] );
@@ -138,6 +140,20 @@ final class Easyel_Elements_Elementor_Extension {
 
 		<?php
 	}
+
+	function easyel_plugin_row_meta( $meta, $plugin_file ) {
+        if ( basename( EASYELEMENTS_PATH) !== basename( $plugin_file ) ) {
+			return $meta;
+		}
+        
+        $meta[] = '<a href="https://wpeasyelements.com/docs/" target="_blank">' . esc_html__('Documentation', 'easy-elements' ) . '</a>';
+        $meta[] = '<a href="https://themewant.com/support/" target="_blank">' . esc_html__('Support', 'easy-elements') . '</a>';
+        if ( !file_exists( WP_PLUGIN_DIR . '/' . 'easy-elements-pro/easy-elements-pro.php' ) ) {
+            $meta[] = '<a href="https://wpeasyelements.com/" style="color:#ff7a00; font-weight: bold;" target="_blank">' . esc_html__('Upgrade to Pro', 'easy-elements') . '</a>';
+        }
+		$meta[] = '<a href="https://wordpress.org/support/plugin/easy-elements/reviews/#new-post" target="_blank">' . esc_html__(' Rate the plugin ★★★★★', 'easy-elements' ) . '</a>';
+        return $meta;
+    }
 
 	public function easyel_admin_promo_notice_dismiss_handler() {
 

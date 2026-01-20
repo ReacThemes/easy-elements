@@ -1297,6 +1297,16 @@ class Admin_Settings {
                 'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ], 
+            'table_of_content' => [
+                'icon'        => 'easyelIcon-clients-logo-grid',
+                'title'       => 'Table Of Content',
+                'description' => 'This is a widget that counts up.',
+                'demo_url'    => 'https://wpeasyelements.com/table-of-content/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/table-of-content/',
+                'is_pro'      => true,
+                'group'       => 'Creative Widgets',
+                'tab'         => 'widget',
+            ],  
         ];
         return apply_filters( 'easyel_available_widgets', $widgets );
     }
