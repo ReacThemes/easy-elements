@@ -242,6 +242,14 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/global-badge/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/lobal-badge/',
         ],
+        'enable_megamenu_builder' => [
+            'label'   => __('Megamenu Builder', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'is_pro'  => true,
+            'group' => 'General Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/megamenu-builder/',
+            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/megamenu-builder/',
+        ],
         
     ];
 
