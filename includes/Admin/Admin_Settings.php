@@ -145,6 +145,65 @@ class Admin_Settings {
                 'admin.php?page=' . $slug . '#activate_license',
             ];
         }
+
+        $license_status = 'invalid';
+
+        $pro_version = easyel_get_pro_clean_version();
+
+        if ( $pro_version && version_compare( $pro_version, '1.0.8', '>=' ) ) {
+
+            if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) ) {
+                $manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
+                if ( method_exists( $manager, 'check_license_validity' ) ) {
+                    $license_status = $manager->check_license_validity();
+                }
+            }
+
+        } else {
+
+            if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
+                $license_manager = new \Easyel_License_Manager();
+                if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
+                    $license_status = $license_manager->check_license_validity();
+                }
+            }
+
+        }
+
+        if ( 'valid' !== $license_status ) {
+
+            $submenu[ $slug ][] = [
+                __( 'Upgrade to Pro', 'easy-elements' ),
+                'manage_options',
+                'https://wpeasyelements.com/pricing/',
+                '', 
+                '', 
+            ];
+
+            // Hook CSS to highlight it
+            add_action('admin_head', function() use ($slug) {
+                ?>
+                <style>
+                    #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"] {
+                        color: #fff !important;
+                        background-color: #ff3b30 !important;
+                        font-weight: bold;
+                        border-radius: 4px;
+                    }
+
+                    #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"]:hover {
+                        background-color: #ff1f1f !important;
+                        color: #fff !important;
+                    }
+                </style>
+                <script>
+                    jQuery(document).ready(function($){
+                        $('#toplevel_page_<?php echo esc_js($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"]').attr('target','_blank');
+                    });
+                </script>
+                <?php
+            });
+        }
     }
 
     public function easyel_elements_register_settings() {
@@ -1323,6 +1382,7 @@ class Admin_Settings {
         }
 
         return apply_filters( 'easyel_available_widgets', $widgets );
+
     }
 
     /**
