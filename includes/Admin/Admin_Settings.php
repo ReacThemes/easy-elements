@@ -1308,6 +1308,20 @@ class Admin_Settings {
                 'tab'         => 'widget',
             ],  
         ];
+
+        $feature_widget_map = [
+            'enable_megamenu_builder' => 'mega_menu_widget',
+        ];
+
+        //  Condition apply
+        if ( function_exists( 'easy_element_is_enabled' ) ) {
+            foreach ( $feature_widget_map as $feature => $widget_key ) {
+                if ( ! easy_element_is_enabled( $feature ) ) {
+                    unset( $widgets[ $widget_key ] );
+                }
+            }
+        }
+
         return apply_filters( 'easyel_available_widgets', $widgets );
     }
 
