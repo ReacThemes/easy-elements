@@ -1,9 +1,44 @@
+.eel-single-nav {
+  position: relative;
+}
+.eel-single-nav .eel-nav-menu-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0;
+  line-height: 0;
+  cursor: pointer;
+}
+.eel-single-nav .eel-nav-menu-icon svg {
+  width: 21px;
+  height: 20px;
+}
+
 .eel-single-nav-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.eel-single-nav-list .eel-nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+
+.eel-single-nav-list .eel-nav-item svg path {
+  fill: currentColor;
+}
+
+.eel-single-nav-list .eel-nav-item .eel-has-icon-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eel-single-nav-list .eel-nav-item .eel-has-icon-link span.eel-nav-icon-menu {
+  line-height: 0;
 }
 
 .eel-single-nav-list .eel-nav-item {
@@ -34,6 +69,11 @@
 @media (min-width: 992px) {
   body.logged-in:not(.elementor-editor-active) header.eel-sticky-header-on {
     top: 32px;
+  }
+}
+@media (max-width: 992px) {
+  .eel-single-nav-list.eel-single-nav-list-mobile {
+    display: none;
   }
 }
 header.eel-sticky-header-on {
@@ -72,4 +112,79 @@ header.eel-down-scroll {
 
 header.eel-up-scroll {
   transform: translateY(0);
+}
+
+.sidebar-on-mobile-single-nav {
+  position: fixed;
+  top: 0;
+  right: 0;
+  max-width: 420px;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+  padding: 60px 25px 40px 40px;
+  overflow-y: auto;
+  display: grid;
+  align-items: center;
+}
+.sidebar-on-mobile-single-nav .eel-nav-menu-icon {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 25px;
+  border: 1px solid rgba(0, 0, 0, 0.0392156863);
+  border-radius: 100%;
+  display: inline-grid;
+  place-content: center;
+  line-height: 36px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  z-index: 999;
+  color: #121212;
+}
+
+body.logged-in .sidebar-on-mobile-single-nav {
+  padding: 80px 25px 40px 40px;
+}
+body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
+  top: 50px;
+}
+
+.sidebar-on-mobile-single-nav.easyel-open {
+  transform: translateX(0);
+}
+
+.sidebar-on-mobile-single-nav .unicon-chevron-down {
+  display: inline-grid !important;
+  height: 30px;
+  width: 30px;
+  cursor: pointer;
+  position: absolute;
+  right: 0;
+  place-content: center;
+  color: #121212;
+  top: 7px;
+  transition: transform 0.3s ease;
+}
+.sidebar-on-mobile-single-nav .unicon-chevron-down.active {
+  transform: rotate(180deg);
+}
+
+body.sidebar-on-mobile-single-nav-active::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 9998;
+}
+
+.eel-single-nav-list.eel-single-nav-list-mobile li a {
+  padding: 10px 0;
 }

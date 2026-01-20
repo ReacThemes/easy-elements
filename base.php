@@ -76,6 +76,7 @@ final class Easyel_Elements_Elementor_Extension {
 			$include_widget = array(
 				"easy_table",
 				"bmi_calculator",
+				"single_navigation_menu",
 			);
 
 			$available_elements = \Easyel\EasyElements\Admin\Admin_Settings::get_instance()->easyel_elements_get_available_widgets();
@@ -379,7 +380,7 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget'
 			],
 			'simple_tab' => [
-				'class' => '\Easyel\EasyElements\Widgets\EasyElements\Widgets\Easyel_Tab_Widget',
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Tab_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/tab/tab.php',
 				'tab'   => 'widget'
 			],
