@@ -187,8 +187,6 @@ class ReadingProgressBar {
 
 		$global = get_option( 'easyel_global_settings', [] );
 
-		error_log( print_r( $global, true ) );
-
 		if (
 			empty( $global['reading_progress']['enabled'] ) ||
 			$global['reading_progress']['enabled'] !== true
@@ -198,34 +196,80 @@ class ReadingProgressBar {
 
 		$settings = $global['reading_progress'];
 
-		$apply_to = $settings['apply_to'] ?? 'global';
+		//$apply_to = $settings['apply_to'] ?? 'global';
 
-		switch ( $apply_to ) {
-			case 'global':
-				$show = true;
-				break;
+		$apply_to = apply_filters(
+			'easyel/reading_progress/apply_to',
+			$settings['apply_to'] ?? 'global',
+			$settings
+		);
 
-			case 'all-posts':
-				$show = is_singular('post');
-				break;
+		$show = apply_filters(
+			'easyel/reading_progress/should_render',
+			null,
+			$apply_to,
+			$settings
+		);
 
-			case 'all-pages':
-				$show = is_page();
-				break;
+		// switch ( $apply_to ) {
+		// 	case 'global':
+		// 		$show = true;
+		// 		break;
 
-			case 'front-page':
-				$show = is_front_page();
-				break;
+		// 	case 'current-page': 
+		// 		$current_id = get_the_ID();
+		// 		$target_id  = isset( $settings['post_id'] ) ? (int) $settings['post_id'] : 0;
 
-			case 'blog-page':
-				$show = is_home();
-				break;
+		// 		$show = ( $current_id && $current_id === $target_id );
+		// 		break;
 
-			default:
-				$show = false;
+		// 	case 'all-posts':
+		// 		$show = is_singular('post');
+		// 		break;
+
+		// 	case 'all-pages':
+		// 		$show = is_page();
+		// 		break;
+
+		// 	case 'all-pages-post' : 
+		// 		$show = is_singular( [ 'post', 'page' ] );
+		// 		break;
+
+		// 	case 'front-page':
+		// 		$show = is_front_page();
+		// 		break;
+
+		// 	case 'blog-page':
+		// 		$show = is_home();
+		// 		break;
+
+		// 	default:
+		// 		$show = false;
+		// }
+
+		// if ( ! $show ) return;
+
+		if ( $show !== null ) {
+			if ( ! $show ) return;
+		} else {
+
+			switch ( $apply_to ) {
+
+				case 'global':
+					$show = true;
+					break;
+
+				case 'current-page':
+					$show = get_the_ID() === (int) ( $settings['post_id'] ?? 0 );
+					break;
+
+				default:
+					$show = false;
+			}
+
+			if ( ! $show ) return;
 		}
 
-		if ( ! $show ) return;
 
 
 		$position = $settings['position'] ?? 'top';

@@ -571,9 +571,13 @@ function save_global_progress_settings( $post_id, $editor_data ) {
 			&& $global['reading_progress']['post_id'] == $post_id
 		) {
 			$global['reading_progress'] = [
-				'enabled' => false,
-				'post_id' => null,
-			];
+            'enabled'   => true,
+            'post_id'   => $post_id,
+            'apply_to'  => $settings['easyel_indivisual_global'],
+            'position' => $settings['easyel_progress_position'] ?? 'top',
+            'color'    => $settings['easyel_progress_color'] ?? '#0073aa',
+            'height'   => $settings['easyel_progress_height']['size'] ?? 5,
+        ];
 		}
 	}
 
