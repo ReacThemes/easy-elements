@@ -527,3 +527,73 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
         return $post_id;
     }
 }
+
+
+
+
+add_action('elementor/editor/after_save', 'save_global_progress_settings', 10, 2);
+add_action('trashed_post', 'remove_global_progress_settings', 10);
+
+
+function save_global_progress_settings( $post_id, $editor_data ) {
+
+	if ( wp_doing_cron() ) {
+		return;
+	}
+
+	$document = \Elementor\Plugin::$instance->documents->get( $post_id );
+	if ( ! $document ) {
+		return;
+	}
+
+	$settings = $document->get_settings();
+
+	$global = get_option( 'easyel_global_settings', [] );
+
+	if (
+		isset( $settings['easyel_enable_progress'] ) &&
+		$settings['easyel_enable_progress'] === 'yes' &&
+		( $settings['easyel_indivisual_global'] ?? '' ) === 'global'
+	) {
+
+		$global['reading_progress'] = [
+            'enabled'   => true,
+            'post_id'   => $post_id,
+            'apply_to'  => $settings['easyel_indivisual_global'],
+            'position' => $settings['easyel_progress_position'] ?? 'top',
+            'color'    => $settings['easyel_progress_color'] ?? '#0073aa',
+            'height'   => $settings['easyel_progress_height']['size'] ?? 5,
+        ];
+
+	} else {
+
+		if ( isset( $global['reading_progress']['post_id'] )
+			&& $global['reading_progress']['post_id'] == $post_id
+		) {
+			$global['reading_progress'] = [
+				'enabled' => false,
+				'post_id' => null,
+			];
+		}
+	}
+
+	update_option( 'easyel_global_settings', $global );
+}
+
+
+function remove_global_progress_settings( $post_id ) {
+
+	$global = get_option( 'easyel_global_settings', [] );
+
+	if (
+		isset( $global['reading_progress']['post_id'] ) &&
+		$global['reading_progress']['post_id'] == $post_id
+	) {
+		$global['reading_progress'] = [
+			'enabled' => false,
+			'post_id' => null,
+		];
+
+		update_option( 'easyel_global_settings', $global );
+	}
+}

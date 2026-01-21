@@ -44,15 +44,24 @@ class ReadingProgressBar {
 		add_action( 'wp_enqueue_scripts', [ $this, "easy_progressbar_css" ] );  
 
 		add_action( 'wp_enqueue_scripts', function() {
-			wp_enqueue_script(
-				'easyel-editor-script',
-				EASYELEMENTS_DIR_URL . 'includes/Extensions/ProgressBar/assets/js/progress-bar.js',
-				['jquery'],
-				EASYELEMENTS_VER,
-				true
-			);
-		});
 
+			if ( ! did_action( 'elementor/loaded' ) ) {
+				return;
+			}
+
+			if ( \Elementor\Plugin::$instance->editor->is_edit_mode()
+				|| \Elementor\Plugin::$instance->preview->is_preview_mode()
+			) {
+				wp_enqueue_script(
+					'easyel-editor-script',
+					EASYELEMENTS_DIR_URL . 'includes/Extensions/ProgressBar/assets/js/progress-bar.js',
+					[ 'jquery' ],
+					EASYELEMENTS_VER,
+					true
+				);
+			}
+
+		});
 	}
 
 	/**
@@ -95,17 +104,35 @@ class ReadingProgressBar {
             ]
         );
 
+		$options = [
+            'global' => esc_html__( 'Enter Site', 'easy-elements' ),
+            'current-page'     => esc_html__( 'Current Page', 'easy-elements' ),
+			'all-posts'    => esc_html__( 'All Posts', 'easy-elements' ),
+            'all-pages'     => esc_html__( 'All Pages', 'easy-elements' ),
+			'all-pages-post'     => esc_html__( 'All Pages & Post', 'easy-elements' ),
+            'front-page'      => esc_html__( 'Front Pages', 'easy-elements' ),
+            'blog-page'      => esc_html__( 'Blog Pages', 'easy-elements' ),
+        ];
+
+        if ( ! apply_filters('easyel/pro_enabled', false) ) {
+            $options['all-posts']   = esc_html__( 'All Posts (pro)', 'easy-elements' );
+            $options['all-pages']     = esc_html__( 'All Pages (pro)', 'easy-elements' );
+			$options['all-pages-post']     = esc_html__( 'All Pages & Post (pro)', 'easy-elements' );
+            $options['front-page']     = esc_html__( 'Front Pages (pro)', 'easy-elements' );
+            $options['blog-page']     = esc_html__( 'Blog Pages (pro)', 'easy-elements' );
+           
+        }
+
 		$element->add_control(
-            'easyel_enable_global_specific_page',
-            [
-                'label' => __('Enable Global Page', 'easy-elements'),
-                'type' => Controls_Manager::SWITCHER,
-                'default' => 'no',
-                'label_on' => __('Yes', 'easy-elements'),
-                'label_off' => __('No', 'easy-elements'),
-                'return_value' => 'yes',
-            ]
-        );
+			'easyel_indivisual_global',
+			[
+				'label' => __('Apply Settings', 'easy-elements'),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'global',
+				'options' => $options,
+				'condition' => [ 'easyel_enable_progress' => 'yes' ],
+			]
+		);
 
 		$element->add_control(
 			'easyel_progress_position',
@@ -144,7 +171,7 @@ class ReadingProgressBar {
                 'label' => __('Height (px)', 'easy-elements'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
-                'range' => [ 'px' => [ 'min' => 1, 'max' => 20 ] ],
+                'range' => [ 'px' => [ 'min' => 1, 'max' => 100 ] ],
                 'default' => [ 'size' => 5 ],
                 'selectors' => [
                     '.easyel-reading-progress-bar' => 'height: {{SIZE}}{{UNIT}};',
@@ -158,31 +185,58 @@ class ReadingProgressBar {
 
 	public function easyel_render_progressbar_html() {
 
-		
-		$document = \Elementor\Plugin::$instance->documents->get( get_the_ID() );
+		$global = get_option( 'easyel_global_settings', [] );
 
-		if ( ! $document ) return;
+		error_log( print_r( $global, true ) );
 
-		if ( $document ) {
-			error_log( "progressbar document ID: " . get_the_ID() );
-		}
-		
-		$settings = $document->get_settings();
-
-		if ( ! isset( $settings['easyel_enable_progress'] ) || 'yes' !== $settings['easyel_enable_progress'] ) {
-			return; 
+		if (
+			empty( $global['reading_progress']['enabled'] ) ||
+			$global['reading_progress']['enabled'] !== true
+		) {
+			return;
 		}
 
-		$position = $settings['easyel_progress_position'] ?? 'top';
-		$color    = $settings['easyel_progress_color'] ?? '#0073aa';
-		$height   = $settings['easyel_progress_height']['size'] ?? 5;
+		$settings = $global['reading_progress'];
 
-		$pos_css = ( $position === 'bottom' )
-    ? 'bottom:0; top:auto;'
-    : 'top:0; bottom:auto;';
+		$apply_to = $settings['apply_to'] ?? 'global';
+
+		switch ( $apply_to ) {
+			case 'global':
+				$show = true;
+				break;
+
+			case 'all-posts':
+				$show = is_singular('post');
+				break;
+
+			case 'all-pages':
+				$show = is_page();
+				break;
+
+			case 'front-page':
+				$show = is_front_page();
+				break;
+
+			case 'blog-page':
+				$show = is_home();
+				break;
+
+			default:
+				$show = false;
+		}
+
+		if ( ! $show ) return;
 
 
-		if ( isset($settings['easyel_enable_progress']) && $settings['easyel_enable_progress'] === 'yes' ) {
+		$position = $settings['position'] ?? 'top';
+		$color    = $settings['color'] ?? '#0073aa';
+		$height   = $settings['height'] ?? 5;
+
+
+		$pos_css = ( $position === 'bottom' ) ? 'bottom:0; top:auto;' : 'top:0; bottom:auto;';
+
+
+		if ( isset($settings['enabled']) && $settings['enabled'] == 1 ) {
 			echo '<progress value="0" id="easyel-reading-progress-bar" class="easyel-reading-progress-bar" style="
         position: fixed;
 		--easyel-progress-color: '. esc_attr( $color ) .';
