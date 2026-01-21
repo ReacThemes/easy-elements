@@ -272,11 +272,11 @@
 		}
 	}
 
-   $(window).on('elementor/frontend/init', function () {
-      elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
-      elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
+   	$(window).on('elementor/frontend/init', function () {
+      	elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
+      	elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
 		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
-   });
+   	});
 
 
 	$(window).on("elementor/frontend/init", function ($) {
@@ -842,4 +842,73 @@
             eelMegaNavigationInit
         );
     });
+})(jQuery);
+
+
+
+(function($){
+
+    let eelObserverAttached = false;
+
+    function updateMegaMenuActive() {
+        const $mega = $('.easyel--elementor-template-mega-menu');
+        if (!$mega.length) return;
+
+        const $parent = $mega.parent();
+
+        if ($mega.hasClass('easyel-mega--current')) {
+            $parent.addClass('easyel-mega--current-active menu-item-has-children');
+        } else {
+            $parent.removeClass('easyel-mega--current-active menu-item-has-children');
+        }
+    }
+
+    function updateElementorPositions() {
+        if ($('.easyel-mega--current-active').length) {
+            $('header .elementor-element').css('position', 'static');
+            $('.easyel-mega--current-active .elementor-element').css('position', '');
+        } else {
+            $('header .elementor-element').css('position', '');
+        }
+    }
+
+    function attachObserverOnce() {
+        if (eelObserverAttached) return;
+        eelObserverAttached = true;
+
+        const observer = new MutationObserver(() => {
+            updateMegaMenuActive();
+            updateElementorPositions();
+        });
+
+        observer.observe(document.body, {
+            attributes: true,
+            subtree: true,
+            attributeFilter: ['class']
+        });
+    }
+
+    function initMegaMenuJS(scope) {
+        if (!scope.find('.elementor-widget-eel-navigation-menu').length) return;
+
+        updateMegaMenuActive();
+        updateElementorPositions();
+        attachObserverOnce();
+    }
+
+    // Frontend
+    $(window).on('load', function(){
+        initMegaMenuJS($(document.body));
+    });
+
+    // Elementor Editor
+    $(window).on('elementor/frontend/init', function () {
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-navigation-menu.default',
+            function($scope){
+                initMegaMenuJS($scope);
+            }
+        );
+    });
+
 })(jQuery);

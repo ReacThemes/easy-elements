@@ -106,7 +106,7 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 
 		$atts = apply_filters( 'Easyel_Menu_Walker_nav_menu_attrs', $attributes );
 
-		$item_output  = $args->has_children ? '<div class="eel-has-submenu-container">' : '';
+		$item_output  = $args->has_children ? '' : '';
 		$item_output .= $args->before;
 		$item_output .= '<a' . $atts;
 		if ( 0 === $depth ) {
@@ -122,20 +122,12 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 
 		$item_output .= '>';
 		$item_output .= $args->link_before . apply_filters( 'the_title', $item->title, $item->ID ) . $args->link_after;
-		if ( $args->has_children ) {
-			$item_output .= sprintf(
-				'<span class="eel-menu-toggle sub-arrow eel-menu-child-%1$d" tabindex="0" role="button" aria-label="%2$s" aria-expanded="false" data-menu-item-id="%1$d">
-					<i class="unicon-chevron-down" aria-hidden="true"></i>
-				</span>',
-				$item->ID,
-				esc_attr__('Toggle Submenu', 'easy-elements')
-			);
-			
-		}
+		
+		
 		$item_output .= '</a>';
 
 		$item_output .= $args->after;
-		$item_output .= $args->has_children ? '</div>' : '';
+		$item_output .= $args->has_children ? '' : '';
 
 		$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
 	}

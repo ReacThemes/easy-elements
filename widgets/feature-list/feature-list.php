@@ -717,34 +717,53 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
 
             echo '<div class="eel-fea-list eel-fea-list-dir-' . esc_attr($settings['fea_dir']) . ' ">';
 
-            /* ------------------------------------
-                ICON / NUMBER / IMAGE WRAPPER
-            ------------------------------------- */
+                /* ------------------------------------
+                    ICON / NUMBER / IMAGE WRAPPER
+                ------------------------------------- */
 
-            // DEFAULT: no background
-            $icon_style = '';
+               $classes = [
+                    'eel-fea-list-icon',
+                    'eel-fea-list-type-' . $item['icon_type'],
+                ];
 
-            // If image icon selected → background image
-            if ( $item['icon_type'] === 'image' && ! empty($item['fea_list_img']['url']) ) {
-                $icon_style = 'style="background-image: url(' . esc_url( $item['fea_list_img']['url'] ) . ');"';
-            }
+                echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
 
-            echo '<div class="eel-fea-list-icon" ' . esc_attr( $icon_style ) . '>';
+                // IMAGE
+                if (
+                    $item['icon_type'] === 'image' &&
+                    ! empty( $item['fea_list_img']['url'] )
+                ) {
 
-            // ICON (Elementor icon library)
-            if ( $item['icon_type'] === 'icon' && ! empty($item['fea_list_icon']['value']) ) {
-                \Elementor\Icons_Manager::render_icon(
-                    $item['fea_list_icon'],
-                    ['aria-hidden' => 'true']
-                );
-            }
+                    $alt = ! empty( $item['fea_list_img']['alt'] )
+                        ? $item['fea_list_img']['alt']
+                        : $item['fea_list_title'];
 
-            // NUMBER
-            if ( $item['icon_type'] === 'number' && ! empty($item['fea_list_number_title']) ) {
-                echo '<span class="eel-fea-list-number">' . esc_html($item['fea_list_number_title']) . '</span>';
-            }
+                    echo '<img 
+                        src="' . esc_url( $item['fea_list_img']['url'] ) . '" 
+                        alt="' . esc_attr( $alt ) . '" 
+                        class="eel-fea-list-img"
+                    >';
+                }
+                // ICON
+                elseif ( $item['icon_type'] === 'icon' && ! empty( $item['fea_list_icon']['value'] ) ) {
 
-            echo '</div>'; // icon end
+                    \Elementor\Icons_Manager::render_icon(
+                        $item['fea_list_icon'],
+                        [ 'aria-hidden' => 'true' ]
+                    );
+
+                }
+
+                // NUMBER
+                elseif ( $item['icon_type'] === 'number' && ! empty( $item['fea_list_number_title'] ) ) {
+
+                    echo '<span class="eel-fea-list-number">'
+                        . esc_html( $item['fea_list_number_title'] ) .
+                    '</span>';
+
+                }
+
+                echo '</div>'; // .eel-fea-list-icon end
 
 
             /* ------------------------------------
