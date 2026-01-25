@@ -1437,10 +1437,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		//$this->add_render_attribute( 'eel-nav-menu', 'data-toggle-icon', $menu_close_icons[0] );
-		//$this->add_render_attribute( 'eel-nav-menu', 'data-close-icon', $menu_close_icons[1] );
-		//$this->add_render_attribute( 'eel-nav-menu', 'data-full-width', $settings['full_width_dropdown'] );
-
 		$icon_alignment = $settings['icon_alignment_vertical'] ?? 'align_left';
 		$this->add_render_attribute(
 			'eel-main-menu',
@@ -1490,20 +1486,22 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			</div>
 
 			<?php
-
-				$this->add_render_attribute( 'eel-nav-menu-mobile', 'class', 'sidebar-on-mobile' );					
-				$widget_instance = $this;
-				add_action( 'wp_footer', function() use ( $mobile_args, $widget_instance ) {
-					?>
-					<nav <?php $widget_instance->print_render_attribute_string( 'eel-nav-menu-mobile' ); ?>>
-						<span class="eel-nav-menu-icon">
-						<i class="unicon-close"></i>
-						</span>
-						<?php echo wp_nav_menu( $mobile_args ); ?> 
-					</nav>
-					<?php
-				});				
+				static $mobile_menu_rendered = false;
+				if ( ! $mobile_menu_rendered ) {
+					$mobile_menu_rendered = true;
+					add_action( 'wp_footer', function() use ( $mobile_args ) {
+						?>
+						<nav class="sidebar-on-mobile">
+							<span class="eel-nav-menu-icon">
+								<i class="unicon-close"></i>
+							</span>
+							<?php echo wp_nav_menu( $mobile_args ); ?>
+						</nav>
+						<?php
+					});
+				}				
 			?>
+
 			<nav <?php $this->print_render_attribute_string( 'eel-nav-menu' ); ?>>
 				<?php echo wp_nav_menu( $args ); ?> 
 			</nav>						

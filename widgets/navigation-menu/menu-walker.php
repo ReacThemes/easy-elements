@@ -116,19 +116,4 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		}
 		return parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
 	}
-
-	function display_elementor_template( $item_output, $item, $depth, $args ) {
-		if ( ! class_exists( '\Elementor\Plugin' ) ) return $item_output;
-		if ( \Elementor\Plugin::$instance->preview->is_preview_mode() ) return $item_output;
-		
-		$template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
-		if ( ! empty( $template_id ) ) {
-			$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content( $template_id );
-			if ( $template_content ) {
-				$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
-			}
-		}
-		return $item_output;
-	}
-
 }
