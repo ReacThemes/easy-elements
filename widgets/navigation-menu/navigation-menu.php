@@ -1449,9 +1449,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		}
 
 		$animation_class = !empty($settings['submenu_animation']) ? $settings['submenu_animation'] : 'eel_animation_slide_down';
-		$this->add_render_attribute('eel-nav-menu', 'class', $animation_class);
-
-		
+		$this->add_render_attribute('eel-nav-menu', 'class', $animation_class);		
 		?>
 		
 		<div <?php $this->print_render_attribute_string( 'eel-main-menu' ); ?>>

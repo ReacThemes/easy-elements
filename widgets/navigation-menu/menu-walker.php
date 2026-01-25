@@ -80,7 +80,7 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 			if ( class_exists( '\Elementor\Plugin' ) && ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 				$template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
 				if ( $template_id !== false ) {
-					$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content( $template_id );
+					$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
 					if ( $template_content ) {
 						$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
 					}
