@@ -528,12 +528,8 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
     }
 }
 
-
-
-
 add_action('elementor/editor/after_save', 'save_global_progress_settings', 10, 2);
 add_action('trashed_post', 'remove_global_progress_settings', 10);
-
 
 function save_global_progress_settings( $post_id, $editor_data ) {
 

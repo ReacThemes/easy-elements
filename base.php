@@ -33,6 +33,8 @@ final class Easyel_Elements_Elementor_Extension {
 
 		register_activation_hook( EASYELEMENTS_PATH, [ __CLASS__, 'easy_elements_activate' ] );
 
+		add_action( 'admin_init', [ __CLASS__, 'easyel_maybe_upgrade' ] );
+
 		add_action('elementor/controls/register', function( $controls_manager ) {
 			$controls_manager->register(
 				new \Easyel\EasyElements\Utils\SearchSelect2()
@@ -41,6 +43,39 @@ final class Easyel_Elements_Elementor_Extension {
 
 		\Easyel\EasyElements\Extensions\WrapperLink\EasyelWrapperLink::get_instance();
 
+	}
+
+	public static function easyel_maybe_upgrade() {
+
+		$stored_version = get_option( 'easyel_plugin_version', '0' );
+
+		if ( version_compare( $stored_version, '1.3.1', '<' ) ) {
+
+			self::easyel_upgrade_130();
+
+			update_option( 'easyel_plugin_version', '1.3.1' );
+		}
+	}
+
+	private static function easyel_upgrade_130() {
+
+		$option_key_extension = 'easy_element_extensions';
+		$settings = get_option( $option_key_extension, [] );
+
+		$new_defaults = [
+			'enable_wrapper_link'     => 1,
+			'enable_post_duplicator'  => 1,
+			'enable_dynamic_content'  => 1,
+			'enable_megamenu_builder' => 1,
+		];
+
+		foreach ( $new_defaults as $key => $default ) {
+			if ( ! isset( $settings[ $key ] ) ) {
+				$settings[ $key ] = $default;
+			}
+		}
+
+		update_option( $option_key_extension, $settings );
 	}
 
 	public static function easy_elements_activate() {
