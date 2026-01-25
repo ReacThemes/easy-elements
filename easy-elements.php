@@ -3,7 +3,7 @@
  * Plugin Name: Easy Elements
  * Plugin URI:  https://wpeasyelements.com/
  * Description: Provides a set of custom Elementor widgets, shortcodes, and enhancements.
- * Version:     1.3.0
+ * Version:     1.3.1
  * Author:      Themewant
  * Author URI:  https://wpeasyelements.com/
  * Text Domain: easy-elements
@@ -19,9 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 define( 'EASY_ELEMENTS_DEV', false );
 if ( defined( 'EASY_ELEMENTS_DEV' ) && true == EASY_ELEMENTS_DEV ) {
-	define('EASYELEMENTS_VER', '1.3.0' . time() );
+	define('EASYELEMENTS_VER', '1.3.1' . time() );
 } else {
-	define( 'EASYELEMENTS_VER', '1.3.0' );
+	define( 'EASYELEMENTS_VER', '1.3.1' );
 }
 
 // Define constants
