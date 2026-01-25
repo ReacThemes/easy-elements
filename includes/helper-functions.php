@@ -537,49 +537,34 @@ add_action('trashed_post', 'remove_global_progress_settings', 10);
 
 function save_global_progress_settings( $post_id, $editor_data ) {
 
-	if ( wp_doing_cron() ) {
-		return;
-	}
+	if ( wp_doing_cron() ) return;
 
 	$document = \Elementor\Plugin::$instance->documents->get( $post_id );
-	if ( ! $document ) {
-		return;
-	}
+	if ( ! $document ) return;
 
 	$settings = $document->get_settings();
 
+	if ( empty( $settings['easyel_enable_progress'] ) || $settings['easyel_enable_progress'] !== 'yes' ) {
+		return;
+	}
+
 	$global = get_option( 'easyel_global_settings', [] );
 
-	if (
-		isset( $settings['easyel_enable_progress'] ) &&
-		$settings['easyel_enable_progress'] === 'yes' &&
-		( $settings['easyel_indivisual_global'] ?? '' ) === 'global'
-	) {
-
-		$global['reading_progress'] = [
-            'enabled'   => true,
-            'post_id'   => $post_id,
-            'apply_to'  => $settings['easyel_indivisual_global'],
-            'position' => $settings['easyel_progress_position'] ?? 'top',
-            'color'    => $settings['easyel_progress_color'] ?? '#0073aa',
-            'height'   => $settings['easyel_progress_height']['size'] ?? 5,
-        ];
-
-	} else {
-
-		if ( isset( $global['reading_progress']['post_id'] )
-			&& $global['reading_progress']['post_id'] == $post_id
-		) {
-			$global['reading_progress'] = [
-            'enabled'   => true,
-            'post_id'   => $post_id,
-            'apply_to'  => $settings['easyel_indivisual_global'],
-            'position' => $settings['easyel_progress_position'] ?? 'top',
-            'color'    => $settings['easyel_progress_color'] ?? '#0073aa',
-            'height'   => $settings['easyel_progress_height']['size'] ?? 5,
-        ];
-		}
+	if ( empty( $global['reading_progress']['rules'] ) ) {
+		$global['reading_progress']['rules'] = [];
 	}
+
+	$rule_id = 'rule_' . $post_id;
+
+	$global['reading_progress']['rules'][ $rule_id ] = [
+		'source_post' => $post_id,
+		'apply_to'    => $settings['easyel_indivisual_global'] ?? 'current-page',
+		'position'    => $settings['easyel_progress_position'] ?? 'top',
+		'color'       => $settings['easyel_progress_color'] ?? '#0073aa',
+		'wrapper_bg_color'       => $settings['easyel_progress_bg_color'] ?? '#e0e0e0',
+		'height'      => $settings['easyel_progress_height']['size'] ?? 5,
+		'enabled'     => true,
+	];
 
 	update_option( 'easyel_global_settings', $global );
 }
@@ -589,15 +574,15 @@ function remove_global_progress_settings( $post_id ) {
 
 	$global = get_option( 'easyel_global_settings', [] );
 
-	if (
-		isset( $global['reading_progress']['post_id'] ) &&
-		$global['reading_progress']['post_id'] == $post_id
-	) {
-		$global['reading_progress'] = [
-			'enabled' => false,
-			'post_id' => null,
-		];
-
-		update_option( 'easyel_global_settings', $global );
+	if ( empty( $global['reading_progress']['rules'] ) ) {
+		return;
 	}
+
+	$rule_id = 'rule_' . $post_id;
+
+	if ( isset( $global['reading_progress']['rules'][ $rule_id ] ) ) {
+		unset( $global['reading_progress']['rules'][ $rule_id ]);
+	}
+
+	update_option( 'easyel_global_settings', $global );
 }

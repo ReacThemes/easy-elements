@@ -26,16 +26,14 @@ class ReadingProgressBar {
 	 */
 	private function __construct() {
 
-		
-        
         $tab_slug = 'extensions';
         $extensions_settings = get_option('easy_element_' . $tab_slug, [] );
 
         $enable_reading_progress_bar = isset( $extensions_settings['enable_reading_progress_bar'] ) ? $extensions_settings['enable_reading_progress_bar'] : 0;
 
-        // if(  (int) $enable_reading_progress_bar !== 1 ) {
-        //     return;
-        // }
+        if(  (int) $enable_reading_progress_bar !== 1 ) {
+            return;
+        }
 
 		add_action('elementor/documents/register_controls', [$this, 'easyel_progressbar_controls'], 10);
 
@@ -145,7 +143,7 @@ class ReadingProgressBar {
 					'bottom' => __('Bottom', 'easy-elements'),
 				],
 				'selectors' => [
-					'.easyel-reading-progress-bar' => '{{VALUE}}: 0; {{VALUE === "top" ? "bottom: auto;" : "top: auto;"}}',
+					'.easyel-progress-wrapper' => '{{VALUE}}: 0; {{VALUE === "top" ? "bottom: auto;" : "top: auto;"}}',
 				],
 				'condition' => [ 'easyel_enable_progress' => 'yes' ],
 			]
@@ -165,6 +163,19 @@ class ReadingProgressBar {
             ]
         );
 
+		$element->add_control(
+			'easyel_progress_bg_color',
+			[
+				'label' => __('Progress Background Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#e0e0e0',
+				'selectors' => [
+					'.easyel-progress-wrapper' => '--easyel-progress-bg-color: {{VALUE}} !important;',
+				],
+				'condition' => [ 'easyel_enable_progress' => 'yes' ],
+			]
+		);
+
         $element->add_control(
             'easyel_progress_height',
             [
@@ -174,7 +185,7 @@ class ReadingProgressBar {
                 'range' => [ 'px' => [ 'min' => 1, 'max' => 100 ] ],
                 'default' => [ 'size' => 5 ],
                 'selectors' => [
-                    '.easyel-reading-progress-bar' => 'height: {{SIZE}}{{UNIT}};',
+                    '.easyel-progress-wrapper' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [ 'easyel_enable_progress' => 'yes' ],
             ]
@@ -187,157 +198,127 @@ class ReadingProgressBar {
 
 		$global = get_option( 'easyel_global_settings', [] );
 
-		if (
-			empty( $global['reading_progress']['enabled'] ) ||
-			$global['reading_progress']['enabled'] !== true
-		) {
+		if ( empty( $global['reading_progress']['rules'] ) ) {
 			return;
 		}
 
-		$settings = $global['reading_progress'];
+		foreach ( $global['reading_progress']['rules'] as $rule ) {
 
-		//$apply_to = $settings['apply_to'] ?? 'global';
-
-		$apply_to = apply_filters(
-			'easyel/reading_progress/apply_to',
-			$settings['apply_to'] ?? 'global',
-			$settings
-		);
-
-		$show = apply_filters(
-			'easyel/reading_progress/should_render',
-			null,
-			$apply_to,
-			$settings
-		);
-
-		// switch ( $apply_to ) {
-		// 	case 'global':
-		// 		$show = true;
-		// 		break;
-
-		// 	case 'current-page': 
-		// 		$current_id = get_the_ID();
-		// 		$target_id  = isset( $settings['post_id'] ) ? (int) $settings['post_id'] : 0;
-
-		// 		$show = ( $current_id && $current_id === $target_id );
-		// 		break;
-
-		// 	case 'all-posts':
-		// 		$show = is_singular('post');
-		// 		break;
-
-		// 	case 'all-pages':
-		// 		$show = is_page();
-		// 		break;
-
-		// 	case 'all-pages-post' : 
-		// 		$show = is_singular( [ 'post', 'page' ] );
-		// 		break;
-
-		// 	case 'front-page':
-		// 		$show = is_front_page();
-		// 		break;
-
-		// 	case 'blog-page':
-		// 		$show = is_home();
-		// 		break;
-
-		// 	default:
-		// 		$show = false;
-		// }
-
-		// if ( ! $show ) return;
-
-		if ( $show !== null ) {
-			if ( ! $show ) return;
-		} else {
-
-			switch ( $apply_to ) {
-
-				case 'global':
-					$show = true;
-					break;
-
-				case 'current-page':
-					$show = get_the_ID() === (int) ( $settings['post_id'] ?? 0 );
-					break;
-
-				default:
-					$show = false;
+			if ( empty( $rule['enabled'] ) ) {
+				continue;
 			}
 
-			if ( ! $show ) return;
-		}
+			$apply_to = apply_filters(
+				'easyel/reading_progress/apply_to',
+				$rule['apply_to'],
+				$rule
+			);
 
+			$show = apply_filters(
+				'easyel/reading_progress/should_render',
+				null,
+				$apply_to,
+				$rule
+			);
 
+			if ( $show === null ) {
 
-		$position = $settings['position'] ?? 'top';
-		$color    = $settings['color'] ?? '#0073aa';
-		$height   = $settings['height'] ?? 5;
+				switch ( $apply_to ) {
 
+					case 'current-page':
+						$show = get_queried_object_id() === (int) $rule['source_post'];
+						break;
 
-		$pos_css = ( $position === 'bottom' ) ? 'bottom:0; top:auto;' : 'top:0; bottom:auto;';
+					case 'global':
+						$show = true;
+						break;
 
-
-		if ( isset($settings['enabled']) && $settings['enabled'] == 1 ) {
-			echo '<progress value="0" id="easyel-reading-progress-bar" class="easyel-reading-progress-bar" style="
-        position: fixed;
-		--easyel-progress-color: '. esc_attr( $color ) .';
-        height: '. esc_attr( $height ) .'px;
-        '. esc_attr( $pos_css ) .'
-    "></progress>';
-
-			?>
-			<script>
-			jQuery(function ($) {
-
-				let easyprogressBar = $('#easyel-reading-progress-bar');
-				if (!easyprogressBar.length) return;
-
-				let activated = false;
-
-				function updateProgressfunc() {
-					let winHeight = $(window).height();
-					let docHeight = $(document).height();
-					let scrollTop = $(window).scrollTop();
-
-					let max = docHeight - winHeight;
-
-					easyprogressBar.attr('max', max);
-					easyprogressBar.val(scrollTop);
+					default:
+						$show = false;
 				}
+			}
 
-				easyprogressBar
-					.val(0)
-					.css({
-						opacity: 0,
-						visibility: 'hidden'
-					});
+			if ( ! $show ) {
+				continue;
+			}
 
-				$(window).one('scroll', function () {
-					activated = true;
-
-					updateProgressfunc(); 
-
-					easyprogressBar.css({
-						opacity: 1,
-						visibility: 'visible'
-					});
-				});
-
-				/*  After activation → live update */
-				$(window).on('scroll resize', function () {
-					if (!activated) return;
-					window.requestAnimationFrame(updateProgressfunc);
-				});
-
-			});
-			</script>
-
-
-			<?php
+			$this->render_progressbar_html( $rule );
+			return;
 		}
+
+	}
+
+	private function render_progressbar_html( $settings ) {
+
+		$pos_css = ($settings['position'] === 'bottom')
+			? 'bottom:0; top:auto;'
+			: 'top:0; bottom:auto;';
+
+		$height = esc_attr( $settings['height'] );
+		$color = esc_attr( $settings['color'] );
+		$bg_color = esc_attr( $settings['wrapper_bg_color'] ); 
+
+		echo '<div class="easyel-progress-wrapper" style="
+				position: fixed;
+				width: 100%;
+				height: ' . $height . 'px;
+				' . $pos_css . '
+				background-color: ' . $bg_color . '; 
+				--easyel-progress-bg-color: ' . $bg_color . ';
+				z-index: 99999999;
+			">
+			<progress id="easyel-reading-progress-bar"
+				class="easyel-reading-progress-bar"
+				value="0"
+				max="100"
+				style="
+					position: absolute;
+					top:0; left:0;
+					width: 100%;
+					height: ' . $height . 'px;
+					--easyel-progress-color:' . $color . ';
+					z-index: 999999;
+				"></progress>
+		</div>';
+		?>
+
+		<script>
+		jQuery(function ($) {
+
+			let easyprogressBar = $('#easyel-reading-progress-bar');
+			if (!easyprogressBar.length) return;
+
+			let activated = false;
+
+			function updateProgressfunc() {
+				let winHeight = $(window).height();
+				let docHeight = $(document).height();
+				let scrollTop = $(window).scrollTop();
+
+				let max = docHeight - winHeight;
+				easyprogressBar.attr('max', max);
+				easyprogressBar.val(scrollTop);
+			}
+
+			easyprogressBar
+				.val(0)
+				.css({ opacity: 0, visibility: 'hidden' });
+
+			$(window).one('scroll', function () {
+				activated = true;
+				updateProgressfunc();
+				easyprogressBar.css({ opacity: 1, visibility: 'visible' });
+			});
+
+			$(window).on('scroll resize', function () {
+				if (!activated) return;
+				window.requestAnimationFrame(updateProgressfunc);
+			});
+
+		});
+		</script>
+
+	<?php
 	}
 
 }
