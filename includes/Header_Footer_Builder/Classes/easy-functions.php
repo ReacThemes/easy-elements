@@ -251,7 +251,6 @@ function easyel_after_header_enabled() {
 
 function easyel_render_after_header() {
 
-error_log('AFTER HEADER RENDERED');
 	if ( false === apply_filters( 'enable_easyel_render_after_header', true ) ) {
 		return;
 	}

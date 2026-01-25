@@ -4,6 +4,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 
+	public function __construct() {
+		add_filter('walker_nav_menu_start_el', [$this, 'display_elementor_template'], 10, 4);
+	}
+
 	/**
 	 * Start element
 	 *
@@ -194,5 +198,29 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 			$args[0]->has_children = ! empty( $children_elements[ $element->$id_field ] );
 		}
 		return parent::display_element( $element, $children_elements, $max_depth, $depth, $args, $output );
+	}
+
+	function display_elementor_template($item_output, $item, $depth, $args) {
+		if ( ! class_exists( '\Elementor\Plugin' ) ) {
+			return $item_output;
+		}
+		$elementor_template_id = get_post_meta($item->ID, 'easyel__menu_item_elementor_template', true);
+		if (! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			if (!empty($elementor_template_id) && class_exists('Elementor\Plugin')) {
+				// Debugging: Output Elementor template ID for each menu item
+
+				// Output the Elementor template content based on the menu item's template ID
+				$template_content = Elementor\Plugin::instance()->frontend->get_builder_content($elementor_template_id);
+				if ($template_content) {
+					// Append the template content after the menu item
+					$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
+				} else {
+					// Debugging: Output an error message if template content retrieval fails
+					//$item_output .= '<ul class="elementor-template-content-error">Error retrieving Elementor template content.</ul>';
+				}
+			}
+		}
+
+		return $item_output;
 	}
 }

@@ -299,6 +299,11 @@
                 indicator.text('Saving...');
                 mainWrap.addClass('is-saving');
 
+                const featureWidgetMap = {
+                    enable_megamenu_builder: 'mega_menu_widget'
+                };
+
+
                 $.post(ajaxurl, {
                     action: 'easy_elements_save_global_extensions',
                     tab: tab,
@@ -309,6 +314,26 @@
                 .done(function(response) {
                     if (response.success) {
                         indicator.text('Saved');
+
+                        if (featureWidgetMap[key]) {
+                            const widgetKey = featureWidgetMap[key];
+                            const widgetEl  = $('.easy-widget-item[data-widget-key="' + widgetKey + '"]');
+
+                            if (status === 0) {
+                                
+                                widgetEl.slideUp(200, function () {
+                                    $(this).remove();
+                                });
+                            } else {
+                                indicator.text('Reloading…');
+
+                                setTimeout(function () {
+                                    location.reload();
+                                }, 300);
+                            }
+                        }
+
+
                     } else {
                         indicator.text('Failed');
                         checkbox.prop('checked', !checkbox.is(':checked'));
