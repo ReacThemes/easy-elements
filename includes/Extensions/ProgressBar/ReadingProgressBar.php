@@ -254,17 +254,17 @@ class ReadingProgressBar {
 			? 'bottom:0; top:auto;'
 			: 'top:0; bottom:auto;';
 
-		$height = esc_attr( $settings['height'] );
-		$color = esc_attr( $settings['color'] );
-		$bg_color = esc_attr( $settings['wrapper_bg_color'] ); 
+		$height =  isset( $settings['height'] ) ? $settings['height'] : '';
+		$color  = isset( $settings['color'] ) ? $settings['color'] : '';
+		$bg_color = isset( $settings['wrapper_bg_color'] ) ? $settings['wrapper_bg_color'] : ''; 
 
 		echo '<div class="easyel-progress-wrapper" style="
 				position: fixed;
 				width: 100%;
-				height: ' . $height . 'px;
-				' . $pos_css . '
-				background-color: ' . $bg_color . '; 
-				--easyel-progress-bg-color: ' . $bg_color . ';
+				height: ' . esc_attr( $height ). 'px;
+				' . esc_attr( $pos_css ) . '
+				background-color: ' . esc_attr( $bg_color ) . '; 
+				--easyel-progress-bg-color: ' . esc_attr( $bg_color ) . ';
 				z-index: 99999999;
 			">
 			<progress id="easyel-reading-progress-bar"
@@ -275,8 +275,8 @@ class ReadingProgressBar {
 					position: absolute;
 					top:0; left:0;
 					width: 100%;
-					height: ' . $height . 'px;
-					--easyel-progress-color:' . $color . ';
+					height: ' . esc_attr( $height ) . 'px;
+					--easyel-progress-color:' . esc_attr( $color ) . ';
 					z-index: 999999;
 				"></progress>
 		</div>';
