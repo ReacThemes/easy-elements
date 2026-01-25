@@ -43,3 +43,13 @@ progress::-moz-progress-bar {
 .easyel-reading-progress-bar::-moz-progress-bar {
     background-color: var(--easyel-progress-color);
 }
+
+.easyel-progress-wrapper {
+    position: fixed;
+    width: 100%;
+    height: 8px; 
+    z-index: 9998;
+    /* !important যোগ করুন যাতে এটি ইনলাইন ভেরিয়েবল থেকে ডেটা নিতে বাধ্য হয় */
+    background-color: var(--easyel-progress-bg-color, #e0e0e0) !important;
+}
+
