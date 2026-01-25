@@ -92,9 +92,24 @@ div.eel-nav-menu,
     z-index: 9999;
     visibility: hidden;
     opacity: 0;
-    transform: scaleY(0);
     transition: 0.3s ease-in-out;
+  }
+  .eel_animation_slide_down .eel-nav-menu .menu-item-has-children .sub-menu {
+    transform: scaleY(0);
     transform-origin: top;
+  }
+  .eel_animation_slide_up .eel-nav-menu .menu-item-has-children .sub-menu {
+    transform: translateY(10px);
+  }
+  .eel_animation_right .eel-nav-menu .menu-item-has-children .sub-menu {
+    transform: translateX(10px);
+  }
+  .eel_animation_left .eel-nav-menu .menu-item-has-children .sub-menu {
+    transform: translateX(-10px);
+  }
+  .eel_animation_zoom .eel-nav-menu .menu-item-has-children .sub-menu {
+    transform: scale(0.8);
+    transition: transform 0.3s ease, opacity 0.3s ease;
   }
 }
 .eel-flyout-container .eel-nav-menu .menu-item-has-children .menu-item-has-children .sub-menu {
@@ -111,7 +126,31 @@ div.eel-nav-menu,
 .eel-nav-menu__layout-horizontal .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
   visibility: visible;
   opacity: 1;
+}
+
+.eel-nav-menu__layout-horizontal.eel_animation_slide_down .eel-nav-menu .menu-item-has-children:hover > .sub-menu,
+.eel-nav-menu__layout-horizontal.eel_animation_slide_down .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
   transform: scaleY(1);
+}
+
+.eel-nav-menu__layout-horizontal.eel_animation_slide_up .eel-nav-menu .menu-item-has-children:hover > .sub-menu,
+.eel-nav-menu__layout-horizontal.eel_animation_slide_up .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
+  transform: translateY(0px);
+}
+
+.eel-nav-menu__layout-horizontal.eel_animation_right .eel-nav-menu .menu-item-has-children:hover > .sub-menu,
+.eel-nav-menu__layout-horizontal.eel_animation_right .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
+  transform: translateY(0px);
+}
+
+.eel-nav-menu__layout-horizontal.eel_animation_left .eel-nav-menu .menu-item-has-children:hover > .sub-menu,
+.eel-nav-menu__layout-horizontal.eel_animation_left .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
+  transform: translateY(0px);
+}
+
+.eel-nav-menu__layout-horizontal.eel_animation_zoom .eel-nav-menu .menu-item-has-children:hover > .sub-menu,
+.eel-nav-menu__layout-horizontal.eel_animation_zoom .eel-nav-menu .menu-item-has-children.focus > .sub-menu {
+  transform: scale(1);
 }
 
 header {

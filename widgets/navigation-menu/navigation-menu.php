@@ -461,15 +461,17 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'submenu_animation',
 			[
-				'label'        => __( 'Submenu Animation', 'easy-elements' ),
+				'label'        => __( 'Dropdown Animation', 'easy-elements' ),
 				'type'         => Controls_Manager::SELECT,
-				'default'      => 'none',
+				'default'      => 'eel_animation_slide_down',
 				'options'      => [
-					'none'     => __( 'Default', 'easy-elements' ),
-					'slide_down' => __( 'Slide Down', 'easy-elements' ),
-					'slide_up' => __( 'Slide Up', 'easy-elements' ),
+					'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
+					'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
+					'eel_animation_fade' => __( 'Animation Fade', 'easy-elements' ),
+					'eel_animation_right' => __( 'Animation Right', 'easy-elements' ),
+					'eel_animation_left' => __( 'Animation Left', 'easy-elements' ),
+					'eel_animation_zoom' => __( 'Animation Zoom', 'easy-elements' ),
 				],
-				'prefix_class' => 'eel-submenu-animation-',
 				'condition'    => [
 					'layout' => 'horizontal',
 				],
@@ -1449,6 +1451,11 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		if ( 'vertical' === $settings['layout'] && !empty($settings['menu_icon_vertical']['value']) ) {
 			$this->add_render_attribute('eel-nav-menu', 'data-vertical-icon', $settings['menu_icon_vertical']['value']);
 		}
+
+		$animation_class = !empty($settings['submenu_animation']) ? $settings['submenu_animation'] : 'eel_animation_slide_down';
+		$this->add_render_attribute('eel-nav-menu', 'class', $animation_class);
+
+		
 		?>
 		
 		<div <?php $this->print_render_attribute_string( 'eel-main-menu' ); ?>>

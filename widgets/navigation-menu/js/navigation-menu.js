@@ -1,13 +1,8 @@
 ( function( $ ) {
-	// Mega menu
-	// if ( $('.easyel--elementor-template-mega-menu').hasClass('easyel-mega--current') ) {
-    //     $('.easyel--elementor-template-mega-menu').parent().addClass("easyel-mega--current-active menu-item-has-children");
-    // }
-
 	// Mobile Menu Sidebar
 	if ($('.sidebar-on-mobile').length) {
 		// Add icon inside each .sub-arrow dynamically
-		$('.sidebar-on-mobile ul > .menu-item-has-children a').each(function(){	
+		$('.sidebar-on-mobile ul > .menu-item-has-children a, .sidebar-on-mobile ul > li:has(.easyel--elementor-template-mega-menu) > a').each(function(){	
 			var $a = $(this);
 			var href = $a.attr('href');
 

@@ -215,8 +215,9 @@
 	                }
 	            });
 	        }
-	    }
+	    }		
   	}
+	
 
     if (!window.EEL_AddWidgetTypeBodyClass) {
         window.EEL_AddWidgetTypeBodyClass = true;
@@ -277,12 +278,6 @@
         const observer = new MutationObserver(checkStickySection);
         observer.observe(document.body, { childList: true, subtree: true });
     });
-
-   	$(window).on('elementor/frontend/init', function () {
-      	elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
-      	//elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
-		//elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
-   	});
 
 
 	
@@ -936,6 +931,7 @@
             eelMegaNavigationInit
         );
     });
+	
 })(jQuery);
 
 
