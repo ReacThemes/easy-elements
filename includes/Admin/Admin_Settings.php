@@ -186,13 +186,13 @@ class Admin_Settings {
                 <style>
                     #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"] {
                         color: #fff !important;
-                        background-color: #ff3b30 !important;
+                        background-color: #7455FF !important;
                         font-weight: bold;
                         border-radius: 4px;
                     }
 
                     #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"]:hover {
-                        background-color: #ff1f1f !important;
+                        background-color: #7455FF !important;
                         color: #fff !important;
                     }
                 </style>

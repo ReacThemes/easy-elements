@@ -54,6 +54,7 @@ final class Easyel_Elements_Elementor_Extension {
 				"enable_wrapper_link",
 				"enable_post_duplicator",
 				"enable_dynamic_content",
+				"enable_megamenu_builder",
 			);
 
 			$fields2 = [];

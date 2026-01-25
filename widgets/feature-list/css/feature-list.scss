@@ -189,5 +189,17 @@
   top: calc(-14%);
 }
 
+.eel-fea-list-icon.eel-fea-list-type-image {
+  position: relative;
+}
 
+.eel-fea-list-icon.eel-fea-list-type-image img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 100%;
+    width: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
 
