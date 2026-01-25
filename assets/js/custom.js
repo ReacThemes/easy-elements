@@ -215,15 +215,51 @@
 	                }
 	            });
 	        }
-	    }
+	    }		
   	}
+	
 
-    function addWidgetTypeToBody($scope) {
-        var widgetType = $scope.data('widget_type');
-        if (widgetType) {
-            var className = 'easy-eel-has-widget-' + widgetType.replace(/[^a-z0-9_-]/gi, '-').toLowerCase();
-            document.body.classList.add(className);
+    if (!window.EEL_AddWidgetTypeBodyClass) {
+        window.EEL_AddWidgetTypeBodyClass = true;
+
+        function addWidgetTypeToBody($scope) {
+            if (!$scope || !$scope.length) return;
+
+            var widgetType = $scope.data('widget_type');
+            if (!widgetType) return;
+
+            var safeWidgetType = widgetType
+                .toString()
+                .replace(/[^a-z0-9_-]/gi, '-')
+                .toLowerCase();
+
+            var className = 'easy-eel-has-widget-' + safeWidgetType;
+
+            if (!document.body.classList.contains(className)) {
+                document.body.classList.add(className);
+            }
         }
+
+        /* -------------------------------------------------
+         * Elementor Hooks
+         * ------------------------------------------------- */
+        $(window).on('elementor/frontend/init', function () {
+
+            // Slider init
+            elementorFrontend.hooks.addAction(
+                'frontend/element_ready/global',
+                initBackPostSlider
+            );
+
+            // Widget type → body class
+            elementorFrontend.hooks.addAction(
+                'frontend/element_ready/global',
+                function ($scope) {
+                    addWidgetTypeToBody($scope);
+                }
+            );
+
+        });
     }
 
 	$(window).on('elementor/frontend/init', function () {
@@ -243,40 +279,93 @@
         observer.observe(document.body, { childList: true, subtree: true });
     });
 
+
 	
-	function initReveal() {
-		const revealElements = document.querySelectorAll(".eel-img-reveal-wrap, .eel-img-advance-wrap");
+    $(window).on('elementor/frontend/init', function () {
+        function initReveal_ad($scope) {
+            const revealElements = $scope.find(".eel-img-advance-wrap");
+            const revealAnimate = (el) => {
+                const target = el.querySelector(".eel-advance-img-main");
+                if(target && !target.classList.contains("el-reveal-animate")) {
+                    target.classList.add("el-reveal-animate");
+                }
+            };
+            const isEditor = window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode();
+            if(isEditor){
+                revealElements.each(function(){
+                    revealAnimate(this);
+                });
+            } else {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting){
+                            revealAnimate(entry.target);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.3 });
 
-		const revealAnimate = (el) => {
-			const target = el.querySelector(".eel-reveal-img-main, .eel-advance-img-main");
-			if(target) target.classList.add("el-reveal-animate");
-		};
+                revealElements.each(function(){
+                    observer.observe(this);
+                });
 
-		const isEditor = window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode();
+                // Lenis safe
+                if (window.Lenis && typeof window.Lenis.raf === 'function') {
+                    window.Lenis.raf(() => {});
+                }
+            }
+        }
 
-		if(isEditor){
-			
-			revealElements.forEach(el => revealAnimate(el));
-		} else {
-			
-			const observer = new IntersectionObserver((entries, obs) => {
-					entries.forEach(entry => {
-						if(entry.isIntersecting){
-							revealAnimate(entry.target);
-							obs.unobserve(entry.target);
-						}
-					});
-			}, { threshold: 0.3 });
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-advance-image.default',
+            initReveal_ad
+        );
 
-			revealElements.forEach(el => observer.observe(el));
-		}
-	}
+        function initReveal($scope) {
+            const revealElements = $scope.find(".eel-img-reveal-wrap");
 
-   $(window).on('elementor/frontend/init', function () {
-      elementorFrontend.hooks.addAction('frontend/element_ready/global', initBackPostSlider);
-      elementorFrontend.hooks.addAction('frontend/element_ready/global', addWidgetTypeToBody);
-		elementorFrontend.hooks.addAction('frontend/element_ready/global', initReveal);
-   });
+            const revealAnimate = (el) => {
+                const target = el.querySelector(".eel-reveal-img-main");
+                if(target && !target.classList.contains("el-reveal-animate")) {
+                    target.classList.add("el-reveal-animate");
+                }
+            };
+
+            const isEditor = window.elementorFrontend && elementorFrontend.isEditMode && elementorFrontend.isEditMode();
+
+            if(isEditor){
+                revealElements.each(function(){
+                    revealAnimate(this);
+                });
+            } else {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting){
+                            revealAnimate(entry.target);
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.3 });
+
+                revealElements.each(function(){
+                    observer.observe(this);
+                });
+
+                // Lenis safe
+                if (window.Lenis && typeof window.Lenis.raf === 'function') {
+                    window.Lenis.raf(() => {});
+                }
+            }
+        }
+		
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-image-reveal.default',
+            initReveal
+        );
+
+    });
+
+
 
 
 	$(window).on("elementor/frontend/init", function ($) {
@@ -842,4 +931,74 @@
             eelMegaNavigationInit
         );
     });
+	
+})(jQuery);
+
+
+
+(function($){
+
+    let eelObserverAttached = false;
+
+    function updateMegaMenuActive() {
+        const $mega = $('.easyel--elementor-template-mega-menu');
+        if (!$mega.length) return;
+
+        const $parent = $mega.parent();
+
+        if ($mega.hasClass('easyel-mega--current')) {
+            $parent.addClass('easyel-mega--current-active menu-item-has-children');
+        } else {
+            $parent.removeClass('easyel-mega--current-active menu-item-has-children');
+        }
+    }
+
+    function updateElementorPositions() {
+        if ($('.easyel-mega--current-active').length) {
+            $('header .elementor-element').css('position', 'static');
+            $('.easyel-mega--current-active .elementor-element').css('position', '');
+        } else {
+            $('header .elementor-element').css('position', '');
+        }
+    }
+
+    function attachObserverOnce() {
+        if (eelObserverAttached) return;
+        eelObserverAttached = true;
+
+        const observer = new MutationObserver(() => {
+            updateMegaMenuActive();
+            updateElementorPositions();
+        });
+
+        observer.observe(document.body, {
+            attributes: true,
+            subtree: true,
+            attributeFilter: ['class']
+        });
+    }
+
+    function initMegaMenuJS(scope) {
+        if (!scope.find('.elementor-widget-eel-navigation-menu').length) return;
+
+        updateMegaMenuActive();
+        updateElementorPositions();
+        attachObserverOnce();
+    }
+
+    // Frontend
+    $(window).on('load', function(){
+        initMegaMenuJS($(document.body));
+    });
+
+    // Elementor Editor
+    $(window).on('elementor/frontend/init', function () {
+        elementorFrontend.hooks.addAction(
+            'frontend/element_ready/eel-navigation-menu.default',
+            function($scope){
+                initMegaMenuJS($scope);
+            }
+        );
+    });
+
 })(jQuery);
