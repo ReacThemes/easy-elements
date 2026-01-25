@@ -195,11 +195,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 = next update = 
 
 = 1.3.1 – 01/25/26 =
+* Added: Single Navigation Menu
 * Added: Reading progress bar
 * Added: Header builder after heading new options added
+* Improved: Navigation widget improvements
 * Fixed: Custom code page wise css/js condition fixes
 * Fixed: custom code exclude condition fixes
 * Fixed: Custom code select2 field css fixes
+* Fixed: Builder css fixes
 
 
 = 1.3.0 – 01/11/26 =

@@ -716,7 +716,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'item_menu_padding',
 			[
-				'label' => esc_html__( 'Padding', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Padding', 'easy-elements' ),
 				'type'  => Controls_Manager::DIMENSIONS,
 				'selectors' => [
 					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' =>
@@ -728,7 +728,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'item_menu_margin',
 			[
-				'label' => esc_html__( 'Margin', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Margin', 'easy-elements' ),
 				'type'  => Controls_Manager::DIMENSIONS,
 				'selectors' => [
 					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' =>
@@ -1036,7 +1036,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'dropdown_border_radius',
 				[
-					'label' => esc_html__( 'Border Radius', 'easy-elements-pro' ),
+					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
 					'type'  => Controls_Manager::DIMENSIONS,
 					'selectors' => [
 						'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu)' =>
