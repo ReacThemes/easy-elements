@@ -253,7 +253,7 @@ function easyel_get_extension_fields() {
 
         'enable_reading_progress_bar' => [
             'label'   => __('Reading Progress Bar', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/reading-progress-bar/',
@@ -528,12 +528,8 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
     }
 }
 
-
-
-
 add_action('elementor/editor/after_save', 'save_global_progress_settings', 10, 2);
 add_action('trashed_post', 'remove_global_progress_settings', 10);
-
 
 function save_global_progress_settings( $post_id, $editor_data ) {
 

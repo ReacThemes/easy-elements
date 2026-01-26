@@ -722,4 +722,46 @@
         });
     });
 
+
+
+    // open close popup modal 
+
+    function easyelAdminToggleOpenProModal() {
+        $('#easyel-admin-toggle-pro-upgrade-modal').addClass('active');
+        $('body').addClass('easyel-admin-toggle-modal-open');
+    }
+
+    function easyelAdminToggleCloseProModal() {
+        $('#easyel-admin-toggle-pro-upgrade-modal').removeClass('active');
+        $('body').removeClass('easyel-admin-toggle-modal-open');
+    }
+
+    /**
+     * PRO widget click → show modal
+     */
+    $(document).on(
+        'click',
+        '.easy-widget-item.easyel-pro-enable .easyel-widget-card-switcher',
+        function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            easyelAdminToggleOpenProModal();
+        }
+    );
+
+    // Close modal
+    $(document).on(
+        'click',
+        '.easyel-admin-toggle-pro-modal-close, \
+        .easyel-admin-toggle-pro-modal-cancel, \
+        .easyel-admin-toggle-pro-modal-overlay',
+        function () {
+            easyelAdminToggleCloseProModal();
+        }
+    );
+
+
+
+
 })(jQuery);
