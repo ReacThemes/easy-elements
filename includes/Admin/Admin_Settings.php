@@ -1400,9 +1400,9 @@ class Admin_Settings {
                 'tab' => 'widget',
             ], 
             'table_of_content' => [
-                'icon'        => 'easyelIcon-clients-logo-grid',
+                'icon'        => 'easyelIcon-pricing-list',
                 'title'       => 'Table Of Content',
-                'description' => 'This is a widget that counts up.',
+                'description' => 'This is a widget that creates a table of content.',
                 'demo_url'    => 'https://wpeasyelements.com/table-of-content/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/table-of-content/',
                 'is_pro'      => true,
