@@ -128,7 +128,6 @@ header.eel-up-scroll {
   padding: 60px 25px 40px 40px;
   overflow-y: auto;
   display: grid;
-  align-items: center;
 }
 .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
   position: absolute;

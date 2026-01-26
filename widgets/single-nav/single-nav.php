@@ -654,12 +654,14 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             <?php endif; ?>
         </nav>
 
-        <?php         
+        <?php   
+        static $mega_mobile_rendered = false;
+		if ( ! $mega_mobile_rendered ) {
+			$mega_mobile_rendered = true;       
             $settings = $this->get_settings_for_display(); 
             if ( isset( $settings['mobile_menu_breakpoint'] ) && '' !== $settings['mobile_menu_breakpoint'] ) :
             $this->add_render_attribute( 'eel-nav-single-menu-mobile', 'class', 'sidebar-on-mobile-single-nav' );				
-            $widget_instance = $this;
-            add_action( 'wp_footer', function() use ( $widget_instance, $settings ) {
+            $widget_instance = $this;           
                 ?>
                 <nav <?php $widget_instance->print_render_attribute_string( 'eel-nav-single-menu-mobile' ); ?>>
                     <span class="eel-nav-menu-icon">
@@ -685,9 +687,9 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                         <?php endforeach; ?>
                     </ul>
                 </nav>
-                <?php
-            });
+                <?php       
             endif;
+        }
         ?>
         
         <?php
