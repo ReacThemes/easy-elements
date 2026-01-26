@@ -183,7 +183,7 @@ class ReadingProgressBar {
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [ 'px' => [ 'min' => 1, 'max' => 100 ] ],
-                'default' => [ 'size' => 10 ],
+                'default' => [ 'size' => 8 ],
                 'selectors' => [
                     '.easyel-progress-wrapper' => 'height: {{SIZE}}{{UNIT}};',
                 ],
