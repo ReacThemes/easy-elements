@@ -50,6 +50,7 @@
 }
 .ee--icon-box svg {
   height: 1em;
+  width: 1em;
   transition: all 0.4s ease-in-out;
 }
 .ee--icon-box .icon-box-title {
