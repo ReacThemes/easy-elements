@@ -183,7 +183,7 @@ class ReadingProgressBar {
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range' => [ 'px' => [ 'min' => 1, 'max' => 100 ] ],
-                'default' => [ 'size' => 5 ],
+                'default' => [ 'size' => 10 ],
                 'selectors' => [
                     '.easyel-progress-wrapper' => 'height: {{SIZE}}{{UNIT}};',
                 ],
@@ -202,50 +202,68 @@ class ReadingProgressBar {
 			return;
 		}
 
-		foreach ( $global['reading_progress']['rules'] as $rule ) {
+		$rules = $global['reading_progress']['rules'];
 
-			if ( empty( $rule['enabled'] ) ) {
+		/**
+		 *  Specific rules (non-global)
+		 */
+		foreach ( $rules as $rule ) {
+
+			if ( empty( $rule['enabled'] ) || $rule['apply_to'] === 'global' ) {
 				continue;
 			}
 
-			$apply_to = apply_filters(
-				'easyel/reading_progress/apply_to',
-				$rule['apply_to'],
-				$rule
-			);
-
-			$show = apply_filters(
-				'easyel/reading_progress/should_render',
-				null,
-				$apply_to,
-				$rule
-			);
-
-			if ( $show === null ) {
-
-				switch ( $apply_to ) {
-
-					case 'current-page':
-						$show = get_queried_object_id() === (int) $rule['source_post'];
-						break;
-
-					case 'global':
-						$show = true;
-						break;
-
-					default:
-						$show = false;
-				}
+			if ( $this->should_render_rule( $rule ) ) {
+				$this->render_progressbar_html( $rule );
+				return; 
 			}
-
-			if ( ! $show ) {
-				continue;
-			}
-
-			$this->render_progressbar_html( $rule );
-			return;
 		}
 
+		/**
+		 *  Global rules (fallback)
+		 */
+		foreach ( $rules as $rule ) {
+
+			if ( empty( $rule['enabled'] ) || $rule['apply_to'] !== 'global' ) {
+				continue;
+			}
+
+			if ( $this->should_render_rule( $rule ) ) {
+				$this->render_progressbar_html( $rule );
+				return;
+			}
+		}
+	}
+
+	private function should_render_rule( $rule ) {
+
+		$apply_to = apply_filters(
+			'easyel/reading_progress/apply_to',
+			$rule['apply_to'],
+			$rule
+		);
+
+		$show = apply_filters(
+			'easyel/reading_progress/should_render',
+			null,
+			$apply_to,
+			$rule
+		);
+
+		if ( $show !== null ) {
+			return (bool) $show;
+		}
+
+		switch ( $apply_to ) {
+
+			case 'current-page':
+				return get_queried_object_id() === (int) $rule['source_post'];
+
+			case 'global':
+				return true;
+		}
+
+		return false;
 	}
 
 	private function render_progressbar_html( $settings ) {

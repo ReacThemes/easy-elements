@@ -9,6 +9,7 @@
             function (newValue) {
                 let $wrapper = $('.easyel-progress-wrapper');
                 if (newValue === 'yes') {
+                    elementor.reloadPreview();
                     $wrapper.show();
                     $('#easyel-reading-progress-bar').show();
                 } else {
