@@ -54,7 +54,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	 * @var int $nav_menu_index
 	 */
 	// phpcs:ignore
-	protected int $nav_menu_index = 1;
+	protected $nav_menu_index = 1;
 
 	/**
 	 * Retrieve the widget name.
@@ -533,10 +533,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'heading_responsive',
 			[
 				'type'      => Controls_Manager::HEADING,
-				'label'     => __( 'Responsive', 'easy-elements' ),
+				'label'     => __( 'Responsive Menu Settings', 'easy-elements' ),
 				'separator' => 'before',
 				'condition' => [
-					'layout' => [ 'horizontal', 'vertical' ],
+					'layout' => [ 'horizontal' ],
 				],
 			]
 		);
@@ -553,11 +553,28 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				],
 				'prefix_class' => 'eel-nav-menu__breakpoint-',
 				'condition'    => [
-					'layout' => [ 'horizontal', 'vertical' ],
+					'layout' => [ 'horizontal' ],
 				],
 				'render_type'  => 'template',
 			]
 		);
+
+		$this->add_control(
+			'mobile_menu_open_position',
+			[
+				'label'        => __( 'Mobile Menu Open Position', 'easy-elements' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'right',
+				'options'      => [
+					'top'   => __( 'Top', 'easy-elements' ),
+					'right' => __( 'Right', 'easy-elements' ),
+				],
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
+				],
+			]
+		);
+
 
 		$this->start_controls_tabs( 'tabs_menu_item_style_mobile' );
 
@@ -565,6 +582,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'tab_menu_item_normal_m',
 			[
 				'label' => __( 'Normal', 'easy-elements' ),
+				'condition' => [
+					'layout' => 'horizontal',
+				],
 			]
 		);
 
@@ -574,7 +594,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,		
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, .sidebar-on-mobile li.menu-item a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
+				],
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
 				],
 			]
 		);
@@ -584,6 +607,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'name' => 'color_menu_item_m_typography',
 				'label' => esc_html__('Typography', 'easy-elements' ),
 				'selector' => '{{WRAPPER}} body .eel-mobile .menu-item a.eel-menu-item, body .sidebar-on-mobile li.menu-item a',
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
+				],
 			]
 		); 
 
@@ -593,6 +619,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'tab_menu_item_hover_m',
 			[
 				'label' => __( 'Hover', 'easy-elements' ),
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
+				],
 			]
 		);
 
@@ -602,10 +631,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, .sidebar-on-mobile li.menu-item > a:hover,
-					{{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover,
-					{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item,
-					{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, .sidebar-on-mobile li.menu-item > a:hover, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover, {{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
+				],
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
 				],
 			]
 		);
@@ -616,6 +645,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'tab_menu_item_active_m',
 			[
 				'label' => __( 'Active', 'easy-elements' ),
+				'condition'    => [
+					'layout' => [ 'horizontal' ],
+				],
 			]
 		);
 
@@ -625,9 +657,11 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'label'     => __( 'Text Color', 'easy-elements' ),
 					'type'      => Controls_Manager::COLOR,
 					'selectors' => [
-						'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, 
-						.sidebar-on-mobile li.menu-item.current-menu-item > a, .sidebar-on-mobile li.menu-item a.eel-active,
+						'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, .sidebar-on-mobile li.menu-item.current-menu-item > a, .sidebar-on-mobile li.menu-item a.eel-active,
 						{{WRAPPER}} .eel-mobile .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}} !important;',
+					],
+					'condition'    => [
+						'layout' => [ 'horizontal' ],
 					],
 				]
 			);
@@ -659,7 +693,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'default'              => 'right',
 				'description'          => __( 'This is the alignement of menu icon on selected responsive breakpoints.', 'easy-elements' ),
 				'condition'            => [
-					'layout'    => [ 'horizontal', 'vertical' ],
+					'layout'    => [ 'horizontal' ],
 					'dropdown!' => 'none',
 				],
 				'selectors_dictionary' => [
@@ -677,7 +711,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_icon',
 			[
-				'label'       => __( 'Menu Icon', 'easy-elements' ),
+				'label'       => __( 'Hamburger Icon', 'easy-elements' ),
 				'type'        => Controls_Manager::ICONS,
 				'label_block' => 'true',
 				'default'     => [
@@ -685,6 +719,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'library' => 'fa-solid',
 				],
 				'condition'   => [
+					'layout'    => [ 'horizontal' ],
 					'dropdown!' => 'none',
 				],
 			]
@@ -707,16 +742,13 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label'     => __( 'Main Menu', 'easy-elements' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'layout!' => 'expandible',
-				],
 			]
 		);
 
 		$this->add_responsive_control(
 			'item_menu_padding',
 			[
-				'label' => esc_html__( 'Padding', 'easy-elements' ),
+				'label' => esc_html__( 'Padding', 'easy-elements-pro' ),
 				'type'  => Controls_Manager::DIMENSIONS,
 				'selectors' => [
 					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' =>
@@ -728,7 +760,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_responsive_control(
 			'item_menu_margin',
 			[
-				'label' => esc_html__( 'Margin', 'easy-elements' ),
+				'label' => esc_html__( 'Margin', 'easy-elements-pro' ),
 				'type'  => Controls_Manager::DIMENSIONS,
 				'selectors' => [
 					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' =>
@@ -880,11 +912,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'raw'=> __( '<b>Note:</b> On desktop, below style options will apply to the submenu. On mobile, this will apply to the entire menu.', 'easy-elements' ),
 				'type'            => Controls_Manager::RAW_HTML,
 				'content_classes' => 'elementor-descriptor',
-				'condition'       => [
-					'layout!' => [
-						'expandible',
-					],
-				],
 			]
 		);
 
@@ -992,9 +1019,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 					]
 				);
-
-			$this->end_controls_tabs();
-
+			$this->end_controls_tab();
 			$this->end_controls_tabs();
 
 			$this->add_group_control(
@@ -1036,7 +1061,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			$this->add_control(
 				'dropdown_border_radius',
 				[
-					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+					'label' => esc_html__( 'Border Radius', 'easy-elements-pro' ),
 					'type'  => Controls_Manager::DIMENSIONS,
 					'selectors' => [
 						'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu)' =>
@@ -1359,7 +1384,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	$menus = $this->get_available_menus();
 
 	if ( empty( $menus ) ) {
-		return false;
+		return;
 	}
 
 	$settings = $this->get_settings_for_display();
@@ -1424,10 +1449,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 			wp_add_inline_script( 'eel-sticky-header', $inline_js );
 		}
-		
-		if ( 'expandible' === $settings['layout'] ) {
-			$this->add_render_attribute( 'eel-nav-menu', 'class', 'eel-dropdown-expandible' );
-		}
 
 		$this->add_render_attribute(
 			'eel-nav-menu',
@@ -1449,7 +1470,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		}
 
 		$animation_class = !empty($settings['submenu_animation']) ? $settings['submenu_animation'] : 'eel_animation_slide_down';
-		$this->add_render_attribute('eel-nav-menu', 'class', $animation_class);		
+		if ( 'horizontal' === $settings['layout'] ) {
+			$this->add_render_attribute('eel-nav-menu', 'class', $animation_class);	
+		}	
 		?>
 		
 		<div <?php $this->print_render_attribute_string( 'eel-main-menu' ); ?>>
@@ -1487,16 +1510,16 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				static $mobile_menu_rendered = false;
 				if ( ! $mobile_menu_rendered ) {
 					$mobile_menu_rendered = true;
-					add_action( 'wp_footer', function() use ( $mobile_args ) {
-						?>
-						<nav class="sidebar-on-mobile">
-							<span class="eel-nav-menu-icon">
-								<i class="unicon-close"></i>
-							</span>
-							<?php echo wp_nav_menu( $mobile_args ); ?>
-						</nav>
-						<?php
-					});
+					$settings = $this->get_settings_for_display();
+					$open_position = !empty( $settings['mobile_menu_open_position'] ) ? $settings['mobile_menu_open_position'] : 'right';
+					?>
+					<nav class="sidebar-on-mobile eel-mobile-open-position-<?php echo esc_attr( $open_position ); ?>">
+						<span class="eel-nav-menu-icon eel-mobile-menu-icon-<?php echo esc_attr( $open_position ); ?>">
+							<i class="unicon-close"></i>
+						</span>
+						<?php echo wp_nav_menu( $mobile_args ); ?>
+					</nav>
+					<?php					
 				}				
 			?>
 

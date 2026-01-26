@@ -248,7 +248,7 @@ header {
   position: relative;
 }
 
-.eel-nav-menu .menu-item-has-children a:before {
+.eel-nav-menu .menu-item-has-children > a:before {
   content: "\e93f";
   font-family: "Unicons" !important;
   position: absolute !important;
@@ -568,7 +568,6 @@ header.eel-up-scroll {
   width: 100%;
   height: 100%;
   background: #fff;
-  transform: translateX(100%);
   transition: transform 0.3s ease;
   z-index: 9999;
   padding: 60px 25px 40px 25px;
@@ -598,6 +597,20 @@ header.eel-up-scroll {
 
 .sidebar-on-mobile .eel-nav-menu .sub-menu {
   width: 100%;
+}
+
+.sidebar-on-mobile.eel-mobile-open-position-top {
+  transform: scaleY(0);
+  transform-origin: top;
+  max-width: 100%;
+}
+
+.sidebar-on-mobile.eel-mobile-open-position-top.easyel-open {
+  transform: scaleY(1);
+}
+
+.sidebar-on-mobile.eel-mobile-open-position-right {
+  transform: translateX(100%);
 }
 
 body.logged-in .sidebar-on-mobile {
@@ -636,7 +649,7 @@ body.logged-in .sidebar-on-mobile .eel-nav-menu-icon {
   padding-left: 0;
 }
 
-.sidebar-on-mobile.easyel-open {
+.sidebar-on-mobile.eel-mobile-open-position-right.easyel-open {
   transform: translateX(0);
 }
 

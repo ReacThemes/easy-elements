@@ -824,7 +824,7 @@
 		// Click outside to close sidebar
 		$(document).on('click', function(){
 			$('.sidebar-on-mobile-single-nav').removeClass('easyel-open');
-			$('body').removeClass('sidebar-on-mobile-single-nav-active');
+			$('body').removeClass('sidebar-on-mobile-single-nav-active');			
 			$('.sidebar-on-mobile-single-nav ul.sub-menu').slideUp(300);
 			$('.sidebar-on-mobile-single-nav .sub-arrow').removeClass('active').attr('aria-expanded', false);
 		});
@@ -834,12 +834,13 @@
 			$(this).addClass('eel-active');
 			$('.sidebar-on-mobile-single-nav').removeClass('easyel-open');
 			$('body').removeClass('sidebar-on-mobile-single-nav-active');
+			$('body').removeClass('sidebar-on-mobile-active');
 		});
 
 		// Prevent closing when clicking inside sidebar
 		$('.sidebar-on-mobile-single-nav').on('click', function(e){
 			e.stopPropagation();
-		});
+		});		
 	}
 
 	jQuery(document).ready(function($){
