@@ -216,6 +216,9 @@ header{
     box-shadow: 0 10px 10px -2px #00000007;
 }
 
+.eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu) li:first-child > a{
+    border: none !important;
+}
 
 .eel-nav-menu-icon {
     padding: 0.35em;
