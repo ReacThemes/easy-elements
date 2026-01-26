@@ -253,7 +253,7 @@ function easyel_get_extension_fields() {
 
         'enable_reading_progress_bar' => [
             'label'   => __('Reading Progress Bar', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/reading-progress-bar/',

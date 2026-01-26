@@ -1565,3 +1565,155 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
         margin-bottom: 0;
     }
 }
+
+
+/*popup pro modal css*/
+
+
+.easyel-pro-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+.easyel-pro-modal.active {
+    display: block;
+}
+
+.easyel-pro-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+}
+
+.easyel-pro-modal-content {
+    position: relative;
+    max-width: 520px;
+    margin: 10% auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    animation: easyelPop 0.3s ease;
+}
+
+@keyframes easyelPop {
+    from { transform: scale(.9); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* PRO Upgrade Modal */
+.easyel-admin-toggle-pro-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+}
+
+.easyel-admin-toggle-pro-modal.active {
+    display: block;
+}
+
+.easyel-admin-toggle-pro-modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.easyel-admin-toggle-pro-modal-content {
+    position: relative;
+    max-width: 520px;
+    margin: 10% auto;
+    background: #fff;
+    border-radius: 14px;
+    padding: 32px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0,0,0,.25);
+    animation: easyelAdminTogglePop .3s ease;
+}
+
+@keyframes easyelAdminTogglePop {
+    from { transform: scale(.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.easyel-admin-toggle-pro-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.easyel-admin-toggle-pro-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ff4d4d, #ff9f43);
+    color: #fff;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.easyel-admin-toggle-pro-feature-list {
+    text-align: left;
+    margin: 22px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.easyel-admin-toggle-pro-feature-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.easyel-admin-toggle-pro-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.easyel-admin-toggle-pro-upgrade-btn {
+    background: #ff4d4d;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.easyel-admin-toggle-pro-upgrade-btn:hover {
+    background: #e63e3e;
+}
+
+.easyel-admin-toggle-pro-modal-cancel {
+    background: #f0f0f0;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Locked widget feel */
+.easy-widget-item.easyel-pro-enable {
+    cursor: pointer;
+}
+
+.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox {
+    cursor: not-allowed;
+}
+
+.easy-widget-item.easyel-pro-enable .easyel-widget-card-switcher {
+    cursor: pointer;
+}
+
+.easy-widget-item.easyel-pro-enable .widget-toggle-checkbox {
+    pointer-events: none;
+}

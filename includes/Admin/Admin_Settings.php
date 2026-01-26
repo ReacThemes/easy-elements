@@ -20,6 +20,8 @@ class Admin_Settings {
 
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
 
+        add_action( "admin_footer", array( $this,"easyel_settings_toggle_popup_modal" ) );
+
         $this->easyel_settings_ajax();
        
     }
@@ -126,6 +128,47 @@ class Admin_Settings {
 
 
     }
+
+    public function easyel_settings_toggle_popup_modal( ) { ?>
+
+        <div id="easyel-admin-toggle-pro-upgrade-modal" class="easyel-admin-toggle-pro-modal">
+            <div class="easyel-admin-toggle-pro-modal-overlay"></div>
+
+            <div class="easyel-admin-toggle-pro-modal-content">
+                <button class="easyel-admin-toggle-pro-modal-close">×</button>
+
+                <span class="easyel-admin-toggle-pro-badge">PRO</span>
+
+                <h2>Unlock the PRO Features 🚀</h2>
+
+                <p>
+                    This widget is available in <strong>Easy Elements Pro</strong>.
+                    Upgrade now to unlock advanced widgets, premium features, and priority support.
+                </p>
+
+                <ul class="easyel-admin-toggle-pro-feature-list">
+                    <li>✔ Advanced Elementor Widgets</li>
+                    <li>✔ Premium Effects & Controls</li>
+                    <li>✔ Faster Performance</li>
+                    <li>✔ Priority Support</li>
+                </ul>
+
+                <div class="easyel-admin-toggle-pro-actions">
+                    <a href="https://wpeasyelements.com/pricing/"
+                    target="_blank"
+                    class="easyel-admin-toggle-pro-upgrade-btn">
+                        Upgrade to Pro
+                    </a>
+
+                    <button class="easyel-admin-toggle-pro-modal-cancel">
+                        Maybe Later
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+    <?php }
 
     public function easyel_elements_settings_menu2() {
 

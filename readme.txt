@@ -199,9 +199,6 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Added: Reading progress bar
 * Added: Header builder after heading new options added
 * Improved: Navigation widget improvements
-* Fixed: Custom code page wise css/js condition fixes
-* Fixed: custom code exclude condition fixes
-* Fixed: Custom code select2 field css fixes
 * Fixed: Builder css fixes
 
 
