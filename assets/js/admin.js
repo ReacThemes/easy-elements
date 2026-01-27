@@ -660,6 +660,22 @@
         });
     });
 
+    $(document).ready(function() {
+       
+        $('.easyel-readingprogress-bar-popup-setting').on('click', function(e) {
+            e.preventDefault();
+
+            $('.easyel-reading-progressbar-popup').addClass('active');
+            $('html').addClass('popup-opened');
+        });
+
+        $('.easyel-reading-progressbar-popup-close-icon').on('click', function(e) {
+            e.preventDefault();
+            $('.easyel-reading-progressbar-popup').removeClass('active');
+            $('html').removeClass('popup-opened');
+        });
+    });
+
     function easyelDisplayMessage(message, type = 'success') {
         let messageBox = $('#easyel-message-box');
         
@@ -722,7 +738,66 @@
         });
     });
 
+    $(document).ready(function($){ 
 
+        var $form = $('.easyel-reading-progressbar-settings-main-wrapper');
+        var $saveButton = $('.reading_progressbar_popup_item_save');
+
+        $saveButton.prop('disabled', true);
+
+        // Enable save button on input/change
+        $form.on('input change', 'input, select', function() {
+            $saveButton.prop('disabled', false).val('Save Changes');
+        });
+
+        // Initialize color picker safely
+        if ( typeof wp !== 'undefined' && wp.colorPicker ) {
+            if ( $('.easyel-color-picker').length ) {
+                $('.easyel-color-picker').wpColorPicker();
+            }
+        }
+
+        // Save via AJAX
+        $(document).on('click', '.reading_progressbar_popup_item_save', function(event){
+            event.preventDefault();
+
+            var saveButton = $(this);
+            saveButton.prop('disabled', true).val('Saving...');
+
+            var settings = {
+                reading_progressbar_position: $('select[name="reading_progressbar_position"]').val(),
+                reading_progressbar_display: $('input[name="reading_progressbar_display[]"]:checked').map(function(){ return this.value; }).get(),
+                reading_progressbar_color: $('input[name="reading_progressbar_color"]').val(),
+                reading_progressbar_height: $('input[name="reading_progressbar_height"]').val(),
+                reading_progressbar_specific_page: $('select[name="reading_progressbar_specific_page[]"]').map(function(){ return $(this).val(); }).get(),
+            };
+
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'save_reading_progressbar_settings',
+                    nonce: easyElementsData.nonce,
+                    settings: settings
+                },
+                success: function(response){
+                    if(response.success){
+                        easyelDisplayMessage('Settings Saved', 'success');
+                        saveButton.val('Saved All Data').prop('disabled', true);
+                    } else {
+                        easyelDisplayMessage('Error saving settings', 'error');
+                        saveButton.val('Save Changes').prop('disabled', false);
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown){
+                    console.log('AJAX error:', textStatus, errorThrown);
+                    easyelDisplayMessage('AJAX error: ' + textStatus, 'error');
+                    saveButton.val('Save Changes').prop('disabled', false);
+                }
+            });
+        });
+    });
 
     // open close popup modal 
 
@@ -760,6 +835,40 @@
             easyelAdminToggleCloseProModal();
         }
     );
+
+    // reading progressbar popup color js
+    if ( $('.easyel-color-picker').length ) {
+        $('.easyel-color-picker').wpColorPicker();
+    }
+
+    if( $('.easyel-readingprogress-barselect2').length ) {
+        $('.easyel-readingprogress-barselect2').select2({
+            width: '100%',
+            placeholder: 'Select a page',
+            multiple: true,
+        });
+    }
+
+    if ( $('.easyel-color-picker').length ) {
+        $('.easyel-color-picker').wpColorPicker({
+            change: function (event, ui) {
+                var color = ui.color.toString();
+
+                $(event.target).val(color);
+
+                $('.reading_progressbar_popup_item_save')
+                    .prop('disabled', false)
+                    .val('Save Changes');
+            },
+            clear: function () {
+                $('.reading_progressbar_popup_item_save')
+                    .prop('disabled', false)
+                    .val('Save Changes');
+            }
+        });
+    }
+
+   
 
 
 

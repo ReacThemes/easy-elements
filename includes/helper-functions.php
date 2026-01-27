@@ -173,7 +173,6 @@ function easyel_get_extension_fields() {
             'label'   => __('Bounce Animation', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/image-3d-effect.svg',
             'is_pro'  => true,
-            'setting' => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/bounce-animation/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/bounce-animation/',
@@ -255,6 +254,7 @@ function easyel_get_extension_fields() {
             'label'   => __('Reading Progress Bar', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
             'is_pro'  => false,
+            'setting' => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/reading-progress-bar/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/reading-progress-bar/',
@@ -526,59 +526,4 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
 
         return $post_id;
     }
-}
-
-add_action('elementor/editor/after_save', 'save_global_progress_settings', 10, 2);
-add_action('trashed_post', 'remove_global_progress_settings', 10);
-
-function save_global_progress_settings( $post_id, $editor_data ) {
-
-	if ( wp_doing_cron() ) return;
-
-	$document = \Elementor\Plugin::$instance->documents->get( $post_id );
-	if ( ! $document ) return;
-
-	$settings = $document->get_settings();
-
-	if ( empty( $settings['easyel_enable_progress'] ) || $settings['easyel_enable_progress'] !== 'yes' ) {
-		return;
-	}
-
-	$global = get_option( 'easyel_global_settings', [] );
-
-	if ( empty( $global['reading_progress']['rules'] ) ) {
-		$global['reading_progress']['rules'] = [];
-	}
-
-	$rule_id = 'rule_' . $post_id;
-
-	$global['reading_progress']['rules'][ $rule_id ] = [
-		'source_post' => $post_id,
-		'apply_to'    => $settings['easyel_indivisual_global'] ?? 'current-page',
-		'position'    => $settings['easyel_progress_position'] ?? 'top',
-		'color'       => $settings['easyel_progress_color'] ?? '#0073aa',
-		'wrapper_bg_color'       => $settings['easyel_progress_bg_color'] ?? '#e0e0e0',
-		'height'      => $settings['easyel_progress_height']['size'] ?? 5,
-		'enabled'     => true,
-	];
-
-	update_option( 'easyel_global_settings', $global );
-}
-
-
-function remove_global_progress_settings( $post_id ) {
-
-	$global = get_option( 'easyel_global_settings', [] );
-
-	if ( empty( $global['reading_progress']['rules'] ) ) {
-		return;
-	}
-
-	$rule_id = 'rule_' . $post_id;
-
-	if ( isset( $global['reading_progress']['rules'][ $rule_id ] ) ) {
-		unset( $global['reading_progress']['rules'][ $rule_id ]);
-	}
-
-	update_option( 'easyel_global_settings', $global );
 }
