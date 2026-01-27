@@ -1619,10 +1619,9 @@ class Admin_Settings {
 
         $display_options = [
             'global'          => __( 'Entire Site', 'easy-elements' ),
-            'all-posts'       => __( 'All Posts', 'easy-elements' ),
-            'all-pages'       => __( 'All Pages', 'easy-elements' ),
+            'all-posts'       => __( 'Posts Only', 'easy-elements' ),
+            'all-pages'       => __( 'Pages Only', 'easy-elements' ),
             'all-pages-post'  => __( 'All Pages & Posts', 'easy-elements' ),
-            'front-page'      => __( 'Front Page', 'easy-elements' ),
             'blog-page'       => __( 'Blog Page', 'easy-elements' ),
         ];
 
