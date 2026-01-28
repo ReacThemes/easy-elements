@@ -142,7 +142,7 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'alignment',
 			[
 				'label' => esc_html__('Alignment', 'easy-elements'),
