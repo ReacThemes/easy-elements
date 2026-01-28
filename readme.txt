@@ -192,9 +192,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= next update = 
-
-= 1.3.1 – 01/25/26 =
+= 1.3.1 – 01/26/26 =
 * Added: Single Navigation Menu
 * Added: Reading progress bar
 * Added: Header builder after heading new options added

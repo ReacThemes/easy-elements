@@ -45,6 +45,7 @@ foreach ($fields as $key => $data) {
 
             <div class="easyel-extension-wrapper" data-group="<?php echo esc_attr($group_slug); ?>">
                 <?php foreach($group_fields as $key => $data) : 
+
                     $is_pro_enable = $data['is_pro'];
                     $is_upcoming_enable = isset( $data['upcoming'] ) ? $data['upcoming'] : '';
                     $is_settings_enable = isset( $data['setting'] ) ? $data['setting'] : '';
@@ -86,9 +87,14 @@ foreach ($fields as $key => $data) {
                                         <?php esc_html_e('Doc', 'easy-elements'); ?>
                                     </a>
                                     <?php 
-                                    if( $is_settings_enable ) {
+                                    if( $is_settings_enable && $key == 'enable_smooth_scroller' ) {
                                     ?>
                                     <span class="easyel-scroll-smoother-popup-setting dashicons dashicons-admin-generic"></span>
+                                    <?php } ?>
+                                    <?php 
+                                    if( $is_settings_enable && $key == 'enable_reading_progress_bar' ) {
+                                    ?>
+                                    <span class="easyel-readingprogress-bar-popup-setting dashicons dashicons-admin-generic"></span>
                                     <?php } ?>
 
                                 </div>
@@ -123,4 +129,7 @@ foreach ($fields as $key => $data) {
         <?php endforeach; ?>
     </div>
 </div>
-<?php do_action('easyel_smooth_scroller_popup'); ?>
+<?php 
+do_action('easyel_smooth_scroller_popup'); 
+do_action('easyel_reading_progress_bar_popup'); 
+?>

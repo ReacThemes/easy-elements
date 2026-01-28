@@ -19,6 +19,7 @@ class Admin_Settings {
         add_action( 'admin_init', array( $this, 'easyel_elements_register_settings' ) );
 
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
+        add_action( 'easyel_reading_progress_bar_popup', array( $this, 'easyel_reading_progressbar_popup_callback' ), 6 );
 
         add_action( "admin_footer", array( $this,"easyel_settings_toggle_popup_modal" ) );
 
@@ -45,6 +46,9 @@ class Admin_Settings {
 
         add_action('wp_ajax_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings'));
         add_action('wp_ajax_nopriv_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings') );
+
+        add_action('wp_ajax_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings'));
+        add_action('wp_ajax_nopriv_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings') );
 
     }
 
@@ -549,9 +553,6 @@ class Admin_Settings {
                                 }
                             }
                         
-                           
-
-
                             ?>
                         </div>
                     <?php endforeach; ?>
@@ -566,7 +567,18 @@ class Admin_Settings {
 
     ////////****************** AJAX Toggle ********************************
 
-    public function Easyel_Elements_enqueue_admin_assets($hook) {
+    public function easyel_elements_enqueue_admin_assets($hook) {
+
+        wp_enqueue_style( 'wp-color-picker' );
+        wp_enqueue_script( 'wp-color-picker' );
+
+        wp_enqueue_script(
+            'easy-elements-select2-js',
+            EASYELEMENTS_DIR_URL . 'assets/js/select2.min.js',
+            ['jquery'],
+            '1.0.0',
+            true
+        );
         if (strpos($hook, 'easy-elements') === false) {
             return;
         }
@@ -580,7 +592,10 @@ class Admin_Settings {
             true
         );
 
+       
+
         
+
         // Localize script with all necessary data
         wp_localize_script('easy-elements-admin', 'easyElementsData', [
             'ajaxurl' => admin_url('admin-ajax.php'),
@@ -1596,32 +1611,214 @@ class Admin_Settings {
         <?php
     }
 
+    public function easyel_reading_progressbar_popup_display() { 
+
+        $options = get_option('easyel_reading_progressbar_settings', []);
+
+      //  error_log( print_r( $options , true ) );
+
+        $display_options = [
+            'global'          => __( 'Entire Site', 'easy-elements' ),
+            'all-posts'       => __( 'Posts Only', 'easy-elements' ),
+            'all-pages'       => __( 'Pages Only', 'easy-elements' ),
+            'all-pages-post'  => __( 'All Pages & Posts', 'easy-elements' ),
+            'blog-page'       => __( 'Blog Page', 'easy-elements' ),
+        ];
+
+        if ( ! apply_filters( 'easyel/pro_enabled', false ) ) {
+            foreach ( $display_options as $key => $label ) {
+                if ( $key !== 'global' ) {
+                    $display_options[ $key ] = $label . ' (Pro)';
+                }
+            }
+        }
+
+        $pages = get_pages();
+
+        ?>
+        <div class="easyel-reading-progressbar-popup">
+            <div class="ajax-search-close-icon">
+                <a class="easyel-reading-progressbar-popup-close-icon rbt-round-btn" href="#">
+                    <svg width="14" height="14" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.08366 1.73916L8.26116 0.916656L5.00033 4.17749L1.73949 0.916656L0.916992 1.73916L4.17783 4.99999L0.916992 8.26082L1.73949 9.08332L5.00033 5.82249L8.26116 9.08332L9.08366 8.26082L5.82283 4.99999L9.08366 1.73916Z" fill="currentColor"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="wrapper">
+                <h2 class="easyel-reading-progressbar-heading"><?php echo esc_html__("Reading Progress bar Settings","easy-elements"); ?></h2>
+                <form method="post" action="">
+                    <div class="easyel-reading-progressbar-settings-main-wrapper">
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php echo esc_html__( "Progressbar Position", "easy-elements" ); ?>
+                            </span>
+
+                            <label class="easy-field-item">
+                                <select class="easyel-reading-progressbar-select"
+                                    name="reading_progressbar_position">
+                                    <option value="top"
+                                        <?php selected( $options['reading_progressbar_position'] ?? 'top', 'top' ); ?>>
+                                        <?php esc_html_e( 'Top', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="bottom"
+                                        <?php selected( $options['reading_progressbar_position'] ?? 'top', 'bottom' ); ?>>
+                                        <?php esc_html_e( 'Bottom', 'easy-elements' ); ?>
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Display Progressbar On', 'easy-elements' ); ?>
+                            </span>
+
+                            <div class="easyel-checkbox-group">
+                                <?php foreach ( $display_options as $key => $label ) : ?>
+                                    <label class="easyel-checkbox-item">
+                                        <input type="checkbox"
+                                            name="reading_progressbar_display[]"
+                                            value="<?php echo esc_attr( $key ); ?>"
+                                            <?php
+                                                if ( ! empty( $options['reading_progressbar_display'] ) &&
+                                                    in_array( $key, (array) $options['reading_progressbar_display'], true )
+                                                ) {
+                                                    checked( true );
+                                                }
+                                            ?>
+                                            <?php
+                                                if ( ! apply_filters( 'easyel/pro_enabled', false ) && $key !== 'global' ) {
+                                                    echo ' disabled';
+                                                }
+                                            ?>
+                                        >
+                                        <?php echo esc_html( $label ); ?>
+                                    </label>
+                                <?php endforeach; ?>
+                            </div>
+                        </div>
+
+                        <!-- Specific Page Select -->
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Specific Page', 'easy-elements' ); ?></span>
+                            <select 
+                                class="easyel-readingprogress-barselect2" 
+                                name="reading_progressbar_specific_page[]" 
+                                multiple
+                                <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) echo 'disabled'; ?>
+                            >
+                                <option value=""><?php esc_html_e( 'Select a page', 'easy-elements' ); ?></option>
+                                <?php foreach( $pages as $page ): ?>
+                                    <option value="<?php echo esc_attr( $page->ID ); ?>" 
+                                        <?php 
+                                            if ( ! empty( $options['reading_progressbar_specific_page'] ) && 
+                                                in_array( $page->ID, (array) $options['reading_progressbar_specific_page'], true )
+                                            ) {
+                                                echo 'selected';
+                                            }
+                                        ?>
+                                    >
+                                        <?php echo esc_html( $page->post_title ); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+
+                            <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) : ?>
+                                <p class="easyel-pro-notice"><?php esc_html_e( 'Available in Pro.', 'easy-elements' ); ?></p>
+                            <?php endif; ?>
+                        </div>
+
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Bar Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="reading_progressbar_color"
+                                value="<?php echo esc_attr( $options['reading_progressbar_color'] ?? '' ); ?>">
+                        </div>
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Height (px)', 'easy-elements' ); ?>
+                            </span>
+                            <input type="number"
+                                name="reading_progressbar_height"
+                                min="1" max="100"
+                                value="<?php echo esc_attr( $options['reading_progressbar_height'] ?? '' ); ?>">
+                        </div>
+                    </div>
+                    <div class="easyel-reading-progressbar-save">
+                        <input type="submit" 
+                            class="reading_progressbar_popup_item_save" 
+                            name="reading_progressbar_popup_item_save"
+                            value="<?php echo esc_attr__('Save Changes', 'easy-elements'); ?>">
+                    </div>
+                </form>
+            </div>
+
+        </div>
+        <?php
+    }
+
     public function easyel_smooth_scroller_popup_callback() {
         $this->easyel_smooth_scroller_popup_display();
     }
 
-    function save_smooth_scroll_settings() {
+    public function easyel_reading_progressbar_popup_callback() {
+        $this->easyel_reading_progressbar_popup_display();
+    }
+
+    public function save_smooth_scroll_settings() {
 
         // Permission check
         if ( ! current_user_can('manage_options') ) {
             wp_send_json_error(__('Unauthorized', 'easy-elements'));
         }
 
-        // Nonce check
         check_ajax_referer('easy_elements_nonce', 'nonce');
 
         if ( ! isset($_POST['settings']) ) {
             wp_send_json_error(['message' => 'No settings received']);
         }
 
-        // Sanitize deeply
         $settings = map_deep(  wp_unslash( $_POST['settings'] ), 'sanitize_text_field');
 
-        // Save all settings under one option name
         update_option('easyel_scroll_smoother_settings', $settings);
 
         wp_send_json_success(['message' => 'Saved successfully']);
     }
+
+    public function save_reading_progressbar_settings() {
+
+        if ( ! current_user_can('manage_options') ) {
+            wp_send_json_error(__('Unauthorized', 'easy-elements'));
+        }
+
+        check_ajax_referer('easy_elements_nonce', 'nonce');
+
+        if ( ! isset($_POST['settings']) ) {
+            wp_send_json_error(['message' => 'No settings received']);
+        }
+
+        $settings = map_deep( wp_unslash( $_POST['settings'] ), 'sanitize_text_field');
+
+        if ( isset($settings['reading_progressbar_display']) && is_array($settings['reading_progressbar_display']) ) {
+            $settings['reading_progressbar_display'] = array_map('sanitize_text_field', $settings['reading_progressbar_display']);
+        }
+
+        if ( isset($settings['reading_progressbar_specific_page']) && is_array($settings['reading_progressbar_specific_page']) ) {
+            $settings['reading_progressbar_specific_page'] = array_map('absint', $settings['reading_progressbar_specific_page']); 
+        } else {
+            $settings['reading_progressbar_specific_page'] = []; 
+        }
+
+        update_option('easyel_reading_progressbar_settings', $settings);
+
+        wp_send_json_success(['message' => 'Saved successfully']);
+    }
+
 
 }
 

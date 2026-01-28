@@ -1717,3 +1717,259 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 .easy-widget-item.easyel-pro-enable .widget-toggle-checkbox {
     pointer-events: none;
 }
+
+.easyel-readingprogress-bar-popup-setting {
+    cursor: pointer;
+}
+
+
+/*Reading progress bar*/
+
+.easyel-reading-progressbar-popup-setting {
+    cursor: pointer;
+}
+
+.easyel-reading-progressbar-settings-main-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+.easyel-reading-progressbar-heading {
+    margin-bottom: 40px;
+}
+
+.easyel-reading-progressbar-popup {
+    position: fixed;
+    top: 100px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 967px;
+    margin: 0 auto;
+    background: white;
+    border-top: 1px solid #f1f0f3;
+    box-shadow: 0px 10px 30px 5px rgba(19, 65, 98, 0.10);
+    z-index: 104;
+    visibility: hidden;
+    opacity: 0;
+    padding: 30px 20px;
+    transition: opacity 0.3s linear, clip 0.6s linear, visibility 0s 0.2s;
+    transform: translateZ(0);
+    border-radius: 12px;
+    opacity: 0;
+    z-index: 1010;
+}
+
+.easyel-reading-progressbar-popup .wrapper {
+    font-weight: 400;
+}
+
+.easyel-reading-progressbar-popup.active {
+    visibility: visible;
+    opacity: 1;
+    transition: clip 0.6s linear, opacity 0.2s linear;
+}
+
+.easyel-reading-progressbar-popup {
+    overflow-x: hidden;
+    overflow: hidden!important;
+}
+
+.easyel-reading-progressbar-popup.active {
+    overflow-x: hidden;
+    overflow: visible!important;
+}
+
+.easyel-reading-progressbar-popup-close-icon i.feather-search::before {
+    content: "\ea02";
+}
+
+.ajax-search-close-icon {
+    position: relative;
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon {
+    position: absolute;
+    right: -23px;
+    top: -25px;
+    width: 40px;
+    height: 40px;
+    z-index: 1020;
+    border-radius: 50%;
+    border: 1px solid #E3E0F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    cursor: pointer;
+}
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i {
+    color: #04122B;
+    text-align: center;
+    font-family: "Font Awesome 6 Pro";
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+
+.easyel-reading-progressbar-popup {
+    position: fixed;
+    top: 100px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-top: 1px solid #f1f0f3;
+    box-shadow: 0px 10px 30px 5px rgba(19, 65, 98, 0.1);
+    z-index: 104;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s linear, clip 0.6s linear, visibility 0s 0.2s;
+    transform: translateZ(0);
+    border-radius: 12px;
+    opacity: 0;
+    z-index: 1010;
+}
+ 
+.easyel-reading-progressbar-popup.active {
+    visibility: visible;
+    opacity: 1;
+    transition: clip 0.6s linear, opacity 0.2s linear;
+}
+
+.easyel-reading-progressbar-popup {
+    overflow-x: hidden;
+    overflow: hidden !important;
+}
+
+.easyel-reading-progressbar-popup.active {
+    overflow-x: hidden;
+    overflow: visible !important;
+}
+
+.easyel-reading-progressbar-popup-close-icon i.feather-search::before {
+    content: "\ea02";
+}
+
+.ajax-search-close-icon {
+    position: relative;
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon {
+    position: absolute;
+    right: -38px;
+    top: -50px;
+    width: 35px;
+    height: 35px;
+    z-index: 1020;
+    border-radius: 50%;
+    border: 1px solid #E3E0F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i {
+    color: #04122B;
+    text-align: center;
+    font-family: "Font Awesome 6 Pro";
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22px;
+    cursor: pointer;
+}
+  
+.easyel-reading-progressbar-popup.active .rbt-search-all-product {
+    overflow-y: auto !important;
+    max-height: calc(100vh - 180px);
+}
+  
+.easyel-reading-progressbar-popup .rbt-search-all-product {
+    overflow-x: hidden;
+}
+
+.popup-opened #wpbody-content::before {
+    content: " ";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgb(0 0 0 / 52%);
+    z-index: 1002;
+    transition: all 0.7s;
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:focus {
+    outline: none;
+    border: none;
+    box-shadow: unset!important;
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover {
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+}
+
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover svg path {
+    fill: #fff!important;
+}
+
+.reading-progressbar-popup-item-save {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.reading_progressbar_popup_item_save {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 30px;
+    padding: 2px 15px;
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+    border: 1px solid #0074e0;
+    border-radius: 5px;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+.reading_progressbar-scroll-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.easyel-reading-progressbar-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-right: 30px;
+}
+
+.easyel-reading-progressbar-item .easy-field-label {
+    flex: 0 0 35%;
+}
+
+.easyel-reading-progressbar-item .easyel-checkbox-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 15px;
+    padding: 10px;
+}
+
+.easyel-reading-progressbar-item .easyel-pro-notice {
+    color: #d62b87;
+    flex: 1 1 100%;
+    font-size: 13px;
+}
