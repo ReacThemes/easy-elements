@@ -2173,3 +2173,11 @@ body::-webkit-scrollbar-thumb,
       flex-wrap: nowrap;
   	}
 }
+
+
+/*wrapper link */
+
+.easyel-wrapper-link {
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
