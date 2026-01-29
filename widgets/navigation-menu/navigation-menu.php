@@ -606,7 +606,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'color_menu_item_m_typography',
 				'label' => esc_html__('Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} body .eel-mobile .menu-item a.eel-menu-item, body .sidebar-on-mobile li.menu-item a',
+				'selector' => '{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a',
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
 				],
@@ -631,7 +631,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, .sidebar-on-mobile li.menu-item > a:hover, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover, {{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
+					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, {{WRAPPER}} .sidebar-on-mobile li.menu-item > a:hover, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover, {{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
@@ -657,7 +657,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'label'     => __( 'Text Color', 'easy-elements' ),
 					'type'      => Controls_Manager::COLOR,
 					'selectors' => [
-						'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, .sidebar-on-mobile li.menu-item.current-menu-item > a, .sidebar-on-mobile li.menu-item a.eel-active,
+						'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item.current-menu-item > a, .sidebar-on-mobile li.menu-item a.eel-active,
 						{{WRAPPER}} .eel-mobile .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}} !important;',
 					],
 					'condition'    => [
