@@ -1932,7 +1932,7 @@ footer{
     position: absolute;
     top: 0;
     width: 100%;
-    z-index: 999999;
+    z-index: 9999;
 }
 
 body.logged-in.easyel-fixed-header .easy-site-header {
@@ -1957,6 +1957,9 @@ body.sticky-enabled-overlap{
     }
     body{
         overflow-x: hidden;
+    }
+    .easyel-fixed-header .easy-site-header {
+        z-index: 999999;
     }
 }
 
@@ -2173,9 +2176,6 @@ body::-webkit-scrollbar-thumb,
       flex-wrap: nowrap;
   	}
 }
-
-
-/*wrapper link */
 
 .easyel-wrapper-link {
     touch-action: pan-y;

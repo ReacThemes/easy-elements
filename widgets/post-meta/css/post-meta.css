@@ -70,3 +70,6 @@
     row-gap: 12px;
   }
 }
+.elementor-widget-eel-post-meta .eel--blog-meta li.eel--blog-cat a {
+  margin-right: -4px;
+}
