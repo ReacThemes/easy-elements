@@ -246,8 +246,8 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/megamenu-builder/',
-            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/megamenu-builder/',
+            'demo_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
+            'docx_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
         ],
 
         'enable_reading_progress_bar' => [
@@ -256,8 +256,8 @@ function easyel_get_extension_fields() {
             'is_pro'  => false,
             'setting' => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/reading-progress-bar/',
-            'docx_url'    => 'https://wpeasyelements.com/extensions/docs/reading-progress-bar/',
+            'demo_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
+            'docx_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
         ],
         
     ];

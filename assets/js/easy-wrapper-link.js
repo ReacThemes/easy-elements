@@ -1,49 +1,60 @@
 jQuery(document).ready(function ($) {
     'use strict';
 
-    $('body').on('click', '.easyel-wrapper-link', function (e) {
-        const $el = $(this);
-        const settings = $el.data('easyel-wrapper-link');
+    let touchStartY = 0;
+    let touchMoved = false;
 
-        if (!settings || !settings.url) return;
-
-        const url = settings.url.trim();
-
-        if (url.startsWith('#')) {
-            e.preventDefault();
-            const target = $(url);
-            if (target.length) {
-                $('html, body').animate({ scrollTop: target.offset().top }, 600);
+    $('body')
+        .on('touchstart', '.easyel-wrapper-link', function (e) {
+            touchStartY = e.originalEvent.touches[0].clientY;
+            touchMoved = false;
+        })
+        .on('touchmove', '.easyel-wrapper-link', function (e) {
+            const currentY = e.originalEvent.touches[0].clientY;
+            if (Math.abs(currentY - touchStartY) > 10) {
+                touchMoved = true; 
             }
-            return;
-        }
+        })
+        .on('touchend click', '.easyel-wrapper-link', function (e) {
+            if (touchMoved) {
+                //  Scroll 
+                return;
+            }
 
-        if (url.startsWith('mailto:')) {
-            window.open(url, '_self');
-            return;
-        }
+            const $el = $(this);
+            const settings = $el.data('easyel-wrapper-link');
 
-        if (url.startsWith('tel:')) {
-            window.open(url, '_self');
-            return;
-        }
+            if (!settings || !settings.url) return;
 
-        if (!/^https?:\/\//i.test(url)) return;
+            const url = settings.url.trim();
 
-        e.preventDefault();
+            // Anchor scroll
+            if (url.startsWith('#')) {
+                e.preventDefault();
+                const target = $(url);
+                if (target.length) {
+                    $('html, body').animate(
+                        { scrollTop: target.offset().top },
+                        600
+                    );
+                }
+                return;
+            }
 
-        const linkId = 'easyel-wrapper-link-' + $el.data('id');
+            // Mail / Tel
+            if (url.startsWith('mailto:') || url.startsWith('tel:')) {
+                window.location.href = url;
+                return;
+            }
 
-        if ($('#' + linkId).length === 0) {
-            $('<a/>', {
-                id: linkId,
-                href: url,
-                target: settings.is_external ? '_blank' : '_self',
-                rel: settings.is_external ? 'noopener noreferrer' : '',
-                class: 'easyel-hidden-link'
-            }).appendTo('body');
-        }
+            if (!/^https?:\/\//i.test(url)) return;
 
-        document.getElementById(linkId).click();
-    });
+            e.preventDefault();
+
+            if (settings.is_external) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } else {
+                window.location.href = url;
+            }
+        });
 });
