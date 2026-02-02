@@ -441,8 +441,8 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
                     'type' => Controls_Manager::COLOR,
                     'default' => '',
                     'selectors' => [
-                        '{{WRAPPER}} .wpcf7-submit' => 'color: {{VALUE}};',
-                        '{{WRAPPER}} .right-arrow-style:after' => 'color: {{VALUE}};',
+                        '{{WRAPPER}} .wpcf7-submit' => 'color: {{VALUE}} !important;',
+                        '{{WRAPPER}} .right-arrow-style:after' => 'color: {{VALUE}} !important;',
                     ],
                 ]
             );
@@ -473,7 +473,7 @@ class easyel__CF7_Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Text Color', 'easy-elements' ),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .wpcf7-submit:hover,  {{WRAPPER}} .wpcf7-submit:focus' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .wpcf7-submit:hover,  {{WRAPPER}} .wpcf7-submit:focus' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );

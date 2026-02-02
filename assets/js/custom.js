@@ -35,9 +35,10 @@
 	    if ($prevButton.length) { $prevButton.off('click.easyStopAuto click.easyFadeNav'); }
 	    
 	    var hasProgressBar = $pagination.hasClass('swiper-pagination-progressbar');
+		var kbDirection = $slider.data('kenburns-direction') || 'in';
   	    
   	    var effectOptions = {};
-  	    
+
   	    if (effect === 'cube') {
   	        effectOptions = {
   	            cubeEffect: {
@@ -94,6 +95,32 @@
 		} else if (effect === 'fade') {
 			effectOptions = {
 				fadeEffect: { crossFade: true }
+			};
+		} else if (effect === 'kenburns') {
+			effectOptions = {
+				effect: 'fade',
+				fadeEffect: { crossFade: true },
+				on: {
+					init: function () {
+						var swiper = this;
+						setTimeout(function() {
+							var $activeSlide = $(swiper.el).find('.swiper-slide-active');
+							$activeSlide.find('.hero-content-wrapper').addClass('eel-text-animated');
+							$activeSlide.find('.hero-slide-background img').addClass('eel-kb-active-' + kbDirection);
+						}, 200);
+					},
+					slideChange: function () {
+						var $allSlides = $(this.el).find('.swiper-slide');
+						$allSlides.find('.hero-content-wrapper').removeClass('eel-text-animated');
+						$allSlides.find('.hero-slide-background img').removeClass('eel-kb-active-in eel-kb-active-out');
+					},
+					transitionEnd: function () {
+						var swiper = this;						
+						var $activeSlide = $(swiper.el).find('.swiper-slide-active');
+						$activeSlide.find('.hero-content-wrapper').addClass('eel-text-animated');
+						$activeSlide.find('.hero-slide-background img').addClass('eel-kb-active-' + kbDirection);
+					}
+				}
 			};
 		}
 	    
