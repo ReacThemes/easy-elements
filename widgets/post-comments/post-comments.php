@@ -88,6 +88,17 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
+
+		$this->add_control(
+			'show_label',
+			[
+				'label' => __( 'Show Label', 'easy-elements' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => __( 'Yes', 'easy-elements' ),
+				'label_off' => __( 'No', 'easy-elements' ),
+				'default' => 'yes',
+			]
+		);
 		
 		$this->add_control(
 			'input_label_color',
@@ -97,6 +108,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label' => 'color: {{VALUE}};',
 				],
+				'condition' => [ 'show_label' => 'yes' ],
 			]
 		);
 
@@ -108,6 +120,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
+				'condition' => [ 'show_label' => 'yes' ],
 			]
 		);
 
@@ -119,6 +132,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'label' => __( 'Typography', 'easy-elements' ),
 				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-form label',
 				'description' => __( 'Customize the typography for form field labels', 'easy-elements' ),
+				'condition' => [ 'show_label' => 'yes' ],
 			]
 		);
 		$this->end_controls_section();	
@@ -365,8 +379,8 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 
 		$post = $post_obj;
 		setup_postdata( $post );
-
-		echo '<div class="eel-post-comments-widget">';
+		$label_class = ! empty( $settings['show_label'] ) ? $settings['show_label'] : '';
+		echo '<div class="eel-post-comments-widget label--' . esc_attr( $label_class ) . ' ">';
 
 		if ( post_type_supports( $post->post_type, 'comments' ) ) {
 			if ( post_password_required() ) {
