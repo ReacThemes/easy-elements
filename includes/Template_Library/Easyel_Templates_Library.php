@@ -95,7 +95,7 @@ class Easyel_Templates_Library {
 		}
 
 		$is_pro = class_exists('Easy_Elements_Pro');
-		$license_page_url = admin_url('admin.php?page=easy-elements-license');
+		$license_page_url = admin_url('admin.php?page=easy-elements-dashboard#activate_license');
 		
 		?>
 		<script type="text/javascript">

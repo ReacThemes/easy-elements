@@ -84,7 +84,7 @@ foreach ( $available_elements as $key => $widget ) {
                             </div>
                         </div>
                     </div>
-                    <div class="widget-toggle easyel-widget-card-switcher">
+                    <div class="widget-toggle easyel-widget-card-switcher <?php echo esc_attr( $easyel_pro_attr_class ); ?>">
                         <label class="easy-toggle-switch">
                             <?php 
                             if ( ! empty( $widget['is_pro'] ) && ! class_exists('Easy_Elements_Pro') ) { ?>

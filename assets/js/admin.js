@@ -228,12 +228,19 @@
 
             function EasyupdateEnableAllText2(groupCheckbox, groupWrapper) {
                 let allChecked = true;
-                groupWrapper.find('.widget-toggle-checkbox').each(function() {
-                    if (!$(this).prop('checked') && !$(this).closest('.easyel-widget-item').hasClass('easyel-pro-enable')) {
-                        allChecked = false;
-                        return false; 
-                    }
-                });
+                let availableWidgets = groupWrapper.find('.widget-toggle-checkbox').not(':disabled').closest('.easy-widget-item').not('.easyel-pro-enable');
+
+                if (availableWidgets.length === 0) {
+                    allChecked = false;
+                } else {
+                    availableWidgets.each(function() {
+                        let checkbox = $(this).find('.widget-toggle-checkbox');
+                        if (!checkbox.prop('checked')) {
+                            allChecked = false;
+                            return false; 
+                        }
+                    });
+                }
 
                 let textSpan = groupCheckbox.closest('.easyel-toggle-switch-widget').find('.easyel-enable-all-widget');
 
@@ -261,10 +268,14 @@
                 let status = groupCheckbox.is(':checked') ? 1 : 0;
 
                 groupWrapper.find('.widget-toggle-checkbox').each(function () {
+
                     let checkbox = $(this);
-                    if (checkbox.closest('.easyel-widget-item').hasClass('easyel-pro-enable')) return;
+                    let widgetItem = checkbox.closest('.easy-widget-item');
+
+                    if (widgetItem.hasClass('easyel-pro-enable')) return;
                     checkbox.prop('checked', status === 1);
                 });
+
 
                 hiddenField.val(status);
 
@@ -281,7 +292,6 @@
                     });
                 }
             });
-
         },
 
         initAllExtensions: function() {
@@ -354,6 +364,18 @@
                 let status = groupCheckbox.is(':checked') ? 1 : 0;
                 let label = groupCheckbox.closest('.easyel-toggle-switch-extension');
                 let textSpan = label.find('.easyel-enable-all');
+                let groupSlug = groupCheckbox.data('group');
+                let groupWrapper = $('.easyel-extension-wrapper[data-group="' + groupSlug + '"]');
+
+                let totalItems = groupWrapper.find('.easyel-extension-item').length;
+                let proItems = groupWrapper.find('.easyel-extension-item.easyel-pro-enable').length;
+
+                if (totalItems > 0 && totalItems === proItems) {
+                    groupCheckbox.prop('disabled', true); 
+                    label.css({'opacity': '1','border':'none',  'cursor': 'not-allowed'});
+                
+                    return; 
+                }
 
                 if (status === 1) {
                     textSpan.text('Disable All');
@@ -362,6 +384,7 @@
                 }
             }
 
+            // Extension tab initialize hobar shomoy run hobe
             $extensionsTab.find('.easyel-group-toggle').each(function() {
                 EasyupdateEnableAllText($(this));
             });
