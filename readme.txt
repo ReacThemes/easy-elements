@@ -198,6 +198,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.3.3 – 02/05/26 =
 
+* Fixed: Popup js fixing
+* Fixed: Gallery widget fixing
+* Fixed: Menu fixing
+* Fixed: Comments widget fixing
+* Fixed: Settings option fixing
+* Fixed: Template builder fixing
+* Fixed: Blog post widget fixing
+
 
 = 1.3.2 – 01/29/26 =
 * Improved: Reading Progress bar
