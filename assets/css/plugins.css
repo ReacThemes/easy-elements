@@ -1963,7 +1963,10 @@ body.sticky-enabled-overlap{
     }
 }
 
-
+.easyel-toggle-button-table svg {
+    width: 16px;
+    height: 16px;
+}
 
 /* Overlay */
 .entro-all-video-popup-wrap {

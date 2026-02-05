@@ -70,6 +70,10 @@
     position: relative;
     overflow: hidden;
 }
+.eel-hover-icon svg{
+    height: 1em;
+    width: 1em;
+}
 /* === Caption === */
 .eel-gallery-caption {
     position: absolute;

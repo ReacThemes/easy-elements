@@ -1684,7 +1684,12 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         }
 
         // Create query
-        $query = new \WP_Query($args);
+        if ( is_category() || is_tag() || is_tax() ) {
+            global $wp_query;
+            $query = $wp_query;
+        } else {
+            $query = new \WP_Query( $args );
+        }
 
         if (!$query->have_posts()) {
             echo '<p>' . esc_html__('No posts found.', 'easy-elements') . '</p>';

@@ -49,9 +49,23 @@
     input[type="checkbox"]{
         width: auto !important;
         position: relative;
-        top: -3px
+        margin-left: 0;
     }
     label{
         display: inline-block;
     }
+}
+
+.comment-form-cookies-consent label {
+  display: inline-block !important;
+  margin-bottom: 5px;
+}
+
+
+.eel-post-comments-widget label {
+    display: none;
+}
+
+.eel-post-comments-widget.label--yes label{
+    display: block;
 }

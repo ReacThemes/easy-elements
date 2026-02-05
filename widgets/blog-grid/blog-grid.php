@@ -2125,17 +2125,24 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
         // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
-            $args['category__in'] = $settings['categories'];
+            $args['category__in'] = array_map( 'intval', (array) $settings['categories'] );
         } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
             $args['post__in'] = $settings['post__in'];
             $args['orderby'] = 'post__in'; // Preserve selected order
         }
 
-        if (!empty($exclude_categories)) {
-            $args['category__not_in'] = $exclude_categories;
+        if ( ! empty( $exclude_categories ) ) {
+            $args['category__not_in'] = array_map( 'intval', (array) $exclude_categories );
         }
 
-        $query = new \WP_Query( $args );
+        if ( is_category() || is_tag() || is_tax() ) {
+            global $wp_query;
+            $query = $wp_query;
+        } else {
+            $query = new \WP_Query( $args );
+        }
+
+
 
         if ( ! empty( $settings['exclude_posts'] ) && $query->have_posts() ) {
             $exclude_ids = (array) $settings['exclude_posts'];
