@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,7 +45,7 @@ Fully compatible with both Elementor Free and Pro for a seamless building experi
 
 ### 70+ Free & Pro Elementor Addons — and Counting
 
-Get access to 70+ beautifully designed, high-impact widgets that elevate your Elementor design capabilities.
+Get access to 90+ beautifully designed, high-impact widgets that elevate your Elementor design capabilities.
 
 
 1. [Heading](https://wpeasyelements.com/heading/) - Style Your Headings Beautifully with Easy Elements
@@ -76,6 +76,7 @@ Get access to 70+ beautifully designed, high-impact widgets that elevate your El
 26. [Counter](https://wpeasyelements.com/counter/) - Create amazing Counter Up effects with Easy Elements. Preview the Counter Up addon on this page.
 27. [Countdown Timer](https://wpeasyelements.com/countdown/) - Create stunning Countdown timers with Easy Elements. Preview the Countdown Timer addon on this page.
 28. [Feature List](https://wpeasyelements.com/features-list/) - Create beautiful, icon-based feature lists for your website.
+29. [Single Navigation Menu](https://wpeasyelements.com/single-navigation/) - With Easy One Page Navigation, navigating a one-page website becomes simple and seamless. It helps you build a visually engaging single-page design and ensures a better browsing experience for your visitors.
 
 
 Extensions (Free):
@@ -84,6 +85,7 @@ Extensions (Free):
 2. [Duplicator](https://wpeasyelements.com/docs/post-page-duplicate/) - Duplicate any page or post in a single click
 3. [Easy Export](https://wpeasyelements.com/extensions/docs/easy-export/) - You can export any page or page developed by elementor 
 4. [Background Jarallax](https://wpeasyelements.com/simple-jarallax/) - Apply engaging jarallax effects to background images in a section, column, or container, adding depth and smooth motion as users scroll.
+5. [Reading progress bar](https://wpeasyelements.com/reading-progress-bar/) - The Reading Progress Bar helps keep visitors engaged by visually tracking how much content they’ve read. This flexible extension allows you to place a progress indicator anywhere on your website and customize its appearance to perfectly match your design.
 
 ### More Elements on [Premium Version](https://wpeasyelements.com/pricing) 
 
@@ -108,7 +110,9 @@ Extensions (Free):
 19. [Advance Image](https://wpeasyelements.com/advance-image/) - Build your Advanced Image with Easy Elements
 20. [Hover Image Box](https://wpeasyelements.com/hover-image-box/) - Showcase your WordPress images beautifully with the Image Hover Effect widget.
 21. [Image Hotspot](https://wpeasyelements.com/image-hotspot/) - Add interactive hotspots to images with tooltips and annotations for an engaging visual experience.
-22. [BMI Calculator](https://wpeasyelements.com/bmi-calculator/) - Quickly calculate your BMI by entering your height and weight, and see your weight category..
+22. [BMI Calculator](https://wpeasyelements.com/bmi-calculator/) - Quickly calculate your BMI by entering your height and weight, and see your weight category.
+23. [Mega Menu Builder](https://wpeasyelements.com/megamenu-builder/) - Mega Menu is a powerful and easy-to-use WordPress mega menu builder transforms your navigation into an engaging, highly customizable menu experience. Designed with flexibility and performance in mind.
+24. [Table of Content](https://wpeasyelements.com/table-of-contents/) - The Table of Contents widget dynamically creates a structured list of links from the headings used in your content. You don’t have to add links manually—the widget scans your page for headings such as H1, H2, and more, then organizes them into an interactive navigation list.
 
 
 Extensions (Pro):
@@ -191,6 +195,16 @@ Yes! The Pro version includes GSAP ScrollTrigger and advanced scroll effects for
 Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
+
+= 1.3.3 – 02/05/26 =
+
+
+= 1.3.2 – 01/29/26 =
+* Improved: Reading Progress bar
+* Fixed: Info box CSS issue fixes.
+* Fixed: Wrapper link mobile menu clickable issue fixes.
+* Fixed: Menu CSS fixes.
+* Fixed: Responsive Menu CSS fixes.
 
 = 1.3.1 – 01/26/26 =
 * Added: Single Navigation Menu

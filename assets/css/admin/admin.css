@@ -1987,3 +1987,11 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 .easyel-reading-progressbar-item .select2-selection__placeholder {
     color: #9aa0a6;
 }
+
+.easyel-extension-heading-group .easyel-group-toggle::before {
+    display: none !important;
+}
+
+.easyel-extension-heading-group .easyel-group-toggle  {
+    border: none;
+}

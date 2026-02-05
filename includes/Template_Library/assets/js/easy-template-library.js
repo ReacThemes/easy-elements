@@ -1,5 +1,6 @@
 (function($) {
 
+    window.rtElementsTemplatesManager.cache = {};
     (rtElementsTemplatesLibrary = {
         getTemplatesModal: function () {
             var e = this;
@@ -370,12 +371,8 @@
             });
         },
         getTemplates: function (tab = 'pages', page = 1, categories = [], groups = [], searchKey = '') {
-
-            
-
             let apiUrl = rtElementsTemplatesManager.apiUrl;
-               
-            // Example parameters
+            
             const params = {
                 tab: tab,
                 categories: categories,
@@ -383,24 +380,27 @@
                 searchKey: searchKey,
                 postsPerPage: 50,
                 page: parseInt(page),
+                _ver: new Date().getTime() 
             };
-        
-            // Convert parameters to a query string
+
             const queryString = new URLSearchParams(params).toString();
-        
-            // Return the fetch promise
-            return fetch(`${apiUrl}?${queryString}`)
-                .then((response) => {
-                    if (!response.ok) {
-                        throw new Error(`HTTP error! Status: ${response.status}`);
-                    }
-                    rtElementsTemplatesLibrary.hidePreloader();
-                    return response.json();
-                })
-                .catch((error) => {
-                    console.error('Error fetching API:', error);
-                    return null; // Return null if an error occurs
-                });
+
+            return fetch(`${apiUrl}?${queryString}`, {
+                method: 'GET',
+                headers: {
+                    'Cache-Control': 'no-cache',
+                    'Pragma': 'no-cache'
+                }
+            })
+            .then((response) => {
+                if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+                rtElementsTemplatesLibrary.hidePreloader();
+                return response.json();
+            })
+            .catch((error) => {
+                console.error('Error fetching API:', error);
+                return null;
+            });
         },
         loadIsotop: function () { 
             let grid = '#rtElementsTemplatesLibrary #elementor-template-library-templates-container';
@@ -416,7 +416,6 @@
             });
         },
         insertTemplate: function () { 
-
 
             rtElementsTemplatesLibrary.showPreloader();
 

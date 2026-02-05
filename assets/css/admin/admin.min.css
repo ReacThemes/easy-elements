@@ -462,3 +462,11 @@
     flex: 1 1 100%;
     font-size: 13px;
 }
+
+.easyel-extension-heading-group .easyel-group-toggle::before {
+    display: none !important;
+}
+
+.easyel-extension-heading-group .easyel-group-toggle  {
+    border: none;
+}
