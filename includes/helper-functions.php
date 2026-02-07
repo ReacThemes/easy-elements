@@ -106,42 +106,42 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/magic-cursor.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/docs/magic-cursor/',
         ],
         'enable_sticky_elements' => [
             'label'   => __('Sticky Elements', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/sticky-elements.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/sticky-elements/',
         ],
         'enable_cursor_hover_effect' => [
             'label'   => __('Cursor Hover Effect', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/cursor-hover-effect.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/cursor-hover-effect/',
         ],
         'enable_cursor_move_effect' => [
             'label'   => __('Cursor Move Effect', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/cursor-move-effect.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/cursor-move-effect/',
         ],
         'enable_scroll_trigger' => [
             'label'   => __('ScrollTrigger', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/scrolltrigger.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-trigger/',
         ],
         'enable_parallax_image' => [
             'label'   => __('Background Parallax', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/background-parallax.svg',
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/background-parallax/',
         ],
         'enable_drawsvg' => [
             'label'   => __('DrawSVG', 'easy-elements'),
@@ -149,7 +149,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'upcoming' => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => '#',
         ],
         'enable_image_3d_effect' => [
             'label'   => __('Image 3D Effect', 'easy-elements'),
@@ -157,9 +157,8 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'upcoming' => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => '#',
         ],
-
         'enable_smooth_scroller' => [
             'label'   => __('Scroll Smoother', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/image-3d-effect.svg',
@@ -176,8 +175,7 @@ function easyel_get_extension_fields() {
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/bounce-animation/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/bounce-animation/',
-        ],
-        
+        ],        
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/wrapper-link.svg',
@@ -186,7 +184,6 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/wrapper-link/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/wrapper-link/',
         ],
-
         'enable_post_duplicator' => [
             'label'   => __('Duplicator', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/duplicator.svg',
@@ -195,7 +192,6 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/docs/post-page-duplicate/',
             'docx_url'    => 'https://wpeasyelements.com/docs/post-page-duplicate/',
         ],
-
         'enable_postpage_export' => [
             'label'   => __('Easy Export', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/duplicator.svg',
@@ -204,34 +200,33 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
             'docx_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
         ],
-
         'enable_visibility_control' => [
             'label'   => __('Visibility Control', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/visibility-control.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/visibility-control/',
         ],
         'enable_dynamic_content' => [
             'label'   => __('Dynamic Content', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/dynamic-content.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/dynamic-content/',
         ],
         'enable_live_copy_paste' => [
             'label'   => __('Live Copy Paste', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/live-copy/',
         ],
         'enable_easy_custom_css' => [
             'label'   => __('Custom CSS', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/easy-custom-css.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/',
+            'demo_url'    => 'https://wpeasyelements.com/docs/custom-css/',
         ],
         'enable_global_badge' => [
             'label'   => __('Global Badge', 'easy-elements'),
@@ -246,20 +241,18 @@ function easyel_get_extension_fields() {
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
-            'docx_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
+            'demo_url'    => 'https://wpeasyelements.com/megamenu-builder/',
+            'docx_url'    => 'https://wpeasyelements.com/docs/megamenu-builder/',
         ],
-
         'enable_reading_progress_bar' => [
             'label'   => __('Reading Progress Bar', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
             'is_pro'  => false,
             'setting' => true,
             'group' => 'General Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
-            'docx_url'    => 'https://wpeasyelements.com/easy-elements-is-the-perfect-addon/',
-        ],
-        
+            'demo_url'    => 'https://wpeasyelements.com/reading-progress-bar/',
+            'docx_url'    => '#',
+        ],        
     ];
 
     return apply_filters('easyel_extension_fields', $fields);
