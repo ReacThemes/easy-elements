@@ -1556,7 +1556,7 @@ class Admin_Settings {
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
                                     min="0.1" max="5" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2.0'; ?>">
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '1.1'; ?>">
                             </label>
                         </div>
 
