@@ -243,7 +243,6 @@ class Enqueue {
                 'css' => ['widgets/navigation-menu/css/navigation-menu.min.css'],
                 'js'  => [
                     'widgets/navigation-menu/js/navigation-menu.min.js',
-                    'widgets/navigation-menu/js/eel-sticky-header.js',
                 ],
             ],
             'eel-offcanvas' => [

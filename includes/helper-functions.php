@@ -520,3 +520,17 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
         return $post_id;
     }
 }
+
+// Sticky Header On
+add_action('template_redirect', function() {
+    ob_start(function ($html) {
+        if ( isset($GLOBALS['eel_force_sticky_header']) && $GLOBALS['eel_force_sticky_header'] === true ) {
+            return preg_replace(
+                '/(class=["\'][^"\']*easy-site-header[^"\']*)/i',
+                '$1 eel-sticky-header-on',
+                $html
+            );
+        }
+        return $html;
+    });
+});

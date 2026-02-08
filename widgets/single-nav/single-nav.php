@@ -279,7 +279,22 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 					'enable_sticky_header' => 'yes',
 				],
 			]
-		);        
+		);  
+        
+        $this->add_control(
+			'disable_top_padding',
+			[
+				'label'        => __( 'Enable Top Padding', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'easy-elements-pro' ),
+				'label_off'    => __( 'No', 'easy-elements-pro' ),
+				'frontend_available' => true,
+				'default'      => 'yes',
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
         $this->end_controls_tab();
 
         $this->start_controls_tab(
@@ -594,7 +609,11 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
         if ( empty( $settings['nav_items'] ) ) {
             return;
         }
+        $enableSticky  = isset($settings['enable_sticky_header']) && 'yes' === $settings['enable_sticky_header'];
+	    $enablePadding = isset($settings['disable_top_padding']) && 'yes' === $settings['disable_top_padding'];
+
         if ( isset( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
+            $GLOBALS['eel_force_sticky_header'] = true;
             wp_enqueue_script(
                 'eel-sticky-header',
                 plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'widgets/single-nav/js/eel-sticky-header.js',
@@ -602,7 +621,13 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 EASYELEMENTS_VER,
                 true
             );
+
+            wp_localize_script('eel-sticky-header', 'eelStickyHeaderSettings', [
+                'enableSticky'  => $enableSticky,
+                'enablePadding' => $enablePadding
+            ]);
         }
+
         if ( 'yes' === $settings['fixed_top_sticky'] ) {
 			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );		
 			$inline_js = "

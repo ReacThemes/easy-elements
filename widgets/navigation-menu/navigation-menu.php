@@ -296,6 +296,21 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'disable_top_padding',
+			[
+				'label'        => __( 'Enable Top Padding', 'easy-elements-pro' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'easy-elements-pro' ),
+				'label_off'    => __( 'No', 'easy-elements-pro' ),
+				'frontend_available' => true,
+				'default'      => 'yes',
+				'condition' => [
+					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -1392,7 +1407,11 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	$menu_close_icons = [];
 	$menu_close_icons = $this->get_menu_close_icon( $settings );	
 
+	$enableSticky  = isset($settings['enable_sticky_header']) && 'yes' === $settings['enable_sticky_header'];
+	$enablePadding = isset($settings['disable_top_padding']) && 'yes' === $settings['disable_top_padding'];
+
 	if ( isset( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
+		$GLOBALS['eel_force_sticky_header'] = true;
 		wp_enqueue_script(
 			'eel-sticky-header',
 			plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'widgets/navigation-menu/js/eel-sticky-header.js',
@@ -1400,6 +1419,11 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			EASYELEMENTS_VER,
 			true
 		);
+
+		wp_localize_script('eel-sticky-header', 'eelStickyHeaderSettings', [
+			'enableSticky'  => $enableSticky,
+			'enablePadding' => $enablePadding
+		]);
 	}
 
 		$args = [
