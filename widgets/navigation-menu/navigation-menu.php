@@ -299,14 +299,36 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'disable_top_padding',
 			[
-				'label'        => __( 'Enable Top Padding', 'easy-elements-pro' ),
+				'label'        => __( 'Enable Top Padding', 'easy-elements' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'easy-elements-pro' ),
-				'label_off'    => __( 'No', 'easy-elements-pro' ),
+				'label_on'     => __( 'Yes', 'easy-elements' ),
+				'label_off'    => __( 'No', 'easy-elements' ),
 				'frontend_available' => true,
 				'default'      => 'yes',
 				'condition' => [
 					'enable_sticky_header' => 'yes',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'dynamic_top_padding_value',
+			[
+				'label' => __( 'Custom Top Padding', 'easy-elements' ),
+				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 300,
+					],
+				],
+				'condition' => [
+					'disable_top_padding'   => '',
+					'enable_sticky_header'  => 'yes',
+				],
+				'selectors' => [
+					'body #page' => 'padding-top: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -880,7 +902,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'type'      => Controls_Manager::COLOR,
 						'default'   => '',
 						'selectors' => [
-							'{{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current_page_item > a.eel-menu-item' => 'color: {{VALUE}}',
+							'{{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current_page_item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}}',
 						],
 					]
 				);
@@ -892,7 +914,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'type'      => Controls_Manager::COLOR,
 						'default'   => '',
 						'selectors' => [
-							'{{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current_page_item > a.eel-menu-item' => 'background-color: {{VALUE}}',
+							'{{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current_page_item > a.eel-menu-item, {{WRAPPER}} .eel-nav-menu > .menu-item.current-menu-ancestor > a.eel-menu-item' => 'background-color: {{VALUE}}',
 						],
 					]
 				);
@@ -1014,7 +1036,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'type'      => Controls_Manager::COLOR,
 						'default'   => '',
 						'selectors' => [
-							'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current_page_item > a
+							'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current_page_item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-ancestor > a
 							' => 'color: {{VALUE}}',
 
 						],
@@ -1028,7 +1050,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'type'      => Controls_Manager::COLOR,
 						'default'   => '',
 						'selectors' => [
-							'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current_page_item > a' => 'background-color: {{VALUE}}',
+							'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current_page_item > a, {{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item.current-menu-ancestor > a' => 'background-color: {{VALUE}}',
 						],
 						'separator' => 'after',
 

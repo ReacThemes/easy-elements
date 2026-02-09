@@ -145,6 +145,9 @@ header.eel-up-scroll {
   z-index: 999;
   color: #121212;
 }
+.sidebar-on-mobile-single-nav .eel-nav-menu-icon i {
+  font-size: 16px;
+}
 
 body.logged-in .sidebar-on-mobile-single-nav {
   padding: 80px 25px 40px 40px;

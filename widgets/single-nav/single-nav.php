@@ -217,6 +217,31 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'mobile_hamburger_icon',
+            [
+                'label'            => esc_html__( 'Choose Hamburger Icon', 'easy-elements' ),
+                'type'             => \Elementor\Controls_Manager::ICONS,
+                'fa4compatibility' => 'icon',
+                'default'          => [],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ]
+            ]
+        );
+
+        $this->add_control(
+            'mobile_close_icon',
+            [
+                'label'            => esc_html__( 'Choose Close Icon', 'easy-elements' ),
+                'type'             => \Elementor\Controls_Manager::ICONS,
+                'fa4compatibility' => 'icon',
+                'default'          => [],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ]
+            ]
+        );
 
         $this->add_control(
 			'enable_sticky_header',
@@ -284,10 +309,10 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
         $this->add_control(
 			'disable_top_padding',
 			[
-				'label'        => __( 'Enable Top Padding', 'easy-elements-pro' ),
+				'label'        => __( 'Enable Top Padding', 'easy-elements' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'easy-elements-pro' ),
-				'label_off'    => __( 'No', 'easy-elements-pro' ),
+				'label_on'     => __( 'Yes', 'easy-elements' ),
+				'label_off'    => __( 'No', 'easy-elements' ),
 				'frontend_available' => true,
 				'default'      => 'yes',
 				'condition' => [
@@ -295,6 +320,29 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+        $this->add_responsive_control(
+			'dynamic_top_padding_value',
+			[
+				'label' => __( 'Custom Top Padding', 'easy-elements' ),
+				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 300,
+					],
+				],
+				'condition' => [
+					'disable_top_padding'   => '',
+					'enable_sticky_header'  => 'yes',
+				],
+				'selectors' => [
+					'body #page' => 'padding-top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
         $this->end_controls_tab();
 
         $this->start_controls_tab(
@@ -536,8 +584,8 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                     'unit' => 'px',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel-single-nav-list a' => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .eel-single-nav-list a .eel-nav-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-single-nav-list .eel-nav-item i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-single-nav-list .eel-nav-item svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -602,6 +650,236 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
         );
         $this->end_controls_tab();
         $this->end_controls_tabs();
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_mobile_style',
+            [
+                'label' => esc_html__( 'Mobile Style', 'easy-elements' ),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Start Tabs Wrapper
+        $this->start_controls_tabs( 'mobile_text_tabs' );
+
+        // --- NORMAL STATE ---
+        $this->start_controls_tab(
+            'mobile_text_normal',
+            [
+                'label' => esc_html__( 'Normal', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'mobile_text_color',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        // --- HOVER STATE ---
+        $this->start_controls_tab(
+            'mobile_text_hover',
+            [
+                'label' => esc_html__( 'Hover', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'mobile_text_hover_color',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li:hover a' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        // --- ACTIVE STATE ---
+        $this->start_controls_tab(
+            'mobile_text_active',
+            [
+                'label' => esc_html__( 'Active', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'mobile_text_active_color',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a.eel-active' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        // Background Color
+        $this->add_control(
+            'mobile_bg_color',
+            [
+                'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Typography
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'mobile_typography',
+                'selector' => '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a',
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Padding (Responsive)
+        $this->add_responsive_control(
+            'mobile_padding',
+            [
+                'label'      => esc_html__( 'Padding', 'easy-elements' ),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'mobile_humburger_icon_heading',
+            [
+                'label'     => esc_html__( 'Humburger Icon', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Humburger Icon Color
+        $this->add_control(
+            'mobile_humburger_icon_color',
+            [
+                'label'     => esc_html__( 'Icon Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-single-nav .eel-nav-menu-icon i'   => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eel-single-nav .eel-nav-menu-icon svg path' => 'fill: {{VALUE}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Humburger Icon Size (Responsive)
+        $this->add_responsive_control(
+            'mobile_humburger_icon_size',
+            [
+                'label'      => esc_html__( 'Icon Size', 'easy-elements' ),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range'      => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eel-single-nav .eel-nav-menu-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-single-nav .eel-nav-menu-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'mobile_close_icon_heading',
+            [
+                'label'     => esc_html__( 'Close Icon', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Close Icon Color
+        $this->add_control(
+            'mobile_close_icon_color',
+            [
+                'label'     => esc_html__( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Close Icon Border Control
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name'     => 'mobile_close_icon_border',
+                'label'    => esc_html__( 'Border', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon',
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
+        // Close Icon Border Radius (Optional but useful for circular icons)
+        $this->add_responsive_control(
+            'mobile_close_icon_radius',
+            [
+                'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em' ],
+                'selectors'  => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
         $this->end_controls_section();
     }
     protected function render() {
@@ -674,7 +952,13 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             </ul>
             <?php if ( isset( $settings['mobile_menu_breakpoint'] ) && '' !== $settings['mobile_menu_breakpoint'] ) : ?>
                 <div class="eel-nav-menu-icon">
+                    <?php
+                        if ( ! empty( $settings['mobile_hamburger_icon']['value'] ) ) {
+                            \Elementor\Icons_Manager::render_icon( $settings['mobile_hamburger_icon'], [ 'aria-hidden' => 'true' ] );
+                        } else { 
+                    ?>
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 4H21V6H3V4ZM3 11H15V13H3V11ZM3 18H21V20H3V18Z"></path></svg>
+                    <?php } ?>
                 </div>
             <?php endif; ?>
         </nav>
@@ -690,7 +974,13 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 ?>
                 <nav <?php $widget_instance->print_render_attribute_string( 'eel-nav-single-menu-mobile' ); ?>>
                     <span class="eel-nav-menu-icon">
-                        <i class="unicon-close"></i>
+                        <?php
+                            if ( ! empty( $settings['mobile_close_icon']['value'] ) ) {                               
+                                \Elementor\Icons_Manager::render_icon( $settings['mobile_close_icon'], [ 'aria-hidden' => 'true' ] );
+                            } else { ?>
+                                <i class="unicon-close"></i>
+                            <?php }
+                        ?>
                     </span>
                     <ul class="eel-single-nav-list eel-single-nav-list-mobile">
                         <?php 

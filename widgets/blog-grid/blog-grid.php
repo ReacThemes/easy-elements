@@ -763,7 +763,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                     'size' => 100,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel--blog-img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel--blog-img' => 'width: {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}}; flex:0 0 {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'show_thumbnail' => 'yes',

@@ -1567,7 +1567,7 @@ class Admin_Settings {
                                 <input type="checkbox" 
                                     name="smooth_scroll_normalize" 
                                     value="1"
-                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 1, 1 ); ?>>
+                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 0, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>

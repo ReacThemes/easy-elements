@@ -720,9 +720,6 @@
 
 	});
 
-
-
-
 	//  Single Page Navigation
 	document.addEventListener('DOMContentLoaded', function () {
 		const navWrappers = document.querySelectorAll('.eel-single-nav-list');
@@ -735,7 +732,6 @@
 
 			if (!navLinks.length) return;
 
-			/* ========= CLICK → SMOOTH SCROLL ========= */
 			wrapper.addEventListener('click', function (e) {
 
 				const link = e.target.closest('.eel-nav-item a');
