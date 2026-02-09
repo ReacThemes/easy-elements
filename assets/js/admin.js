@@ -681,6 +681,11 @@
             $('.easyel-smooth-scroll-popup').removeClass('active');
             $('html').removeClass('popup-opened');
         });
+
+        if ( $('.easyel-smooth-scroll-color').length > 0 ) {
+            $('.easyel-smooth-scroll-color').wpColorPicker();
+        }
+        
     });
 
     $(document).ready(function() {
@@ -730,7 +735,10 @@
                 smooth_scroll_normalize: $('input[name="smooth_scroll_normalize"]').is(':checked') ? 1 : 0,
                 smooth_scroll_enable_mobile: $('input[name="smooth_scroll_enable_mobile"]').is(':checked') ? 1 : 0,
                 smooth_scroll_disable_editor_mode: $('input[name="smooth_scroll_disable_editor_mode"]').is(':checked') ? 1 : 0,
-                enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0
+                enable_smooth_scroller: $('input[data-key="enable_smooth_scroller"]').is(':checked') ? 1 : 0,
+                smooth_scroll_width: $('input[name="smooth_scroll_width"]').val(),
+                smooth_scroll_normal_color: $('input[name="smooth_scroll_normal_color"]').val(),
+                smooth_scroll_highlight_color: $('input[name="smooth_scroll_highlight_color"]').val(),
             };
 
             // AJAX call
@@ -890,10 +898,6 @@
             }
         });
     }
-
-   
-
-
 
 
 })(jQuery);

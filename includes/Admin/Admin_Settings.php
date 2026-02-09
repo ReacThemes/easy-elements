@@ -1534,6 +1534,7 @@ class Admin_Settings {
 
         $options = get_option('easyel_scroll_smoother_settings', []);
 
+
         ?>
         <div class="easyel-smooth-scroll-popup">
             <div class="ajax-search-close-icon">
@@ -1596,6 +1597,36 @@ class Admin_Settings {
                             </label>
                         </div>
 
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label"><?php echo esc_html__("Width","easy-elements"); ?></span>
+                            <label class="easy-field-item">
+                                <input type="number" 
+                                    name="smooth_scroll_width" 
+                                    value="<?php echo isset($options['smooth_scroll_width']) ? esc_attr($options['smooth_scroll_width']) : ''; ?>">
+                            </label>
+                        </div>
+
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">
+                                <?php echo esc_html__("Normal Color","easy-elements"); ?>
+                            </span>
+                            <label class="easy-field-item">
+                                <input type="text" class="easyel-smooth-scroll-color"
+                                    name="smooth_scroll_normal_color"
+                                    value="<?php echo isset($options['smooth_scroll_normal_color']) ? esc_attr($options['smooth_scroll_normal_color']) : ''; ?>">
+                            </label>
+                        </div>
+
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label">
+                                <?php echo esc_html__("Highlight Color","easy-elements"); ?>
+                            </span>
+                            <label class="easy-field-item">
+                                <input type="text" class="easyel-smooth-scroll-color"
+                                    name="smooth_scroll_highlight_color"
+                                    value="<?php echo isset($options['smooth_scroll_highlight_color']) ? esc_attr($options['smooth_scroll_highlight_color']) : ''; ?>">
+                            </label>
+                        </div>
                     </div>
 
                     <div class="easyel-smooth-scroll-save">
@@ -1614,8 +1645,6 @@ class Admin_Settings {
     public function easyel_reading_progressbar_popup_display() { 
 
         $options = get_option('easyel_reading_progressbar_settings', []);
-
-      //  error_log( print_r( $options , true ) );
 
         $display_options = [
             'global'          => __( 'Entire Site', 'easy-elements' ),

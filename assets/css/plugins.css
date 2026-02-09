@@ -1236,6 +1236,11 @@
   animation-name: slideOutUp;
 }
 
+:root {
+    --easyel-scrollbar-width: 3px;
+    --easyel-scrollbar-track: #dddddd;
+    --easyel-scrollbar-thumb: var(--e-global-color-primary);
+}
 @font-face {
   font-family: Unicons;
   src: url("../fonts/unicons/Unicons.eot");
@@ -3924,20 +3929,20 @@ body {
 
 body::-webkit-scrollbar,
 #de_modal::-webkit-scrollbar {
-  width: 3px;
+    width: var(--easyel-scrollbar-width);
 }
 
 body::-webkit-scrollbar-track,
 #de_modal::-webkit-scrollbar-track {
-  background: #dddddd;
+    background: var(--easyel-scrollbar-track);
 }
 
 body::-webkit-scrollbar-thumb,
 #de_modal::-webkit-scrollbar-thumb {
-  background-color: var(--e-global-color-primary);
-  border-radius: 16px;
-  -moz-border-radius: 16px;
-  -webkit-border-radius: 16px;
+    background-color: var(--easyel-scrollbar-thumb);
+    border-radius: 16px;
+    -moz-border-radius: 16px;
+	-webkit-border-radius: 16px;
 }
 
 /* Swiper Navigation and Pagination */
