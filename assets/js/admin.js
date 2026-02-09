@@ -723,6 +723,18 @@
             $saveButton.prop('disabled', false).val('Save Changes');
         });
 
+        if ( $('.easyel-smooth-scroll-color').length > 0 ) {
+
+            $('.easyel-smooth-scroll-color').wpColorPicker({
+                change: function(event, ui) {
+                    $saveButton.prop('disabled', false).val('Save Changes');
+                },
+                clear: function() {
+                    $saveButton.prop('disabled', false).val('Save Changes');
+                }
+            });
+        }
+
         $(document).on('click', '.smooth_scroll_popup_item_save', function(event){
             event.preventDefault();
 
