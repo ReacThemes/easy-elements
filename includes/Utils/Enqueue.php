@@ -36,7 +36,28 @@ class Enqueue {
 		wp_enqueue_script( 'swiper', ELEMENTOR_ASSETS_URL . 'lib/swiper/swiper-bundle.min.js', [ 'jquery' ], '8.0.7', true );
 		wp_enqueue_script( 'jarallax', $dir . 'assets/js/jarallax.js', [ 'jquery' ], '2.2.1', true );
 		wp_enqueue_script( 'eel-custom-js', $dir . 'assets/js/custom.js', [ 'jquery' ], self::VERSION, true );		
-		wp_enqueue_script( 'easy-wrapper-link', $dir . 'assets/js/easy-wrapper-link.js', [ 'jquery' ], self::VERSION, true );		
+		wp_enqueue_script( 'easy-wrapper-link', $dir . 'assets/js/easy-wrapper-link.js', [ 'jquery' ], self::VERSION, true );	
+
+        /**
+         *  Dynamic scrollbar CSS variables
+         */
+        $options = get_option( 'easyel_scroll_smoother_settings', [] );
+
+        $width     = ! empty( $options['smooth_scroll_width'] ) ? intval( $options['smooth_scroll_width'] ) . 'px' : '3px';
+        $track     = ! empty( $options['smooth_scroll_normal_color'] ) ? $options['smooth_scroll_normal_color'] : '#dddddd';
+        $thumb     = ! empty( $options['smooth_scroll_highlight_color'] ) ? $options['smooth_scroll_highlight_color'] : 'var(--e-global-color-primary)';
+
+        $dynamic_css = "
+            :root {
+                --easyel-scrollbar-width: {$width};
+                --easyel-scrollbar-track: {$track};
+                --easyel-scrollbar-thumb: {$thumb};
+            }
+        ";
+
+        wp_add_inline_style( 'eel-elements-plugins', $dynamic_css );
+        
+        
 	}
 
 
