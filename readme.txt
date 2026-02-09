@@ -196,6 +196,17 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
+= 1.3.4 – 02/09/26 =
+
+* Improved: Smooth Scroll Style dynamic option added
+* Fixed: sticky jump fixing
+* Fixed: Blog Grid Fixing
+* Fixed: Navigation Menu Widget Fixing
+* Fixed: Search Widget Fixing
+* Fixed: Single Nav Widget Fixing
+* Fixed: Social Widget Fixing
+
+
 = 1.3.3 – 02/05/26 =
 
 * Fixed: Popup js fixing
