@@ -9,7 +9,7 @@
 			return;
 		}
 
-		header.addClass("eel-sticky-header-on");
+		//header.addClass("eel-sticky-header-on");
 
 		function updatePaddingAndMargin(scrollDirection, scroll) {
 			var headerHeight = header.outerHeight();
@@ -17,10 +17,12 @@
 			var isTopSticky = header.hasClass('eel-fixed-top-sticky');
 
 			// page padding-top
-			if (!isFixedHeader) {
-				page.css('padding-top', headerHeight + 'px');
-			} else {
-				page.css('padding-top', '');
+			if (typeof eelStickyHeaderSettings !== 'undefined' && eelStickyHeaderSettings.enablePadding) {
+				if (!isFixedHeader) {
+					page.css('padding-top', headerHeight + 'px');
+				} else {
+					page.css('padding-top', '');
+				}
 			}
 
 			// fixed-top-sticky

@@ -112,6 +112,18 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	        ]
 	    );
 
+		$this->add_control(
+	        'icon_colors',
+	        [
+	            'label' => esc_html__('Icon Color', 'easy-elements'),
+	            'type' => Controls_Manager::COLOR,
+	            'selectors' => [
+	                '{{WRAPPER}} .eel-search-open-btn i' => 'color: {{VALUE}};',
+	                '{{WRAPPER}} .eel-search-open-btn svg, {{WRAPPER}} .eel-search-open-btn svg path' => 'fill: {{VALUE}};',
+	            ],
+	        ]
+	    );
+
 	    $this->add_responsive_control(
 	        'search_icon_vertical_position',
 	        [

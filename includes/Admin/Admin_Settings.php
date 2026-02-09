@@ -151,10 +151,10 @@ class Admin_Settings {
                 </p>
 
                 <ul class="easyel-admin-toggle-pro-feature-list">
-                    <li>✔ Advanced Elementor Widgets</li>
-                    <li>✔ Premium Effects & Controls</li>
-                    <li>✔ Faster Performance</li>
-                    <li>✔ Priority Support</li>
+                    <li> ✔ Advanced Elementor Widgets </li>
+                    <li> ✔ Premium Effects & Controls </li>
+                    <li> ✔ Faster Performance </li>
+                    <li> ✔ Priority Support </li>
                 </ul>
 
                 <div class="easyel-admin-toggle-pro-actions">
@@ -915,8 +915,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-social-share',
                 'title'       => 'Social Share',
                 'description' => 'Social Share.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/social-share/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/social-share/',
                 'is_pro'      => false,
                 'tab' => 'widget',
             ],
@@ -960,8 +960,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-domain-search',    
                 'title'       => 'Domain Search',
                 'description' => 'Domain Search.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/domain-search/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/domain-search/',
                 'is_pro'      => false,
                 'tab' => 'widget',
             ],
@@ -969,8 +969,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-custom-projects',    
                 'title'       => 'Custom Projects',
                 'description' => 'Custom Projects.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => '#',
+                'docx_url'    => '#',
                 'is_pro'      => true,
                 'tab' => 'widget',
             ],
@@ -1046,7 +1046,7 @@ class Admin_Settings {
                 'title'       => 'Navigation Menu',
                 'description' => 'Navigation Menu.',
                 'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'docx_url'    => '#',
                 'is_pro'      => false,
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
@@ -1055,8 +1055,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-navigation',
                 'title'       => 'Single Navigation Menu',
                 'description' => 'SingleNavigation Menu.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/single-navigation/',
+                'docx_url'    => 'https://www.youtube.com/watch?v=d-lz-EfK9eA',
                 'is_pro'      => false,
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
@@ -1075,8 +1075,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-page-title',
                 'title'       => 'Page Title',
                 'description' => 'Page Title.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/page-title/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/page-title/',
                 'is_pro'      => false,
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
@@ -1085,8 +1085,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-post-tag',    
                 'title'       => 'Current Post Tags',
                 'description' => 'Current Post Tags.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
+                'docx_url'    => '#',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1095,8 +1095,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-author',    
                 'title'       => 'Post Author Info',
                 'description' => 'Post Author Info.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
+                'docx_url'    => '#',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1105,8 +1105,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-post-title',
                 'title'       => 'Post Title',
                 'description' => 'Post Title.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/post-title/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/post-title/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1115,8 +1115,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-post-content',
                 'title'       => 'Post Content',
                 'description' => 'Post Content.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/',
+                'docx_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1125,8 +1125,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-post-excerpt',
                 'title'       => 'Post Excerpt',
                 'description' => 'Post Excerpt.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/post-excerpt/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/post-excerpt/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1135,8 +1135,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-related-post',
                 'title'       => 'Related Post',
                 'description' => 'Related Post.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/related-post/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/related-post/',
                 'is_pro'      => true,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1145,8 +1145,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-pagination',
                 'title'       => 'Post Pagination',
                 'description' => 'Post Pagination.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/post-pagination/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/post-pagination/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1155,8 +1155,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-meta',
                 'title'       => 'Post Meta',
                 'description' => 'Post Meta.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/post-meta/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/post-meta/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1165,8 +1165,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-comments',
                 'title'       => 'Post Comments',
                 'description' => 'Post Comments.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
+                'docx_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1175,8 +1175,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-image-carousel',
                 'title'       => 'Featured Image',
                 'description' => 'Featured Image.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/docs/featured-image/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/featured-image/',
                 'is_pro'      => false,
                 'group'       => 'Theme Builder Widget',
                 'tab' => 'widget',
@@ -1224,8 +1224,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Typewriter',
                 'description' => 'Animated typewriter text effect.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/typewriter/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/typewriter/',
                 'is_pro'      => true,
                 'group'       => 'Animations',
                 'tab' => 'widget',
@@ -1244,8 +1244,8 @@ class Admin_Settings {
                 'icon'        => 'easyelIcon-heading',
                 'title'       => 'Animated Text',
                 'description' => 'Animated text animation effect.',
-                'demo_url'    => 'https://wpeasyelements.com/',
-                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'demo_url'    => 'https://wpeasyelements.com/text-animation/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/text-animation/',
                 'is_pro'      => true,
                 'group'       => 'Animations',
                 'tab' => 'widget',
@@ -1557,7 +1557,7 @@ class Admin_Settings {
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
                                     min="0.1" max="5" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2.0'; ?>">
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '1.1'; ?>">
                             </label>
                         </div>
 
@@ -1568,7 +1568,7 @@ class Admin_Settings {
                                 <input type="checkbox" 
                                     name="smooth_scroll_normalize" 
                                     value="1"
-                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 1, 1 ); ?>>
+                                    <?php checked( isset($options['smooth_scroll_normalize']) ? $options['smooth_scroll_normalize'] : 0, 1 ); ?>>
                                 <span class="slider round"></span>
                             </label>
                         </div>

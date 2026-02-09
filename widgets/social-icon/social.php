@@ -301,7 +301,17 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		// Border Control
+		// 1. Start the Tabs Wrapper
+		$this->start_controls_tabs( 'tabs_button_border_style' );
+
+		// ---- NORMAL STATE TAB ----
+		$this->start_controls_tab(
+			'tab_button_border_normal',
+			[
+				'label' => esc_html__( 'Normal', 'easy-elements' ),
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
@@ -309,6 +319,28 @@ class Easyel_Social_Icon_Widget extends \Elementor\Widget_Base {
 				'selector' => '{{WRAPPER}} .eel-social-button',
 			]
 		);
+
+		$this->end_controls_tab();
+
+		// ---- HOVER STATE TAB ----
+		$this->start_controls_tab(
+			'tab_button_border_hover',
+			[
+				'label' => esc_html__( 'Hover', 'easy-elements' ),
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'button_border_hover', // Must be a unique name
+				'selector' => '{{WRAPPER}} .eel-social-button:hover', // Targeted with :hover
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs(); // Close the Tabs Wrapper
 
 		// Box Shadow Control
 		$this->add_group_control(
