@@ -3,10 +3,6 @@
   --e-global-color-secondary: #0B3665;
 }
 
-.eel-domain-search {
-  /* Input field styling */
-  /* Button styling */
-}
 .eel-domain-search form {
   display: flex;
   width: 100%; /* or set a fixed width like 400px */
@@ -33,6 +29,9 @@
     top: 20%;
   }
 }
+.eel-domain-search {
+  /* Input field styling */
+}
 .eel-domain-search form input[type=text] {
   flex: 1; /* take up remaining space */
   padding: 16px 16px 16px 40px;
@@ -41,6 +40,9 @@
   font-size: 16px;
   border-radius: 16px;
   width: 500px;
+}
+.eel-domain-search {
+  /* Button styling */
 }
 .eel-domain-search form button {
   padding: 18px 32px;

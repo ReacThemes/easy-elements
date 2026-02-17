@@ -129,10 +129,6 @@
 
 .eel-service-list-skin2 {
   display: block;
-  padding-bottom: 40px;
-  margin-bottom: 40px;
-  transition: all 0.3s ease;
-  position: relative;
 }
 .eel-service-list-skin2 .eel-service-media {
   max-width: 100%;
@@ -163,6 +159,12 @@
   justify-content: flex-end;
   flex: 1;
   align-items: center;
+}
+.eel-service-list-skin2 {
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  transition: all 0.3s ease;
+  position: relative;
 }
 .eel-service-list-skin2:before {
   content: "";
