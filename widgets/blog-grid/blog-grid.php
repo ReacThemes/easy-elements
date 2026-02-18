@@ -2228,14 +2228,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             echo '</div>'; 
                 
             if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
-                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-                $paged_from_get = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
-                $current_page = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ), $paged_from_get );
                 
                 $pagination = paginate_links([
                     'base'      => add_query_arg( $paged_key, '%#%' ),
                     'format'    => '?paged=%#%',
-                    'current'   => $current_page,
+                    'current'   => $paged,
                     'total'     => $query->max_num_pages,
                     'prev_text' => '&laquo;',
                     'next_text' => '&raquo;',
