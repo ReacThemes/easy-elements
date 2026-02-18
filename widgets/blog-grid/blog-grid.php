@@ -195,8 +195,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'label' => esc_html__( 'Posts Per Page', 'easy-elements' ),
                 'type' => Controls_Manager::NUMBER,
                 'default' => 6,
-                'min' => 1,
-                'max' => 50,
             ]
         );
         
@@ -205,8 +203,6 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             [
                 'label'       => esc_html__( 'Offset', 'easy-elements' ),
                 'type'        => Controls_Manager::NUMBER,
-                'min'         => 0,
-                'max'         => 100,
                 'description' => esc_html__( 'Skip posts from the top of the query.', 'easy-elements' ),
                 'separator' => 'before',
             ]
@@ -2069,7 +2065,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-        $post_type = $settings['post_type']?? '';
+        $post_type = $settings['post_type'] ?? 'post';
         $title_tag = $settings['title_tag'];
         $posts_per_page = isset($settings['posts_per_page']) ? (int) $settings['posts_per_page'] : 6;
 
@@ -2084,87 +2080,64 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $title_trim = $settings['title_trim'] ?? '';
         $date_options = ($settings['show_date_on_top'] === 'yes') ? 'd-block' : '';
         $excerpt_trim = $settings['excerpt_trim'];
-        $post_type = !empty( $settings['post_type'] ) ? $settings['post_type'] : 'post';        
-        
-        
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $paged_from_get = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
 
-        $paged = max(
-            1,
-            get_query_var( 'paged' ),
-            get_query_var( 'page' ),
-            $paged_from_get
-        );
+        $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
+        
+        $widget_id = $this->get_id();
+        $paged_key = 'paged_' . $widget_id;
+        $current_paged = isset( $_GET[$paged_key] ) ? absint( $_GET[$paged_key] ) : ( isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
+        
+        
+        $paged = $is_editor ? 1 : max( 1, $current_paged );
 
         $args = [
             'post_type'      => $post_type,
-            'posts_per_page' => $posts_per_page,
+            'posts_per_page' => ($posts_per_page <= 0) ? 6 : $posts_per_page,
             'paged'          => $paged,
             'orderby'        => $orderby,
             'order'          => $order,
+            'post_status'    => 'publish',
         ];
 
-        // Only calculate offset for pages > 1
         if ( $offset > 0 ) {
             $args['offset'] = ( $paged - 1 ) * $posts_per_page + $offset;
         }
 
-        if ($posts_per_page <= 0) {
-            $posts_per_page = 6; 
-        }
-
         if ( apply_filters( 'easyel/pro_enabled', false ) ) {
-
-            $args = apply_filters(
-                'easyel/apply_user_source_query',
-                $args,
-                $settings
-            );
+            $args = apply_filters( 'easyel/apply_user_source_query', $args, $settings );
         }
 
-        // Include based on source type
         if ( $settings['source_type'] === 'category' && ! empty( $settings['categories'] ) ) {
             $args['category__in'] = array_map( 'intval', (array) $settings['categories'] );
         } elseif ( $settings['source_type'] === 'post' && ! empty( $settings['post__in'] ) ) {
             $args['post__in'] = $settings['post__in'];
-            $args['orderby'] = 'post__in'; // Preserve selected order
+            $args['orderby'] = 'post__in';
         }
 
         if ( ! empty( $exclude_categories ) ) {
             $args['category__not_in'] = array_map( 'intval', (array) $exclude_categories );
         }
 
-        if ( is_category() || is_tag() || is_tax() ) {
+        
+        if ( ! $is_editor && ( is_category() || is_tag() || is_tax() ) ) {
             global $wp_query;
             $query = $wp_query;
         } else {
             $query = new \WP_Query( $args );
         }
 
-
-
         if ( ! empty( $settings['exclude_posts'] ) && $query->have_posts() ) {
             $exclude_ids = (array) $settings['exclude_posts'];
-
             $query->posts = array_filter( $query->posts, function( $post ) use ( $exclude_ids ) {
                 return ! in_array( $post->ID, $exclude_ids, true );
             });
-
-            // Update post_count after filtering
             $query->post_count = count( $query->posts );
         }
 
-        if ( $offset > 0 ) {
-            $query->found_posts  = max( 0, $query->found_posts - $offset );
+        if ( $offset > 0 && $posts_per_page > 0 ) {
+            $query->found_posts   = max( 0, $query->found_posts - $offset );
             $query->max_num_pages = ceil( $query->found_posts / $posts_per_page );
         }
-        
-        /* --------------------------
-        * Animation Settings
-        * -------------------------- */
-        $thumb_anim = ( $settings['thumb_animation'] ?? 'yes' ) === 'yes' ? 'eel--animate' : '';
-        $anim_style = ( $settings['eel_animation_style'] ?? 'left_right' ) === 'left_right' ? 'left_right' : 'top_bottom';
 
         if ( ! $query->have_posts() ) {
             echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
@@ -2173,9 +2146,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
         if ( $query->have_posts() ) :
             echo '<div class="eel-post-grid-wrap">';
-        
             while ( $query->have_posts() ) : $query->the_post();
-
                 $trimmed_title = wp_trim_words( get_the_title(), $title_trim ?: 100, '...' );                
                 $trimmed_excerpt = wp_trim_words( get_the_excerpt(), $excerpt_trim ?: 20, '...' );           
                 $style_transparent = ($settings['style_transparent'] === 'yes') ? 'eel--transparent-post' : '' ;
@@ -2185,43 +2156,29 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                         <?php if ( 'yes' === $settings['show_thumbnail'] ) { ?>
                             <div class="eel--blog-img <?php echo esc_attr( $thumb_anim ); ?> <?php echo esc_attr( $anim_style ); ?>">
                                 <a href="<?php the_permalink(); ?>">
-                                <?php
-                                    if ( has_post_thumbnail() ) {
-                                        the_post_thumbnail(
-                                            $thumbnail_size
-                                        );
-                                    } ?>                                
-                                <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
-                                    <div class="eel--overlay-all"></div>
-                                <?php } ?>
+                                    <?php if ( has_post_thumbnail() ) { the_post_thumbnail( $thumbnail_size ); } ?>
+                                    <?php if ( 'yes' === $settings['style_transparent'] ) { ?>
+                                        <div class="eel--overlay-all"></div>
+                                    <?php } ?>
                                 </a>
                             </div>
                         <?php } ?>
                         
                         <div class="ee--blog-content-wrap">
                             <div class="ee--blog-content eel-content--<?php echo esc_attr( $style_transparent ); ?>">
-                                <?php if ( 'up_title' === $settings['meta_position'] ) : ?>
-
-                                    <?php 
-                                    $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
+                                <?php if ( 'up_title' === $settings['meta_position'] ) : $this->render_blog_meta( $settings ); endif; ?>
+                                
                                 <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">
                                     <a href="<?php the_permalink(); ?>"><?php echo esc_html( $trimmed_title ); ?></a>
                                 </<?php echo esc_attr( $title_tag ); ?>>
 
-                                <?php if ( 'below_title' === $settings['meta_position'] ) : ?>
-                                    <?php 
-                                    $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
+                                <?php if ( 'below_title' === $settings['meta_position'] ) : $this->render_blog_meta( $settings ); endif; ?>
+                                
                                 <?php if ( $settings['show_excerpt'] === 'yes' ) : ?>
-                                <div class="eel--blog-excerpt">
-                                    <?php echo esc_html( $trimmed_excerpt ); ?>
-                                </div>
+                                    <div class="eel--blog-excerpt"><?php echo esc_html( $trimmed_excerpt ); ?></div>
                                 <?php endif; ?>
-                                <?php if ( 'below_content' === $settings['meta_position'] ) : ?>
-                                    <?php 
-                                    $this->render_blog_meta( $settings ); ?>
-                                <?php endif; ?>
+
+                                <?php if ( 'below_content' === $settings['meta_position'] ) : $this->render_blog_meta( $settings ); endif; ?>
                             </div>
                             
                             <?php if ( ! empty( $settings['read_more_text'] ) ) : ?>
@@ -2229,42 +2186,31 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                     <a href="<?php the_permalink(); ?>" class="eel--read-more-link">
                                         <?php
                                         if ( isset( $settings['read_more_icon'] ) && ! empty( $settings['read_more_icon']['value'] ) && $settings['read_more_icon_position'] === 'before' ) {
-                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [
-                                                'aria-hidden' => 'true',
-                                                'class' => 'eel--read-more-icon before'
-                                            ] );
+                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [ 'aria-hidden' => 'true', 'class' => 'eel--read-more-icon before' ] );
                                         } elseif ( $settings['read_more_icon_position'] === 'before' ) {
                                             echo '<i class="unicon-chevron-right eel--read-more-icon before"></i>';
                                         }
-                                        ?>
-
-                                        <?php echo esc_html( $settings['read_more_text'] ); ?>
-
-                                        <?php
+                                        echo esc_html( $settings['read_more_text'] );
                                         if ( isset( $settings['read_more_icon'] ) && ! empty( $settings['read_more_icon']['value'] ) && $settings['read_more_icon_position'] === 'after' ) {
-                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [
-                                                'aria-hidden' => 'true',
-                                                'class' => 'eel--read-more-icon after'
-                                            ] );
+                                            \Elementor\Icons_Manager::render_icon( $settings['read_more_icon'], [ 'aria-hidden' => 'true', 'class' => 'eel--read-more-icon after' ] );
                                         } elseif ( $settings['read_more_icon_position'] === 'after' ) {
                                             echo '<i class="unicon-chevron-right eel--read-more-icon after"></i>';
                                         }
                                         ?>
                                     </a>
                                 </div>
-                            <?php endif; 
-                                if ( 'yes' === $settings['only_icon_show'] ) { ?>                                    
-                                    <a href="<?php the_permalink(); ?>" class="eel--button-icon">
-                                        <?php
-                                        if ( empty( $settings['only_icon']['value'] ) ) {
-                                            echo '<i class="unicon-chevron-right"></i>';
-                                        } else {
-                                            \Elementor\Icons_Manager::render_icon( $settings['only_icon'], [ 'aria-hidden' => 'true' ] );
-                                        } ?>
-                                    </a>                                    
-                                <?php
-                                }
-                            ?>
+                            <?php endif; ?>
+
+                            <?php if ( 'yes' === $settings['only_icon_show'] ) { ?>                                    
+                                <a href="<?php the_permalink(); ?>" class="eel--button-icon">
+                                    <?php
+                                    if ( empty( $settings['only_icon']['value'] ) ) {
+                                        echo '<i class="unicon-chevron-right"></i>';
+                                    } else {
+                                        \Elementor\Icons_Manager::render_icon( $settings['only_icon'], [ 'aria-hidden' => 'true' ] );
+                                    } ?>
+                                </a>                                    
+                            <?php } ?>
                         </div>
                         
                         <?php if(!empty($date_options) && !empty($settings['show_date_on_top'])): ?>
@@ -2277,27 +2223,14 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 </div>
             <?php
             endwhile;
-
             echo '</div>'; 
-               
+                
             if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
-
-                // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
-                // phpcs:ignore WordPress.Security.NonceVerification.Recommended
                 $paged_from_get = isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1;
-
-                $current_page = max(
-                    1,
-                    get_query_var( 'paged' ),
-                    get_query_var( 'page' ),
-                    $paged_from_get
-                );
-
-                //  Base URL fix
-                $base = trailingslashit( get_permalink() ) . '%_%';
-
+                $current_page = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ), $paged_from_get );
+                
                 $pagination = paginate_links([
-                    'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                    'base'      => add_query_arg( $paged_key, '%#%' ),
                     'format'    => '?paged=%#%',
                     'current'   => $current_page,
                     'total'     => $query->max_num_pages,
@@ -2307,17 +2240,10 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 ]);
 
                 if ( $pagination ) {
-                    echo '<nav class="eel-blog-pagination">';
-                    echo wp_kses_post( $pagination );
-                    echo '</nav>';
+                    echo '<nav class="eel-blog-pagination">' . wp_kses_post( $pagination ) . '</nav>';
                 }
             }
-
             wp_reset_postdata();
-        else :
-            echo '<p>' . esc_html__( 'No posts found.', 'easy-elements' ) . '</p>';
         endif;
-        ?>
-    <?php
     }
 } 

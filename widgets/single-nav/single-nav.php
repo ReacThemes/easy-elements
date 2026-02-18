@@ -398,7 +398,6 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
         $this->end_controls_tabs();
         $this->end_controls_section();
 
-
         $this->start_controls_section(
             'section_nav_style',
             [
@@ -844,7 +843,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon, {{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],

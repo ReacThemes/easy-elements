@@ -1644,21 +1644,23 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
     }
 
     protected function render() {
-
         $settings = $this->get_settings_for_display();
+        $node_id = $this->get_id(); 
+        $paged_var = 'paged_' . $node_id;
+
         $post_type = !empty($settings['post_type']) ? $settings['post_type'] : 'post';
         $title_tag = $settings['title_tag'] ?? 'h3';
         $orderby = $settings['orderby'] ?? 'date';
         $order = $settings['order'] ?? 'DESC';
-        $offset = $settings['offset'] ?? 0;
+        $offset_val = !empty($settings['offset']) ? absint($settings['offset']) : 0;
         $thumbnail_size = $settings['thumbnail_size'] ?? 'medium';
         $title_trim = $settings['title_trim'] ?? 10;
         $excerpt_trim = $settings['excerpt_trim'] ?? 20;
         $exclude_categories = $settings['exclude_categories'] ?? [];
 
-        $paged = max(1, get_query_var('paged'), get_query_var('page'));
+        $paged = isset($_GET[$paged_var]) ? max(1, intval($_GET[$paged_var])) : 1;
 
-        $posts_per_page = get_option('posts_per_page'); 
+        $posts_per_page = !empty($settings['posts_per_page']) ? $settings['posts_per_page'] : get_option('posts_per_page'); 
 
         $args = [
             'post_type'      => $post_type,
@@ -1666,10 +1668,20 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             'orderby'        => $orderby,
             'order'          => $order,
             'paged'          => $paged,
+            'post_status'    => 'publish',
         ];
 
-        if ($offset > 0) {
-            $args['offset'] = ($paged - 1) * $posts_per_page + $offset;
+        if ($offset_val > 0) {
+            $args['offset'] = $offset_val + ( ($paged - 1) * $posts_per_page );
+        }
+
+        if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+
+            $args = apply_filters(
+                'easyel/apply_user_source_query',
+                $args,
+                $settings
+            );
         }
 
         if ($settings['source_type'] === 'category' && !empty($settings['categories'])) {
@@ -1683,8 +1695,9 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             $args['category__not_in'] = $exclude_categories;
         }
 
-        // Create query
-        if ( is_category() || is_tag() || is_tax() ) {
+        $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
+
+        if ( (is_category() || is_tag() || is_tax()) && !$is_editor ) {
             global $wp_query;
             $query = $wp_query;
         } else {
@@ -1696,7 +1709,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             return;
         }
 
-        echo '<div class="eel-post-grid-wrap">';
+        echo '<div id="eel-post-grid-' . esc_attr($node_id) . '" class="eel-post-grid-wrap">';
         while ($query->have_posts()) : $query->the_post();
             $trimmed_title = wp_trim_words(get_the_title(), $title_trim, '...');
             $trimmed_excerpt = wp_trim_words(get_the_excerpt(), $excerpt_trim, '...');
@@ -1732,26 +1745,20 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         echo '</div>';
 
         if ('yes' === $settings['show_pagination'] && $query->max_num_pages > 1) {
-
-            $current_page = max(1, get_query_var('paged'), get_query_var('page'));
-
             $pagination = paginate_links([
-                'base'      => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
-                'format'    => '?paged=%#%',
-                'current'   => $current_page,
+                'base'      => add_query_arg($paged_var, '%#%'), 
+                'format'    => '',
+                'current'   => $paged,
                 'total'     => $query->max_num_pages,
                 'prev_text' => '&laquo;',
                 'next_text' => '&raquo;',
                 'type'      => 'list',
-                'end_size'  => 1,
             ]);
 
             if ($pagination) {
                 echo '<nav class="eel-blog-pagination">' . wp_kses_post($pagination) . '</nav>';
             }
         }
-
         wp_reset_postdata();
     }
-
 }
