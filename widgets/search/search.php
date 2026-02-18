@@ -120,6 +120,8 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	            'selectors' => [
 	                '{{WRAPPER}} .eel-search-open-btn i' => 'color: {{VALUE}};',
 	                '{{WRAPPER}} .eel-search-open-btn svg, {{WRAPPER}} .eel-search-open-btn svg path' => 'fill: {{VALUE}};',
+	                '{{WRAPPER}} .eel-search-style-2 .eel-search-submit-btn svg' => 'fill: {{VALUE}};',
+	                '{{WRAPPER}} .eel-search-style-2 .eel-search-submit-btn svg path' => 'fill: {{VALUE}};',
 	            ],
 	        ]
 	    );
@@ -266,19 +268,100 @@ class Easyel_Search_Widget extends \Elementor\Widget_Base {
 	        ]
 	    );
 
-	    $this->add_control(
-	        'submit_button_color',
+		 $this->add_responsive_control(
+			'search_input_field_width',
+			[
+				'label' => esc_html__('Input Field Width', 'easy-elements'),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'range' => [
+						'px' => [
+							'min' => 10,
+							'max' => 100,
+						],
+				],
+				'selectors' => [
+						'{{WRAPPER}} .eel-search-style-2 .eel-search-field' => 'width: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'select_style' => '2'
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'input_field_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem', 'custom' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-search-style-2 .eel-search-field' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'select_style' => '2'
+				]
+			]
+		);
+
+		$this->add_control(
+			'submit_btn_icon_color',
+			[
+				'label' => esc_html__('Submit Icon Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-search-content .eel-search-submit' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-search-content .eel-search-submit svg' => 'fill: {{VALUE}};',
+				],
+				'condition' => [
+					'select_style' => '1'
+				]
+			]
+		);
+
+		$this->add_control(
+			'submit_btn_icon_h_color',
+			[
+				'label' => esc_html__('Submit Icon Hover Color', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-search-content .eel-search-submit:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-search-content .eel-search-submit:hover svg' => 'fill: {{VALUE}};',
+				],
+				'condition' => [
+					'select_style' => '1'
+				]
+			]
+		);
+
+		$this->add_control(
+			'submit_button_color',
+			[
+				'label' => esc_html__('Submit Icon Background', 'easy-elements'),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-search-content .eel-search-submit' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .eel-search-style-2 .eel-search-submit-btn' => 'background-color: {{VALUE}};',
+				],
+				'condition' => [
+					'select_style' => ['1', '2']
+				]
+			]
+		);
+
+	   $this->add_control(
+	        'submit_button_hover_bgcolor',
 	        [
-	            'label' => esc_html__('Submit Button Background', 'easy-elements'),
+	            'label' => esc_html__('Submit Icon Hover Background', 'easy-elements'),
 	            'type' => Controls_Manager::COLOR,
 	            'selectors' => [
-	                '{{WRAPPER}} .eel-search-content .eel-search-submit' => 'background-color: {{VALUE}};',
+	                '{{WRAPPER}} .eel-search-content .eel-search-submit:hover' => 'background-color: {{VALUE}};',
 	            ],
 					'condition' => [
 						'select_style' => '1'
 					]
 	        ]
-	    );
+	    );		
 	   $this->end_controls_section();
 	}
 

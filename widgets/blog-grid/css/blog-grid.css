@@ -263,6 +263,12 @@
   pointer-events: none;
 }
 
+.eel--blog-date-top h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+}
 .eel--blog-date-top {
   position: absolute;
   top: 0;
@@ -275,12 +281,6 @@
   border-radius: 4px;
   color: #fff;
   margin: 25px;
-}
-.eel--blog-date-top h4 {
-  margin: 0;
-  color: #fff;
-  font-size: 36px;
-  line-height: 1;
 }
 
 .eel-read-more--eel--transparent-post,

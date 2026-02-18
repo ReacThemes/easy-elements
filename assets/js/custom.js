@@ -9,6 +9,19 @@
   	    var autoplay = $slider.data('autoplay') === true || $slider.data('autoplay') === 'true';
   	    var autoplayDelay = parseInt($slider.data('autoplay-delay'), 10) || 3000;
   	    var slidesPerView = parseInt($slider.data('slides-per-view'), 10) || 3;
+  	    var spvSkin1   = parseInt($slider.data('slides-per-view-skin1'), 10);
+        var spvSkin4   = parseInt($slider.data('slides-per-view-skin4'), 10);
+        var spvSpecificDefault = parseInt($slider.data('slides-per-view-default'), 10);
+		var finalSlidesPerView;
+		if (spvSkin1) {
+            finalSlidesPerView = spvSkin1;
+        } else if (spvSkin4) {
+            finalSlidesPerView = spvSkin4;
+        } else if (spvSpecificDefault) {
+            finalSlidesPerView = spvSpecificDefault;
+        } else {
+            finalSlidesPerView = slidesPerView;
+        }
   	    var speed = parseInt($slider.data('speed'), 10) || 600;
   	    var centeredSlides = $slider.data('centered-slides') === true || $slider.data('centered-slides') === 'true';
   	    var freeMode = $slider.data('free-mode') === true || $slider.data('free-mode') === 'true';
@@ -195,7 +208,7 @@
 	                slidesPerView: isFade ? 1 : slidesPerViewTablet,
   	            },
   	            1024: {
-	                slidesPerView: isFade ? 1 : slidesPerView,
+	                slidesPerView: isFade ? 1 : finalSlidesPerView,
   	            },
   	        },
   	        ...effectOptions,
