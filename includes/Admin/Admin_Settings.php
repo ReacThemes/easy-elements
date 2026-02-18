@@ -135,7 +135,7 @@ class Admin_Settings {
 
     public function easyel_settings_toggle_popup_modal( ) { ?>
 
-        <div id="easyel-admin-toggle-pro-upgrade-modal" class="easyel-admin-toggle-pro-modal">
+        <div id="easyel-admin-toggle-pro-upgrade-modal" class="easyel-admin-toggle-pro-modal" style="display:none;">
             <div class="easyel-admin-toggle-pro-modal-overlay"></div>
 
             <div class="easyel-admin-toggle-pro-modal-content">
