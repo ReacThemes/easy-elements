@@ -653,7 +653,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_item_bg',
 			[
-				'label' => esc_html__( 'Background Color', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li > a' => 'background-color: {{VALUE}};',
@@ -702,7 +702,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_item_bg_hover',
 			[
-				'label' => esc_html__( 'Background Color', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li > a:hover' => 'background-color: {{VALUE}};',
@@ -740,7 +740,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_item_bg_active',
 			[
-				'label' => esc_html__( 'Background Color', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li.current-menu-item > a' => 'background-color: {{VALUE}};',

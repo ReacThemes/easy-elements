@@ -1658,6 +1658,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $excerpt_trim = $settings['excerpt_trim'] ?? 20;
         $exclude_categories = $settings['exclude_categories'] ?? [];
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         $paged = isset($_GET[$paged_var]) ? max(1, intval($_GET[$paged_var])) : 1;
 
         $posts_per_page = !empty($settings['posts_per_page']) ? $settings['posts_per_page'] : get_option('posts_per_page'); 
