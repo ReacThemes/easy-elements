@@ -1958,6 +1958,12 @@ body.sticky-enabled-overlap{
     margin: 0;
 }
 
+.jarallax-img {
+    will-change: transform;
+    -webkit-transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0);
+}
+
 @media screen and (max-width: 1024px) {
     body.sticky-enabled-overlap{
         overflow-x: hidden;
