@@ -612,6 +612,32 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'mobile_nav_sidebar_width',
+			[
+				'label'      => __( 'Menu Sidebar Width', 'easy-elements' ),
+				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'vw' ],
+				'range'      => [
+					'px' => [
+						'min' => 200,
+						'max' => 500,
+					],
+					'%' => [
+						'min' => 50,
+						'max' => 100,
+					],
+					'vw' => [
+						'min' => 20,
+						'max' => 100,
+					],
+				],
+				'selectors'  => [
+					'.sidebar-on-mobile' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+				],
+			]
+		);
+
 
 		$this->start_controls_tabs( 'tabs_menu_item_style_mobile' );
 

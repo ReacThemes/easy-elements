@@ -3776,10 +3776,6 @@ body.sticky-enabled-overlap {
   overflow-x: visible;
 }
 
-.easy-site-header {
-  z-index: 9999;
-}
-
 .easy-site-header ul.sub-menu {
   margin: 0;
 }
@@ -4008,10 +4004,4 @@ body::-webkit-scrollbar-thumb,
 .easyel-wrapper-link {
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
-}
-
-@media (max-width: 991px) {
-  .easy-site-header {
-    z-index: unset;
-  }
 }
