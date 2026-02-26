@@ -57,6 +57,23 @@ class GlobalJarallax {
 		);
 
         $element->add_control(
+            'jarallax_smooth_scroll_note',
+            [
+                'type' => \Elementor\Controls_Manager::RAW_HTML,
+                'raw' => sprintf(
+                    '<div style="background-color: #f1f1f1; border-left: 4px solid #3b82f6; padding: 12px; font-size: 12px; line-height: 1.5; color: #444; margin-top: 10px; border-radius: 0 4px 4px 0;">
+                        <strong style="color: #111;">%s</strong> %s
+                    </div>',
+                    esc_html__( 'Note:', 'easy-elements' ),
+                    esc_html__( 'For a better parallax experience, We highly recommend enabling the "Scroll Smoother" option from the Plugin Settings.', 'easy-elements' )
+                ),
+                'condition' => [
+                    'easy_jarallax_switcher' => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_control(
             'eel_jarallax_bg',
             [
                 'label' => __( 'Jarallax Background Image', 'easy-elements' ),
