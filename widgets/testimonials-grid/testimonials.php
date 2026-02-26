@@ -15,7 +15,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Testimonials Grid', 'easy-elements-pro' );
+        return esc_html__( 'Testimonials Grid', 'easy-elements' );
     }
 
     public function get_icon() {
@@ -46,7 +46,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_layout',
             [
-                'label' => esc_html__( 'Layout Settings', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Layout Settings', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -54,17 +54,17 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'testimonials_skin',
             [
-                'label'   => esc_html__('Skin Type', 'easy-elements-pro'),
+                'label'   => esc_html__('Skin Type', 'easy-elements'),
                 'type'    => \Elementor\Controls_Manager::SELECT,
                 'default' => 'default',
                 'options' => [
-                    'default'   => esc_html__('default', 'easy-elements-pro'),
-                    'skin1' => esc_html__('Skin 01', 'easy-elements-pro'),
-                    'skin2' => esc_html__('Skin 02', 'easy-elements-pro'),
-                    'skin3' => esc_html__('Skin 03', 'easy-elements-pro'),
-                    'skin4' => esc_html__('Skin 04', 'easy-elements-pro'),
-                    'skin5' => esc_html__('Skin 05', 'easy-elements-pro'),
-                    'skin6' => esc_html__('Skin 06', 'easy-elements-pro'),
+                    'default'   => esc_html__('default', 'easy-elements'),
+                    'skin1' => esc_html__('Skin 01', 'easy-elements'),
+                    'skin2' => esc_html__('Skin 02', 'easy-elements'),
+                    'skin3' => esc_html__('Skin 03', 'easy-elements'),
+                    'skin4' => esc_html__('Skin 04', 'easy-elements'),
+                    'skin5' => esc_html__('Skin 05', 'easy-elements'),
+                    'skin6' => esc_html__('Skin 06', 'easy-elements'),
                 ],
             ]
         );
@@ -72,11 +72,11 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'avatar_image_top',
             [
-                'label'   => esc_html__('Avatar Image Top', 'easy-elements-pro'),
+                'label'   => esc_html__('Avatar Image Top', 'easy-elements'),
                 'type'    => \Elementor\Controls_Manager::SWITCHER,
                 'default' => '',
-                'label_on' => esc_html__( 'Yes', 'easy-elements-pro' ),
-                'label_off' => esc_html__( 'No', 'easy-elements-pro' ),
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
                 'return_value' => 'yes',
                 'condition' => [
                     'testimonials_skin' => ['skin2'],
@@ -87,10 +87,10 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'show_loadmore',
             [
-                'label' => esc_html__( 'View All Button', 'easy-elements-pro' ),
+                'label' => esc_html__( 'View All Button', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Show', 'easy-elements-pro' ),
-                'label_off' => esc_html__( 'Hide', 'easy-elements-pro' ),
+                'label_on' => esc_html__( 'Show', 'easy-elements' ),
+                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
                 'default' => 'no',
                 'condition' => [
                     'testimonials_skin' => ['skin3'],
@@ -100,7 +100,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     '<strong>%s</strong>',
                     sprintf(
                         // Translators: %s is the number of items after which the button will work.
-                        __('This button will work after %s items', 'easy-elements-pro'),
+                        __('This button will work after %s items', 'easy-elements'),
                         6
                     )
                 ),
@@ -111,9 +111,9 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'load_more_text',
             [
-                'label' => esc_html__('View all reviews', 'easy-elements-pro'),
+                'label' => esc_html__('View all reviews', 'easy-elements'),
                 'type' => Controls_Manager::TEXT,
-                'default' => esc_html__( 'View all reviews', 'easy-elements-pro' ),
+                'default' => esc_html__( 'View all reviews', 'easy-elements' ),
                 'label_block' => true,
                 'condition' => [
                     'testimonials_skin' => 'skin3',
@@ -127,7 +127,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_logo',
             [
-                'label' => esc_html__( 'Testimonials Settings', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Testimonials Settings', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -137,7 +137,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'image',
             [
-                'label' => esc_html__('Picture', 'easy-elements-pro'),
+                'label' => esc_html__('Picture', 'easy-elements'),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [
                     'url' => Utils::get_placeholder_image_src(),
@@ -148,9 +148,9 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'name',
             [
-                'label' => esc_html__('Name', 'easy-elements-pro'),
+                'label' => esc_html__('Name', 'easy-elements'),
                 'type' => Controls_Manager::TEXT,
-                'default' => esc_html__( 'Stefan Sears', 'easy-elements-pro' ),
+                'default' => esc_html__( 'Stefan Sears', 'easy-elements' ),
                 'label_block' => true,
             ]
         );
@@ -158,9 +158,9 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'designation',
             [
-                'label' => esc_html__('Designation', 'easy-elements-pro'),
+                'label' => esc_html__('Designation', 'easy-elements'),
                 'type' => Controls_Manager::TEXT,
-                'default' => esc_html__( 'Developer, Easy Elements Inc', 'easy-elements-pro' ),
+                'default' => esc_html__( 'Developer, Easy Elements Inc', 'easy-elements' ),
                 'label_block' => true,
             ]
         );
@@ -168,16 +168,16 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'description',
             [
-                'label' => esc_html__('Description', 'easy-elements-pro'),
+                'label' => esc_html__('Description', 'easy-elements'),
                 'type' => Controls_Manager::TEXTAREA,
-                'default' => esc_html__( 'Enter Stefan Sears Description', 'easy-elements-pro' ),
+                'default' => esc_html__( 'Enter Stefan Sears Description', 'easy-elements' ),
             ]
         );
 
        $repeater->add_control(
            'quote_icon',
            [
-                'label'       => esc_html__( 'Quote Icon', 'easy-elements-pro' ),
+                'label'       => esc_html__( 'Quote Icon', 'easy-elements' ),
                 'type'        => \Elementor\Controls_Manager::ICONS,
                 'label_block' => true,
                 'default'     => [
@@ -187,7 +187,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'separator' => 'after',
                 'description' => sprintf(
                     '<strong>%s</strong>',
-                    __('Only Default skin supported', 'easy-elements-pro')
+                    __('Only Default skin supported', 'easy-elements')
                 ),
 
            ]
@@ -195,7 +195,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'rating',
             [
-                'label'   => esc_html__( 'Rating', 'easy-elements-pro' ),
+                'label'   => esc_html__( 'Rating', 'easy-elements' ),
                 'type'    => \Elementor\Controls_Manager::SELECT,
                 'options' => [
                     '1' => '★☆☆☆☆',
@@ -208,7 +208,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'separator' => 'after',
                 'description' => sprintf(
                     '<strong>%s</strong>',
-                    __('[skin1, skin2, skin4] skins type not supported', 'easy-elements-pro')
+                    __('[skin1, skin2, skin4] skins type not supported', 'easy-elements')
                 ),
 
             ]
@@ -216,12 +216,12 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $repeater->add_control(
             'logo_company',
             [
-                'label' => esc_html__('Logo', 'easy-elements-pro'),
+                'label' => esc_html__('Logo', 'easy-elements'),
                 'type' => Controls_Manager::MEDIA,
                 'default' => [ '' ],
                 'description' => sprintf(
                     '<strong>%s</strong>',
-                    __('Default skin not supported', 'easy-elements-pro')
+                    __('Default skin not supported', 'easy-elements')
                 ),
 
             ]
@@ -235,8 +235,8 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'title_field' => '{{{ name }}}',
                 'default' => array_fill( 0, 4, [
                     'image' => [ 'url' => Utils::get_placeholder_image_src() ],
-                    'name' => esc_html__( 'Stefan Sears', 'easy-elements-pro' ),
-                    'description' => esc_html__( 'This service exceeded all my expectations. The team was professional, fast, and truly cared about delivering a top-notch experience from start to finish.', 'easy-elements-pro' ),
+                    'name' => esc_html__( 'Stefan Sears', 'easy-elements' ),
+                    'description' => esc_html__( 'This service exceeded all my expectations. The team was professional, fast, and truly cared about delivering a top-notch experience from start to finish.', 'easy-elements' ),
                 ]),
             ]
         );
@@ -252,10 +252,10 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'show_image',
             [
-                'label' => esc_html__( 'Show Image', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Show Image', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Show', 'easy-elements-pro' ),
-                'label_off' => esc_html__( 'Hide', 'easy-elements-pro' ),
+                'label_on' => esc_html__( 'Show', 'easy-elements' ),
+                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
                 'return_value' => 'yes',
                 'default' => 'yes',
             ]
@@ -264,7 +264,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'columns',
             [
-                'label' => esc_html__( 'Select Columns', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Select Columns', 'easy-elements' ),
                 'type' => Controls_Manager::SELECT,
                 'default' => '3',
                 'tablet_default' => '3',
@@ -289,7 +289,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'item_padding',
             [
-                'label' => esc_html__( 'Item Padding', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Item Padding', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
@@ -301,7 +301,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'logo_height',
             [
-                'label' => esc_html__( 'Logo Height', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Logo Height', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
@@ -328,10 +328,10 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'show_rating',
             [
-                'label' => esc_html__( 'Show Rating', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Show Rating', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Show', 'easy-elements-pro' ),
-                'label_off' => esc_html__( 'Hide', 'easy-elements-pro' ),
+                'label_on' => esc_html__( 'Show', 'easy-elements' ),
+                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
                 'return_value' => 'yes',
                 'default' => 'yes',
                 'condition' => [ 
@@ -342,7 +342,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'rating_color',
             [
-                'label' => esc_html__( 'Rating Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Rating Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-rating span.star' => 'color: {{VALUE}};',
@@ -356,7 +356,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'rating_size',
             [
-                'label' => esc_html__( 'Rating Size', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Rating Size', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .eel-rating span.star' => 'font-size: {{SIZE}}{{UNIT}};',
@@ -371,7 +371,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'title_icon',
             [
-                'label'       => esc_html__( 'Title Icon', 'easy-elements-pro' ),
+                'label'       => esc_html__( 'Title Icon', 'easy-elements' ),
                 'type'        => \Elementor\Controls_Manager::ICONS,
                 'label_block' => true,
                 'default'     => [
@@ -389,7 +389,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'section_style_item',
             [
-                'label' => esc_html__( 'Item', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Item', 'easy-elements' ),
                 'tab' => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         );
@@ -399,7 +399,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Background::get_type(),
             [
                 'name' => 'bg',
-                'label' => __('Background', 'easy-elements-pro'),
+                'label' => __('Background', 'easy-elements'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap',
             ]
@@ -409,7 +409,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'border',
-                'label' => __('Border', 'easy-elements-pro'),
+                'label' => __('Border', 'easy-elements'),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap',
             ]
         );
@@ -418,7 +418,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'border_radius',
             [
-                'label' => __('Border Radius', 'easy-elements-pro'),
+                'label' => __('Border Radius', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
@@ -431,7 +431,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Box_Shadow::get_type(),
             [
                 'name' => 'box_shadow',
-                'label' => __('Box Shadow', 'easy-elements-pro'),
+                'label' => __('Box Shadow', 'easy-elements'),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap',
             ]
         );
@@ -439,7 +439,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'padding',
             [
-                'label' => __('Padding', 'easy-elements-pro'),
+                'label' => __('Padding', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -451,7 +451,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'wrapper_gap',
             [
-                'label' => __('Gap', 'easy-elements-pro'),
+                'label' => __('Gap', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -469,7 +469,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_name',
             [
-                'label' => esc_html__( 'Name', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Name', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -477,7 +477,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'name_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap .eel-name' => 'color: {{VALUE}};',
@@ -489,14 +489,14 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'name_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap .eel-name',
             ]
         );
          $this->add_responsive_control(
             'name_margin',
             [
-                'label' => __('Margin', 'easy-elements-pro'),
+                'label' => __('Margin', 'easy-elements'),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%', 'em'],
                 'selectors' => [
@@ -510,7 +510,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_designation',
             [
-                'label' => esc_html__( 'Designation', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Designation', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -518,7 +518,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'designation_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap .eel-designation' => 'color: {{VALUE}};',
@@ -530,7 +530,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'designation_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap .eel-designation',
             ]
         );
@@ -540,14 +540,14 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             '_section_description',
             [
-                'label' => esc_html__( 'Description', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Description', 'easy-elements' ),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
         $this->add_control(
             'description_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap .eel-description' => 'color: {{VALUE}};',
@@ -559,7 +559,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'description_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .ee--tstml-inner-wrap .eel-description',
             ]
         );
@@ -567,7 +567,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
 		    'description_margin',
 		    [
-		        'label' => esc_html__( 'Description Margin', 'easy-elements-pro' ),
+		        'label' => esc_html__( 'Description Margin', 'easy-elements' ),
 		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
 		        'size_units' => [ 'px', '%', 'em' ],
 		        'selectors' => [
@@ -579,7 +579,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'min_height',
             [
-                'label' => esc_html__( 'Min Height', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Min Height', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
@@ -605,7 +605,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'max_width',
             [
-                'label' => esc_html__( 'Max Width', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Max Width', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px', 'em', '%' ],
                 'range' => [
@@ -633,7 +633,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'author_image',
             [
-                'label' => esc_html__( 'Author Image Settings', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Author Image Settings', 'easy-elements' ),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_image' => 'yes',
@@ -644,19 +644,19 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'author_meta_alignment',
             [
-                'label'   => esc_html__( 'Author Info Alignment', 'easy-elements-pro' ),
+                'label'   => esc_html__( 'Author Info Alignment', 'easy-elements' ),
                 'type'    => \Elementor\Controls_Manager::CHOOSE,
                 'options' => [
                     'flex-start'   => [
-                        'title' => esc_html__( 'flex-start', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'flex-start', 'easy-elements' ),
                         'icon'  => 'eicon-h-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__( 'item-center', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'item-center', 'easy-elements' ),
                         'icon'  => 'eicon-h-align-center',
                     ],
                     'flex-end'  => [
-                        'title' => esc_html__( 'flex-end', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'flex-end', 'easy-elements' ),
                         'icon'  => 'eicon-h-align-right',
                     ],
                 ],
@@ -670,19 +670,19 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'author_meta_alignment_style4',
             [
-                'label'     => esc_html__( 'Alignment', 'easy-elements-pro' ),
+                'label'     => esc_html__( 'Alignment', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::CHOOSE,
                 'options'   => [
                     'left'   => [
-                        'title' => esc_html__( 'Left', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
                         'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__( 'Center', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
                         'icon'  => 'eicon-text-align-center',
                     ],
                     'right'  => [
-                        'title' => esc_html__( 'Right', 'easy-elements-pro' ),
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
                         'icon'  => 'eicon-text-align-right',
                     ],
                 ],
@@ -695,7 +695,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
 
         $this->add_responsive_control(
             'author_meta_gap',[
-                'label' => esc_html__( 'Author Info Gap', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Author Info Gap', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
@@ -707,7 +707,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'author_image_size',
             [
-                'label'      => esc_html__( 'Image Size', 'easy-elements-pro' ),
+                'label'      => esc_html__( 'Image Size', 'easy-elements' ),
                 'type'       => \Elementor\Controls_Manager::SLIDER,
                 'size_units' => [ 'px' ],
                 'range'      => [
@@ -729,7 +729,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'author_image_border_radius',
             [
-                'label' => esc_html__( 'Border Radius', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
@@ -744,7 +744,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'quote_icon_styles',
             [
-                'label' => esc_html__( 'Quote Icon', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Quote Icon', 'easy-elements' ),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
             ]
         ); 
@@ -752,7 +752,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'quote_icon_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-quote svg' => 'fill: {{VALUE}};',
@@ -763,7 +763,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'quote_icon_size',
             [
-                'label'      => esc_html__( 'Size', 'easy-elements-pro' ),
+                'label'      => esc_html__( 'Size', 'easy-elements' ),
                 'type'       => \Elementor\Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .eel-quote svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
@@ -776,7 +776,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->start_controls_section(
             'style3_view_all_button',
             [
-                'label' => esc_html__( 'View All Button', 'easy-elements-pro' ),
+                'label' => esc_html__( 'View All Button', 'easy-elements' ),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'testimonials_skin' => 'skin3',
@@ -788,14 +788,14 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name' => 'load_more_typography',
-                'label' => esc_html__( 'Typography', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .eel-testimonial-more-btn',
             ]
         );
         $this->add_control(
             'load_more_color',
             [
-                'label' => esc_html__( 'Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-testimonial-more-btn' => 'color: {{VALUE}}',
@@ -806,7 +806,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Background::get_type(),
             [
                 'name' => 'load_more_bg',
-                'label' => esc_html__('Background', 'easy-elements-pro'),
+                'label' => esc_html__('Background', 'easy-elements'),
                 'types' => [ 'classic', 'gradient' ],
                 'selector' => '{{WRAPPER}} .eel-testimonial-more-btn',
             ]
@@ -814,7 +814,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'loadmore_padding',
             [
-                'label' => esc_html__( 'Padding', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
@@ -825,7 +825,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_responsive_control(
             'loadmore_border_radius',
             [
-                'label' => esc_html__( 'Border Radius', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', 'em', '%' ],
                 'selectors' => [
@@ -837,14 +837,14 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name' => 'load_more_border',
-                'label' => __('Border', 'easy-elements-pro'),
+                'label' => __('Border', 'easy-elements'),
                 'selector' => '{{WRAPPER}} .eel-testimonial-more-btn',
             ]
         );
         $this->add_control(
 			'load_more_hover_bg_heading',
 			[
-				'label' => esc_html__( 'Hover Style', 'easy-elements-pro' ),
+				'label' => esc_html__( 'Hover Style', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -852,7 +852,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'load_more_hover_color',
             [
-                'label' => esc_html__( 'Hover Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Hover Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-testimonial-more-btn:hover' => 'color: {{VALUE}}',
@@ -863,7 +863,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Background::get_type(),
             [
                 'name' => 'load_more_hover_bg',
-                'label' => esc_html__('Hover Background', 'easy-elements-pro'),
+                'label' => esc_html__('Hover Background', 'easy-elements'),
                 'types' => [ 'classic', 'gradient' ],
                 'selector' => '{{WRAPPER}} .eel-testimonial-more-btn:hover',
             ]
@@ -871,7 +871,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         $this->add_control(
             'load_more_hover_border_color',
             [
-                'label' => esc_html__( 'Hover Border Color', 'easy-elements-pro' ),
+                'label' => esc_html__( 'Hover Border Color', 'easy-elements' ),
                 'type' => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .eel-testimonial-more-btn:hover' => 'border-color: {{VALUE}}',
@@ -912,8 +912,8 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     } else {
                         $fallback_url = Utils::get_placeholder_image_src();
                         $image_data = [ $fallback_url, 600, 400 ];
-                        $alt = esc_attr__( 'Sample Image', 'easy-elements-pro' );
-                        $title = esc_attr__( 'Sample Image', 'easy-elements-pro' );
+                        $alt = esc_attr__( 'Sample Image', 'easy-elements' );
+                        $title = esc_attr__( 'Sample Image', 'easy-elements' );
                     }
 
                     $logo_company_id = $item['logo_company']['id'] ?? '';
