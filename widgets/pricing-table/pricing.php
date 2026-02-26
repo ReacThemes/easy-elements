@@ -293,7 +293,8 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    ],
 		    'selectors' => [
 		        '{{WRAPPER}} .eel-features .feature-icon' => 'color: {{VALUE}};',
-		        '{{WRAPPER}} .eel-features .feature-icon svg' => 'fill: {{VALUE}};',
+				'{{WRAPPER}} .eel-features .icon-only svg path' => 'fill: {{VALUE}};',
+		        '{{WRAPPER}} .eel-features .feature-icon svg path' => 'fill: {{VALUE}};',
 		    ],
 		]);
 

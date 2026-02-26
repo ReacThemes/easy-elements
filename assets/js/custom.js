@@ -406,31 +406,35 @@
     });
 
 
-
-
-	$(window).on("elementor/frontend/init", function ($) {
+	$(window).on("elementor/frontend/init", function () {
 		var EasyJarallax = function ($scope, $) {
 			var $wrappers = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax, .eele-inner-jarallax');
 			if (!$wrappers.length) return;
+
 			$wrappers.each(function () {
 				var $wrapper = $(this);
 				var bg = $wrapper.data('jarallax-bg');
 				var speed = $wrapper.data('jarallax-speed') || 0.5;
 				if (!bg) return;
-				// Check if jarallax div already exists
+
 				var $jarallaxDiv = $wrapper.find('.jarallax');
 				if ($jarallaxDiv.length === 0) {
 					var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
-											<img class="jarallax-img" src="' + bg + '" alt="">\
+											<img class="jarallax-img" src="' + bg + '" alt="" decoding="async">\
 										</div>';
 					$wrapper.append(jarallaxMarkup);
 					$jarallaxDiv = $wrapper.find('.jarallax');
 				}
 
-				// Initialize jarallax
+				// Initialize jarallax with Mac-friendly settings
 				$jarallaxDiv.each(function () {
 					jarallax(this, {
-						speed: $(this).data('speed')
+						speed: $(this).data('speed'),
+						imgPosition: '50% 50%',
+						imgRepeat: 'no-repeat',
+						imgSize: 'cover',
+						disableVideo: /iPad|iPhone|iPod/.test(navigator.userAgent), 
+						zIndex: -100
 					});
 				});
 			});
