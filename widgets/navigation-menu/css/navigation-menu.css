@@ -221,6 +221,10 @@ header {
   height: 0;
 }
 
+.eel-nav-menu .sub-menu li.menu-item .description {
+  display: none;
+}
+
 .eel-nav-sub-menu-icon, .eel-nav-menu__icon {
   display: inline-block;
   line-height: 1;
