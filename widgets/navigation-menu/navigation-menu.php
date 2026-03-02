@@ -1152,54 +1152,12 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'layout' => 'horizontal',
 					],
 				]
-			);
-
-			$this->add_group_control(
-				Group_Control_Box_Shadow::get_type(),
-				[
-					'name'      => 'dropdown_box_shadow',					
-					'selector'  => '{{WRAPPER}} .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu)',
-					'separator' => 'after',
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
-
-			$this->add_control(
-				'dropdown_border_radius',
-				[
-					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-					'type'  => Controls_Manager::DIMENSIONS,
-					'selectors' => [
-						'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu)' =>
-							'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					],
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
-
-			$this->add_responsive_control(
-				'ul__full_padding',
-				[
-					'label'      => esc_html__( 'Full Padding', 'easy-elements' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => [ 'px', 'em', '%' ],
-					'selectors'  => [
-						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					],
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
+			);			
 
 			$this->add_responsive_control(
 				'item__full_padding',
 				[
-					'label'      => esc_html__( 'Item Padding', 'easy-elements' ),
+					'label'      => esc_html__( 'Padding', 'easy-elements' ),
 					'type'       => Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', 'em', '%' ],
 					'selectors'  => [
@@ -1235,7 +1193,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'frontend_available' => true,
 				]
 			);
-
 
 			$this->add_responsive_control(
 				'icon_size',
@@ -1300,6 +1257,69 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				]
 			);
 			
+			$this->add_control(
+				'full_heading',
+				[
+					'label' => esc_html__( 'Dropdown Wrapper', 'easy-elements' ),
+					'type' => \Elementor\Controls_Manager::HEADING,
+					'separator' => 'after',
+				]
+			);
+
+			$this->add_control(
+				'background_color_wrapper',
+				[
+					'label'     => __( 'Background Color', 'easy-elements' ),
+					'type'      => Controls_Manager::COLOR,
+					'description' => __( 'Note: If you use a background color on individual items, It will not be visible on the wrapper.', 'easy-elements' ),
+					'selectors' => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'background-color: {{VALUE}}',
+					],
+				]
+			);
+
+			$this->add_control(
+				'dropdown_border_radius',
+				[
+					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+					'type'  => Controls_Manager::DIMENSIONS,
+					'selectors' => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu), {{WRAPPER}} .eel-nav-menu .sub-menu li.menu-item' =>
+							'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					],
+					'description' => esc_html__( 'Note: Border radius will only be visible if you apply a background color to the wrapper.', 'easy-elements' ),
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding',
+				[
+					'label'      => esc_html__( 'Padding', 'easy-elements' ),
+					'type'       => Controls_Manager::DIMENSIONS,
+					'size_units' => [ 'px', 'em', '%' ],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_group_control(
+				Group_Control_Box_Shadow::get_type(),
+				[
+					'name'      => 'dropdown_box_shadow',					
+					'selector'  => '{{WRAPPER}} .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu)',
+					'separator' => 'after',
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
 
 		$this->end_controls_section();
 
