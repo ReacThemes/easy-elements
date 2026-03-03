@@ -128,7 +128,19 @@ class Easyel_Theme_Builder_Front {
 
     public function check_conditions( $type, $conditions ) {
 
+
         $pro_version = easyel_get_pro_clean_version();
+
+        $pre = apply_filters(
+            'easyel/pre_check_conditions',
+            null,
+            $type,
+            $conditions
+        );
+
+        if ( $pre !== null ) {
+            return (bool) $pre;
+        }
 
         if (
             $pro_version &&

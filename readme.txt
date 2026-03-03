@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements,elementor addons,page builde
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -195,6 +195,13 @@ Yes! The Pro version includes GSAP ScrollTrigger and advanced scroll effects for
 Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
+
+= 1.3.6 – 02/26/26 =
+
+* Fixed: Mobile Menu Option fixes.
+* Fixed: Slider Js update
+* Fixed: CSS fixes
+
 
 = 1.3.5 – 02/18/26 =
 
