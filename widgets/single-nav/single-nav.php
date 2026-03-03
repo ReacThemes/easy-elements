@@ -851,6 +851,28 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'mobile_close_icon_size',
+            [
+                'label'      => esc_html__( 'Icon Size', 'easy-elements' ),
+                'type'       => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range'      => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+                ],
+            ]
+        );
+
         // Close Icon Border Control
         $this->add_group_control(
             \Elementor\Group_Control_Border::get_type(),

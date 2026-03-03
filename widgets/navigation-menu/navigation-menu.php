@@ -819,7 +819,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_icon',
 			[
-				'label'       => __( 'Hamburger Icon', 'easy-elements' ),
+				'label'       => __( 'Choose Hamburger Icon', 'easy-elements' ),
 				'type'        => Controls_Manager::ICONS,
 				'label_block' => 'true',
 				'default'     => [
@@ -832,6 +832,20 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+		$this->add_control(
+            'mobile_close_icon',
+            [
+                'label'            => esc_html__( 'Choose Close Icon', 'easy-elements' ),
+                'type'             => \Elementor\Controls_Manager::ICONS,
+                'fa4compatibility' => 'icon',
+                'default'          => [],
+                'condition' => [
+                    'layout'    => [ 'horizontal' ],
+					'dropdown!' => 'none',
+                ]
+            ]
+        );
 		
 		$this->end_controls_section();
 	}
@@ -1326,7 +1340,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->start_controls_section(
 			'style_toggle',
 			[
-				'label' => __( 'Menu Trigger & Close Icon', 'easy-elements' ),
+				'label' => __( 'Menu Trigger', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1444,6 +1458,80 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'size_units'         => [ 'px', '%' ],
 				'selectors'          => [
 					'{{WRAPPER}} .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
+				],
+				'frontend_available' => true,
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'style_toggle_close',
+			[
+				'label' => __( 'Menu Close', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'toggle_color_close',
+			[
+				'label'     => __( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'fill: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'toggle_background_color_close',
+			[
+				'label'     => __( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'background-color: {{VALUE}}; padding: 0.35em;',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'toggle_border_close',
+				'label' => __( 'Border', 'easy-elements' ),
+				'selector' => '{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon',
+			]
+		);
+
+		$this->add_responsive_control(
+			'toggle_size_close',
+			[
+				'label'              => __( 'Icon Size', 'easy-elements' ),
+				'type'               => Controls_Manager::SLIDER,
+				'range'              => [
+					'px' => [
+						'min' => 15,
+					],
+				],
+				'selectors'          => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon'     => 'font-size: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'font-size: {{SIZE}}px;line-height: {{SIZE}}px;height: {{SIZE}}px;width: {{SIZE}}px;',
+				],
+				'frontend_available' => true,
+				'separator'          => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'toggle_border_radius_close',
+			[
+				'label'              => __( 'Border Radius', 'easy-elements' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => [ 'px', '%' ],
+				'selectors'          => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 				'frontend_available' => true,
 			]
@@ -1677,7 +1765,13 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					?>
 					<nav class="sidebar-on-mobile eel-mobile-open-position-<?php echo esc_attr( $open_position ); ?>">
 						<span class="eel-nav-menu-icon eel-mobile-menu-icon-<?php echo esc_attr( $open_position ); ?>">
-							<i class="unicon-close"></i>
+							<?php
+								if ( ! empty( $settings['mobile_close_icon']['value'] ) ) {                               
+									\Elementor\Icons_Manager::render_icon( $settings['mobile_close_icon'], [ 'aria-hidden' => 'true' ] );
+								} else { ?>
+									<i class="unicon-close"></i>
+								<?php }
+							?>
 						</span>
 						<?php echo wp_nav_menu( $mobile_args ); ?>
 					</nav>
