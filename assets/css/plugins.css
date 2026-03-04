@@ -3770,6 +3770,7 @@ body:not([class*=elementor-page-]):not(.elementor-archive-template):not(.element
   max-width: 1336px;
   margin: 0 auto;
   padding: 0 15px;
+  width: 100%;
 }
 
 body.sticky-enabled-overlap {

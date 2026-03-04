@@ -49,11 +49,18 @@
 
 .eel-video-popup-close {
   position: absolute;
-  top: -45px;
-  right: 0;
+  top: -15px;
+  right: -18px;
   font-size: 30px;
   color: #fff;
   cursor: pointer;
+  z-index: 1;
+  background: red;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-content: center;
 }
 
 .eel-video-popup-btn {
@@ -160,4 +167,11 @@
 /* Hide overlay when video is playing */
 .eel-video-popup-wrapper video.playing + .eel-overlay-play-icon {
   display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .eel-video-popup-close {
+    top: 30px;
+    right: 10px;
+  }
 }

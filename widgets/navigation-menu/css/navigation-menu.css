@@ -221,12 +221,16 @@ header {
   height: 0;
 }
 
+.eel-nav-menu .sub-menu li.menu-item .description {
+  display: none;
+}
+
 .eel-nav-sub-menu-icon, .eel-nav-menu__icon {
   display: inline-block;
   line-height: 1;
 }
 
-@media (min-width: 992px) {
+@media (min-width: 1025px) {
   nav:not(.eel-nav-menu__layout-vertical) .eel-nav-menu > .menu-item > a.eel-menu-item {
     padding-left: 20px;
     padding-right: 20px;
@@ -534,7 +538,6 @@ header.eel-up-scroll {
     visibility: hidden;
     overflow: hidden;
     transition: all 0.5s ease;
-    transform: translateY(20%);
     opacity: 0;
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     transition: all 0.1s;
