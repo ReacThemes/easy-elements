@@ -165,3 +165,19 @@ body.logged-in .eel-search-close-btn {
   width: 18px;
   fill: var(--e-global-color-primary);
 }
+
+@media screen and (max-width: 991px) {
+  .eel-search-content .eel-search-field {
+    min-width: auto;
+  }
+}
+@media screen and (max-width: 767px) {
+  .eel-search-content {
+    min-height: 370px;
+  }
+}
+@media screen and (max-width: 500px) {
+  .eel-search-content {
+    max-width: 230px;
+  }
+}

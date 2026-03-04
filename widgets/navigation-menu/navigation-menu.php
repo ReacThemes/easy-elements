@@ -819,7 +819,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'dropdown_icon',
 			[
-				'label'       => __( 'Hamburger Icon', 'easy-elements' ),
+				'label'       => __( 'Choose Hamburger Icon', 'easy-elements' ),
 				'type'        => Controls_Manager::ICONS,
 				'label_block' => 'true',
 				'default'     => [
@@ -832,6 +832,20 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
+
+		$this->add_control(
+            'mobile_close_icon',
+            [
+                'label'            => esc_html__( 'Choose Close Icon', 'easy-elements' ),
+                'type'             => \Elementor\Controls_Manager::ICONS,
+                'fa4compatibility' => 'icon',
+                'default'          => [],
+                'condition' => [
+                    'layout'    => [ 'horizontal' ],
+					'dropdown!' => 'none',
+                ]
+            ]
+        );
 		
 		$this->end_controls_section();
 	}
@@ -1152,54 +1166,12 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						'layout' => 'horizontal',
 					],
 				]
-			);
-
-			$this->add_group_control(
-				Group_Control_Box_Shadow::get_type(),
-				[
-					'name'      => 'dropdown_box_shadow',					
-					'selector'  => '{{WRAPPER}} .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu)',
-					'separator' => 'after',
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
-
-			$this->add_control(
-				'dropdown_border_radius',
-				[
-					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-					'type'  => Controls_Manager::DIMENSIONS,
-					'selectors' => [
-						'{{WRAPPER}} .sub-menu:not(.easyel--elementor-template-mega-menu)' =>
-							'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					],
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
-
-			$this->add_responsive_control(
-				'ul__full_padding',
-				[
-					'label'      => esc_html__( 'Full Padding', 'easy-elements' ),
-					'type'       => Controls_Manager::DIMENSIONS,
-					'size_units' => [ 'px', 'em', '%' ],
-					'selectors'  => [
-						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-					],
-					'condition' => [
-						'layout' => 'horizontal',
-					],
-				]
-			);
+			);			
 
 			$this->add_responsive_control(
 				'item__full_padding',
 				[
-					'label'      => esc_html__( 'Item Padding', 'easy-elements' ),
+					'label'      => esc_html__( 'Padding', 'easy-elements' ),
 					'type'       => Controls_Manager::DIMENSIONS,
 					'size_units' => [ 'px', 'em', '%' ],
 					'selectors'  => [
@@ -1235,7 +1207,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'frontend_available' => true,
 				]
 			);
-
 
 			$this->add_responsive_control(
 				'icon_size',
@@ -1300,13 +1271,76 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				]
 			);
 			
+			$this->add_control(
+				'full_heading',
+				[
+					'label' => esc_html__( 'Dropdown Wrapper', 'easy-elements' ),
+					'type' => \Elementor\Controls_Manager::HEADING,
+					'separator' => 'after',
+				]
+			);
+
+			$this->add_control(
+				'background_color_wrapper',
+				[
+					'label'     => __( 'Background Color', 'easy-elements' ),
+					'type'      => Controls_Manager::COLOR,
+					'description' => __( 'Note: If you use a background color on individual items, It will not be visible on the wrapper.', 'easy-elements' ),
+					'selectors' => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'background-color: {{VALUE}}',
+					],
+				]
+			);
+
+			$this->add_control(
+				'dropdown_border_radius',
+				[
+					'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+					'type'  => Controls_Manager::DIMENSIONS,
+					'selectors' => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu), {{WRAPPER}} .eel-nav-menu .sub-menu li.menu-item' =>
+							'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					],
+					'description' => esc_html__( 'Note: Border radius will only be visible if you apply a background color to the wrapper.', 'easy-elements' ),
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding',
+				[
+					'label'      => esc_html__( 'Padding', 'easy-elements' ),
+					'type'       => Controls_Manager::DIMENSIONS,
+					'size_units' => [ 'px', 'em', '%' ],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_group_control(
+				Group_Control_Box_Shadow::get_type(),
+				[
+					'name'      => 'dropdown_box_shadow',					
+					'selector'  => '{{WRAPPER}} .eel-nav-menu .sub-menu:not(.easyel--elementor-template-mega-menu)',
+					'separator' => 'after',
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
 
 		$this->end_controls_section();
 
 		$this->start_controls_section(
 			'style_toggle',
 			[
-				'label' => __( 'Menu Trigger & Close Icon', 'easy-elements' ),
+				'label' => __( 'Menu Trigger', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1424,6 +1458,80 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'size_units'         => [ 'px', '%' ],
 				'selectors'          => [
 					'{{WRAPPER}} .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
+				],
+				'frontend_available' => true,
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'style_toggle_close',
+			[
+				'label' => __( 'Menu Close', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'toggle_color_close',
+			[
+				'label'     => __( 'Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'fill: {{VALUE}}',
+				],
+			]
+		);
+
+		$this->add_control(
+			'toggle_background_color_close',
+			[
+				'label'     => __( 'Background Color', 'easy-elements' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'background-color: {{VALUE}}; padding: 0.35em;',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name' => 'toggle_border_close',
+				'label' => __( 'Border', 'easy-elements' ),
+				'selector' => '{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon',
+			]
+		);
+
+		$this->add_responsive_control(
+			'toggle_size_close',
+			[
+				'label'              => __( 'Icon Size', 'easy-elements' ),
+				'type'               => Controls_Manager::SLIDER,
+				'range'              => [
+					'px' => [
+						'min' => 15,
+					],
+				],
+				'selectors'          => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon'     => 'font-size: {{SIZE}}{{UNIT}}',
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'font-size: {{SIZE}}px;line-height: {{SIZE}}px;height: {{SIZE}}px;width: {{SIZE}}px;',
+				],
+				'frontend_available' => true,
+				'separator'          => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'toggle_border_radius_close',
+			[
+				'label'              => __( 'Border Radius', 'easy-elements' ),
+				'type'               => Controls_Manager::SLIDER,
+				'size_units'         => [ 'px', '%' ],
+				'selectors'          => [
+					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 				'frontend_available' => true,
 			]
@@ -1657,7 +1765,13 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					?>
 					<nav class="sidebar-on-mobile eel-mobile-open-position-<?php echo esc_attr( $open_position ); ?>">
 						<span class="eel-nav-menu-icon eel-mobile-menu-icon-<?php echo esc_attr( $open_position ); ?>">
-							<i class="unicon-close"></i>
+							<?php
+								if ( ! empty( $settings['mobile_close_icon']['value'] ) ) {                               
+									\Elementor\Icons_Manager::render_icon( $settings['mobile_close_icon'], [ 'aria-hidden' => 'true' ] );
+								} else { ?>
+									<i class="unicon-close"></i>
+								<?php }
+							?>
 						</span>
 						<?php echo wp_nav_menu( $mobile_args ); ?>
 					</nav>
