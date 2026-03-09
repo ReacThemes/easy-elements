@@ -426,23 +426,36 @@
 					$jarallaxDiv = $wrapper.find('.jarallax');
 				}
 
-				// Initialize jarallax with Mac-friendly settings
+				// Initialize Jarallax
 				$jarallaxDiv.each(function () {
 					jarallax(this, {
 						speed: $(this).data('speed'),
 						imgPosition: '50% 50%',
 						imgRepeat: 'no-repeat',
 						imgSize: 'cover',
-						disableVideo: /iPad|iPhone|iPod/.test(navigator.userAgent), 
+						disableVideo: /iPad|iPhone|iPod/.test(navigator.userAgent),
 						zIndex: -100
 					});
 				});
 			});
 		};
+
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
+
+		// --- Lenis integration for Jarallax ---
+		if (typeof Lenis !== 'undefined') {
+			const lenisRAF = (time) => {
+				Lenis.raf(time); // Lenis animation
+				// Update all jarallax instances manually
+				if (typeof jarallax !== 'undefined') {
+					jarallax(document.querySelectorAll('.jarallax'), 'onScroll');
+				}
+				requestAnimationFrame(lenisRAF);
+			};
+			requestAnimationFrame(lenisRAF);
+		}
 	});
-
-
+	
 	
 	jQuery(window).on('elementor/frontend/init', function() {
 
