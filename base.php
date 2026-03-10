@@ -238,6 +238,7 @@ final class Easyel_Elements_Elementor_Extension {
 
 		if ( did_action( 'elementor/loaded' ) ) {
 			\Easyel\EasyElements\Template_Library\Easyel_Templates_Library::get_instance();	
+			\Easyel\EasyElements\Starter_Template\Easyel_Starter_Template::get_instance();	
 			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::get_instance();
 		}
 
