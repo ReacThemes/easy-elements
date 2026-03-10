@@ -247,6 +247,7 @@ final class Easyel_Elements_Elementor_Extension {
 
 		\Easyel\EasyElements\PostType\OffcanvasPostType::get_instance();
 		\Easyel\EasyElements\CustomCode\Easyel_Custom_Code::get_instance();
+		\Easyel\EasyElements\Popup_Builder\Easyel_Popup_Builder::get_instance();
 		\Easyel\EasyElements\Extensions\ExtensionHook\ExtensionModule::get_instance();
 		\Easyel\EasyElements\Extensions\CustomCss\EasyelCustomCss::get_instance()->init();
 		\Easyel\EasyElements\Extensions\Duplicator\EasyelDuplicator::get_instance();
