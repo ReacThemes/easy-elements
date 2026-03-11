@@ -65,7 +65,6 @@
   opacity: 1;
   transform: scale(1);
   transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
-  /* Pulse animation */
 }
 .easyel-grid-wrapper .easyel-item.hide {
   opacity: 0;
@@ -220,6 +219,9 @@
   background: #ddd;
   margin: 8px 0;
   border-radius: 4px;
+}
+.easyel-grid-wrapper .easyel-item {
+  /* Pulse animation */
 }
 @keyframes pulse {
   0% {
@@ -572,4 +574,11 @@
 #preloader-skeleton .skeleton-layout-container .skeleton-main-content .skeleton-grid-row .skeleton-stack-right .small-right {
   flex-grow: 1;
   height: 50%;
-}/*# sourceMappingURL=starter-templates.css.map */
+}
+
+.easyel-grid-wrapper .easyel-item .easyel-card .easyel-action-btns a.easyel-invalid-license {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+  opacity: 0.7;
+}

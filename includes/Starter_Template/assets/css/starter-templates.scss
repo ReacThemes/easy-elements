@@ -696,3 +696,10 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
     }
   }
 }
+
+.easyel-grid-wrapper .easyel-item .easyel-card .easyel-action-btns a.easyel-invalid-license{
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #fff;
+    opacity: .7;
+}

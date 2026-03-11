@@ -90,17 +90,42 @@ class Easyel_Starter_Template {
 	public function import_files() {
 
 		return array(
-		  array(
-			'import_file_name'           => 'Logixpress',
-			'categories'                 => array( 'Logixpress' ),
-			'default_homepage'           => 'Logistic Home',
-			'import_file_url'            => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/logixpress.xml',
-			'import_file_kit_url'        => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/logixpress-kit.zip',
-			'import_file_easyel_settings_url'   => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/easyel-settings.json',
-			'import_preview_image_url'   => 'https://market-resized.envatousercontent.com/themeforest.net/files/656808475/preivew.__large_preview.png?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=9ab9ed514569f9dd38979f94e7e8e1ded56408731e5bc311ae1c4b3b20393e7a',
-			'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'elitehost' ),
-			'preview_url'                => 'https://reactheme.com/products/wordpress/logixpress/',     
-		  ),
+			array(
+				'import_file_name'           => 'Logixpress',
+				'categories'                 => array( 'Logixpress' ),
+				'default_homepage'           => 'Logistic Home',
+				'import_file_url'            => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/logixpress.xml',
+				'import_file_kit_url'        => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/logixpress-kit.zip',
+				'import_file_easyel_settings_url'   => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/easyel-settings.json',
+				'import_preview_image_url'   => 'https://market-resized.envatousercontent.com/themeforest.net/files/656808475/preivew.__large_preview.png?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=9ab9ed514569f9dd38979f94e7e8e1ded56408731e5bc311ae1c4b3b20393e7a',
+				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'elitehost' ),
+				'preview_url'                => 'https://reactheme.com/products/wordpress/logixpress/',
+				'is_pro' => false,     
+			),
+			array(
+				'import_file_name'           => 'Greenaura',
+				'categories'                 => array( 'Greenaura' ),
+				'default_homepage'           => 'Greenaura Home',
+				'import_file_url'            => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/Greenaura/greenaura.xml',
+				'import_file_kit_url'        => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/logixpress/logixpress-kit.zip',
+				'import_file_easyel_settings_url'   => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/Greenaura/easyel-settings.json',
+				'import_preview_image_url'   => 'https://market-resized.envatousercontent.com/themeforest.net/files/501725411/preview.__large_preview.png?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=6a4c8ea4097fdbc5a6968fecdd161d3743a4dffab23017e67a41a496e4959c71',
+				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'elitehost' ),
+				'preview_url'                => 'https://themewant.com/products/wordpress/greenaura/',
+				'is_pro' => true,     
+			),
+			array(
+				'import_file_name'           => 'Gym',
+				'categories'                 => array( 'Gym' ),
+				'default_homepage'           => 'Gym Home',
+				'import_file_url'            => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/Gym/gym.xml',
+				'import_file_kit_url'        => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/Gym/logixpress-kit.zip',
+				'import_file_easyel_settings_url'   => EASYELEMENTS_DIR_URL . 'includes/Starter_Template/templates/Gym/easyel-settings.json',
+				'import_preview_image_url'   => 'https://market-resized.envatousercontent.com/themeforest.net/files/660186347/preview.__large_preview.png?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=b501c20d6df1832cf7943cdd7dfa00726032969b091f166b80eec10e66c83411',
+				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'elitehost' ),
+				'preview_url'                => 'https://reactheme.com/products/wordpress/powerflow/gym/',
+				'is_pro' => true,     
+			),
 		);
 	}
 
@@ -145,6 +170,36 @@ class Easyel_Starter_Template {
 	
 		$is_activated_plugins = true;
 
+		$license_status = 'invalid';
+
+		$pro_version = easyel_get_pro_clean_version();
+
+		if (
+			$pro_version &&
+			version_compare( $pro_version, '1.0.8', '>=' )
+		) {
+
+			if (
+				did_action( 'plugins_loaded' ) &&
+				class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) 
+			) {
+				$manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
+
+				if ( method_exists( $manager, 'check_license_validity' ) ) {
+					$license_status = $manager->check_license_validity();
+				}
+			}
+                            
+        } else {
+			if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
+				$license_manager = new \Easyel_License_Manager();
+
+				if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
+					$license_status = $license_manager->check_license_validity();
+				}
+			} 
+		}
+
 		?>
 		<div class="wrap"><h1><?php echo esc_html__( 'Starter Templates', 'easy-elements' ); ?></h1>
 		
@@ -179,15 +234,34 @@ class Easyel_Starter_Template {
 						$import_file_easyel_settings_url = $template['import_file_easyel_settings_url'];
 						$categories = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
+						$is_pro = $template['is_pro'];
+
+						$pro_class = ( $is_pro == true ) ? 'easyel-pro-feature' : '';
+
+						if( !class_exists( 'Easy_Elements_Pro' ) ) {
+							$pro_url = 'https://wpeasyelements.com/pricing/';
+							$pro_text = 'Upgrade to pro';
+						}
+						elseif( class_exists( 'Easy_Elements_Pro' ) && $license_status == 'invalid' ) {
+							$pro_url  = admin_url( 'admin.php?page=easy-elements-dashboard#activate_license' );
+							$pro_text = 'Activate License';
+						}
+
 						?>
-						<div class="easyel-item" data-category="<?php echo esc_attr( $categories ) ?>">
+						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $categories ) ?>">
 							<div href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-card">
 								<div class="easyel-thumb">
 									<img src="<?php echo esc_url($thumb_url) ?>" class="easyel-thumbnail"/>
 									<div class="easyel-overlay">
 										<div class="easyel-action-btns">
 											<a href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-preview-btn"><span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?></a>
-											<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
+											<?php 
+												if( ! $is_pro  || ( $is_pro && $license_status === 'valid' ) ) { ?>
+													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
+											<?php } else {
+											?>
+											<a href="<?php echo esc_url( $pro_url )?>" data-import-file-url="#" data-import-file-kit-url="#" data-import-file-easyel-settings-url="#" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-invalid-license" target="__blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
+											<?php } ?>
 										</div>
 									</div>
 									
@@ -545,6 +619,30 @@ class Easyel_Starter_Template {
             wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'easy-elements' ) ) );
         }
 
+
+		// Increase limits to prevent 500 Internal Server Errors (timeouts and memory limits) on Apache/FCGI
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 0 );
+		}
+		@ini_set( 'max_execution_time', '0' );
+		@ini_set( 'max_input_time', '0' );
+		@ini_set( 'memory_limit', '512M' );
+		ignore_user_abort( true );
+
+		// Buffer all output to prevent PHP notices/warnings from corrupting the JSON AJAX response.
+		ob_start();
+
+		// Optimize performance by preventing cache and term counting overhead during the heavy import
+		if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
+			wp_suspend_cache_invalidation( true );
+		}
+		if ( function_exists( 'wp_defer_term_counting' ) ) {
+			wp_defer_term_counting( true );
+		}
+		if ( function_exists( 'wp_defer_comment_counting' ) ) {
+			wp_defer_comment_counting( true );
+		}
+
         $import_file_url = isset( $_POST['import_file_url'] ) ? esc_url_raw( $_POST['import_file_url'] ) : '';
 		$import_file_kit_url = isset( $_POST['import_file_kit_url'] ) ? esc_url_raw( $_POST['import_file_kit_url'] ) : '';
 		$import_file_easyel_settings_url = isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( $_POST['import_file_easyel_settings_url'] ) : '';
@@ -572,6 +670,11 @@ class Easyel_Starter_Template {
 		$kit_imported = $this->process_kit_import( $import_file_kit_url );
 		$xml_imported = $this->process_xml_import( $import_file_url );
 		
+		if(!$kit_imported || !$easyel_settings_imported || !$xml_imported) {
+			$kit_val = var_export($kit_imported, true);
+			$set_val = var_export($easyel_settings_imported, true);
+			$xml_val = var_export($xml_imported, true);
+		}
 
 		if ( $kit_imported && $xml_imported && $easyel_settings_imported ) {
 			$this->assign_menu();
@@ -587,66 +690,194 @@ class Easyel_Starter_Template {
 			$this->assign_default_homepage($default_homepage);
 			$this->clear_elementor_cache();
 
+			if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
+				wp_suspend_cache_invalidation( false );
+			}
+			if ( function_exists( 'wp_defer_term_counting' ) ) {
+				wp_defer_term_counting( false );
+			}
+			if ( function_exists( 'wp_defer_comment_counting' ) ) {
+				wp_defer_comment_counting( false );
+			}
+
+			// Discard any buffered output (warnings, notices) to keep JSON response clean.
+			if ( ob_get_level() > 0 ) {
+				ob_end_clean();
+			}
 			wp_send_json_success( array( 'message' => __( 'Content imported successfully.', 'easy-elements' ) ) );
 		} else {
+			if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
+				wp_suspend_cache_invalidation( false );
+			}
+			if ( function_exists( 'wp_defer_term_counting' ) ) {
+				wp_defer_term_counting( false );
+			}
+			if ( function_exists( 'wp_defer_comment_counting' ) ) {
+				wp_defer_comment_counting( false );
+			}
+			// Discard any buffered output (warnings, notices) to keep JSON response clean.
+			if ( ob_get_level() > 0 ) {
+				ob_end_clean();
+			}
 			wp_send_json_error( array( 'message' => __( 'Content import failed.', 'easy-elements' ) ) );
 		}
     }
 
     private function process_xml_import( $url ) {
-         // Download the file
+
+        // Download the XML file to a temp path
         $tmp_file = download_url( $url );
 
         if ( is_wp_error( $tmp_file ) ) {
-            wp_send_json_error( array( 'message' => $tmp_file->get_error_message() ) );
+            error_log( 'process_xml_import: download_url failed: ' . $tmp_file->get_error_message() );
+            return false;
         }
 
-        // Check if WP_Import exists
+
         if ( ! defined( 'WP_LOAD_IMPORTERS' ) ) {
             define( 'WP_LOAD_IMPORTERS', true );
         }
 
+        // Load WordPress admin import infrastructure
+        require_once ABSPATH . 'wp-admin/includes/import.php';
+        if ( ! class_exists( 'WP_Importer' ) ) {
+            $class_wp_importer = ABSPATH . 'wp-admin/includes/class-wp-importer.php';
+            if ( file_exists( $class_wp_importer ) ) {
+                require_once $class_wp_importer;
+            }
+        }
+
+        // Locate the installed wordpress-importer plugin directory
+        $wp_importer_dir = WP_PLUGIN_DIR . '/wordpress-importer';
+        if ( ! is_dir( $wp_importer_dir ) ) {
+            // Fallback: scan plugin dirs for it
+            if ( ! function_exists( 'get_plugins' ) ) {
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
+            }
+            foreach ( array_keys( get_plugins() ) as $plugin_file ) {
+                if ( basename( $plugin_file ) === 'wordpress-importer.php' ) {
+                    $wp_importer_dir = WP_PLUGIN_DIR . '/' . dirname( $plugin_file );
+                    break;
+                }
+            }
+        }
+
+        if ( ! is_dir( $wp_importer_dir ) ) {
+            @unlink( $tmp_file );
+            error_log( 'process_xml_import: wordpress-importer plugin directory not found.' );
+            return false;
+        }
+
+        // Load compat shims
+        if ( file_exists( $wp_importer_dir . '/compat.php' ) ) {
+            require_once $wp_importer_dir . '/compat.php';
+        }
+
+        // Load the php-toolkit autoloader (provides WordPress\DataLiberation\URL\WPURL etc.)
+        if ( ! class_exists( 'WordPress\\XML\\XMLProcessor' ) && file_exists( $wp_importer_dir . '/php-toolkit/load.php' ) ) {
+            require_once $wp_importer_dir . '/php-toolkit/load.php';
+            error_log( 'process_xml_import: php-toolkit loaded' );
+        }
+
+        // Load all XML parsers
+        $parsers_dir = $wp_importer_dir . '/parsers';
+        if ( is_dir( $parsers_dir ) ) {
+            foreach ( array(
+                'class-wxr-parser.php',
+                'class-wxr-parser-simplexml.php',
+                'class-wxr-parser-xml.php',
+                'class-wxr-parser-regex.php',
+                'class-wxr-parser-xml-processor.php',
+            ) as $parser_file ) {
+                $path = $parsers_dir . '/' . $parser_file;
+                if ( file_exists( $path ) ) {
+                    require_once $path;
+                }
+            }
+        }
+
+        // Load WP_Import class
         if ( ! class_exists( 'WP_Import' ) ) {
-            $wp_importer = WP_PLUGIN_DIR . '/wordpress-importer/wordpress-importer.php';
-            if ( file_exists( $wp_importer ) ) {
-                include_once $wp_importer;
-            } else {
-                 // Try to find it in the plugins directory
-                 if ( ! function_exists( 'get_plugins' ) ) {
-                    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-                 }
-                 $plugins = get_plugins();
-                 foreach ( $plugins as $file => $plugin ) {
-                     if ( strpos( $file, 'wordpress-importer.php' ) !== false ) {
-                         include_once WP_PLUGIN_DIR . '/' . $file;
-                         break;
-                     }
-                 }
+            $class_file = $wp_importer_dir . '/class-wp-import.php';
+            if ( file_exists( $class_file ) ) {
+                require_once $class_file;
             }
         }
 
         if ( ! class_exists( 'WP_Import' ) ) {
-            $local_importer = __DIR__ . '/wordpress-importer/wordpress-importer.php';
-            if ( file_exists( $local_importer ) ) {
-                require_once $local_importer;
-            }
+            @unlink( $tmp_file );
+            error_log( 'process_xml_import: WP_Import class still not available after manual load.' );
+            return false;
         }
 
-        if ( ! class_exists( 'WP_Import' ) ) {
-             @unlink( $tmp_file );
-             wp_send_json_error( array( 'message' => __( 'WordPress Importer is not available. Please install and activate "WordPress Importer" plugin.', 'easy-elements' ) ) );
-        }
 
         $importer = new \WP_Import();
-        $importer->fetch_attachments = true;
-        
+        // Disable attachment fetching to prevent Apache timeout.
+        // Starter templates use Elementor data where media URLs are embedded.
+        // Downloading 200+ remote media files over AJAX causes fatal Apache timeouts.
+        $importer->fetch_attachments = false;
+        // Initialize options to prevent "Undefined array key rewrite_urls" warnings
+        // when bypassing the normal import() entry point.
+        $importer->options = apply_filters( 'wp_import_options', array( 'rewrite_urls' => false ) );
+
+        // -------------------------------------------------------
+        // KEY FIX: Do NOT call $importer->import() directly.
+        // That method calls import_start() which calls die() on
+        // ANY parse error — killing the entire AJAX process on
+        // Apache and causing the 500 Internal Server Error.
+        // Instead, we call parse() and process steps manually
+        // so we can handle errors gracefully.
+        // -------------------------------------------------------
+
+        // 1. Parse the WXR file
         ob_start();
-        $importer->import( $tmp_file );
-        $output = ob_get_clean();
+        $import_data = $importer->parse( $tmp_file );
+        ob_end_clean();
 
+        if ( is_wp_error( $import_data ) ) {
+            @unlink( $tmp_file );
+            error_log( 'process_xml_import: XML parse failed: ' . $import_data->get_error_message() );
+            return false;
+        }
+
+        // 2. Populate importer with parsed data
+        $importer->get_authors_from_import( $import_data );
+        $importer->posts      = $import_data['posts'] ?? array();
+        $importer->terms      = $import_data['terms'] ?? array();
+        $importer->categories = $import_data['categories'] ?? array();
+        $importer->tags       = $import_data['tags'] ?? array();
+        $importer->base_url   = esc_url( $import_data['base_url'] ?? '' );
+
+        // 3. Process all data — these methods never call die()
+        wp_suspend_cache_invalidation( true );
+        wp_defer_term_counting( true );
+        wp_defer_comment_counting( true );
+
+        ob_start();
+        $importer->process_categories();
+        $importer->process_tags();
+        $importer->process_terms();
+        $importer->process_posts();
+        ob_end_clean();
+
+        wp_suspend_cache_invalidation( false );
+        wp_defer_term_counting( false );
+        wp_defer_comment_counting( false );
+
+        // 4. Backfill and cleanup (safe methods, no die())
+        if ( method_exists( $importer, 'backfill_parents' ) ) {
+            $importer->backfill_parents();
+        }
+        if ( method_exists( $importer, 'backfill_attachment_urls' ) ) {
+            $importer->backfill_attachment_urls();
+        }
+        if ( method_exists( $importer, 'remap_featured_images' ) ) {
+            $importer->remap_featured_images();
+        }
+
+        wp_cache_flush();
         @unlink( $tmp_file );
-
-		return true;
+        return true;
     }
 
     private function clear_elementor_cache() {
