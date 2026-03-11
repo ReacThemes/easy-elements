@@ -512,6 +512,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/domain-search/domain-search.php',
 				'tab'   => 'widget'
 			],
+			'image_comparison' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Before_After_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/image-comparison/img-before-after.php',
+				'tab'   => 'widget'
+			],
 			'easy_offcanvas' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Offcanvas_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/offcanvas/offcanvas.php',

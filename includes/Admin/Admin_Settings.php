@@ -690,7 +690,7 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-carousel',
                 'is_pro'      => true,
                 'tab' => 'widget',
-            ],
+            ],            
             'image_reveal' => [
                 'icon'        => 'easyelIcon-marquee-logo',
                 'title'       => 'Reveal Image',
@@ -752,6 +752,15 @@ class Admin_Settings {
                 'demo_url'    => 'https://wpeasyelements.com/team-slider',
                 'docx_url'    => 'https://wpeasyelements.com/docs/team-slider',
                 'is_pro'      => true,
+                'tab' => 'widget',
+            ],
+            'image_comparison' => [
+                'icon'        => 'easyelIcon-image-carousel',
+                'title'       => 'Image Comparison',
+                'description' => 'Create an Image Comparison.',
+                'demo_url'    => 'https://wpeasyelements.com/image-comparison/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/image-comparison/',
+                'is_pro'      => false,
                 'tab' => 'widget',
             ],
             'contact_box' => [

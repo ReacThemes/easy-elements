@@ -756,13 +756,62 @@ body.logged-in{
     display: none !important;
 }
 
-body.sidebar-on-mobile-active::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
+
+// vertical menu drobdown
+.eel-nav-menu .eel-nav-menu__layout-vertical .sub-menu {
+    display: block;
+    list-style: none;
+    position: relative;
+    visibility: visible;
+    opacity: 1;
     width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.4);
-    z-index: 9998;
+    max-height: 0;
+    overflow: hidden;
+}
+
+/* open state */
+.eel-nav-menu .eel-nav-menu__layout-vertical li.is-open-vertical > .sub-menu {
+    max-height: 1000px; 
+}
+
+/* arrow rotate */
+.eel-nav-menu .eel-nav-menu__layout-vertical li.is-open-vertical > a::after {
+    transform: rotate(180deg);
+}
+
+/* mega menu */
+.eel-nav-menu .eel-nav-menu__layout-vertical .easyel--elementor-template-mega-menu {
+    width: 100%;
+    position: relative;
+}
+
+/* toggle icon */
+.eel-nav-menu .eel-nav-menu__layout-vertical .eel-submenu-toggle-vertical::before{
+    content: '\e93f';
+    font-family: 'Unicons' !important;
+    position: absolute !important;
+    right: 2px;
+    top: 52%;
+    transform: translateY(-50%) rotate(0deg);
+    font-size: 20px;
+    opacity: 1 !important;
+    color: currentColor;
+    line-height: 0;
+    transition: transform .3s ease;
+}
+
+/* icon rotate */
+.eel-nav-menu .eel-nav-menu__layout-vertical li.is-open-vertical > a .eel-submenu-toggle-vertical::before{
+    transform: translateY(-50%) rotate(-180deg);
+}
+
+/* remove default arrow */
+.eel-nav-menu .eel-nav-menu__layout-vertical .menu-item-has-children>a:before{
+    display: none;
+}
+
+/* nested submenu */
+.eel-nav-menu .eel-nav-menu__layout-vertical .menu-item-has-children .menu-item-has-children .sub-menu {
+    left: 0;
+    padding-left: 20px;
 }

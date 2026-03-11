@@ -573,7 +573,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Responsive Menu Settings', 'easy-elements' ),
 				'separator' => 'before',
 				'condition' => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -590,7 +590,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				],
 				'prefix_class' => 'eel-nav-menu__breakpoint-',
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 				'render_type'  => 'template',
 			]
@@ -607,7 +607,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'right' => __( 'Right', 'easy-elements' ),
 				],
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -646,7 +646,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Normal', 'easy-elements' ),
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -660,7 +660,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -694,7 +694,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__('Typography', 'easy-elements' ),
 				'selector' => '{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a',
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		); 
@@ -706,7 +706,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Hover', 'easy-elements' ),
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -720,7 +720,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, {{WRAPPER}} .sidebar-on-mobile li.menu-item > a:hover, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover, {{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -743,7 +743,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Active', 'easy-elements' ),
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -758,7 +758,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					{{WRAPPER}} .eel-mobile .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
-					'layout' => [ 'horizontal' ],
+					'layout' => [ 'horizontal', 'vertical' ],
 				],
 			]
 		);
@@ -801,7 +801,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'default'              => 'right',
 				'description'          => __( 'This is the alignement of menu icon on selected responsive breakpoints.', 'easy-elements' ),
 				'condition'            => [
-					'layout'    => [ 'horizontal' ],
+					'layout'    => [ 'horizontal', 'vertical' ],
 					'dropdown!' => 'none',
 				],
 				'selectors_dictionary' => [
@@ -827,7 +827,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'library' => 'fa-solid',
 				],
 				'condition'   => [
-					'layout'    => [ 'horizontal' ],
+					'layout'    => [ 'horizontal', 'vertical' ],
 					'dropdown!' => 'none',
 				],
 			]
@@ -841,7 +841,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
                 'fa4compatibility' => 'icon',
                 'default'          => [],
                 'condition' => [
-                    'layout'    => [ 'horizontal' ],
+                    'layout'    => [ 'horizontal', 'vertical' ],
 					'dropdown!' => 'none',
                 ]
             ]
@@ -1023,7 +1023,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => __( 'Dropdown', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => ['horizontal', 'vertical'],
 				],
 			]
 		);
