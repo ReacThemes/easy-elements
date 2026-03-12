@@ -2,9 +2,9 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$avatar_image_top = ($settings['avatar_image_top'] === 'yes') ? 'eel-avatar-image-top' : '';
+$easyel_avatar_image_top = ($settings['avatar_image_top'] === 'yes') ? 'eel-avatar-image-top' : '';
 ?>
-<div class="ee--tstml-inner-wrap <?php echo esc_attr($skin); ?> <?php echo esc_attr($avatar_image_top); ?>">
+<div class="ee--tstml-inner-wrap <?php echo esc_attr($skin); ?> <?php echo esc_attr($easyel_avatar_image_top); ?>">
     <?php if ( ! empty( $logo_data ) ) : ?>
         <div class="eel-company-logo">
             <img

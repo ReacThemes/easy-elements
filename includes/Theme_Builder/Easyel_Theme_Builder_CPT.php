@@ -563,7 +563,7 @@ class Easyel_Theme_Builder_CPT {
 
             $conditions = isset($_POST['conditions']) 
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-            ? wp_json_encode( sanitize_conditions_array($_POST['conditions']) )
+            ? wp_json_encode( easyel_sanitize_conditions_array($_POST['conditions']) )
             : '';
 
             if ( empty( $template_type ) ) {

@@ -1,7 +1,7 @@
 <?php
 namespace Easyel\EasyElements\Utils;
 
-
+if ( ! defined( 'ABSPATH' ) ) exit;
 class QueryHelper {
 
     /** @var self|null */

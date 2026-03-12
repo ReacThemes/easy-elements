@@ -16,6 +16,7 @@ get_header();
  *
  * @since 2.0.0
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 do_action( 'elementor/page_templates/header-footer/before_content' ); ?>
 
     <?php do_action( 'easyel_builder_archive_content' ); ?>
@@ -29,6 +30,7 @@ do_action( 'elementor/page_templates/header-footer/before_content' ); ?>
  *
  * @since 2.0.0
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 do_action( 'elementor/page_templates/header-footer/after_content' );
 
 get_footer();

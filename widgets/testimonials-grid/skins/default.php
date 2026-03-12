@@ -31,9 +31,9 @@ if ( ! defined( 'ABSPATH' ) ) {
             <?php if ( ! empty( $item['rating'] ) && $settings['show_rating'] === 'yes' ) : ?>
                 <div class="eel-rating" aria-label="Rating: <?php echo intval( $item['rating'] ); ?> out of 5">
                     <?php
-                    $rating = intval( $item['rating'] );
-                    for ( $i = 1; $i <= 5; $i++ ) {
-                        echo '<span class="star' . ( $i <= $rating ? ' filled' : '' ) . '">' . ( $i <= $rating ? '★' : '☆' ) . '</span>';
+                    $easyel_rating = intval( $item['rating'] );
+                    for ( $easyel_i = 1; $easyel_i <= 5; $easyel_i++ ) {
+                        echo '<span class="star' . ( $easyel_i <= $easyel_rating ? ' filled' : '' ) . '">' . ( $easyel_i <= $easyel_rating ? '★' : '☆' ) . '</span>';
                     }
                     ?>
                 </div>

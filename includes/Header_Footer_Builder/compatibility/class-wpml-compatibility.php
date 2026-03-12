@@ -59,6 +59,8 @@ class EASYEL_WPML_Compatibility {
 	 * @return Int $id  Post ID of the template being rendered, Passed through the `wpml_object_id` id.
 	 */
 	public function easyel_wpml_object( $id ) {
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$translated_id = apply_filters( 'wpml_object_id', $id );
 
 		if ( defined( 'POLYLANG_BASENAME' ) ) {

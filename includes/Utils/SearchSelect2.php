@@ -6,6 +6,8 @@ namespace Easyel\EasyElements\Utils;
 use Elementor\Base_Data_Control;
 use Elementor\Plugin;
 
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 /**
  * Elementor easyel_autocomplete control.
  *

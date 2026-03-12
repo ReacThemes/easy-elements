@@ -1,4 +1,6 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 class Easyel_Login_Register {
     public function __construct() {
         add_action( 'wp_ajax_eel_login', [$this, 'easyel_handle_login'] );

@@ -100,7 +100,7 @@ class Easyel_Theme_Builder_Front {
             $conditions    = get_post_meta($tmpl->ID, 'easyel_conditions', true );
 
             // safe decode
-            $conditions = safe_json_decode($conditions);
+            $conditions = easyel_safe_json_decode($conditions);
 
             foreach ( $conditions as $key => $cond ) {
                 if ( ! is_array($cond) ) {

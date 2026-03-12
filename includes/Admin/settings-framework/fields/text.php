@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 function easyel_field_text($sub_field, $value){
     $class = $sub_field['class'] ?? '';
     $placeholder = $sub_field['placeholder'] ?? $sub_field['name'];
