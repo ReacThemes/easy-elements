@@ -116,6 +116,7 @@ class EASY_EHF_Target_Rules_Fields {
 		$args['_builtin'] = false;
 		$custom_post_type = get_post_types( $args, 'objects' );
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$post_types = apply_filters( 'astra_location_rule_post_types', array_merge( $post_types, $custom_post_type ) );
 
 		$special_pages = array(
@@ -194,6 +195,7 @@ class EASY_EHF_Target_Rules_Fields {
 		 *
 		 * @since 1.5.0
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		return apply_filters( 'astra_display_on_list', $selection_options );
 	}
 
@@ -231,6 +233,7 @@ class EASY_EHF_Target_Rules_Fields {
 		 *
 		 * @since 1.5.0
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		return apply_filters( 'astra_user_roles_list', $selection_options );
 	}
 
@@ -750,6 +753,7 @@ class EASY_EHF_Target_Rules_Fields {
 		}
 
 		// filter target page settings.
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$current_layout = apply_filters( 'astra_target_page_settings', $current_layout, $layout_id );
 
 		return $current_layout;
@@ -1118,6 +1122,7 @@ class EASY_EHF_Target_Rules_Fields {
 		$post_type = $post_type ?: ( $post->post_type ?? 'post' );
 
 		if ( is_array( self::$current_page_data ) && isset( self::$current_page_data[ $post_type ] ) ) {
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 			return apply_filters( 'astra_get_display_posts_by_conditions', self::$current_page_data[ $post_type ], $post_type );
 		}
 
@@ -1246,8 +1251,8 @@ class EASY_EHF_Target_Rules_Fields {
 			if ( false === $posts ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
 				$prepared_sql = $wpdb->prepare( $sql, ...$all_args );
-				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared
-				$posts        = $wpdb->get_results( $prepared_sql );
+				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, PluginCheck.Security.DirectDB.UnescapedDBParameter
+				$posts        = $wpdb->get_results( $prepared_sql ); 
 				wp_cache_set( $cache_key, $posts, '', HOUR_IN_SECONDS );
 			}
 
@@ -1266,6 +1271,7 @@ class EASY_EHF_Target_Rules_Fields {
 			$this->remove_user_rule_posts( $post_type, $option );
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		return apply_filters( 'astra_get_display_posts_by_conditions', self::$current_page_data[ $post_type ], $post_type );
 	}
 

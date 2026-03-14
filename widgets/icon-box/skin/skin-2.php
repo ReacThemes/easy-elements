@@ -1,3 +1,6 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) exit;
+?>
 <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?> eel-info-<?php echo esc_attr($info_skin); ?>">
         <div class="eel-info-heading">
             <?php if ( isset( $settings['icon']['value'] ) && $settings['icon']['value'] ) : ?>
@@ -33,13 +36,13 @@
     
             <?php if ( ! empty( $settings['procs_title'] ) ) :
                 $this->add_inline_editing_attributes( 'procs_title' );
-                $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
+                $easyel_title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
             ?>
-                <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
+                <<?php echo tag_escape( $easyel_title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 echo $this->get_render_attribute_string( 'procs_title' ); ?>>
                     <?php echo wp_kses_post( $settings['procs_title'] ); ?>
-                </<?php echo tag_escape( $title_tag ); ?>>
+                </<?php echo tag_escape( $easyel_title_tag ); ?>>
             <?php endif; ?>
             <?php if ( $settings['icon_direction'] === 'left' || $settings['icon_direction'] === 'right' ) : ?>
                 </div>
@@ -55,14 +58,14 @@
                 <?php echo wp_kses_post( $settings['_description'] ); ?></div>
             <?php endif; ?>
             <?php
-            foreach ( $settings['_features'] as $item ) {
+            foreach ( $settings['_features'] as $easyel_item ) {
                 echo '<div class="feature-item">';
                     \Elementor\Icons_Manager::render_icon(
-                        $item['_feature_icon'],
+                        $easyel_item['_feature_icon'],
                         [ 'aria-hidden' => 'true', 
                         'class'       => 'eel-info-icon' ]
                     );
-                    echo '<span>' . esc_html( $item['_feature'] ) . '</span>';
+                    echo '<span>' . esc_html( $easyel_item['_feature'] ) . '</span>';
                 echo '</div>';
             }
             ?>

@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 class Easyel_FieldManager {
     protected $fields_path;
     protected $registered_types = [];

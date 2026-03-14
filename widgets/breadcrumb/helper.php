@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
  *
  * @return array Array of allowed tags and attributes for SVG
  */
-if (!function_exists('helper_svg_allowed_html')) {
-    function helper_svg_allowed_html() {
+if (!function_exists('easyel_helper_svg_allowed_html')) {
+    function easyel_helper_svg_allowed_html() {
         return array(
             'svg' => array(
                 'xmlns' => true,
@@ -38,8 +38,8 @@ if (!function_exists('helper_svg_allowed_html')) {
     }
 }
 
-if (!function_exists('get_easyel_breadcrumb')) {
-    function get_easyel_breadcrumb(
+if (!function_exists('easyel_get_easyel_breadcrumb')) {
+    function easyel_get_easyel_breadcrumb(
         $custom_title = '',
         $custom_path = '',
         $custom_separator = '',
@@ -170,7 +170,7 @@ if (!function_exists('get_easyel_breadcrumb')) {
         }
 
         // Allowed tags
-        $allowed_tags = array_merge(wp_kses_allowed_html('post'), helper_svg_allowed_html());
+        $allowed_tags = array_merge(wp_kses_allowed_html('post'), easyel_helper_svg_allowed_html());
 
         // Elementor-friendly: return instead of echo
         return '<div class="eel-breadcrumb"><div class="breadcrumb-path">' . wp_kses($output, $allowed_tags) . '</div></div>';

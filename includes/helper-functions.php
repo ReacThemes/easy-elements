@@ -93,7 +93,7 @@ add_action('template_redirect', function(){
 
         if ( !empty($domain) && !empty($base_url) && filter_var($base_url, FILTER_VALIDATE_URL) ) {
             $redirect_url = esc_url_raw($base_url . urlencode($domain));
-            wp_redirect($redirect_url);
+            wp_safe_redirect( $redirect_url );
             exit;
         }
 	}
@@ -258,7 +258,7 @@ function easyel_get_extension_fields() {
     return apply_filters('easyel_extension_fields', $fields);
 }
 
-function sanitize_conditions_array( $conditions ) {
+function easyel_sanitize_conditions_array( $conditions ) {
     if ( ! is_array( $conditions ) ) {
         return [];
     }
@@ -281,7 +281,7 @@ function sanitize_conditions_array( $conditions ) {
 /**
  * Safely decode JSON or return array as-is
  */
-function safe_json_decode( $data ) {
+function easyel_safe_json_decode( $data ) {
     if ( is_string($data) ) {
         $decoded = json_decode($data, true);
         if ( json_last_error() === JSON_ERROR_NONE && is_array($decoded) ) {
@@ -341,6 +341,8 @@ function easyel_translate_hfe_template( $template_id ) {
         }
     }
     if ( has_filter( 'wpml_object_id' ) ) {
+
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $translated = apply_filters( 'wpml_object_id', $template_id, 'ee-elementor-hf', true );
         if ( $translated ) {
             $template_id = $translated;

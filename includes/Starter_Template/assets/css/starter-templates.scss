@@ -1,0 +1,705 @@
+// Variables
+$easyel-tmpl-color-primary: #7455ff;
+$easyel-tmpl-color-secondary: #f6f8fe;
+$easyel-tmpl-color-success: #1a9c3f;
+$easyel-tmpl-color-danger: #d16464;
+$easyel-tmpl-skeleton-bg-light: #f0f0f0;
+$easyel-tmpl-skeleton-bg-medium: #e0e0e0;
+$easyel-tmpl-skeleton-highlight: #ffffff; // The color of the "shimmer" stripe
+$easyel-tmpl-skeleton-border-radius: 4px;
+$easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
+
+// 1. Keyframes Definition for the Shimmer Effect
+@keyframes shimmer {
+  0% {
+    // Start the highlight stripe far off the left
+    background-position: -468px 0;
+  }
+
+  100% {
+    // End the highlight stripe far off the right
+    background-position: 468px 0;
+  }
+}
+
+.notice.easyel-promo-notice {
+  display: none;
+}
+
+.easyel-grid-wrapper {
+
+  // Filter Buttons
+  .easyel-grid-filters {
+    margin-bottom: 25px;
+    text-align: center;
+
+    .easyel-grid-category-filter {
+      ul {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+
+        button {
+          display: inline-block;
+          padding: 8px 18px;
+          background: #f4f4f4;
+          border: 1px solid #e3e3e3;
+          border-radius: 5px;
+          cursor: pointer;
+          font-size: 14px;
+          transition: all 0.25s ease;
+          font-weight: 600;
+
+          &:hover {
+            background: #e8f0ff;
+            border-color: $easyel-tmpl-color-primary;
+            color: $easyel-tmpl-color-primary;
+          }
+
+          &.active {
+            background: $easyel-tmpl-color-primary;
+            border-color: $easyel-tmpl-color-primary;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+
+  // Grid Layout
+  .easyel-grid {
+    display: grid;
+    gap: 20px;
+
+    &.loading:after {
+      content: "Loading...";
+      font-size: 16px;
+      text-align: center;
+      display: block;
+      grid-column: 1 / -1;
+      padding: 15px;
+      color: #777;
+    }
+  }
+
+  // Single Item Card
+  .easyel-item {
+    width: calc((100% / 4) - 35px);
+    margin: 15px;
+    border: 1px solid #eaeaea;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    opacity: 1;
+    transform: scale(1);
+    transition: all .3s cubic-bezier(.25, .1, .25, 1);
+
+    // Isotope-style animation
+    &.hide {
+      opacity: 0;
+      transform: scale(0.85) translateY(15px);
+      pointer-events: none;
+    }
+
+    .easyel-card {
+      display: block;
+      color: #222;
+      text-decoration: none;
+
+      .easyel-thumb {
+        position: relative;
+      }
+
+      .easyel-thumbnail {
+        width: 100%;
+        display: block;
+        border-bottom: 1px solid #eee;
+        object-fit: cover;
+      }
+
+      .easyel-overlay {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s ease-in-out;
+        background-color: rgb(0 0 0 / 84%);
+        gap: 10px;
+
+        .easyel-preview-icon {
+          width: 30px;
+        }
+      }
+
+      .easyel-action-btns {
+        a {
+          text-decoration: none;
+          cursor: pointer;
+          background: $easyel-tmpl-color-primary;
+          border-color: $easyel-tmpl-color-primary;
+          color: #fff;
+          padding: 6px 20px;
+          border-radius: 4px;
+          transition: all 0.25s ease;
+          display: inline-flex;
+          align-items: center;
+          gap: 3px;
+
+          &:hover {
+            background: #e8f0ff;
+            border-color: #e8f0ff;
+            color: $easyel-tmpl-color-primary;
+          }
+        }
+      }
+
+      .easyel-badge {
+        position: absolute;
+        top: -27px;
+        right: -45px;
+        background: green;
+        color: #fff;
+        padding: 35px 4px 10px 10px;
+        rotate: 45deg;
+        width: 100px;
+        height: 58px;
+        text-align: center;
+        font-size: 14px;
+        text-transform: uppercase;
+
+        &.easyel-badge-pro {
+          background: #cd1278;
+          color: #fff;
+        }
+      }
+
+      .easyel-meta {
+        padding: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .easyel-title {
+        font-size: 14px;
+        padding: 12px;
+        text-align: center;
+        font-weight: 600;
+        transition: color 0.2s ease;
+
+        &:hover h4 {
+          color: $easyel-tmpl-color-primary;
+        }
+      }
+
+      .easyel-groups {
+        font-size: 14px;
+      }
+
+    }
+
+    &:hover {
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
+      transform: translateY(-5px);
+
+      .easyel-overlay {
+        opacity: 1;
+      }
+    }
+
+    &.easyel-preloader {
+      background: #f8f8f8;
+      animation: pulse 1.5s infinite;
+      position: relative;
+      transition: none !important;
+
+      .easyel-card {
+        display: block;
+
+        .easyel-thumb {
+          position: relative;
+
+          .easyel-thumb-skeleton {
+            width: 100%;
+            height: 120px;
+            background: #e0e0e0;
+            border-radius: 6px;
+          }
+
+          .easyel-badge-skeleton {
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+            background: #ddd;
+            border-radius: 12px;
+            position: absolute;
+            top: 8px;
+            left: 8px;
+          }
+
+          .easyel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            .easyel-preview-icon-skeleton {
+              width: 24px;
+              height: 24px;
+              background: #ccc;
+              border-radius: 50%;
+              position: absolute;
+              top: 50%;
+              left: 50%;
+              transform: translate(-50%, -50%);
+            }
+          }
+        }
+
+        .easyel-meta {
+          margin-top: 8px;
+
+          .easyel-title-skeleton,
+          .easyel-groups-skeleton {
+            height: 16px;
+            background: #ddd;
+            margin: 8px 0;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+
+    /* Pulse animation */
+    @keyframes pulse {
+      0% {
+        background-color: #eee;
+      }
+
+      50% {
+        background-color: #ddd;
+      }
+
+      100% {
+        background-color: #eee;
+      }
+    }
+  }
+
+
+  // Infinite scroll sentinel space
+  .easyel-load-target {
+    height: 50px;
+    display: block;
+  }
+
+  // Responsive
+  @media (max-width: 1200px) {
+    .easyel-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .easyel-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .easyel-grid {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+}
+
+// template importer
+.easyel-importer-step {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &.easyel-importer-modal-step-3 {
+    .easyel-importer-step-card {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+.easyel-importer-step-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 5px;
+  padding: 40px 45px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  text-align: left;
+
+  input {
+    margin: 0;
+  }
+
+  .easyel-importer-step-title {
+    margin-top: 0px;
+  }
+}
+
+
+.easyel-importer-step-subtext {
+  margin-bottom: 25px;
+  color: #7d7d7d;
+  font-size: 14px;
+}
+
+.easyel-importer-step-group-box {
+  border: 1px solid #ebf0ff;
+  padding: 20px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  background: $easyel-tmpl-color-secondary;
+}
+
+.easyel-importer-required-plugins-list {
+  max-height: 300px;
+  overflow: auto;
+}
+
+.easyel-importer-step-group-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  span {
+    font-size: 13px;
+    color: #9d9d9d;
+  }
+}
+
+.easyel-importer-step-item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+
+    .easyel-importer-step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $easyel-tmpl-color-primary;
+    }
+
+    .easyel-importer-step-status {
+      margin-left: auto;
+      padding: 3px 8px;
+      font-size: 12px;
+      border-radius: 5px;
+
+      &.active {
+        background: #d6f6dd;
+        color: $easyel-tmpl-color-success;
+      }
+    }
+  }
+}
+
+.easyel-importer-step-checkbox-warning {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: $easyel-tmpl-color-danger;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.easyel-importer-step-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.easyel-importer-step-btn-primary {
+  background: $easyel-tmpl-color-primary;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 4px;
+  border: 1px solid $easyel-tmpl-color-primary;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    background: transparent;
+    border: 1px solid$easyel-tmpl-color-primary;
+    color: $easyel-tmpl-color-primary;
+  }
+
+  &:disabled {
+    background: $easyel-tmpl-color-primary;
+    color: #fff;
+    opacity: 0.5;
+  }
+}
+
+.easyel-importer-step-btn-secondary {
+  background: transparent;
+  padding: 10px 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid$easyel-tmpl-color-primary;
+  color: $easyel-tmpl-color-primary;
+  transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
+
+  &:hover {
+    background: $easyel-tmpl-color-primary;
+    border: 1px solid$easyel-tmpl-color-primary;
+    color: #fff;
+  }
+
+  &:disabled {
+    background: transparent;
+    color: #fff;
+    opacity: 0.5;
+  }
+}
+
+.easyel-importer-step-btn-text {
+  background: none;
+  border: none;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #666;
+  cursor: pointer;
+}
+
+.easyel-importer-step-btn-big {
+  width: 100%;
+  padding: 13px 0;
+  font-size: 16px;
+}
+
+.easyel-importer-success-img {
+  width: 150px;
+  margin: 25px 0;
+}
+
+.easyel-importer-step-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #eee;
+  border-radius: 50px;
+  overflow: hidden;
+}
+
+.easyel-importer-step-progress-fill {
+  height: 100%;
+  background: $easyel-tmpl-color-success;
+  transition: width .3s ease;
+}
+
+.easyel-importer-step-progress-text {
+  margin-top: 12px;
+  color: $easyel-tmpl-color-success;
+  font-size: 14px;
+}
+
+#easyel-importer-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  z-index: 100000;
+  display: none;
+}
+
+#easyel-importer-modal .easyel-importer-modal-body {
+  display: block;
+  margin: auto;
+  width: 630px;
+  z-index: 9999;
+  position: relative;
+  border-radius: 5px 5px 5px 5px;
+}
+
+#easyel-importer-modal .easyel-importer-modal-closer {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  height: 35px;
+  width: 35px;
+  border-radius: 50%;
+  background: red;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#easyel-importer-modal .easyel-importer-modal-overlay {
+  position: fixed;
+  z-index: 8888;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #00000096;
+}
+
+#easyel-importer-modal .easyel-importer-modal-content {
+  border-radius: 5px 5px 5px 5px;
+}
+
+#easyel-importer-modal .easyel-importer-modal-content img {
+  max-width: 100%;
+}
+
+
+/* SCSS (Sass) for the Preloader Skeleton with Animation */
+#preloader-skeleton {
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  border: 1px solid $easyel-tmpl-skeleton-bg-medium;
+  border-radius: $easyel-tmpl-skeleton-border-radius;
+  overflow: hidden;
+  opacity: 0.6;
+
+  // 2. The common style for all animated placeholder blocks
+  .skeleton-block {
+    // Base colors
+    background-color: $easyel-tmpl-skeleton-bg-medium;
+    border-radius: $easyel-tmpl-skeleton-border-radius;
+
+    // Gradient used for the moving highlight (the 'shimmer')
+    background-image: linear-gradient(to right,
+        $easyel-tmpl-skeleton-bg-medium 0%, // Base color
+        $easyel-tmpl-skeleton-highlight 20%, // Highlight start
+        $easyel-tmpl-skeleton-bg-medium 40% // Base color again
+      );
+
+    // Initial background size (must be wider than the container)
+    background-size: 468px 100%;
+    background-repeat: no-repeat;
+
+    // Apply the animation
+    animation: shimmer $easyel-tmpl-animation-duration infinite linear;
+  }
+
+  // Header styles (Top bar)
+  .skeleton-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 0 20px;
+    background-color: $easyel-tmpl-skeleton-bg-light;
+    border-bottom: 1px solid $easyel-tmpl-skeleton-bg-medium;
+
+    .skeleton-logo {
+      @extend .skeleton-block;
+      width: 150px;
+      height: 30px;
+    }
+
+    .skeleton-profile {
+      @extend .skeleton-block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+  }
+
+  // Main Content Layout
+  .skeleton-layout-container {
+    display: flex;
+
+    // Sidebar Placeholder
+    .skeleton-sidebar {
+      width: 200px;
+      padding: 15px 10px;
+      background-color: $easyel-tmpl-skeleton-bg-light;
+      border-right: 1px solid $easyel-tmpl-skeleton-bg-medium;
+
+      .skeleton-list-item {
+        @extend .skeleton-block;
+        width: 100%;
+        height: 25px;
+        margin-bottom: 15px;
+
+        &.medium {
+          width: 70%;
+        }
+      }
+    }
+
+    // Main Content Area
+    .skeleton-main-content {
+      flex-grow: 1;
+      padding: 20px;
+
+      .large-top {
+        @extend .skeleton-block;
+        width: 100%;
+        height: 100px;
+        margin-bottom: 20px;
+      }
+
+      .skeleton-grid-row {
+        display: flex;
+        gap: 20px;
+        height: 60px;
+
+        .large-left {
+          @extend .skeleton-block;
+          flex-basis: 65%;
+          height: 100%;
+        }
+
+        .skeleton-stack-right {
+          flex-basis: 35%;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          height: 100%;
+
+          .small-right {
+            @extend .skeleton-block;
+            flex-grow: 1;
+            height: 50%;
+          }
+        }
+      }
+    }
+  }
+}
+
+.easyel-grid-wrapper .easyel-item .easyel-card .easyel-action-btns a.easyel-invalid-license {
+  background: #dc3545;
+  border-color: #dc3545;
+  color: #fff;
+  opacity: .7;
+}

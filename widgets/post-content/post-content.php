@@ -594,6 +594,7 @@ class Easyel_Free_Post_content_Widget extends \Elementor\Widget_Base {
 				}
 			} else {
 
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 				$content = apply_filters( 'the_content', $raw_content );
 			}
 		}

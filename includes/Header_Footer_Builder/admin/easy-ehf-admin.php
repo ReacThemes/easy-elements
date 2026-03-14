@@ -485,7 +485,7 @@ class Easy_EHF_Admin {
 	 */
 	public function easy_template_frontend() {
 		if ( is_singular( 'ee-elementor-hf' ) && ! current_user_can( 'edit_posts' ) ) {
-			wp_redirect( site_url(), 301 );
+			wp_safe_redirect( site_url(), 301 );
 			die;
 		}
 	}
