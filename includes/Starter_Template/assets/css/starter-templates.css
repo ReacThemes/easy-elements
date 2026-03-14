@@ -83,7 +83,8 @@
   width: 100%;
   display: block;
   border-bottom: 1px solid #eee;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .easyel-grid-wrapper .easyel-item .easyel-card .easyel-overlay {
   position: absolute;
@@ -580,4 +581,4 @@
   border-color: #dc3545;
   color: #fff;
   opacity: 0.7;
-}/*# sourceMappingURL=starter-templates.css.map */
+}

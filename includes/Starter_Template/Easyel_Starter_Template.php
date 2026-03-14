@@ -100,7 +100,7 @@ class Easyel_Starter_Template {
 				'import_preview_image_url'   => 'https://market-resized.envatousercontent.com/themeforest.net/files/656808475/preivew.__large_preview.png?auto=format&q=94&cf_fit=crop&gravity=top&h=8000&w=590&s=9ab9ed514569f9dd38979f94e7e8e1ded56408731e5bc311ae1c4b3b20393e7a',
 				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
 				'preview_url'                => 'https://reactheme.com/products/wordpress/logixpress/',
-				'is_pro' => false,     
+				'is_pro' => true,     
 			),
 			array(
 				'import_file_name'           => 'Greenaura',
@@ -1088,7 +1088,6 @@ class Easyel_Starter_Template {
 			'ignore_sticky_posts'    => true,
 			'update_post_term_cache' => false,
 			'update_post_meta_cache' => false,
-			//'orderby'                => 'post_date ID',
 			'orderby' => array(
 				'date' => 'ASC',
 				'ID'   => 'ASC'
@@ -1115,7 +1114,6 @@ class Easyel_Starter_Template {
 			'ignore_sticky_posts'    => true,
 			'update_post_term_cache' => false,
 			'update_post_meta_cache' => false,
-			//'orderby'                => 'post_date ID',
 			'orderby' => array(
 				'date' => 'ASC',
 				'ID'   => 'ASC'
