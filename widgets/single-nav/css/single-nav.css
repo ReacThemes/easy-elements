@@ -176,17 +176,6 @@ body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
   transform: rotate(180deg);
 }
 
-body.sidebar-on-mobile-single-nav-active::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 9998;
-}
-
 .eel-single-nav-list.eel-single-nav-list-mobile li a {
   padding: 10px 0;
 }

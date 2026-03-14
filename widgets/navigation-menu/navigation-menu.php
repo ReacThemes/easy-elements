@@ -646,7 +646,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Normal', 'easy-elements' ),
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => [ 'horizontal' ],
 				],
 			]
 		);
@@ -1023,7 +1023,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => __( 'Dropdown', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => ['horizontal'],
 				],
 			]
 		);
