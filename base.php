@@ -621,6 +621,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Single_Nav_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/single-nav/single-nav.php',
 				'tab'   => 'widget',
+			],
+			'vertical_navigation_menu' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_vertical_Menu_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/vertical-menu/vertical-menu-widget.php',
+				'tab'   => 'widget',
 			]
 		];
 

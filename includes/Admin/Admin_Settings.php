@@ -1080,6 +1080,16 @@ class Admin_Settings {
                 'group'       => 'Header & Footer Widget',
                 'tab' => 'widget',
             ],
+            'vertical_navigation_menu' => [
+                'icon'        => 'easyelIcon-navigation',
+                'title'       => 'Vertical Menu',
+                'description' => 'Vertical Menu.',
+                'demo_url'    => 'https://wpeasyelements.com/vertical-menu/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/vertical-menu/',
+                'is_pro'      => false,
+                'group'       => 'Header & Footer Widget',
+                'tab' => 'widget',
+            ],
             'page_title' => [
                 'icon'        => 'easyelIcon-page-title',
                 'title'       => 'Page Title',

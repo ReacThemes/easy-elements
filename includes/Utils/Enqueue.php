@@ -349,6 +349,9 @@ class Enqueue {
             'eel-single-nav' => [
                 'css' => ['widgets/single-nav/css/single-nav.min.css'],
             ],
+            'eel-vertical-navigation' => [
+                'css' => ['widgets/vertical-menu/css/vertical-menu.min.css'],
+            ],
             'eel-image-before-after' => [
                 'css' => ['widgets/image-comparison/css/image-before-after.min.css'],
                 'js'  => ['widgets/image-comparison/js/event.move.js'],
