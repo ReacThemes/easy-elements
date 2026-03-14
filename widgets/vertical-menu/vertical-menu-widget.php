@@ -1244,7 +1244,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			<ul id="%1$s" class="%2$s">%3$s</ul>
 		</div>';
 
-		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+		if ( !class_exists( 'Easy_Elements_Pro'  ) ) {
 			$submenu_animation =  'eel_animation_slide_down';
 			$submenu_type      =  'eel_hover';
 		} else {

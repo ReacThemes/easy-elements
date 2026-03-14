@@ -27,10 +27,11 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
             $classes[] = 'eel-submenu-vertical';
         }
 
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $class_names = join( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
         $output .= "\n$indent<ul class=\"$class_names\">\n";
     }
-    
+
     public function start_el( &$output, $item, $depth = 0, $args = array(), $id = 0 ) {
 
         $indent = ( $depth > 0 ) ? str_repeat("\t", $depth) : '';
@@ -47,6 +48,7 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
 
         // Menu item classes
         $classes = empty( $item->classes ) ? array() : (array) $item->classes;
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $class_names = esc_attr( implode( ' ', apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item ) ) );
 
         $output .= $indent . '<li id="nav-menu-item-'. $item->ID .'" class="'. $depth_class_names .' '. $class_names .'">';
@@ -104,7 +106,9 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
             $args->before,
             $attributes,
             $args->link_before,
+            // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
             apply_filters(
+                // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
                 'the_title',
                 $menu_item_badge .
                 '<div class="eel-menu-text">
@@ -123,6 +127,7 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
             $args->after
         );
 
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
     }
 }

@@ -166,7 +166,7 @@ class Easyel_Before_After_Widget extends \Elementor\Widget_Base {
         ] );
         ?>
 
-        <div <?php echo $this->get_render_attribute_string( 'wrapper' ); ?>>
+        <div <?php echo $this->get_render_attribute_string( 'wrapper' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
             <?php if ( ! empty( $before_image_url ) ) : ?>
                 <img src="<?php echo esc_url( $before_image_url ); ?>" alt="<?php echo esc_attr__( 'Before', 'easy-elements' ); ?>">
             <?php endif; ?>
