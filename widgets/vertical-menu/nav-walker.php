@@ -3,38 +3,34 @@ if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
     
-    // Sub-menu <ul> শুরু
-public function start_lvl( &$output, $depth = 0, $args = null ) {
-    $indent = str_repeat("\t", $depth);
+    public function start_lvl( &$output, $depth = 0, $args = null ) {
+        $indent = str_repeat("\t", $depth);
 
-    // ১. ডিফল্ট ক্লাস সেট করা
-    $classes = array( 'sub-menu' );
+        $classes = array( 'sub-menu' );
 
-    // ২. $args থেকে submenu_type এবং menu_layout খুঁজে বের করা (অ্যারে বা অবজেক্ট যাই হোক)
-    $submenu_type = '';
-    $menu_layout  = '';
+        $submenu_type = '';
+        $menu_layout  = '';
 
-    if ( is_object( $args ) ) {
-        $submenu_type = isset( $args->submenu_type ) ? $args->submenu_type : '';
-        $menu_layout  = isset( $args->menu_layout ) ? $args->menu_layout : '';
-    } elseif ( is_array( $args ) ) {
-        $submenu_type = isset( $args['submenu_type'] ) ? $args['submenu_type'] : '';
-        $menu_layout  = isset( $args['menu_layout'] ) ? $args['menu_layout'] : '';
-    }
+        if ( is_object( $args ) ) {
+            $submenu_type = isset( $args->submenu_type ) ? $args->submenu_type : '';
+            $menu_layout  = isset( $args->menu_layout ) ? $args->menu_layout : '';
+        } elseif ( is_array( $args ) ) {
+            $submenu_type = isset( $args['submenu_type'] ) ? $args['submenu_type'] : '';
+            $menu_layout  = isset( $args['menu_layout'] ) ? $args['menu_layout'] : '';
+        }
 
-    // ৩. ক্লাসগুলো অ্যারেতে পুশ করা
-    if ( ! empty( $submenu_type ) ) {
-        $classes[] = esc_attr( $submenu_type );
+        if ( ! empty( $submenu_type ) ) {
+            $classes[] = esc_attr( $submenu_type );
+        }
+        
+        if ( $menu_layout === 'vertical' ) {
+            $classes[] = 'eel-submenu-vertical';
+        }
+
+        $class_names = join( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
+        $output .= "\n$indent<ul class=\"$class_names\">\n";
     }
     
-    if ( $menu_layout === 'vertical' ) {
-        $classes[] = 'eel-submenu-vertical';
-    }
-
-    // ৪. ফিল্টার অ্যাপ্লাই করে আউটপুট তৈরি
-    $class_names = join( ' ', apply_filters( 'nav_menu_submenu_css_class', $classes, $args, $depth ) );
-    $output .= "\n$indent<ul class=\"$class_names\">\n";
-}
     public function start_el( &$output, $item, $depth = 0, $args = array(), $id = 0 ) {
 
         $indent = ( $depth > 0 ) ? str_repeat("\t", $depth) : '';

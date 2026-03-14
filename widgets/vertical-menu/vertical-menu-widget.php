@@ -157,18 +157,41 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			]
 		);
 
+		$menutype = [
+			'eel_click' => __( 'Click', 'easy-elements' ),
+			'eel_hover' => __( 'Hover', 'easy-elements' ),
+		];
+
+		if ( ! apply_filters('easyel/pro_enabled', false) ) {
+            $menutype['eel_click']   = __('Click (Pro)', 'easy-elements');
+        }
+
 		$this->add_control(
 			'submenu_type',
 			[
 				'label'        => __( 'Dropdown Type', 'easy-elements' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'eel_hover',
-				'options'      => [
-					'eel_click' => __( 'Click', 'easy-elements' ),
-					'eel_hover' => __( 'Hover', 'easy-elements' ),
-				],
+				'options'      =>  $menutype,
 			]
 		);
+
+		$animationOptions = [
+			'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
+			'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
+			'eel_animation_fade' => __( 'Animation Fade', 'easy-elements' ),
+			'eel_animation_right' => __( 'Animation Right', 'easy-elements' ),
+			'eel_animation_left' => __( 'Animation Left', 'easy-elements' ),
+			'eel_animation_zoom' => __( 'Animation Zoom', 'easy-elements' ),
+		];
+
+		if ( ! apply_filters('easyel/pro_enabled', false) ) {
+            $animationOptions['eel_animation_slide_up']   = __('Animation Up (Pro)', 'easy-elements');
+            $animationOptions['eel_animation_fade']     = __('Animation Fade (Pro)', 'easy-elements');
+            $animationOptions['eel_animation_right']     = __('Animation Right (Pro)', 'easy-elements');
+            $animationOptions['eel_animation_left']     = __('Animation Left (Pro)', 'easy-elements');
+            $animationOptions['eel_animation_zoom']     = __('Animation Zoom (Pro)', 'easy-elements');
+        }
 
 		$this->add_control(
 			'submenu_animation',
@@ -176,14 +199,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 				'label'        => __( 'Dropdown Animation', 'easy-elements' ),
 				'type'         => Controls_Manager::SELECT,
 				'default'      => 'eel_animation_slide_down',
-				'options'      => [
-					'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
-					'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
-					'eel_animation_fade' => __( 'Animation Fade', 'easy-elements' ),
-					'eel_animation_right' => __( 'Animation Right', 'easy-elements' ),
-					'eel_animation_left' => __( 'Animation Left', 'easy-elements' ),
-					'eel_animation_zoom' => __( 'Animation Zoom', 'easy-elements' ),
-				],
+				'options'      => $animationOptions,
 				'condition' => [
 					'submenu_type' => 'eel_hover',
 				]
@@ -1228,8 +1244,14 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			<ul id="%1$s" class="%2$s">%3$s</ul>
 		</div>';
 
-		$submenu_animation = ! empty( $settings['submenu_animation'] ) ? $settings['submenu_animation'] : '';
-		$submenu_type      = ! empty( $settings['submenu_type'] ) ? $settings['submenu_type'] : 'eel_hover';
+		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+			$submenu_animation =  'eel_animation_slide_down';
+			$submenu_type      =  'eel_hover';
+		} else {
+			$submenu_animation = ! empty( $settings['submenu_animation'] ) ? $settings['submenu_animation'] : '';
+			$submenu_type      = ! empty( $settings['submenu_type'] ) ? $settings['submenu_type'] : 'eel_hover';
+		}
+
 		$args = [
 			'echo'        => false,
 			'menu'        => $settings['menu'],					
