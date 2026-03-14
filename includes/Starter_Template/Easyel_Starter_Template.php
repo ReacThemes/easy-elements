@@ -93,7 +93,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Nexora',
 				'categories'                 => array( 'Nexora' ),
-				'default_homepage'           => 'Nexora',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/nexora/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/nexora/settings.json',
@@ -105,7 +105,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Autova',
 				'categories'                 => array( 'Autova' ),
-				'default_homepage'           => 'Autova',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/autova/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/autova/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/autova/settings.json',
@@ -117,7 +117,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Finexa',
 				'categories'                 => array( 'Finexa' ),
-				'default_homepage'           => 'Finexa',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/finexa/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/finexa/settings.json',
@@ -129,7 +129,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Formlab',
 				'categories'                 => array( 'Formlab' ),
-				'default_homepage'           => 'Formlab',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/formlab/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/formlab/settings.json',
@@ -141,7 +141,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Growlio',
 				'categories'                 => array( 'Growlio' ),
-				'default_homepage'           => 'Growlio',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growlio/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growlio/settings.json',
@@ -153,7 +153,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Growzen',
 				'categories'                 => array( 'Growzen' ),
-				'default_homepage'           => 'Growzen',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growzen/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growzen/settings.json',
@@ -165,7 +165,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Lawvista',
 				'categories'                 => array( 'Lawvista' ),
-				'default_homepage'           => 'Lawvista',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/lawvista/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/lawvista/settings.json',
@@ -177,7 +177,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Linecraft',
 				'categories'                 => array( 'Linecraft' ),
-				'default_homepage'           => 'Linecraft',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/linecraft/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/linecraft/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/linecraft/settings.json',
@@ -189,7 +189,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Novadigital',
 				'categories'                 => array( 'Novadigital' ),
-				'default_homepage'           => 'Novadigital',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/novadigital/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/novadigital/settings.json',
@@ -201,7 +201,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Orbit',
 				'categories'                 => array( 'Orbit' ),
-				'default_homepage'           => 'Orbit',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/orbit/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/orbit/settings.json',
@@ -213,7 +213,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Securelife',
 				'categories'                 => array( 'Securelife' ),
-				'default_homepage'           => 'Securelife',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/securelife/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/securelife/settings.json',
@@ -225,7 +225,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Seocore',
 				'categories'                 => array( 'Seocore' ),
-				'default_homepage'           => 'Seocore',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/seocore/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/seocore/settings.json',
@@ -237,7 +237,7 @@ class Easyel_Starter_Template {
 			array(
 				'import_file_name'           => 'Velowash',
 				'categories'                 => array( 'Velowash' ),
-				'default_homepage'           => 'Velowash',
+				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/velowash/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/velowash/settings.json',
