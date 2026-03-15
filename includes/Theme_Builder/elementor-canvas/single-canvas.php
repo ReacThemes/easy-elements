@@ -33,6 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	do_action( 'elementor/page_templates/canvas/before_content' );
 
 	while ( have_posts() ) :
@@ -51,6 +52,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	do_action( 'elementor/page_templates/canvas/after_content' );
 
 	wp_footer();

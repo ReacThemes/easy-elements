@@ -646,7 +646,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => __( 'Normal', 'easy-elements' ),
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => [ 'horizontal' ],
 				],
 			]
 		);
@@ -1023,7 +1023,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => __( 'Dropdown', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'layout' => 'horizontal',
+					'layout' => ['horizontal'],
 				],
 			]
 		);
@@ -1633,7 +1633,8 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 	$enablePadding = isset($settings['disable_top_padding']) && 'yes' === $settings['disable_top_padding'];
 
 	if ( isset( $settings['enable_sticky_header'] ) && 'yes' === $settings['enable_sticky_header'] ) {
-		$GLOBALS['eel_force_sticky_header'] = true;
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+		$GLOBALS['eel_force_sticky_header'] = true;  // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 		wp_enqueue_script(
 			'eel-sticky-header',
 			plugin_dir_url( dirname( dirname( __FILE__ ) ) ) . 'widgets/navigation-menu/js/eel-sticky-header.js',

@@ -37,11 +37,14 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		}
 		if ( $is_last_item && $menu_last_item_setting === 'cta' ) $classes[] = 'last-item';
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$filtered_classes = apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth );
 		if ( ! is_array( $filtered_classes ) ) $filtered_classes = array_filter( $classes );
 		
-
+		
 		$class_names = ' class="' . esc_attr( join( ' ', $filtered_classes ) ) . $submenu . ' eel-creative-menu"';
+
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$value = apply_filters( 'nav_menu_li_values', $value );
 
 		$output .= $indent . '<li id="menu-item-' . $item->ID . '"' . $value . $class_names . '>';
@@ -68,6 +71,7 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 			$item_output .= in_array( 'current-menu-item', $classes ) ? ' class="eel-sub-menu-item eel-sub-menu-item-active"' : ' class="eel-sub-menu-item"';
 		}
 		$item_output .= '>';
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$item_output .= $args->link_before . apply_filters( 'the_title', $item->title, $item->ID ) . $args->link_after;
 		$item_output .= '</a>';
 		$item_output .= $args->after;
@@ -88,6 +92,7 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 			}
 		}
 
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		$output .= apply_filters( 'walker_nav_menu_start_el', $item_output, $item, $depth, $args );
 	}
 

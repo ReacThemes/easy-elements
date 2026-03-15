@@ -5,6 +5,8 @@ use Elementor\Controls_Manager;
 use Elementor\Control_Media;
 use Elementor\Group_Control_Background;
 
+if ( ! defined( 'ABSPATH' ) ) exit;
+
 class GlobalJarallax {
 
     private static $instance = null;

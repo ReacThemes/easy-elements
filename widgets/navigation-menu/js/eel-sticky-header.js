@@ -3,7 +3,8 @@
 		var header = $('header.easy-site-header');
 		var page = $('#page');
 		var topbar = $('.entro-topbar-sticky-hide-yes');
-		var isFixedHeader = $('body').hasClass('easyel-fixed-header');
+		//var isFixedHeader = $('body').hasClass('easyel-fixed-header, rivora-sidebar-menu');
+		var isFixedHeader = $('body').is('.easyel-fixed-header, .rivora-sidebar-menu');
 
 		if (!header.length || !page.length) {
 			return;

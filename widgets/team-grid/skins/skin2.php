@@ -44,10 +44,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     </div>
                                 <?php endif;?>
                                 <ul>
-                                    <?php foreach (  $settings['social_links'] as $item ):?>
+                                    <?php foreach (  $settings['social_links'] as $easyel_item ):?>
                                         <li>
-                                            <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
-                                                <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                            <a href="<?php echo esc_attr( $easyel_item['link_url']['url'] )?>">
+                                                <?php \Elementor\Icons_Manager::render_icon( $easyel_item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                                             </a>
                                         </li>
                                     <?php endforeach; ?>
@@ -76,10 +76,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                             </div>
                         <?php endif;?>
                         <ul>
-                            <?php foreach (  $settings['social_links'] as $item ):?>
+                            <?php foreach (  $settings['social_links'] as $easyel_item ):?>
                                 <li>
-                                    <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
-                                        <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                    <a href="<?php echo esc_attr( $easyel_item['link_url']['url'] )?>">
+                                        <?php \Elementor\Icons_Manager::render_icon( $easyel_item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                                     </a>
                                 </li>
                             <?php endforeach; ?>
@@ -101,10 +101,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                     </div>
                 <?php endif;?>
                 <ul>
-                    <?php foreach (  $settings['social_links'] as $item ):?>
+                    <?php foreach (  $settings['social_links'] as $easyel_item ):?>
                         <li>
-                            <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
-                                <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                            <a href="<?php echo esc_attr( $easyel_item['link_url']['url'] )?>">
+                                <?php \Elementor\Icons_Manager::render_icon( $easyel_item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                             </a>
                         </li>
                     <?php endforeach; ?>

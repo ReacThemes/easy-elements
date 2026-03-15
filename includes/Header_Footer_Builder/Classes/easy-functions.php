@@ -10,6 +10,7 @@ use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Element
  */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_easy_header_enabled() {
 	$header_id = Easy_Header_Footer_Elementor::get_settings( 'type_header', '' );
 	$status    = false;
@@ -18,6 +19,7 @@ function ee_easy_header_enabled() {
 		$status = true;
 	}
 
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'ee_easy_header_enabled', $status );
 }
 
@@ -27,6 +29,7 @@ function ee_easy_header_enabled() {
  * @since 1.0.0
  * @return bool True if footer is enabled, false otherwise.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_easy_footer_enabled() {
 	$footer_id = Easy_Header_Footer_Elementor::get_settings( 'type_footer', '' );
 	$status    = false;
@@ -35,6 +38,7 @@ function ee_easy_footer_enabled() {
 		$status = true;
 	}
 
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'ee_easy_footer_enabled', $status );
 }
 
@@ -44,6 +48,7 @@ function ee_easy_footer_enabled() {
  * @since 1.0.0
  * @return string|false Header ID if set, otherwise false.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function get_ee_easy_header_id() {
 	$header_id = Easy_Header_Footer_Elementor::get_settings( 'type_header', '' );
 
@@ -51,6 +56,7 @@ function get_ee_easy_header_id() {
 		$header_id = false;
 	}
 
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'get_ee_easy_header_id', $header_id );
 }
 
@@ -60,13 +66,14 @@ function get_ee_easy_header_id() {
  * @since 1.0.0
  * @return string|false Footer ID if set, otherwise false.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function get_ee_easy_footer_id() {
 	$footer_id = Easy_Header_Footer_Elementor::get_settings( 'type_footer', '' );
 
 	if ( '' === $footer_id ) {
 		$footer_id = false;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'get_ee_easy_footer_id', $footer_id );
 }
 
@@ -76,8 +83,10 @@ function get_ee_easy_footer_id() {
  * @since 1.0.0
  * @return void
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_hfe_render_header() {
 
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	if ( false == apply_filters( 'enable_ee_hfe_render_header', true ) ) {
 		return;
 	}
@@ -100,8 +109,10 @@ function ee_hfe_render_header() {
  * @since 1.0.0
  * @return void
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_hfe_render_footer() {
 
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	if ( false == apply_filters( 'enable_ee_hfe_render_footer', true ) ) {
 		return;
 	}
@@ -119,6 +130,7 @@ function ee_hfe_render_footer() {
  * @since 1.0.0
  * @return string|false Before-header ID if set, otherwise false.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function hfe_get_before_header_id() {
 
 	$before_header_id = Easy_Header_Footer_Elementor::get_settings( 'type_before_header', '' );
@@ -126,7 +138,7 @@ function hfe_get_before_header_id() {
 	if ( '' === $before_header_id ) {
 		$before_header_id = false;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'get_hfe_before_header_id', $before_header_id );
 }
 
@@ -136,6 +148,7 @@ function hfe_get_before_header_id() {
  * @since 1.0.0
  * @return string|false Before-footer ID if set, otherwise false.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_hfe_get_before_footer_id() {
 
 	$before_footer_id = Easy_Header_Footer_Elementor::get_settings( 'type_before_footer', '' );
@@ -143,7 +156,7 @@ function ee_hfe_get_before_footer_id() {
 	if ( '' === $before_footer_id ) {
 		$before_footer_id = false;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'get_hfe_before_footer_id', $before_footer_id );
 }
 
@@ -153,6 +166,7 @@ function ee_hfe_get_before_footer_id() {
  * @since 1.0.0
  * @return bool True if before-header is enabled, false otherwise.
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function hfe_is_before_header_enabled() {
 
 	$before_header_id = Easy_Header_Footer_Elementor::get_settings( 'type_before_header', '' );
@@ -161,11 +175,11 @@ function hfe_is_before_header_enabled() {
 	if ( '' !== $before_header_id ) {
 		$status = true;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'hfe_before_header_enabled', $status );
 }
 
-
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_hfe_is_before_footer_enabled() {
 
 	$before_footer_id = Easy_Header_Footer_Elementor::get_settings( 'type_before_footer', '' );
@@ -174,7 +188,7 @@ function ee_hfe_is_before_footer_enabled() {
 	if ( '' !== $before_footer_id ) {
 		$status = true;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'hfe_before_footer_enabled', $status );
 }
 
@@ -184,8 +198,9 @@ function ee_hfe_is_before_footer_enabled() {
  * @since 1.0.0
  * @return void
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_render_before_header() {
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	if ( false == apply_filters( 'enable_hfe_render_before_header', true ) ) {
 		return;
 	}
@@ -204,8 +219,9 @@ function ee_render_before_header() {
  * @since 1.0.0
  * @return void
  */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function ee_hfe_render_before_footer() {
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	if ( false == apply_filters( 'enable_ee_hfe_render_before_footer', true ) ) {
 		return;
 	}
@@ -231,7 +247,7 @@ function easyel_get_after_header_id() {
 	if ( '' === $after_header_id ) {
 		$after_header_id = false;
 	}
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	return apply_filters( 'get_hfe_after_header_id', $after_header_id );
 }
 
@@ -244,13 +260,12 @@ function easyel_after_header_enabled() {
 	if ( '' !== $after_header_id ) {
 		$status = true;
 	}
-
 	return apply_filters( 'easyel_after_header_enabled', $status );
 }
 
 
 function easyel_render_after_header() {
-
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	if ( false === apply_filters( 'enable_easyel_render_after_header', true ) ) {
 		return;
 	}

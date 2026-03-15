@@ -1,24 +1,24 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-$tab_slug = isset($current_tab) ? $current_tab : 'user_data';
+$easyel_tab_slug = isset($current_tab) ? $current_tab : 'user_data';
 
 
 // assume this file is in the plugin root and fields/ is sibling
 include EASYELEMENTS_DIR_PATH . "includes/Admin/settings-framework/init.php";
-$fields_dir = __DIR__ . '../settings-framework/fields';
+$easyel_fields_dir = __DIR__ . '../settings-framework/fields';
 
-$fm = new Easyel_FieldManager($fields_dir);
+$easyel_fm = new Easyel_FieldManager($easyel_fields_dir);
 
 
-$settings = get_option('easy_element_user_data', []);
-$settings_sections = [
+$easyel_settings = get_option('easy_element_user_data', []);
+$easyel_settings_sections = [
     [
         'id' => 'social_feeds',
         'label' => 'Social Feeds',
     ],
 ];
-$settings_fields = [
+$easyel_settings_fields = [
     [   
         'section_id' => 'social_feeds',
         'id' => 'fb_config',
@@ -29,7 +29,7 @@ $settings_fields = [
             [ 'id' => 'page_id', 'name' => 'page_id', 'type' => 'text', 'default' => '', 'placeholder' => 'Page ID' ],
             [ 'id' => 'page_access_token', 'name' => 'page_access_token', 'type' => 'text', 'default' => '', 'class' => 'w-100', 'placeholder' => 'Page Access Token' ],
         ],
-        'value' => !empty($settings['fb_config']) ? $settings['fb_config'] : [],
+        'value' => !empty($easyel_settings['fb_config']) ? $easyel_settings['fb_config'] : [],
         'default' => '',
     ],
     [   
@@ -42,7 +42,7 @@ $settings_fields = [
             [ 'id' => 'username', 'name' => 'username', 'type' => 'text', 'default' => '', 'placeholder' => 'easy_elements' ],
             [ 'id' => 'page_access_token', 'name' => 'page_access_token', 'type' => 'text', 'default' => '', 'class' => 'w-100', 'placeholder' => 'Access Token' ],
         ],
-        'value' => !empty($settings['insta_config']) ? $settings['insta_config'] : [],
+        'value' => !empty($easyel_settings['insta_config']) ? $easyel_settings['insta_config'] : [],
         'default' => '',
     ],
 ];
@@ -56,23 +56,23 @@ $settings_fields = [
     </div>
    <form id="easyel-settings-form" class="easyel-settings-wrapper">
         <div class="easyel-settings-fields">
-            <?php foreach ( $settings_sections as $section ) : ?>
-                <div class="easyel-settings-section" id="section-<?php echo esc_attr($section['id']); ?>">
-                    <h3 class="easyel-section-title"><?php echo esc_html( $section['label'] ); ?></h3>
+            <?php foreach ( $easyel_settings_sections as $easyel_section ) : ?>
+                <div class="easyel-settings-section" id="section-<?php echo esc_attr($easyel_section['id']); ?>">
+                    <h3 class="easyel-section-title"><?php echo esc_html( $easyel_section['label'] ); ?></h3>
 
-                    <?php foreach ( $settings_fields as $field ) : 
-                        if($field['section_id'] !== $section['id']) continue;
+                    <?php foreach ( $easyel_settings_fields as $easyel_field ) : 
+                        if($easyel_field['section_id'] !== $easyel_section['id']) continue;
                     ?>
                         
                         <?php
                         // Fields Group
-                        if ($field['type'] === 'fields_group') {
+                        if ($easyel_field['type'] === 'fields_group') {
                         ?>
                             <div class="easyel-settings-field">
-                                <div class="easyel-settings-field-label"><?php echo esc_html($field['label']); ?></div>
+                                <div class="easyel-settings-field-label"><?php echo esc_html($easyel_field['label']); ?></div>
                                 <div class="easyel-settings-field-inputs">
                                     <div class="easyel-settings-field-input-wrapper">
-                                        <?php $fm->render_fields_group($field, $settings); ?>
+                                        <?php $easyel_fm->render_fields_group($easyel_field, $easyel_settings); ?>
                                     </div>
                                 </div>
                             </div>
@@ -80,15 +80,15 @@ $settings_fields = [
                         } else {
                             
                             //  Single Field Support
-                            $name = $field['name'];
-                            $value = $settings[$name] ?? ($field['default'] ?? '');
-                            $field['full_name'] = $name;
+                            $easyel_name = $easyel_field['name'];
+                            $easyel_value = $easyel_settings[$easyel_name] ?? ($easyel_field['default'] ?? '');
+                            $easyel_field['full_name'] = $easyel_name;
                         ?>
                             <div class="easyel-settings-field">
-                                <div class="easyel-settings-field-label"><?php echo esc_html($field['label']); ?></div>
+                                <div class="easyel-settings-field-label"><?php echo esc_html($easyel_field['label']); ?></div>
                                 <div class="easyel-settings-field-inputs">
                                     <div class="easyel-settings-field-input-wrapper">
-                                        <?php $fm->render_field($field, $value, ['name'=>$name, 'settings'=>$settings]); ?>
+                                        <?php $easyel_fm->render_field($easyel_field, $easyel_value, ['name'=>$easyel_name, 'settings'=>$easyel_settings]); ?>
                                     </div>
                                 </div>
                             </div>

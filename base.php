@@ -238,6 +238,7 @@ final class Easyel_Elements_Elementor_Extension {
 
 		if ( did_action( 'elementor/loaded' ) ) {
 			\Easyel\EasyElements\Template_Library\Easyel_Templates_Library::get_instance();	
+			\Easyel\EasyElements\Starter_Template\Easyel_Starter_Template::get_instance();	
 			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::get_instance();
 		}
 
@@ -513,6 +514,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/domain-search/domain-search.php',
 				'tab'   => 'widget'
 			],
+			'image_comparison' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Before_After_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/image-comparison/img-before-after.php',
+				'tab'   => 'widget'
+			],
 			'easy_offcanvas' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Offcanvas_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/offcanvas/offcanvas.php',
@@ -616,6 +622,11 @@ final class Easyel_Elements_Elementor_Extension {
 			'single_navigation_menu' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Single_Nav_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/single-nav/single-nav.php',
+				'tab'   => 'widget',
+			],
+			'vertical_navigation_menu' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_vertical_Menu_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/vertical-menu/vertical-menu-widget.php',
 				'tab'   => 'widget',
 			]
 		];

@@ -1,3 +1,8 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 <div class="grid-item <?php echo esc_attr( $settings['team_skin'] )?>">
     <div class="ee--team-img">
         <?php if ( $action_type === 'link' && $link ) : ?>
@@ -52,10 +57,10 @@
                         </div>
                     <?php endif;?>
                     <ul>
-                        <?php foreach (  $settings['social_links'] as $item ):?>
+                        <?php foreach (  $settings['social_links'] as $easyel_item ):?>
                             <li>
-                                <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
-                                    <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                                <a href="<?php echo esc_attr( $easyel_item['link_url']['url'] )?>">
+                                    <?php \Elementor\Icons_Manager::render_icon( $easyel_item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                                 </a>
                             </li>
                         <?php endforeach; ?>
@@ -76,10 +81,10 @@
                     </div>
                 <?php endif;?>
                 <ul>
-                    <?php foreach (  $settings['social_links'] as $item ):?>
+                    <?php foreach (  $settings['social_links'] as $easyel_item ):?>
                         <li>
-                            <a href="<?php echo esc_attr( $item['link_url']['url'] )?>">
-                                <?php \Elementor\Icons_Manager::render_icon( $item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
+                            <a href="<?php echo esc_attr( $easyel_item['link_url']['url'] )?>">
+                                <?php \Elementor\Icons_Manager::render_icon( $easyel_item['icon'], [ 'aria-hidden' => 'true' ] ); ?>
                             </a>
                         </li>
                     <?php endforeach; ?>

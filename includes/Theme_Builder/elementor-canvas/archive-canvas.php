@@ -30,6 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	 *
 	 * @since 1.0.0
 	 */
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	do_action( 'elementor/page_templates/canvas/before_content' );
 
     	do_action( 'easyel_builder_archive_content' );
@@ -44,6 +45,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     	 *
     	 * @since 1.0.0
     	 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
     	do_action( 'elementor/page_templates/canvas/after_content' );
 
     	wp_footer();

@@ -1,3 +1,7 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) exit;
+?>
+
 <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?> eel-info-<?php echo esc_attr($info_skin); ?>">
         <?php if ( isset( $settings['icon']['value'] ) && $settings['icon']['value'] ) : ?>
             <span class="eel-icon">
@@ -32,13 +36,13 @@
 
         <?php if ( ! empty( $settings['procs_title'] ) ) :
             $this->add_inline_editing_attributes( 'procs_title' );
-            $title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
+            $easyel_title_tag = isset( $settings['title_tag'] ) ? esc_attr( $settings['title_tag'] ) : 'h3'; 
         ?>
-            <<?php echo tag_escape( $title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
+            <<?php echo tag_escape( $easyel_title_tag ); ?> class="icon-box-title elementor-inline-editing" <?php 
             // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo $this->get_render_attribute_string( 'procs_title' ); ?>>
                 <?php echo wp_kses_post( $settings['procs_title'] ); ?>
-            </<?php echo tag_escape( $title_tag ); ?>>
+            </<?php echo tag_escape( $easyel_title_tag ); ?>>
         <?php endif; ?>
 
 

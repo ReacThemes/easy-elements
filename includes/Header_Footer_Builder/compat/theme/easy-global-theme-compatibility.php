@@ -116,6 +116,7 @@ class EASY_EHF_Theme_Compatibility {
 
 		if ( ! did_action( 'wp_body_open' ) ) {
 			echo '<div class="force-stretched-header">';
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 			do_action( 'hfe_fallback_header' );
 			echo '</div>';
 		}

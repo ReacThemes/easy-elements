@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 function easyel_field_group($field, $settings){
     echo '<div class="easyel-settings-field-group">';
     foreach($field['options'] as $sub){
