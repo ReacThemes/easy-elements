@@ -703,3 +703,9 @@ $easyel-tmpl-animation-duration: 1.5s; // How long one animation cycle takes
   color: #fff;
   opacity: .7;
 }
+
+.easyel-card .easyel-thumbnail,
+.easyel-pro-feature {
+    height: 250px;
+    object-fit: cover;
+}
