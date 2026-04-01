@@ -82,7 +82,7 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                         <i class="easyelIcon-monitor"></i>
                                         <?php esc_html_e('Demo', 'easy-elements'); ?>
                                     </a>
-                                    <a href="<?php echo esc_url($easyel_data['demo_url']); ?>" target="_blank" rel="noopener noreferrer">
+                                    <a href="<?php echo esc_url($easyel_data['docs_url']); ?>" target="_blank" rel="noopener noreferrer">
                                         <i class="easyelIcon-document"></i>
                                         <?php esc_html_e('Doc', 'easy-elements'); ?>
                                     </a>

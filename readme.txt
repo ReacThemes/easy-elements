@@ -1,10 +1,10 @@
 === Easy Elements for Elementor - Addons & Website Templates ===
 Contributors: themewant
-Tags: elementor, elementor widgets, custom elements,elementor addons,page builder
+Tags: elementor, elementor widgets, custom elements, elementor addons, page builder
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ Modern Elementor Addons: A lightweight, powerful addon with beautifully designed
 Beyond widgets, Easy Elements includes **ready-made page templates**, a full **Header & Footer Builder**, and a flexible **Theme Builder** that lets you design your entire site—from single posts to archive pages—with ease. Whether you're crafting a landing page, a business website, or a creative portfolio, Easy Elements empowers you with fast, lightweight, and intuitive tools to build professional layouts that stand out.
 
 
-<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Docs</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Get Pro</a> | <a href="https://themewant.com/support/" target="_blank">Support</a> | <a href="https://www.facebook.com/groups/easyelementsforelementor/" target="_blank">FacebookGroup</a>
+<a href="https://wpeasyelements.com/" target="_blank">Live Demo</a> | <a href="https://wpeasyelements.com/docs/" target="_blank">Docs</a> | <a href="https://wpeasyelements.com/pricing/" target="_blank">Get Pro</a> | <a href="https://themewant.com/support/" target="_blank">Support</a> | <a href="https://www.facebook.com/groups/easyelementsforelementor/" target="_blank">Facebook Group</a>
 
 
 https://www.youtube.com/watch?v=ZyPREswphJo
@@ -43,7 +43,7 @@ Fully compatible with both Elementor Free and Pro for a seamless building experi
 
 ### Ideal for developers and designers who want to save time and stay in control.
 
-### 70+ Free & Pro Elementor Addons — and Counting
+### 90+ Free & Pro Elementor Addons — and Counting
 
 Get access to 90+ beautifully designed, high-impact widgets that elevate your Elementor design capabilities.
 
@@ -62,13 +62,13 @@ Get access to 90+ beautifully designed, high-impact widgets that elevate your El
 12. [Video](https://wpeasyelements.com/video/) - Showcase your video with Easy Elements
 13. [Pricing Table](https://wpeasyelements.com/pricing-table/) - Create clean and modern pricing table with titles, descriptions, and prices.
 14. [Service List](https://wpeasyelements.com/docs/service-list/) - Create clean and modern service list with titles, descriptions and button.
-15. [Social Share](https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link) - Design beautiful info boxs from predefined styles
+15. [Social Share](https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link) - Design beautiful info boxes from predefined styles
 16. [Breadcrumb](https://wpeasyelements.com/breadcrumb) - Enhance navigation on your WordPress site with the breadcrumb widget.
 17. [Simple Gallery](https://wpeasyelements.com/simple-gallery/) - Visualize your workflow beautifully! Create sleek Simple Gallery in WordPress to highlight every step of your service or project journey with icons, titles, and smooth animations all with Easy Elements.
 18. [Social Icon](https://wpeasyelements.com/social-icon/) - Boost visibility with quick, one-click social sharing.
 19. [Offcanvas](https://wpeasyelements.com/offcanvas/) - Add modern off-canvas panels to your WordPress site for menus, sidebars, or extra content.
 20. [Site Logo](https://wpeasyelements.com/site-logo/) - You can show your site logo easily
-21. [Simple Search](https://wpeasyelements.com/search/) - Add your site search any where
+21. [Simple Search](https://wpeasyelements.com/search/) - Add your site search anywhere
 22. [Process Grid](https://wpeasyelements.com/process-grid/) - Create clean and modern process grid with titles, descriptions and button. 
 23. [Process List](https://wpeasyelements.com/process-list/) - Create clean and modern process grid with titles, descriptions and button. 
 24. [Scroll Top](https://wpeasyelements.com/docs/scroll-to-top/) - You can display a Scroll to Top button
@@ -89,8 +89,8 @@ Extensions (Free):
 
 ### More Elements on [Premium Version](https://wpeasyelements.com/pricing) 
 
-1. [Clients Logo Slider](https://wpeasyelements.com/clients-logo-slider/) - The Logo Slider plugin makes it easy to showcase client, sponsor, or partner logos in a clean, responsive grid.
-2. [Advanced Tab](https://wpeasyelements.com/advanced-tab/) -Design stylish, eye-catching Tab effortlessly with Easy Elements. 
+1. [Clients Logo Slider](https://wpeasyelements.com/clients-logo-slider/) - The Logo Slider plugin makes it easy to showcase client, sponsor, or partner logos in a clean, responsive slider.
+2. [Advanced Tab](https://wpeasyelements.com/advanced-tab/) - Design stylish, eye-catching Tab effortlessly with Easy Elements. 
 3. [Testimonial Slider](https://wpeasyelements.com/testimonials-slider/) - Share customer reviews with sliders view
 4. [Image Carousel](https://wpeasyelements.com/docs/image-carousel) - Display your images beautifully with a fully customizable, smooth, and responsive carousel.
 5. [Reveal Image](https://wpeasyelements.com/reveal-image/) - Reveal Animation applies only to images — adding motion and impact without affecting text or other content
@@ -117,8 +117,8 @@ Extensions (Free):
 
 Extensions (Pro):
 
-1. [Magic Cursor](https://wpeasyelements.com/parallax-scrolling/) - Add creative parallax effects to your content
-2. [Sticky Elements](https://wpeasyelements.com/sticky-elements/) - Add animated particle effects to your content
+1. [Magic Cursor](https://wpeasyelements.com/parallax-scrolling/) - Add a custom animated cursor effect to your website
+2. [Sticky Elements](https://wpeasyelements.com/sticky-elements/) - Make any element stick on scroll for better navigation
 3. [Cursor Hover Effect](https://wpeasyelements.com/cursor-hover-effect/) 
 4. [Cursor Move Effect](https://wpeasyelements.com/extensions/cursor-move-effect/)
 5. [ScrollTrigger](https://wpeasyelements.com/extensions/scroll-trigger/)- Animate on Scroll Like a Pro
@@ -129,6 +129,7 @@ Extensions (Pro):
 10. [Dynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
 11. [Scroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
 12. [Global Badge](https://wpeasyelements.com/extensions/global-badge/) - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
+13. [Popup Builder](https://wpeasyelements.com/extensions/popup-builder/) - Create fully customizable popups in Elementor with powerful trigger options including **click**, **scroll**, **exit-intent**, and **timed delay**. Design eye-catching popups using the familiar Elementor visual builder with full styling control over **layout**, **animations**, **overlay**, and **close button**. Perfect for **lead generation**, **promotional offers**, **announcements**, and **email opt-ins**. Boost conversions and engage visitors with beautifully targeted messages—**no coding required**.
 
 
 
@@ -196,6 +197,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.3.9 – 04/01/26 =
+
+* Added: Settings page docs url update.
+* Fixed: Spelling issue fixes.
+* Fixed: Minor issue fixes.
+* Fixed: CSS issue fixes.
+* Improved: Readme file improvements.
 
 = 1.3.8 – 03/14/26 =
 
