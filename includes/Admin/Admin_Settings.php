@@ -437,7 +437,7 @@ class Admin_Settings {
     }
 
 
-    function easyel_elements_settings_callback() {
+    public function easyel_elements_settings_callback() {
         $available_elements = $this->easyel_elements_get_available_widgets();
 
         $easyel_tabs = [

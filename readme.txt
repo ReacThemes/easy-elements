@@ -129,6 +129,7 @@ Extensions (Pro):
 10. [Dynamic Content](https://wpeasyelements.com/extensions/dynamic-content/) - Automate Content Display & Boost Engagement
 11. [Scroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
 12. [Global Badge](https://wpeasyelements.com/extensions/global-badge/) - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
+13. [Popup Builder](https://wpeasyelements.com/extensions/popup-builder/) - 
 
 
 
@@ -196,6 +197,13 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.3.9 – 04/01/26 =
+
+* Added: Settings page docs url update.
+* Fixed: escaping issue fixes.
+* Fixed: Css issue fixes.
+* Fixed: Js issue fixes
 
 = 1.3.8 – 03/14/26 =
 
