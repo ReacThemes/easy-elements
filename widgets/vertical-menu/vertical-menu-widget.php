@@ -176,6 +176,17 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			]
 		);
 
+		$this->add_control('eel_position_fixed', [
+			'label' => __('Position Fixed', 'easy-elements'),
+			'type' => Controls_Manager::SWITCHER,
+			'label_on' => __('Yes', 'easy-elements'),
+			'label_off' => __('No', 'easy-elements'),
+			'default' => '',
+			'condition' => [
+				'submenu_type' => 'eel_click',
+			]
+		]);
+
 		$animationOptions = [
 			'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
 			'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
@@ -1250,13 +1261,14 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		} else {
 			$submenu_animation = ! empty( $settings['submenu_animation'] ) ? $settings['submenu_animation'] : '';
 			$submenu_type      = ! empty( $settings['submenu_type'] ) ? $settings['submenu_type'] : 'eel_hover';
+			$position_fixed    = ! empty( $settings['eel_position_fixed'] ) ? 'eel_position_fixed' : '';			 
 		}
 
 		$args = [
 			'echo'        => false,
 			'menu'        => $settings['menu'],					
 			'fallback_cb' => '__return_empty_string',
-			'menu_class'      => 'menu desktop-menu eel-vertical-verticalmenu ' . $submenu_animation . ' ' . $submenu_type,
+			'menu_class'      => 'menu desktop-menu eel-vertical-verticalmenu ' . $submenu_animation . ' ' . $submenu_type . ' ' . $position_fixed,
 			'container_class'	=> 'eel-vertical-menu-elelmentor-widget menu-wrapper eel-vertical-menu-container eel-vertical-menu-area',
 			'items_wrap'      => $items_wrap,
 			'submenu_parent_icon' => $submenu_parent_icon,
