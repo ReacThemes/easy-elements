@@ -29,6 +29,7 @@
                     remember,
                     nonce: eelLoginRegister.nonce
                 };
+
                 
                 $.post(eelLoginRegister.ajaxurl, data)
                 .done(function(response) {

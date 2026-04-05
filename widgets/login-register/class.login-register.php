@@ -18,6 +18,8 @@ class Easyel_Login_Register {
             return wp_send_json_error( ['msg' => 'security failed!'] );
         }
 
+        error_log( print_r( "hello", true ));
+
         $creds = [
             'user_login'    => !empty($_POST['user']) ? sanitize_user( wp_unslash( $_POST['user'] ) ) : '',
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
