@@ -18,6 +18,9 @@ final class Easyel_Elements_Elementor_Extension {
 
 	public function __construct() {
 
+		// Load AJAX handlers
+		require_once EASYELEMENTS_DIR_PATH . 'widgets/login-register/class.login-register.php';
+
 		add_action( 'init', [ $this, 'init' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
