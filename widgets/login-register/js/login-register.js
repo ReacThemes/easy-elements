@@ -6,8 +6,8 @@
             this.login();
             this.register();
         },
-        login: function () { 
-            $('.eel-login-form').on('submit', function(e) {
+        login: function () {
+            $(document).on('submit', '.eel-login-form', function(e) {
                 e.preventDefault();
 
                 const form = $(this);
@@ -53,8 +53,13 @@
         },
         register: function () {
 
+            // Prevent default form submit
+            $(document).on('submit', '.eel-register-form', function(e) {
+                e.preventDefault();
+            });
+
             // On click submit button
-            $(document).on('click', '.eel-register-form button[type="submit"]', function(e) {
+            $(document).on('click', '.eel-register-form .eel-submit-button', function(e) {
                 e.preventDefault();
 
                 const form = $(this).closest('.eel-register-form');
@@ -68,8 +73,9 @@
                 const min_length_error_msg = form.find('input[name="min_length_error_msg"]').val(); // Minimum count characters required.
                 const max_length_error_msg = form.find('input[name="max_length_error_msg"]').val(); // Maximum count characters required.
                 const confirm_pass_error_msg = form.find('input[name="confirm_pass_error_msg"]').val(); // Maximum count characters required.
-                const pass = form.find('input[name="user_pass"]').val(); 
-                const confirm_pass = form.find('input[name="confirm_password"]').val(); 
+                const pass = form.find('input[name="user_pass"]').val();
+                const confirm_pass_field = form.find('input[name="confirm_password"]');
+                const confirm_pass = confirm_pass_field.length ? confirm_pass_field.val() : null;
 
                 form.find('.input-error').removeClass('input-error');
                 form.find('.eel-error-msg').text('');
@@ -83,6 +89,7 @@
                     const type = input.attr('type');
                     const name = input.attr('name');
                     if (!name) return;
+                    if (type === 'hidden') return;
 
                     let value = input.val();
                     const identifier = input.attr('id') || name;
@@ -144,7 +151,8 @@
                 });
 
 
-                if(pass !== confirm_pass) {
+                if(confirm_pass !== null && pass !== confirm_pass) {
+                    confirm_pass_field.addClass('input-error');
                     form.find('.eel-error-msg[data-error-for="eel_confirm_password"]').text(confirm_pass_error_msg).show();
                     return;
                 }

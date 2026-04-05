@@ -125,7 +125,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 				'label_block' => true,
 				'condition' => [
-					'form_type' => ['login'],
+					'form_type' => ['login', 'both'],
 				],
 			]
 		);
@@ -141,6 +141,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => 'subscriber'
 			]
 		);
+		
 		$this->add_control(
 			'auto_login_after_registration',
 			[
@@ -151,7 +152,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-						'form_type' => ['register'],
+						'form_type' => ['register', 'both'],
 					],
 			]
 		);
@@ -198,7 +199,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-						'form_type' => ['login'],
+						'form_type' => ['login', 'both'],
 					],
 			]
 		);
@@ -212,7 +213,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'return_value' => 'yes',
 				'default' => 'yes',
 				'condition' => [
-					'form_type' => ['login'],
+					'form_type' => ['login', 'both'],
 				],
 			]
 		);
@@ -330,7 +331,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 				'title_field' => '{{{ type }}}',
 				'condition' => [
-						'form_type' => ['login'],
+						'form_type' => ['login', 'both'],
 					],
 			]
 		);
@@ -528,7 +529,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'type' => \Elementor\Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
-					'form_type' => ['login'],
+					'form_type' => ['login', 'both'],
 				],
 			]
 		);
@@ -541,7 +542,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Forgot your password?', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your text here', 'easy-elements' ),
 				'condition' => [
-					'form_type' => ['login'],
+					'form_type' => ['login', 'both'],
 					'show_password_reset_link' => ['yes'],
 				],
 			]
@@ -558,7 +559,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 					'active' => true,
 				],
 				'condition' => [
-					'from_type' => ['login'],
+					'form_type' => ['login', 'both'],
 				],
 			]
 		);
@@ -661,7 +662,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Login Success!', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 				'condition' => [
-					'form_type' => ['login'],
+					'form_type' => ['login', 'both'],
 					'show_success_message' => ['yes'],
 				],
 			]
@@ -675,7 +676,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Registration Success!', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['register'],
+						'form_type' => ['register', 'both'],
 						'show_success_message' => ['yes'],
 					],
 			]
@@ -700,7 +701,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Login failed! Enter correct email & password.', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['login'],
+						'form_type' => ['login', 'both'],
 						'show_error_message' => ['yes'],
 					],
 			]
@@ -714,7 +715,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => esc_html__( 'Registration Failed!', 'easy-elements' ),
 				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
 				'condition' => [
-						'form_type' => ['register'],
+						'form_type' => ['register', 'both'],
 						'show_error_message' => ['yes'],
 					],
 			]
@@ -1427,7 +1428,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 												<?php
 											}
 										?>
-										<input type="text" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?> autocomplete />
+										<input type="<?php echo esc_attr( $type === 'password' ? 'password' : 'text' ); ?>" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?> autocomplete />
 									</div>
 								</div>
 								<div class="eel-error-msg" data-error-for="<?php echo esc_attr( $id )?>"></div>
@@ -1435,11 +1436,11 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 						<?php
 						}
 
-						
+
 					}
 				}
 			?>
-			<?php 
+			<?php
 				if($remember_me == 'yes' || $show_password_reset_link == 'yes') { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-checkbox-field">
 					<div class="eel-authentication-form-field-inner">
@@ -1544,8 +1545,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$submit_button_icon = !empty($settings['submit_button_icon']) ? $settings['submit_button_icon'] : '';
 		$submit_button_icon_position = !empty($settings['submit_button_icon_position']) ? $settings['submit_button_icon_position'] : '';
 
-		$redirect_after_register = !empty($settings['redirect_after_register']) ? $settings['redirect_after_register'] : 'yes';
-		$redirect_link_after_register = !empty($settings['redirect_link_after_register']['url']) ? $settings['redirect_link_after_register']['url'] : home_url();
+		$redirect_after_register = !empty($settings['redirect_after_registration']) ? $settings['redirect_after_registration'] : 'yes';
+		$redirect_link_after_register = !empty($settings['redirect_link_after_registration']['url']) ? $settings['redirect_link_after_registration']['url'] : home_url();
 
 		$cta_text = !empty($settings['cta_text']) ? $settings['cta_text'] : '';
 
@@ -1627,7 +1628,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 														<?php
 													}
 												?>
-												<input type="text" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?>  min="<?php echo esc_attr( $min_length )?>"  max="<?php echo esc_attr( $max_length )?>"/>
+												<input type="<?php echo esc_attr( in_array( $type, ['user_pass', 'confirm_password'] ) ? 'password' : ( $type === 'user_email' ? 'email' : 'text' ) ); ?>" name="<?php echo esc_attr( $type ) ?>" class="eel-form-control" id="<?php echo esc_attr( $id ) ?>" placeholder="<?php echo esc_attr( $placeholder ) ?>" <?php echo esc_attr( $is_required ) ?>  min="<?php echo esc_attr( $min_length )?>"  max="<?php echo esc_attr( $max_length )?>"/>
 											</div>
 										</div>
 										<div class="eel-error-msg" data-error-for="<?php echo esc_attr( $id )?>"></div>
@@ -1642,8 +1643,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			<div class="eel-authentication-form-field eel-authentication-form-submit-field">
 				<div class="eel-authentication-form-field-inner">
 					<div class="eel-form-control-wrap">
-					<button type="submit" name="eel_login_submit" class="eel-submit-button"/>
-					<?php 
+					<button type="submit" name="eel_login_submit" class="eel-submit-button">
+					<?php
 						if(!empty($submit_button_icon) && $submit_button_icon_position == 'before') {
 							?>
 								<span class="eel-form-btn-icon">
@@ -1716,7 +1717,10 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 		if($form_type == 'login') {
 			$this->render_login_form($settings);
+		}elseif($form_type == 'register') {
+			$this->render_register_form($settings);
 		}else{
+			$this->render_login_form($settings);
 			$this->render_register_form($settings);
 		}
 		

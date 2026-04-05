@@ -231,6 +231,21 @@
     }
 }
 
+.eel-vertical-menu-area .eel-vertical-menu-wrap .eel_click.eel_position_fixed .menu-item-has-children ul.sub-menu {
+    position: absolute;
+    padding-left: 0;
+    width: 100%;
+}
+.eel-vertical-menu-area .eel-vertical-menu-wrap .eel_click.eel_position_fixed .menu-item-has-children ul.sub-menu ul {
+    position: relative;
+}
+.eel-vertical-menu-area .eel-vertical-menu-wrap .eel_click.eel_position_fixed .menu-item-has-children ul.sub-menu ul li a span{
+    padding-left: 15px;
+}
+
+.eel-vertical-menu-area .eel_click.eel_position_fixed .menu-item .menu-link{
+    margin: 0;
+}
 body:not(.elementor-editor-active).eel-vertical-menu-icon-mobile{
     position: absolute;
     top: 50%;

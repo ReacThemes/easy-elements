@@ -932,7 +932,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                         $classes .= ' eel-hidden-testimonial';
                     }
                     ?>
-                    <div class="grid-item <?php echo esc_attr($classes); ?>">
+                    <div class="grid-item <?php echo esc_attr($classes); ?> testimonials--<?php echo esc_attr($skin); ?>">
                         <div class="ee--testimonial">                            
                             <?php 
                                 if ( file_exists( $template_path ) ) {
