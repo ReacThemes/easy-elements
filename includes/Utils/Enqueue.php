@@ -192,10 +192,18 @@ class Enqueue {
                             filemtime( $path ),
                             true
                         );
+
+                        if ( $handle === 'eel-login-register' ) {
+                            wp_localize_script( $handle, 'eelLoginRegister', [
+                                'ajaxurl' => admin_url( 'admin-ajax.php' ),
+                                'nonce'   => wp_create_nonce( 'easy_elements_nonce' ),
+                            ] );
+                        }
                     }
                 }
             }
         }
+
     }
 
     function easyel_enqueue_widget_assets() {

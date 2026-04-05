@@ -18,23 +18,23 @@ class Easyel_Login_Register {
             return wp_send_json_error( ['msg' => 'security failed!'] );
         }
 
-        $creds = [
-            'user_login'    => !empty($_POST['user']) ? sanitize_user( wp_unslash( $_POST['user'] ) ) : '',
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-            'user_password' => !empty($_POST['pwd']) ?  wp_unslash( $_POST['pwd']  ) : '',
-            'remember'      => !empty($_POST['remember']) ? sanitize_text_field( wp_unslash( $_POST['remember'] ) ) : '',
-        ];
+        $user_login = !empty($_POST['user']) ? sanitize_user( wp_unslash( $_POST['user'] ) ) : '';
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+        $user_pass  = !empty($_POST['pwd']) ? wp_unslash( $_POST['pwd'] ) : '';
+        $remember   = !empty($_POST['remember']);
 
-        $user = wp_signon( $creds, true );
+        
+
+        $user = wp_authenticate( $user_login, $user_pass );
 
         if ( is_wp_error( $user ) ) {
-            // store error message for render
-            $msg = $user->get_error_message();
-            wp_send_json_error( ['msg' => $msg, 'creds' => $creds] );
-        } else {
-            wp_send_json_success();
+            wp_send_json_error( ['msg' => $user->get_error_message()] );
         }
 
+        wp_set_current_user( $user->ID );
+        wp_set_auth_cookie( $user->ID, $remember, is_ssl() );
+
+        wp_send_json_success();
 	}
 
     /**
@@ -59,7 +59,7 @@ class Easyel_Login_Register {
             'user_email'    => !empty($_POST['user_email']) ? sanitize_email( wp_unslash($_POST['user_email']) ) : '',
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             'user_pass'     => !empty($_POST['user_pass']) ? wp_unslash($_POST['user_pass']) : '',
-            'role'          => !empty($_POST['role']) ? sanitize_text_field( wp_unslash($_POST['role']) ) : 'subscriber',
+            'role'          => !empty($_POST['role']) && array_key_exists( sanitize_text_field( wp_unslash($_POST['role']) ), wp_roles()->get_names() ) ? sanitize_text_field( wp_unslash($_POST['role']) ) : 'subscriber',
             'first_name'    => !empty($_POST['first_name']) ? sanitize_text_field( wp_unslash($_POST['first_name']) ) : '',
             'last_name'     => !empty($_POST['last_name']) ? sanitize_text_field( wp_unslash($_POST['last_name']) ) : '',
             'display_name'  => !empty($_POST['display_name']) ? sanitize_text_field( wp_unslash($_POST['display_name']) ) : '',
@@ -70,6 +70,13 @@ class Easyel_Login_Register {
         ];
 
         $auto_login = !empty($_POST['auto_login']) ? 'yes' : 'no';
+
+        if ( empty( $user_data['user_login'] ) ) {
+            return wp_send_json_error( ['msg' => 'Username is required.'] );
+        }
+        if ( empty( $user_data['user_pass'] ) ) {
+            return wp_send_json_error( ['msg' => 'Password is required.'] );
+        }
 
         $user_id = wp_insert_user( $user_data );
 
@@ -88,16 +95,8 @@ class Easyel_Login_Register {
 
         // Auto login
         if ( $auto_login === 'yes' ) {
-            $creds = [
-                'user_login'    => $user_data['user_login'],
-                'user_password' => $user_data['user_pass'],
-                'remember'      => true,
-            ];
-            $user = wp_signon( $creds, true );
-
-            if ( is_wp_error( $user ) ) {
-                $msg = $user->get_error_message();
-            }
+            wp_set_current_user( $user_id );
+            wp_set_auth_cookie( $user_id, true, is_ssl() );
         }
 
         return wp_send_json_success( ['msg' => $msg] );

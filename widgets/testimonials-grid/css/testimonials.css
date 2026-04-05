@@ -450,6 +450,13 @@
     margin-right: 0;
     margin-bottom: 25px;
   }
+  .grid-item.testimonials--default .grid-layout .ee--tstml-inner-wrap .eel-quote,
+  .grid-layout .grid-item.testimonials--default .ee--tstml-inner-wrap .eel-description {
+    text-align: center;
+  }
+  .grid-layout .grid-item.testimonials--default .ee--tstml-inner-wrap {
+    display: block;
+  }
   .ee--tstml-inner-wrap .eel-author-wrap {
     display: block;
     text-align: center;

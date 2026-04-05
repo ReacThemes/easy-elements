@@ -109,7 +109,7 @@ class Easyel_Starter_Template {
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/autova/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/autova/kit.zip',
 				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/autova/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/autova/demo.jpg',
+				'import_preview_image_url'   => 'https://wpeasyelements.com/demotemplate/autova/wp-content/uploads/sites/15/2026/02/banner-image-768x902.webp',
 				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
 				'preview_url'                => 'https://wpeasyelements.com/demotemplate/autova/',
 				'is_pro' => true,     
