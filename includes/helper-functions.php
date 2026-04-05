@@ -275,7 +275,16 @@ function easyel_get_extension_fields() {
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/popup-builder/',
             'docs_url'    => 'https://wpeasyelements.com/docs/popup-builder/',
-        ],        
+        ],  
+        'enable_quick_view' => [
+            'label'   => __('Quick View', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'is_pro'  => true,
+            'setting' => true,
+            'group' => 'WooCommerce Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/quick-view/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/quick-view/',
+        ],       
     ];
 
     return apply_filters('easyel_extension_fields', $fields);
