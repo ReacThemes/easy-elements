@@ -200,6 +200,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.4.1 – 04/05/26 =
 
+* Added: Dashboard Settings icon update.
 * Fixed: Login Register bug fixes
 
 = 1.3.9 – 04/01/26 =

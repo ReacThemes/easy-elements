@@ -94,9 +94,9 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                     ];
 
                                     if ( $easyel_is_settings_enable && isset( $easyel_settings_map[ $easyel_key ] ) ) {
-                                        $class = $easyel_settings_map[ $easyel_key ];
+                                        $easyel_class = $easyel_settings_map[ $easyel_key ];
                                         ?>
-                                        <span class="<?php echo esc_attr( $class ); ?> dashicons dashicons-admin-generic"></span>
+                                        <span class="<?php echo esc_attr( $easyel_class ); ?> dashicons dashicons-admin-generic"></span>
                                         <?php
                                     }
                                     ?>
