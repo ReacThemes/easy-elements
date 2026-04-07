@@ -80,7 +80,6 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				'default'     => 'https://www.youtube.com/watch?v=hDABYoas7SY',
 				'placeholder' => __( 'https://www.youtube.com/watch?v=hDABYoas7SY', 'easy-elements' ),
 				'condition'   => [
-					'video_type!' => 'self_hosted',
 					'video_type' => 'youtube',
 				],
 			]
@@ -94,7 +93,6 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				'default'     => 'https://vimeo.com/347119375',
 				'placeholder' => __( 'https://vimeo.com/347119375', 'easy-elements' ),
 				'condition'   => [
-					'video_type!' => 'self_hosted',
 					'video_type' => 'vimeo',
 				],
 			]
@@ -907,11 +905,11 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		* Get Video URL
 		* ----------------------------------------- */
 		if ( $embed_type === 'self_hosted' && ! empty( $settings['self_hosted_video']['url'] ) ) {
-			$video_url = esc_url( $settings['self_hosted_video']['url'] );
-		} elseif ( ! empty( $settings['video_url'] ) ) {
-			$video_url = esc_url( $settings['video_url'] );
-		} elseif ( ! empty( $settings['video_url_vimeo'] ) ) {
-			$video_url = esc_url( $settings['video_url_vimeo'] );
+			$video_url = $settings['self_hosted_video']['url'];
+		} elseif ( $embed_type === 'youtube' && ! empty( $settings['video_url'] ) ) {
+			$video_url = $settings['video_url'];
+		} elseif ( $embed_type === 'vimeo' && ! empty( $settings['video_url_vimeo'] ) ) {
+			$video_url = $settings['video_url_vimeo'];
 		}
 
 		if ( empty( $video_url ) ) {
@@ -982,7 +980,8 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				$attrs[] = 'playsinline';
 				$attrs[] = 'preload="none"';
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				echo '<video class="eel-normal-video" src="' . esc_url( $video_url ) . '" ' . implode( ' ', $attrs ) . '></video>';
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<video class="eel-normal-video" src="' . esc_url( $video_url ) . '" ' . implode( ' ', array_map( 'esc_attr', $attrs ) ) . '></video>';
 			} else {
 				// YouTube/Vimeo
 				$params = [
@@ -995,10 +994,14 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				if ( $embed_type === 'youtube' ) {
 					$yt_id = $this->get_youtube_id( $video_url );
 					if ( ! $yt_id ) { echo '</div>'; return; }
-					$embed_url = 'https://www.youtube.com/embed/' . $yt_id . '?' . http_build_query( $params );
+					$yt_domain = ! empty( $settings['privacy_mode'] ) ? 'www.youtube-nocookie.com' : 'www.youtube.com';
+					$embed_url = 'https://' . $yt_domain . '/embed/' . $yt_id . '?' . http_build_query( $params );
 				} elseif ( $embed_type === 'vimeo' ) {
 					$vimeo_id = $this->get_vimeo_id( $video_url );
 					if ( ! $vimeo_id ) { echo '</div>'; return; }
+					if ( ! empty( $settings['privacy_mode'] ) ) {
+						$params['dnt'] = '1';
+					}
 					$embed_url = 'https://player.vimeo.com/video/' . $vimeo_id . '?' . http_build_query( $params );
 				}
 				echo '<iframe class="eel-normal-video" src="' . esc_url( $embed_url ) . '" loading="lazy" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>';

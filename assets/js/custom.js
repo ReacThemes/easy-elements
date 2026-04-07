@@ -409,6 +409,8 @@
 
 	$(window).on("elementor/frontend/init", function () {
 		var EasyJarallax = function ($scope, $) {
+			if (typeof jarallax === 'undefined') return;
+
 			var $wrappers = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax, .eele-inner-jarallax');
 			if (!$wrappers.length) return;
 
@@ -418,43 +420,78 @@
 				var speed = $wrapper.data('jarallax-speed') || 0.5;
 				if (!bg) return;
 
-				var $jarallaxDiv = $wrapper.find('.jarallax');
-				if ($jarallaxDiv.length === 0) {
-					var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
-											<img class="jarallax-img" src="' + bg + '" alt="" decoding="async">\
-										</div>';
-					$wrapper.append(jarallaxMarkup);
-					$jarallaxDiv = $wrapper.find('.jarallax');
+				// Destroy previous instance if re-rendering in editor
+				var $oldJarallax = $wrapper.find('.jarallax');
+				if ($oldJarallax.length) {
+					$oldJarallax.each(function () {
+						jarallax(this, 'destroy');
+					});
+					$oldJarallax.remove();
 				}
 
-				// Initialize Jarallax
-				$jarallaxDiv.each(function () {
-					jarallax(this, {
-						speed: $(this).data('speed'),
-						imgPosition: '50% 50%',
-						imgRepeat: 'no-repeat',
-						imgSize: 'cover',
-						disableVideo: /iPad|iPhone|iPod/.test(navigator.userAgent),
-						zIndex: -100
-					});
+				var $div = $('<div>', { 'class': 'jarallax eele-jarallax-bg', 'data-speed': speed });
+				var $img = $('<img>', { 'class': 'jarallax-img', src: bg, alt: '', decoding: 'async' });
+				$div.append($img);
+				$wrapper.append($div);
+
+				jarallax($div[0], {
+					speed: speed,
+					imgPosition: '50% 50%',
+					imgRepeat: 'no-repeat',
+					imgSize: 'cover',
+					zIndex: -100
 				});
 			});
 		};
 
+		// Image widget parallax
+		var EasyJarallaxImage = function ($scope, $) {
+			if (typeof jarallax === 'undefined') return;
+			if (!$scope.hasClass('eele-has-jarallax-img-yes')) return;
+
+			var $img = $scope.find('.elementor-widget-container img').first();
+			if (!$img.length || !$img.attr('src')) return;
+
+			var $container = $img.closest('.elementor-widget-container');
+
+			// Destroy previous instance if re-rendering in editor
+			var $oldJarallax = $container.find('.jarallax');
+			if ($oldJarallax.length) {
+				$oldJarallax.each(function () {
+					jarallax(this, 'destroy');
+				});
+				$oldJarallax.remove();
+			}
+
+			var $div = $('<div>', { 'class': 'jarallax eele-jarallax-bg', 'data-speed': 0.5 });
+			var $jarallaxImg = $('<img>', { 'class': 'jarallax-img', src: $img.attr('src'), alt: $img.attr('alt') || '', decoding: 'async' });
+			$div.append($jarallaxImg);
+			$container.css('position', 'relative').append($div);
+
+			jarallax($div[0], {
+				speed: 0.5,
+				imgPosition: '50% 50%',
+				imgRepeat: 'no-repeat',
+				imgSize: 'cover',
+				zIndex: -100
+			});
+		};
+
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
+		elementorFrontend.hooks.addAction("frontend/element_ready/image.default", EasyJarallaxImage);
+		elementorFrontend.hooks.addAction("frontend/element_ready/eel-advance-image.default", EasyJarallaxImage);
 
 		// --- Lenis integration for Jarallax ---
-		if (typeof window.lenis !== 'undefined') {
-        const lenisRAF = (time) => {
-            window.lenis.raf(time); 
-
-            if (typeof jarallax !== 'undefined') {
-                jarallax(document.querySelectorAll('.jarallax'), 'onScroll');
-            }
-            requestAnimationFrame(lenisRAF);
-        };
-        requestAnimationFrame(lenisRAF);
-    }
+		function syncJarallaxWithLenis() {
+			if (window.lenis && typeof jarallax !== 'undefined') {
+				window.lenis.on('scroll', function () {
+					jarallax(document.querySelectorAll('.jarallax'), 'onScroll');
+				});
+			} else {
+				setTimeout(syncJarallaxWithLenis, 200);
+			}
+		}
+		syncJarallaxWithLenis();
 	});
 	
 	

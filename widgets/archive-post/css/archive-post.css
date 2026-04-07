@@ -42,6 +42,47 @@
 
 .eel-post-grid-wrap .grid-item-inner {
   overflow: hidden;
+  position: relative;
+}
+
+.eel--blog-date-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--e-global-color-primary);
+  display: inline-block;
+  padding: 20px;
+  padding-bottom: 6px;
+  text-align: center;
+  border-radius: 4px;
+  color: #fff;
+  margin: 25px;
+  z-index: 2;
+}
+.eel--blog-date-top h4 {
+  margin: 0;
+  color: #fff;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.eel--blog-category-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  padding: 6px 14px;
+  margin: 15px;
+  border-radius: 4px;
+  background: var(--e-global-color-primary);
+  z-index: 2;
+}
+.eel--blog-category-badge a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .eel-post-grid-wrap .post-title {
@@ -73,6 +114,17 @@
 }
 .eel-post-grid-wrap .eel--blog-meta li {
   position: relative;
+}
+.eel-post-grid-wrap .eel--blog-meta .eel--has-avatar {
+  display: inline-flex;
+  align-items: center;
+}
+.eel-post-grid-wrap .eel--blog-meta .eel--has-avatar .eel--author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 6px;
 }
 
 .eel--separator--line li + li {

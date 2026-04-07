@@ -287,28 +287,31 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        $is_pro = class_exists( 'Easy_Elements_Pro' );
+        $is_pro = apply_filters( 'easyel/pro_enabled', false );
+
+        $post_type_options = [ 'post' => esc_html__( 'Post', 'easy-elements' ) ];
+        if ( $is_pro ) {
+            $post_type_options = $this->get_post_type_options();
+        }
+
         $this->add_control(
             'post_type',
             [
                 'label' => esc_html__( 'Post Type', 'easy-elements' ),
                 'type' => Controls_Manager::SELECT,
-                'options' => $is_pro ? $this->get_post_type_options() : [ 'post' => 'Post (Pro Only)' ],
+                'options' => $post_type_options,
                 'default' => 'post',
-                'description' => $is_pro ? '' : esc_html__( 'This option is available in Pro version.', 'easy-elements' ),
             ]
         );
 
         $options = [
             'category' => esc_html__( 'Category', 'easy-elements' ),
             'post'     => esc_html__( 'Specific Posts', 'easy-elements' ),
-            'user'     => esc_html__( 'User', 'easy-elements' ),
-            'userrole'     => esc_html__( 'UserRole', 'easy-elements' ),
         ];
 
-        if ( ! apply_filters('easyel/pro_enabled', false) ) {
-            $options['user']   = __('User (Pro)', 'easy-elements');
-            $options['userrole']     = __('UserRole (Pro)', 'easy-elements');
+        if ( $is_pro ) {
+            $options['user']     = esc_html__( 'User', 'easy-elements' );
+            $options['userrole'] = esc_html__( 'UserRole', 'easy-elements' );
         }
 
         $this->add_control(
@@ -320,19 +323,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 'default' => 'category',
             ]
         );
-
-        if (!apply_filters('easyel/pro_enabled', false)) {
-		    $this->add_control(
-			    'easyel_pro_not_available_warning',
-			    [
-				    'label' => sprintf( '<a target="_blank" href="https://wpeasyelements.com/pricing/">%s</a>', esc_html__('Only Available in Pro Version!', 'easy-elements')),
-				    'type' => Controls_Manager::RAW_HTML,
-				    'condition' => [
-					    'source_type' => ['user','userrole'],
-				    ],
-			    ]
-		    );
-	    }
 
 
         $this->add_control(
@@ -353,27 +343,24 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             'post__in',
             [
                 'label' => esc_html__( 'Select Specific Posts', 'easy-elements' ),
-                'type' => $is_pro ? Controls_Manager::SELECT2 : Controls_Manager::SELECT,
-                'options' => $is_pro ? $this->get_all_posts() : [ '' => esc_html__( 'Pro Version Only', 'easy-elements' ) ],
-                'multiple' => $is_pro ? true : false,
+                'type' => Controls_Manager::SELECT2,
+                'options' => $this->get_all_posts(),
+                'multiple' => true,
                 'label_block' => true,
-                'description' => $is_pro ? '' : esc_html__( 'This feature is available in the Pro version.', 'easy-elements' ),
                 'condition' => [
                     'source_type' => 'post',
                 ],
             ]
         );
 
-
         $this->add_control(
             'exclude_posts',
             [
                 'label' => esc_html__( 'Exclude Posts', 'easy-elements' ),
-                'type' => $is_pro ? \Elementor\Controls_Manager::SELECT2 : \Elementor\Controls_Manager::SELECT,
-                'multiple' => $is_pro ? true : false,
-                'options' => $is_pro ? $this->get_all_posts() : [ '' => esc_html__( 'Pro Version Only', 'easy-elements' ) ],
+                'type' => \Elementor\Controls_Manager::SELECT2,
+                'multiple' => true,
+                'options' => $this->get_all_posts(),
                 'label_block' => true,
-                'description' => $is_pro ? '' : esc_html__( 'This feature is available in the Pro version.', 'easy-elements' ),
                 'condition' => [
                     'source_type!' => 'post',
                 ],
@@ -415,17 +402,13 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             [
                 'label'       => esc_html__( 'Order By', 'easy-elements' ),
                 'type'        => Controls_Manager::SELECT,
-                'options'     => $is_pro
-                    ? [
-                        'date'       => esc_html__( 'Date', 'easy-elements' ),
-                        'title'      => esc_html__( 'Title', 'easy-elements' ),
-                        'rand'       => esc_html__( 'Random', 'easy-elements' ),
-                        'menu_order' => esc_html__( 'Menu Order', 'easy-elements' ),
-                    ]
-                    : [ '' => esc_html__( 'Available in Pro version', 'easy-elements' ) ],
-                'default'     => $is_pro ? 'date' : '',
-                'description' => $is_pro ? '' : esc_html__( 'This option is available in Pro version.', 'easy-elements' ),
-                'disabled'    => ! $is_pro,
+                'options'     => [
+                    'date'       => esc_html__( 'Date', 'easy-elements' ),
+                    'title'      => esc_html__( 'Title', 'easy-elements' ),
+                    'rand'       => esc_html__( 'Random', 'easy-elements' ),
+                    'menu_order' => esc_html__( 'Menu Order', 'easy-elements' ),
+                ],
+                'default'     => 'date',
             ]
         );
 
@@ -434,15 +417,11 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             [
                 'label'       => esc_html__( 'Order', 'easy-elements' ),
                 'type'        => Controls_Manager::SELECT,
-                'options'     => $is_pro
-                    ? [
-                        'DESC' => esc_html__( 'Descending', 'easy-elements' ),
-                        'ASC'  => esc_html__( 'Ascending', 'easy-elements' ),
-                    ]
-                    : [ '' => esc_html__( 'Available in Pro version', 'easy-elements' ) ],
-                'default'     => $is_pro ? 'DESC' : '',
-                'description' => $is_pro ? '' : esc_html__( 'This option is available in Pro version.', 'easy-elements' ),
-                'disabled'    => ! $is_pro,
+                'options'     => [
+                    'DESC' => esc_html__( 'Descending', 'easy-elements' ),
+                    'ASC'  => esc_html__( 'Ascending', 'easy-elements' ),
+                ],
+                'default'     => 'DESC',
             ]
         );
 
@@ -473,6 +452,75 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 ],
                 'default' => ['date', 'author'],
                 'label_block' => true,
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_heading',
+            [
+                'label' => esc_html__('Meta Order (1 = First)', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_date',
+            [
+                'label' => esc_html__('Date', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'default' => 1,
+                'min' => 1,
+                'max' => 5,
+                'condition' => [ 'show_meta' => 'date' ],
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_author',
+            [
+                'label' => esc_html__('Author', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'default' => 2,
+                'min' => 1,
+                'max' => 5,
+                'condition' => [ 'show_meta' => 'author' ],
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_category',
+            [
+                'label' => esc_html__('Category', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'default' => 3,
+                'min' => 1,
+                'max' => 5,
+                'condition' => [ 'show_meta' => 'category' ],
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_comments',
+            [
+                'label' => esc_html__('Comments', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'default' => 4,
+                'min' => 1,
+                'max' => 5,
+                'condition' => [ 'show_meta' => 'comments' ],
+            ]
+        );
+
+        $this->add_control(
+            'meta_order_read_time',
+            [
+                'label' => esc_html__('Reading Time', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::NUMBER,
+                'default' => 5,
+                'min' => 1,
+                'max' => 5,
+                'condition' => [ 'show_meta' => 'read_time' ],
             ]
         );
 
@@ -532,16 +580,19 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
 
         $this->add_control(
-            'show_author_icon',
+            'author_icon_type',
             [
-                'label' => esc_html__( 'Show Author Icon', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-                'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'default' => 'yes',
+                'label' => esc_html__( 'Author Indicator', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'icon',
+                'options' => [
+                    'none'   => esc_html__( 'None', 'easy-elements' ),
+                    'icon'   => esc_html__( 'Icon', 'easy-elements' ),
+                    'avatar' => esc_html__( 'Avatar', 'easy-elements' ),
+                ],
                 'condition' => [
                     'show_meta' => 'author',
-                ]
+                ],
             ]
         );
 
@@ -555,7 +606,47 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                     'library' => 'fa-solid',
                 ],
                 'condition' => [
-                    'show_author_icon' => 'yes',
+                    'author_icon_type' => 'icon',
+                    'show_meta' => 'author',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'author_avatar_size',
+            [
+                'label' => esc_html__( 'Avatar Size', 'easy-elements' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [ 'min' => 16, 'max' => 100 ],
+                ],
+                'default' => [ 'size' => 22, 'unit' => 'px' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-author.eel--has-avatar .eel--author-avatar' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'author_icon_type' => 'avatar',
+                    'show_meta' => 'author',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'author_avatar_border_radius',
+            [
+                'label' => esc_html__( 'Avatar Border Radius', 'easy-elements' ),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 100 ],
+                    '%'  => [ 'min' => 0, 'max' => 100 ],
+                ],
+                'size_units' => [ 'px', '%' ],
+                'default' => [ 'size' => 50, 'unit' => '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-author.eel--has-avatar .eel--author-avatar' => 'border-radius: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'author_icon_type' => 'avatar',
                     'show_meta' => 'author',
                 ],
             ]
@@ -638,6 +729,25 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'show_date_on_top',[
+            'label' => esc_html__( 'Date Badge', 'easy-elements' ),
+            'type' => \Elementor\Controls_Manager::SWITCHER,
+            'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+            'label_off' => esc_html__( 'No', 'easy-elements' ),
+            'default' => 'no',
+            ]
+        );
+
+        $this->add_control(
+            'show_category_badge',[
+            'label' => esc_html__( 'Category Badge', 'easy-elements' ),
+            'type' => \Elementor\Controls_Manager::SWITCHER,
+            'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+            'label_off' => esc_html__( 'No', 'easy-elements' ),
+            'default' => 'no',
+            ]
+        );
 
         $this->add_responsive_control(
             'meta_icon_offset',
@@ -661,17 +771,23 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             'meta_position',
             [
                 'label'       => esc_html__( 'Meta Position', 'easy-elements' ),
-                'type'        => \Elementor\Controls_Manager::SELECT,
-                'default'     => $is_pro ? 'up_title' : '',
-                'options'     => $is_pro
-                    ? [
-                        'up_title'     => esc_html__( 'Up Title', 'easy-elements' ),
-                        'below_title'  => esc_html__( 'Below Title', 'easy-elements' ),
-                        'below_content'=> esc_html__( 'Below Content', 'easy-elements' ),
-                    ]
-                    : [ '' => esc_html__( 'Available in Pro version', 'easy-elements' ) ],
-                'description' => $is_pro ? '' : esc_html__( 'This option is available in Pro version.', 'easy-elements' ),
-                'disabled'    => ! $is_pro,
+                'type'        => \Elementor\Controls_Manager::CHOOSE,
+                'default'     => 'up_title',
+                'options'     => [
+                    'up_title' => [
+                        'title' => esc_html__( 'Above Title', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-top',
+                    ],
+                    'below_title' => [
+                        'title' => esc_html__( 'Below Title', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-middle',
+                    ],
+                    'below_content' => [
+                        'title' => esc_html__( 'Below Content', 'easy-elements' ),
+                        'icon'  => 'eicon-v-align-bottom',
+                    ],
+                ],
+                'toggle'      => false,
             ]
         );
 
@@ -993,27 +1109,17 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        if ( $is_pro ) {
-            $this->add_control(
-                'only_icon',
-                [
-                    'label'   => esc_html__( 'Icon', 'easy-elements' ),
-                    'type'    => \Elementor\Controls_Manager::ICONS,
-                    'default' => [
-                        'value'   => '',
-                        'library' => 'fa-solid',
-                    ],
-                ]
-            );
-        } else {
-            $this->add_control(
-                'only_icon_message',
-                [
-                    'type' => \Elementor\Controls_Manager::RAW_HTML,
-                    'raw'  => '<div style="padding:10px; color: #d94a4a; font-weight:bold;">' . esc_html__( 'This option is available in the Pro version only.', 'easy-elements' ) . '</div>',
-                ]
-            );
-        }
+        $this->add_control(
+            'only_icon',
+            [
+                'label'   => esc_html__( 'Icon', 'easy-elements' ),
+                'type'    => \Elementor\Controls_Manager::ICONS,
+                'default' => [
+                    'value'   => '',
+                    'library' => 'fa-solid',
+                ],
+            ]
+        );
 
         $this->start_controls_tabs( 'button_style_tabs' );
 
@@ -1539,6 +1645,230 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
 
         $this->end_controls_section();
+
+        // Date Badge Style
+        $this->start_controls_section(
+            'date_badge_style',
+            [
+                'label' => __( 'Date Badge', 'easy-elements' ),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'show_date_on_top' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'date_text_color_badge',
+            [
+                'label'     => __( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top, {{WRAPPER}} .eel--blog-date-top h4' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'eel_date_background_badge',
+                'label' => __( 'Background', 'easy-elements' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .eel--blog-date-top',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'date_typography_badge_top',
+                'label'    => __( 'Day Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel--blog-date-top h4',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'date_typography_badge_btm',
+                'label'    => __( 'Month Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel--blog-date-top',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'date_border_radius_badge',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'date_padding_badge',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'date_badge_position_horizontal',
+            [
+                'label' => esc_html__('Offset Horizontal', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -400, 'max' => 400, 'step' => 1 ],
+                    '%' => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'right: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'date_badge_position_vertical',
+            [
+                'label' => esc_html__('Offset Vertical', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -400, 'max' => 400, 'step' => 1 ],
+                    '%' => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-date-top' => 'top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // Category Badge Style
+        $this->start_controls_section(
+            'category_badge_style',
+            [
+                'label' => __( 'Category Badge', 'easy-elements' ),
+                'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'show_category_badge' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'category_badge_color',
+            [
+                'label'     => __( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge a' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'category_badge_background',
+                'label' => __( 'Background', 'easy-elements' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .eel--blog-category-badge',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'category_badge_typography',
+                'label'    => __( 'Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel--blog-category-badge a',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'category_badge_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'category_badge_padding',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'category_badge_position_horizontal',
+            [
+                'label' => esc_html__('Offset Horizontal', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -400, 'max' => 400, 'step' => 1 ],
+                    '%' => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'category_badge_position_vertical',
+            [
+                'label' => esc_html__('Offset Vertical', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%' ],
+                'range' => [
+                    'px' => [ 'min' => -400, 'max' => 400, 'step' => 1 ],
+                    '%' => [ 'min' => -100, 'max' => 100 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'category_badge_blur',
+            [
+                'label' => __( 'Backdrop Blur', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [ 'min' => 0, 'max' => 100, 'step' => 1 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}); -webkit-backdrop-filter: blur({{SIZE}}{{UNIT}});',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
     }
 
     protected function render_blog_meta( $settings ) {
@@ -1547,98 +1877,115 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         }
 
         $show_meta = $settings['show_meta'];
+
+        usort( $show_meta, function( $a, $b ) use ( $settings ) {
+            $order_a = ! empty( $settings['meta_order_' . $a] ) ? (int) $settings['meta_order_' . $a] : 99;
+            $order_b = ! empty( $settings['meta_order_' . $b] ) ? (int) $settings['meta_order_' . $b] : 99;
+            return $order_a - $order_b;
+        });
+
         $eel_separator = ! empty( $settings['eel_separator'] ) ? 'eel--separator--' . esc_attr( $settings['eel_separator'] ) : '';
         ?>
         <ul class="eel--blog-meta <?php echo esc_attr($eel_separator); ?>">
-            <?php if ( in_array( 'date', $show_meta ) ) : ?>
-                <li class="eel--blog-date">
-                    <?php
-                    if ( ! empty($settings['show_date_icon']) && $settings['show_date_icon'] === 'yes' ) {
-                        if ( empty( $settings['date_icon']['value'] ) ) {
-                            echo '<i class="unicon-calendar"></i>';
-                        } else {
-                            \Elementor\Icons_Manager::render_icon( $settings['date_icon'], [ 'aria-hidden' => 'true' ] );
-                        }
-                    }
-                    echo esc_html( get_the_date() );
-                    ?> 
-                </li>
-            <?php endif; ?>
+            <?php foreach ( $show_meta as $meta ) :
+                switch ( $meta ) :
+                    case 'date': ?>
+                        <li class="eel--blog-date">
+                            <?php
+                            if ( ! empty($settings['show_date_icon']) && $settings['show_date_icon'] === 'yes' ) {
+                                if ( empty( $settings['date_icon']['value'] ) ) {
+                                    echo '<i class="unicon-calendar"></i>';
+                                } else {
+                                    \Elementor\Icons_Manager::render_icon( $settings['date_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                            }
+                            echo esc_html( get_the_date() );
+                            ?>
+                        </li>
+                    <?php break;
 
-            <?php if ( in_array( 'author', $show_meta ) ) : ?>
-                <li class="eel--blog-author">
-                    <?php 
-                    if ( ! empty($settings['show_author_icon']) && $settings['show_author_icon'] === 'yes' ) {
-                        if ( empty( $settings['author_icon']['value'] ) ) {
-                            echo '<i class="unicon-user"></i>';
-                        } else {
-                            \Elementor\Icons_Manager::render_icon( $settings['author_icon'], [ 'aria-hidden' => 'true' ] );
-                        }
-                    }
-
-                    if ( ! empty($settings['show_by_label']) && $settings['show_by_label'] === 'yes' ) {
-                        echo '<em class="eel--meta-by">' . esc_html__( 'By', 'easy-elements' ) . '</em> ';
-                    }
-
-                    $author_id   = get_the_author_meta( 'ID' );
-                    $author_name = get_the_author();
-                    $author_url  = get_author_posts_url( $author_id );
-
-                    if ( ! empty($settings['author_link_enable']) && $settings['author_link_enable'] === 'yes' ) {
-                        echo '<a class="eel--meta-author" href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>';
-                    } else {
-                        echo '<span class="eel--meta-author">' . esc_html( $author_name ) . '</span>';
-                    }
+                    case 'author':
+                        $author_icon_type = $settings['author_icon_type'] ?? 'icon';
                     ?>
-                </li>
-            <?php endif; ?>
+                        <li class="eel--blog-author <?php echo $author_icon_type === 'avatar' ? 'eel--has-avatar' : ''; ?>">
+                            <?php
+                            $author_id   = get_the_author_meta( 'ID' );
+                            $author_name = get_the_author();
+                            $author_url  = get_author_posts_url( $author_id );
 
-            <?php if ( in_array( 'category', $show_meta ) ) : ?>
-                <li class="eel--blog-cat">
-                    <?php
-                    if ( ! empty($settings['show_category_icon']) && $settings['show_category_icon'] === 'yes' ) {
-                        if ( empty( $settings['category_icon']['value'] ) ) {
-                            echo '<i class="unicon-folder"></i>';
-                        } else {
-                            \Elementor\Icons_Manager::render_icon( $settings['category_icon'], [ 'aria-hidden' => 'true' ] );
-                        }
-                    }
-                    the_category( ', ' );
-                    ?>
-                </li>
-            <?php endif; ?>
+                            if ( $author_icon_type === 'icon' ) {
+                                if ( empty( $settings['author_icon']['value'] ) ) {
+                                    echo '<i class="unicon-user"></i>';
+                                } else {
+                                    \Elementor\Icons_Manager::render_icon( $settings['author_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                            } elseif ( $author_icon_type === 'avatar' ) {
+                                $avatar_size = ! empty( $settings['author_avatar_size']['size'] ) ? (int) $settings['author_avatar_size']['size'] : 22;
+                                echo '<img class="eel--author-avatar" src="' . esc_url( get_avatar_url( $author_id, [ 'size' => $avatar_size * 2 ] ) ) . '" alt="' . esc_attr( $author_name ) . '">';
+                            }
 
-            <?php if ( in_array( 'comments', $show_meta ) ) : ?>
-                <li class="eel--blog-comments">
-                    <?php
-                    if ( ! empty($settings['show_comments_icon']) && $settings['show_comments_icon'] === 'yes' ) {
-                        if ( empty( $settings['comments_icon']['value'] ) ) {
-                            echo '<i class="unicon-forum"></i>';
-                        } else {
-                            \Elementor\Icons_Manager::render_icon( $settings['comments_icon'], [ 'aria-hidden' => 'true' ] );
-                        }
-                    }
-                    $comments_number = get_comments_number();
-                    echo '<a href="' . esc_url( get_comments_link() ) . '">' . esc_html( $comments_number ) . ' ' . esc_html( _n( 'Comment', 'Comments', $comments_number, 'easy-elements' ) ) . '</a>';
-                    ?>
-                </li>
-            <?php endif; ?>
-            <?php if ( in_array( 'read_time', $show_meta ) ) : ?>
-                <li class="eel--blog-read-time">
-                    <?php
-                    if ( ! empty($settings['show_read_time_icon']) && $settings['show_read_time_icon'] === 'yes' ) {
-                        if ( empty( $settings['read_time_icon']['value'] ) ) {
-                            echo '<i class="unicon-time"></i>';
-                        } else {
-                            \Elementor\Icons_Manager::render_icon( $settings['read_time_icon'], [ 'aria-hidden' => 'true' ] );
-                        }
-                    }
-                    $word_count = str_word_count( wp_strip_all_tags( get_the_content() ) );
-                    $reading_time = ceil( $word_count / 80 ); 
-                    echo esc_html( $reading_time ) . ' ' . esc_html__( 'mins read', 'easy-elements' );
-                    ?>
-                </li>
-            <?php endif; ?>
+                            if ( ! empty($settings['show_by_label']) && $settings['show_by_label'] === 'yes' ) {
+                                echo '<em class="eel--meta-by">' . esc_html__( 'By', 'easy-elements' ) . '</em> ';
+                            }
+
+                            if ( ! empty($settings['author_link_enable']) && $settings['author_link_enable'] === 'yes' ) {
+                                echo '<a class="eel--meta-author" href="' . esc_url( $author_url ) . '">' . esc_html( $author_name ) . '</a>';
+                            } else {
+                                echo '<span class="eel--meta-author">' . esc_html( $author_name ) . '</span>';
+                            }
+                            ?>
+                        </li>
+                    <?php break;
+
+                    case 'category': ?>
+                        <li class="eel--blog-cat">
+                            <?php
+                            if ( ! empty($settings['show_category_icon']) && $settings['show_category_icon'] === 'yes' ) {
+                                if ( empty( $settings['category_icon']['value'] ) ) {
+                                    echo '<i class="unicon-folder"></i>';
+                                } else {
+                                    \Elementor\Icons_Manager::render_icon( $settings['category_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                            }
+                            the_category( ', ' );
+                            ?>
+                        </li>
+                    <?php break;
+
+                    case 'comments': ?>
+                        <li class="eel--blog-comments">
+                            <?php
+                            if ( ! empty($settings['show_comments_icon']) && $settings['show_comments_icon'] === 'yes' ) {
+                                if ( empty( $settings['comments_icon']['value'] ) ) {
+                                    echo '<i class="unicon-forum"></i>';
+                                } else {
+                                    \Elementor\Icons_Manager::render_icon( $settings['comments_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                            }
+                            $comments_number = get_comments_number();
+                            echo '<a href="' . esc_url( get_comments_link() ) . '">' . esc_html( $comments_number ) . ' ' . esc_html( _n( 'Comment', 'Comments', $comments_number, 'easy-elements' ) ) . '</a>';
+                            ?>
+                        </li>
+                    <?php break;
+
+                    case 'read_time': ?>
+                        <li class="eel--blog-read-time">
+                            <?php
+                            if ( ! empty($settings['show_read_time_icon']) && $settings['show_read_time_icon'] === 'yes' ) {
+                                if ( empty( $settings['read_time_icon']['value'] ) ) {
+                                    echo '<i class="unicon-time"></i>';
+                                } else {
+                                    \Elementor\Icons_Manager::render_icon( $settings['read_time_icon'], [ 'aria-hidden' => 'true' ] );
+                                }
+                            }
+                            $word_count = str_word_count( wp_strip_all_tags( get_the_content() ) );
+                            $reading_time = ceil( $word_count / 80 );
+                            echo esc_html( $reading_time ) . ' ' . esc_html__( 'mins read', 'easy-elements' );
+                            ?>
+                        </li>
+                    <?php break;
+                endswitch;
+            endforeach; ?>
         </ul>
         <?php
     }
@@ -1726,6 +2073,29 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                             </a>
                         </div>
                     <?php endif; ?>
+
+                    <?php if( 'yes' === ( $settings['show_date_on_top'] ?? '' ) ): ?>
+                        <div class="eel--blog-date-top">
+                            <h4><?php echo esc_html(get_the_time('d')); ?></h4>
+                            <span><?php echo esc_html(get_the_time('M')); ?></span>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if( 'yes' === ( $settings['show_category_badge'] ?? '' ) ) :
+                        $cats = get_the_category();
+                        if ( ! empty( $cats ) ) : ?>
+                            <div class="eel--blog-category-badge">
+                                <?php
+                                $cat_links = [];
+                                foreach ( $cats as $cat ) {
+                                    $cat_links[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
+                                }
+                                echo implode( ',&nbsp;', $cat_links );
+                                ?>
+                            </div>
+                        <?php endif;
+                    endif; ?>
+
                     <div class="ee--blog-content-wrap">
                         <div class="ee--blog-content">
                             <?php if ('up_title' === $settings['meta_position']) $this->render_blog_meta($settings); ?>

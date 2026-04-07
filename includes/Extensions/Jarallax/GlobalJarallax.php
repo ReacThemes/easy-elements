@@ -18,7 +18,7 @@ class GlobalJarallax {
         return self::$instance;
     }
 
-    public function __construct() {
+    private function __construct() {
 
         // Add controls
         add_action( 'elementor/element/container/section_background/before_section_end', [ $this, 'eel_add_jarallax_controls' ], 10, 2 );
@@ -113,7 +113,7 @@ class GlobalJarallax {
     }
 
     public function easyel_jarallax_print_template( $template, $element ) {
-        if ( ! $template && 'widget' === $element->get_type() ) return;
+        if ( ! $template && 'widget' === $element->get_type() ) return $template;
         $before_template = $template;
         ob_start();
         ?>

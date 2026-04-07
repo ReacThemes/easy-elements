@@ -817,6 +817,15 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/post-slider/',
                 'is_pro'      => true,
                 'tab' => 'widget',
+            ],
+            'post_list' => [
+                'icon'        => 'easyelIcon-post-grid',
+                'title'       => 'Post List',
+                'description' => 'Post List.',
+                'demo_url'    => 'https://wpeasyelements.com/post-list/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/post-list/',
+                'is_pro'      => true,
+                'tab' => 'widget',
             ],  
             'easy_cf7' => [
                 'icon'        => 'easyelIcon-contact-form',
@@ -1576,7 +1585,7 @@ class Admin_Settings {
                                 <input type="number" 
                                     name="smooth_scroll_speed" 
                                     min="0.1" max="5" step="0.1"
-                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '1.1'; ?>">
+                                    value="<?php echo isset($options['smooth_scroll_speed']) ? esc_attr($options['smooth_scroll_speed']) : '2.5'; ?>">
                             </label>
                         </div>
 

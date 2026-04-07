@@ -158,13 +158,12 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		);
 
 		$menutype = [
-			'eel_click' => __( 'Click', 'easy-elements' ),
 			'eel_hover' => __( 'Hover', 'easy-elements' ),
 		];
 
-		if ( ! apply_filters('easyel/pro_enabled', false) ) {
-            $menutype['eel_click']   = __('Click (Pro)', 'easy-elements');
-        }
+		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+			$menutype['eel_click'] = __( 'Click', 'easy-elements' );
+		}
 
 		$this->add_control(
 			'submenu_type',
@@ -189,20 +188,15 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 
 		$animationOptions = [
 			'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
-			'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
-			'eel_animation_fade' => __( 'Animation Fade', 'easy-elements' ),
-			'eel_animation_right' => __( 'Animation Right', 'easy-elements' ),
-			'eel_animation_left' => __( 'Animation Left', 'easy-elements' ),
-			'eel_animation_zoom' => __( 'Animation Zoom', 'easy-elements' ),
 		];
 
-		if ( ! apply_filters('easyel/pro_enabled', false) ) {
-            $animationOptions['eel_animation_slide_up']   = __('Animation Up (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_fade']     = __('Animation Fade (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_right']     = __('Animation Right (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_left']     = __('Animation Left (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_zoom']     = __('Animation Zoom (Pro)', 'easy-elements');
-        }
+		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+			$animationOptions['eel_animation_slide_up'] = __( 'Animation Up', 'easy-elements' );
+			$animationOptions['eel_animation_fade']     = __( 'Animation Fade', 'easy-elements' );
+			$animationOptions['eel_animation_right']    = __( 'Animation Right', 'easy-elements' );
+			$animationOptions['eel_animation_left']     = __( 'Animation Left', 'easy-elements' );
+			$animationOptions['eel_animation_zoom']     = __( 'Animation Zoom', 'easy-elements' );
+		}
 
 		$this->add_control(
 			'submenu_animation',
