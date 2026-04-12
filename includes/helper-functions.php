@@ -787,15 +787,15 @@ function easyel_get_extension_fields() {
             'demo_url'    => 'https://wpeasyelements.com/extensions/compare/',
             'docs_url'    => 'https://wpeasyelements.com/docs/compare/',
         ],   
-        'enable_easyel_wishlist' => [
-            'label'   => __('Wishlist', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
-            'is_pro'  => true,
-            'setting' => true,
-            'group' => 'WooCommerce Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/wishlist/',
-            'docs_url'    => 'https://wpeasyelements.com/docs/wishlist/',
-        ],        
+        // 'enable_easyel_wishlist' => [
+        //     'label'   => __('Wishlist', 'easy-elements'),
+        //     'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+        //     'is_pro'  => true,
+        //     'setting' => true,
+        //     'group' => 'WooCommerce Extensions',
+        //     'demo_url'    => 'https://wpeasyelements.com/extensions/wishlist/',
+        //     'docs_url'    => 'https://wpeasyelements.com/docs/wishlist/',
+        // ],        
     ];
 
     return apply_filters('easyel_extension_fields', $fields);

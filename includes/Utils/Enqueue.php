@@ -67,7 +67,6 @@ class Enqueue {
 		$screen = get_current_screen();
 		$dir = EASYELEMENTS_DIR_URL;
 		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.min.css', [], self::VERSION );
-		wp_enqueue_style( 'e-e-elements-simplelineicons', $dir . 'assets/simplelineicons/css/admin/admin.min.css', [], self::VERSION );
 		wp_enqueue_style( 'e-e-easy-custom-icons', $dir . 'assets/simplelineicons/css/simple-line-icons.css', [], self::VERSION );
 		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false, self::VERSION );
 
