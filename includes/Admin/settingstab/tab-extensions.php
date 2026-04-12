@@ -138,4 +138,5 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
 do_action('easyel_smooth_scroller_popup');
 do_action('easyel_reading_progress_bar_popup');
 do_action('easyel_quickview_popup');
+do_action('easyel_scroll_top_popup');
 ?>
