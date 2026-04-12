@@ -2550,7 +2550,11 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                                     foreach ( $cats as $cat ) {
                                         $cat_links[] = '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
                                     }
-                                    echo implode( ',&nbsp;', $cat_links );
+                                    
+                                    echo wp_kses(
+                                        implode( ',&nbsp;', $cat_links ),
+                                        easyel_allowed_html()
+                                    );
                                     ?>
                                 </div>
                             <?php endif;
