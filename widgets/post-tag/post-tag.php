@@ -3,6 +3,8 @@ namespace Easyel\EasyElements\Widgets;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -70,8 +72,46 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control( 'separator', [
+			'label'   => __( 'Separator', 'easy-elements' ),
+			'type'    => Controls_Manager::TEXT,
+			'default' => '',
+			'description' => __( 'e.g. , or | or leave empty', 'easy-elements' ),
+		]);
+
 		$this->end_controls_section();
 
+		// ===================== STYLE: WRAPPER =====================
+		$this->start_controls_section( 'wrapper_style', [
+			'label' => __( 'Wrapper', 'easy-elements' ),
+			'tab'   => Controls_Manager::TAB_STYLE,
+		]);
+
+		$this->add_responsive_control( 'wrapper_alignment', [
+			'label' => __( 'Alignment', 'easy-elements' ),
+			'type'  => Controls_Manager::CHOOSE,
+			'options' => [
+				'flex-start' => [ 'title' => __( 'Left', 'easy-elements' ), 'icon' => 'eicon-h-align-left' ],
+				'center'     => [ 'title' => __( 'Center', 'easy-elements' ), 'icon' => 'eicon-h-align-center' ],
+				'flex-end'   => [ 'title' => __( 'Right', 'easy-elements' ), 'icon' => 'eicon-h-align-right' ],
+			],
+			'selectors' => [
+				'{{WRAPPER}} .eel-post-tags-widget' => 'justify-content: {{VALUE}};',
+			],
+		]);
+
+		$this->add_responsive_control( 'wrapper_gap', [
+			'label' => __( 'Gap', 'easy-elements' ),
+			'type'  => Controls_Manager::SLIDER,
+			'range' => [ 'px' => [ 'min' => 0, 'max' => 30 ] ],
+			'selectors' => [
+				'{{WRAPPER}} .eel-post-tags-widget' => 'gap: {{SIZE}}{{UNIT}};',
+			],
+		]);
+
+		$this->end_controls_section();
+
+		// ===================== STYLE: TITLE LABEL =====================
 		$this->start_controls_section(
 			'title_style',
 			[
@@ -160,6 +200,16 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 				]
 			);
 
+			$this->add_group_control( Group_Control_Border::get_type(), [
+				'name'     => 'tags_border',
+				'selector' => '{{WRAPPER}} .eel-post-tags-widget a',
+			]);
+
+			$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+				'name'     => 'tags_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-post-tags-widget a',
+			]);
+
 			$this->end_controls_tab();
 
 			// Hover Tab
@@ -191,9 +241,29 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 				]
 			);
 
+			$this->add_group_control( Group_Control_Border::get_type(), [
+				'name'     => 'tags_hover_border',
+				'selector' => '{{WRAPPER}} .eel-post-tags-widget a:hover',
+			]);
+
+			$this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+				'name'     => 'tags_hover_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-post-tags-widget a:hover',
+			]);
+
 			$this->end_controls_tab();
 
 		$this->end_controls_tabs();
+
+		$this->add_responsive_control( 'tags_border_radius', [
+			'label'      => __( 'Border Radius', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'separator'  => 'before',
+			'selectors'  => [
+				'{{WRAPPER}} .eel-post-tags-widget a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		]);
 
 		$this->add_responsive_control(
 			'tags_margin',
@@ -253,15 +323,23 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 			return;
 		}
 
+		$separator = $settings['separator'] ?? '';
+
 		echo '<div class="eel-post-tags-widget">';
-		
+
 		if ( 'yes' === ( $settings['show_label'] ?? 'no' ) && ! empty( $settings['label_text'] ) ) {
-			echo '<span class="eel-tags-label">' . esc_html( $settings['label_text'] ) . '</span> ';
+			echo '<span class="eel-tags-label">' . esc_html( $settings['label_text'] ) . '</span>';
 		}
 
+		$tag_links = [];
 		foreach ( $tags as $tag ) {
-			$tag_link = get_tag_link( $tag->term_id );
-			echo '<a href="' . esc_url( $tag_link ) . '" rel="tag">' . esc_html( $tag->name ) . '</a> ';
+			$tag_links[] = '<a href="' . esc_url( get_tag_link( $tag->term_id ) ) . '" rel="tag">' . esc_html( $tag->name ) . '</a>';
+		}
+
+		if ( $separator ) {
+			echo implode( '<span class="eel-tags-sep">' . esc_html( $separator ) . '</span>', $tag_links );
+		} else {
+			echo implode( '', $tag_links );
 		}
 
 		echo '</div>';

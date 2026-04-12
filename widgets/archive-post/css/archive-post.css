@@ -123,7 +123,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  object-fit: cover;
+  -o-object-fit: cover;
+     object-fit: cover;
   margin-right: 6px;
 }
 
@@ -262,20 +263,6 @@
   background-color: var(--e-global-color-primary);
   color: var(--e-global-color-secondary);
   border-color: var(--e-global-color-primary);
-}
-
-.eel-blog-pagination ul li span.current {
-  background-color: var(--e-global-color-primary);
-  color: var(--e-global-color-secondary);
-  border-color: var(--e-global-color-primary);
-  cursor: default;
-}
-
-.eel-blog-pagination ul li span.current {
-  background-color: var(--e-global-color-primary);
-  color: var(--e-global-color-secondary);
-  border-color: var(--e-global-color-primary);
-  cursor: default;
 }
 
 .eel-blog-pagination ul li span.current {

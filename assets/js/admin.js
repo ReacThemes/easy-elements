@@ -704,6 +704,77 @@
         });
     });
 
+    $(document).ready(function() {
+        var scrollTopColorInitialized = false;
+
+        $('.easyel-scroll-top-popup-setting').on('click', function(e) {
+            e.preventDefault();
+            $('.easyel-scroll-top-popup').addClass('active');
+            $('html').addClass('popup-opened');
+
+            // Init color pickers inside popup on first open
+            if (!scrollTopColorInitialized) {
+                scrollTopColorInitialized = true;
+                $('.easyel-scroll-top-popup .easyel-color-picker').each(function() {
+                    var $input = $(this);
+                    // Destroy existing wpColorPicker if any
+                    if ($input.closest('.wp-picker-container').length) {
+                        $input.closest('.wp-picker-container').replaceWith($input);
+                    }
+                    $input.wpColorPicker({
+                        change: function(event, ui) {
+                            $(event.target).val(ui.color.toString());
+                            $('.scroll_top_popup_item_save').prop('disabled', false).val('Save Changes');
+                        },
+                        clear: function() {
+                            $('.scroll_top_popup_item_save').prop('disabled', false).val('Save Changes');
+                        }
+                    });
+                });
+            }
+        });
+
+        $('.easyel-scroll-top-popup-close-icon').on('click', function(e) {
+            e.preventDefault();
+            $('.easyel-scroll-top-popup').removeClass('active');
+            $('html').removeClass('popup-opened');
+        });
+
+        // Icon type toggle — show/hide custom icon / image fields
+        $(document).on('change', '#scroll_top_icon_select', function() {
+            var val = $(this).val();
+            $('.easyel-scroll-top-custom-icon-row').toggle(val === 'custom_icon');
+            $('.easyel-scroll-top-custom-image-row').toggle(val === 'custom_image');
+        });
+
+        // Image upload via WP media
+        $(document).on('click', '.easyel-scroll-top-upload-btn', function(e) {
+            e.preventDefault();
+            var frame = wp.media({
+                title: 'Select Scroll Top Image',
+                multiple: false,
+                library: { type: 'image' }
+            });
+            frame.on('select', function() {
+                var attachment = frame.state().get('selection').first().toJSON();
+                $('#scroll_top_custom_image').val(attachment.url);
+                $('.easyel-scroll-top-image-preview').attr('src', attachment.url).show();
+                $('.easyel-scroll-top-remove-btn').show();
+                $('.scroll_top_popup_item_save').prop('disabled', false).val('Save Changes');
+            });
+            frame.open();
+        });
+
+        // Remove image
+        $(document).on('click', '.easyel-scroll-top-remove-btn', function(e) {
+            e.preventDefault();
+            $('#scroll_top_custom_image').val('');
+            $('.easyel-scroll-top-image-preview').attr('src', '').hide();
+            $(this).hide();
+            $('.scroll_top_popup_item_save').prop('disabled', false).val('Save Changes');
+        });
+    });
+
     function easyelDisplayMessage(message, type = 'success') {
         let messageBox = $('#easyel-message-box');
         
@@ -879,9 +950,9 @@
         }
     );
 
-    // reading progressbar popup color js
-    if ( $('.easyel-color-picker').length ) {
-        $('.easyel-color-picker').wpColorPicker();
+    // reading progressbar popup color js (exclude scroll-top popup — initialized separately)
+    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').length ) {
+        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').wpColorPicker();
     }
 
     if( $('.easyel-readingprogress-barselect2').length ) {
@@ -892,8 +963,8 @@
         });
     }
 
-    if ( $('.easyel-color-picker').length ) {
-        $('.easyel-color-picker').wpColorPicker({
+    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').length ) {
+        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').wpColorPicker({
             change: function (event, ui) {
                 var color = ui.color.toString();
 
@@ -910,6 +981,69 @@
             }
         });
     }
+
+    // Scroll Top settings save
+    $(document).ready(function($){
+
+        var $popup = $('.easyel-scroll-top-popup');
+        var $scrollTopSave = $('.scroll_top_popup_item_save');
+
+        $scrollTopSave.prop('disabled', true);
+
+        $popup.on('input change', 'input, select', function() {
+            $scrollTopSave.prop('disabled', false).val('Save Changes');
+        });
+
+        $(document).on('click', '.scroll_top_popup_item_save', function(event){
+            event.preventDefault();
+
+            var saveButton = $(this);
+            saveButton.prop('disabled', true).val('Saving...');
+
+            // Get color values from wpColorPicker hidden inputs
+            var bgColor = $popup.find('input[name="scroll_top_bg_color"]').val();
+            var iconColor = $popup.find('input[name="scroll_top_icon_color"]').val();
+
+            var settings = {
+                scroll_top_icon: $popup.find('select[name="scroll_top_icon"]').val(),
+                scroll_top_position: $popup.find('select[name="scroll_top_position"]').val(),
+                scroll_top_bg_color: bgColor || '#333333',
+                scroll_top_icon_color: iconColor || '#ffffff',
+                scroll_top_size: $popup.find('input[name="scroll_top_size"]').val() || '45',
+                scroll_top_radius: $popup.find('input[name="scroll_top_radius"]').val() || '50',
+                scroll_top_offset: $popup.find('input[name="scroll_top_offset"]').val() || '300',
+                scroll_top_border_width: $popup.find('input[name="scroll_top_border_width"]').val() || '0',
+                scroll_top_border_color: $popup.find('input[name="scroll_top_border_color"]').val() || '#cccccc',
+                scroll_top_custom_icon: $popup.find('input[name="scroll_top_custom_icon"]').val() || '',
+                scroll_top_custom_image: $popup.find('input[name="scroll_top_custom_image"]').val() || '',
+            };
+
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'save_scroll_top_settings',
+                    nonce: easyElementsData.nonce,
+                    settings: settings
+                },
+                success: function(response){
+                    if(response.success){
+                        easyelDisplayMessage('Settings Saved', 'success');
+                        saveButton.val('Saved All Data').prop('disabled', true);
+                    } else {
+                        easyelDisplayMessage('Error saving settings', 'error');
+                        saveButton.val('Save Changes').prop('disabled', false);
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown){
+                    console.log('AJAX error:', textStatus, errorThrown);
+                    easyelDisplayMessage('AJAX error: ' + textStatus, 'error');
+                    saveButton.val('Save Changes').prop('disabled', false);
+                }
+            });
+        });
+    });
 
 
 })(jQuery);

@@ -266,7 +266,16 @@ function easyel_get_extension_fields() {
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/reading-progress-bar/',
             'docs_url'    => 'https://wpeasyelements.com/docs/reading-progress-bar/',
-        ],  
+        ],
+        'enable_scroll_top' => [
+            'label'   => __('Scroll Top', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/arrow-up.svg',
+            'is_pro'  => false,
+            'setting' => true,
+            'group' => 'General Extensions',
+            'demo_url'    => '',
+            'docs_url'    => '',
+        ],
         'enable_popup_builder' => [
             'label'   => __('Popup Builder', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',

@@ -339,6 +339,12 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), [
+			'name'     => 'title_typography',
+			'label'    => esc_html__( 'Typography', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-title',
+		] );
+
 		$this->start_controls_tabs( 'title_style_tabs' );
 
 		$this->start_controls_tab(
@@ -348,7 +354,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		// Title Color
 		$this->add_control( 'title_color', [
 			'label'     => esc_html__( 'Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -357,12 +362,30 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
-		// Title Typography
-		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), [
-			'name'     => 'title_typography',
-			'label'    => esc_html__( 'Typography', 'easy-elements' ),
-			'selector' => '{{WRAPPER}} .eel-faq-title',
+		$this->add_control( 'title_bg_color', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-question' => 'background-color: {{VALUE}};',
+			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'title_border',
+				'selector' => '{{WRAPPER}} .eel-faq-question',
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'title_shadow',
+				'selector' => '{{WRAPPER}} .eel-faq-question',
+			]
+		);
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -371,6 +394,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Hover', 'easy-elements' ),
 			]
 		);
+
 		$this->add_control( 'title_color_hover', [
 			'label'     => esc_html__( 'Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -378,13 +402,40 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-title' => 'color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 'title_bg_color_hover', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-question' => 'background-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_control( 'title_border_color_hover', [
+			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-question' => 'border-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'title_shadow_hover',
+				'selector' => '{{WRAPPER}} .eel-faq-item:hover .eel-faq-question',
+			]
+		);
+
 		$this->end_controls_tab();
+
 		$this->start_controls_tab(
 			'title_style_active',
 			[
 				'label' => esc_html__( 'Active', 'easy-elements' ),
 			]
 		);
+
 		$this->add_control( 'title_color_active', [
 			'label'     => esc_html__( 'Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -392,10 +443,62 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-item.active .eel-faq-title' => 'color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 'title_bg_color_active', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-question' => 'background-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_control( 'title_border_color_active', [
+			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-question' => 'border-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'title_shadow_active',
+				'selector' => '{{WRAPPER}} .eel-faq-item.active .eel-faq-question',
+			]
+		);
+
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
+
+		$this->add_control(
+			'title_style_divider',
+			[
+				'type' => Controls_Manager::DIVIDER,
+			]
+		);
+
+		$this->add_responsive_control( 'title_border_radius', [
+			'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-faq-question' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
+
+		$this->add_responsive_control( 'title_padding', [
+			'label'      => esc_html__( 'Padding', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', '%' ],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-faq-question' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
+
 		$this->end_controls_section();
 
+		// ===== Description Style =====
 		$this->start_controls_section(
 			'description_style_section',
 			[
@@ -403,6 +506,12 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
+
+		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), [
+			'name'     => 'description_typography',
+			'label'    => esc_html__( 'Typography', 'easy-elements' ),
+			'selector' => '{{WRAPPER}} .eel-faq-answer',
+		] );
 
 		$this->start_controls_tabs( 'description_style_tabs' );
 
@@ -413,7 +522,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
-		// Description Color
 		$this->add_control( 'description_color', [
 			'label'     => esc_html__( 'Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -422,12 +530,21 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
-		// Description Typography
-		$this->add_group_control( \Elementor\Group_Control_Typography::get_type(), [
-			'name'     => 'description_typography',
-			'label'    => esc_html__( 'Typography', 'easy-elements' ),
-			'selector' => '{{WRAPPER}} .eel-faq-answer',
+		$this->add_control( 'description_bg_color', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-answer' => 'background-color: {{VALUE}};',
+			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'description_border',
+				'selector' => '{{WRAPPER}} .eel-faq-answer',
+			]
+		);
 
 		$this->end_controls_tab();
 
@@ -445,6 +562,23 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-answer' => 'color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_control( 'description_bg_color_hover', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-answer' => 'background-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_control( 'description_border_color_hover', [
+			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item:hover .eel-faq-answer' => 'border-color: {{VALUE}};',
+			],
+		] );
+
 		$this->end_controls_tab();
 
 		$this->start_controls_tab(
@@ -462,8 +596,49 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
+		$this->add_control( 'description_bg_color_active', [
+			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-answer' => 'background-color: {{VALUE}};',
+			],
+		] );
+
+		$this->add_control( 'description_border_color_active', [
+			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-faq-item.active .eel-faq-answer' => 'border-color: {{VALUE}};',
+			],
+		] );
+
 		$this->end_controls_tab();
 		$this->end_controls_tabs();
+
+		$this->add_control(
+			'description_style_divider',
+			[
+				'type' => Controls_Manager::DIVIDER,
+			]
+		);
+
+		$this->add_responsive_control( 'description_border_radius', [
+			'label'      => esc_html__( 'Border Radius', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', '%' ],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-faq-answer' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
+
+		$this->add_responsive_control( 'description_padding', [
+			'label'      => esc_html__( 'Padding', 'easy-elements' ),
+			'type'       => Controls_Manager::DIMENSIONS,
+			'size_units' => [ 'px', 'em', '%' ],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-faq-answer' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
 
 		$this->end_controls_section();
 

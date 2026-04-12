@@ -68,8 +68,7 @@
 
 .eel-faq-answer {
     overflow: hidden;
-    max-height: 0;
-    transition: max-height 0.3s ease;
+    display: none;
 }
 .eel-faq-title{
     margin: 0;
@@ -77,7 +76,7 @@
 }
 
 .eel-faq-open-all .eel-faq-answer {
-    max-height: none !important;
+    display: block !important;
 }
 
 .eel-faq-open-all .eel-faq-icon {

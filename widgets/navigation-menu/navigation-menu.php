@@ -454,6 +454,12 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'condition' => [
 					'layout' => 'horizontal',
 				],
+				'selectors_dictionary' => [
+					'left'    => 'flex-start',
+					'center'  => 'center',
+					'right'   => 'flex-end',
+					'justify' => 'space-between',
+				],
 				'selectors' => [
 					'{{WRAPPER}} .eel-nav-menu__layout-horizontal, {{WRAPPER}} .eel-nav-menu__layout-horizontal .eel-nav-menu' => 'justify-content: {{VALUE}};',
 				],
@@ -545,6 +551,10 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'condition' => [
 					'layout' => 'vertical',
 				],
+				'selectors_dictionary' => [
+					'align_left'  => '-1',
+					'align_right' => '1',
+				],
 				'selectors' => [
 					'{{WRAPPER}} .eel-layout-vertical .eel-nav-menu li>.eel-menu-item .eel-menu-dynamic-icon' => 'order: {{VALUE}};',
 				],
@@ -633,7 +643,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					],
 				],
 				'selectors'  => [
-					'.sidebar-on-mobile' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .sidebar-on-mobile' => 'max-width: {{SIZE}}{{UNIT}} !important;',
 				],
 			]
 		);
@@ -754,7 +764,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item.current-menu-item > a, .sidebar-on-mobile li.menu-item a.eel-active,
+					'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item.current-menu-item > a, {{WRAPPER}} .sidebar-on-mobile li.menu-item a.eel-active,
 					{{WRAPPER}} .eel-mobile .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
@@ -799,7 +809,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					],
 				],
 				'default'              => 'right',
-				'description'          => __( 'This is the alignement of menu icon on selected responsive breakpoints.', 'easy-elements' ),
+				'description'          => __( 'This is the alignment of menu icon on selected responsive breakpoints.', 'easy-elements' ),
 				'condition'            => [
 					'layout'    => [ 'horizontal' ],
 					'dropdown!' => 'none',
@@ -1647,11 +1657,26 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'enableSticky'  => $enableSticky,
 			'enablePadding' => $enablePadding
 		]);
+
+		if ( 'yes' === $settings['fixed_top_sticky'] ) {
+			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );
+
+			$inline_js = "
+				document.addEventListener('DOMContentLoaded', function() {
+					var header = document.querySelector('header.easy-site-header');
+					if (header) {
+						header.classList.add('eel-fixed-top-sticky');
+					}
+				});
+			";
+
+			wp_add_inline_script( 'eel-sticky-header', $inline_js );
+		}
 	}
 
 		$args = [
 			'echo'        => false,
-			'menu'        => $settings['menu'],		
+			'menu'        => $settings['menu'],
 			'menu_class'  => 'eel-nav-menu',
 			'menu_id'     => 'menu-' . $this->get_nav_menu_index() . '-' . $this->get_id(),
 			'fallback_cb' => '__return_empty_string',
@@ -1672,7 +1697,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'class',
 			[
 				'eel-nav-menu',
-				'eel-layout-' . $settings['layout'],					
+				'eel-layout-' . $settings['layout'],
 			]
 		);
 
@@ -1681,21 +1706,6 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		$this->add_render_attribute( 'eel-main-menu', 'class', $settings['layout'] );
 
 		$this->add_render_attribute( 'eel-main-menu', 'data-layout', $settings['layout'] );
-
-		if ( 'yes' === $settings['fixed_top_sticky'] ) {
-			$this->add_render_attribute( 'eel-main-menu', 'class', 'eel-fixed-top-sticky' );			
-
-			$inline_js = "
-				document.addEventListener('DOMContentLoaded', function() {
-					var header = document.querySelector('header.easy-site-header');
-					if (header) {
-						header.classList.add('eel-fixed-top-sticky');
-					}
-				});
-			";
-
-			wp_add_inline_script( 'eel-sticky-header', $inline_js );
-		}
 
 		$this->add_render_attribute(
 			'eel-nav-menu',
@@ -1726,7 +1736,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			<?php if ( isset( $settings['layout'] ) && 'horizontal' === $settings['layout'] ) : ?>
 			<div role="button" class="eel-nav-menu__toggle elementor-clickable">
 				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'easy-elements' ); ?></span>
-				<div class="eel-nav-menu-icon">
+				<div class="eel-nav-menu-icon" data-nav-target="<?php echo esc_attr( $this->get_id() ); ?>">
 					<?php
 						if ( isset( $menu_close_icons[0] ) ) {
 							$menu_close_icon = str_replace( 'tabindex="0"', '', $menu_close_icons[0] );
@@ -1757,17 +1767,15 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			
 
 			<?php
-				static $mobile_menu_rendered = false;
 				$settings = $this->get_settings_for_display();
-				if ( ! $mobile_menu_rendered ) {
-					$mobile_menu_rendered = true;
-					if ( isset( $settings['layout'] ) && 'horizontal' === $settings['layout'] ) {
+				$nav_widget_id = $this->get_id();
+				if ( isset( $settings['layout'] ) && 'horizontal' === $settings['layout'] ) {
 					$open_position = !empty( $settings['mobile_menu_open_position'] ) ? $settings['mobile_menu_open_position'] : 'right';
 					?>
-					<nav class="sidebar-on-mobile eel-mobile-open-position-<?php echo esc_attr( $open_position ); ?>">
+					<nav class="sidebar-on-mobile eel-mobile-open-position-<?php echo esc_attr( $open_position ); ?>" data-nav-id="<?php echo esc_attr( $nav_widget_id ); ?>">
 						<span class="eel-nav-menu-icon eel-mobile-menu-icon-<?php echo esc_attr( $open_position ); ?>">
 							<?php
-								if ( ! empty( $settings['mobile_close_icon']['value'] ) ) {                               
+								if ( ! empty( $settings['mobile_close_icon']['value'] ) ) {
 									\Elementor\Icons_Manager::render_icon( $settings['mobile_close_icon'], [ 'aria-hidden' => 'true' ] );
 								} else { ?>
 									<i class="unicon-close"></i>
@@ -1776,9 +1784,8 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 						</span>
 						<?php echo wp_nav_menu( $mobile_args ); ?>
 					</nav>
-					<?php	
-					}				
-				}				
+					<?php
+				}
 			?>
 
 			<nav <?php $this->print_render_attribute_string( 'eel-nav-menu' ); ?>>

@@ -91,10 +91,15 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                     ?>
                                     <span class="easyel-scroll-smoother-popup-setting dashicons dashicons-admin-generic"></span>
                                     <?php } ?>
-                                    <?php 
+                                    <?php
                                     if( $easyel_is_settings_enable && $easyel_key == 'enable_reading_progress_bar' ) {
                                     ?>
                                     <span class="easyel-readingprogress-bar-popup-setting dashicons dashicons-admin-generic"></span>
+                                    <?php } ?>
+                                    <?php
+                                    if( $easyel_is_settings_enable && $easyel_key == 'enable_scroll_top' ) {
+                                    ?>
+                                    <span class="easyel-scroll-top-popup-setting dashicons dashicons-admin-generic"></span>
                                     <?php } ?>
 
                                 </div>
@@ -130,6 +135,7 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
     </div>
 </div>
 <?php 
-do_action('easyel_smooth_scroller_popup'); 
-do_action('easyel_reading_progress_bar_popup'); 
+do_action('easyel_smooth_scroller_popup');
+do_action('easyel_reading_progress_bar_popup');
+do_action('easyel_scroll_top_popup');
 ?>

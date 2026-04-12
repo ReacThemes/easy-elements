@@ -1465,6 +1465,22 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control( 'pagination_top_spacing', [
+            'label' => esc_html__( 'Top Spacing', 'easy-elements' ),
+            'type' => Controls_Manager::SLIDER,
+            'range' => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
+            'selectors' => [ '{{WRAPPER}} .eel-blog-pagination' => 'margin-top: {{SIZE}}{{UNIT}};' ],
+            'condition' => [ 'show_pagination' => 'yes' ],
+        ]);
+
+        $this->add_responsive_control( 'pagination_gap', [
+            'label' => esc_html__( 'Gap', 'easy-elements' ),
+            'type' => Controls_Manager::SLIDER,
+            'range' => [ 'px' => [ 'min' => 0, 'max' => 20 ] ],
+            'selectors' => [ '{{WRAPPER}} .eel-blog-pagination ul' => 'gap: {{SIZE}}{{UNIT}};' ],
+            'condition' => [ 'show_pagination' => 'yes' ],
+        ]);
+
         $this->start_controls_tabs( 'pagination__tabs' );
 
         $this->start_controls_tab(
@@ -1543,6 +1559,15 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_responsive_control( 'pagination_padding', [
+            'label' => esc_html__( 'Padding', 'easy-elements' ),
+            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', 'em' ],
+            'selectors' => [
+                '{{WRAPPER}} .eel-blog-pagination ul li a, {{WRAPPER}} .eel-blog-pagination ul li span' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            ],
+        ]);
+
         $this->add_group_control(
 			\Elementor\Group_Control_Box_Shadow::get_type(),
 			[
@@ -1611,6 +1636,14 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Border::get_type(),
             [
                 'name'     => 'pagination_border_hover',
+                'selector' => '{{WRAPPER}} .eel-blog-pagination ul li span.current, {{WRAPPER}} .eel-blog-pagination ul li a:hover',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'pagination_hover_box_shadow',
                 'selector' => '{{WRAPPER}} .eel-blog-pagination ul li span.current, {{WRAPPER}} .eel-blog-pagination ul li a:hover',
             ]
         );
@@ -1869,8 +1902,46 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'label'     => __( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li, {{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li *' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li, {{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li *, {{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li i, {{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
                 ],
+            ]
+        );
+
+        $this->add_control(
+            'meta_icon_color',
+            [
+                'label'     => __( 'Icon Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'meta_icon_size',
+            [
+                'label' => __( 'Icon Size', 'easy-elements' ),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'range' => [ 'px' => [ 'min' => 8, 'max' => 30 ] ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li i' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'meta_icon_spacing',
+            [
+                'label' => __( 'Icon Spacing', 'easy-elements' ),
+                'type'  => \Elementor\Controls_Manager::SLIDER,
+                'range' => [ 'px' => [ 'min' => 0, 'max' => 20 ] ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li i, {{WRAPPER}} .eel-post-grid-wrap .eel--blog-meta li svg' => 'margin-right: {{SIZE}}{{UNIT}};',
+                ],
+                'separator' => 'after',
             ]
         );
 

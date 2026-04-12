@@ -20,6 +20,7 @@ class Admin_Settings {
 
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
         add_action( 'easyel_reading_progress_bar_popup', array( $this, 'easyel_reading_progressbar_popup_callback' ), 6 );
+        add_action( 'easyel_scroll_top_popup', array( $this, 'easyel_scroll_top_popup_callback' ), 7 );
 
         add_action( "admin_footer", array( $this,"easyel_settings_toggle_popup_modal" ) );
 
@@ -49,6 +50,9 @@ class Admin_Settings {
 
         add_action('wp_ajax_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings'));
         add_action('wp_ajax_nopriv_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings') );
+
+        add_action('wp_ajax_save_scroll_top_settings', array( $this, 'save_scroll_top_settings'));
+        add_action('wp_ajax_nopriv_save_scroll_top_settings', array( $this, 'save_scroll_top_settings') );
 
     }
 
@@ -582,6 +586,8 @@ class Admin_Settings {
         if (strpos($hook, 'easy-elements') === false) {
             return;
         }
+
+        wp_enqueue_media();
         
         // Enqueue admin JavaScript
         wp_enqueue_script(
@@ -1876,6 +1882,197 @@ class Admin_Settings {
         wp_send_json_success(['message' => 'Saved successfully']);
     }
 
+    public function easyel_scroll_top_popup_callback() {
+        $this->easyel_scroll_top_popup_display();
+    }
+
+    public function easyel_scroll_top_popup_display() {
+
+        $options = get_option( 'easyel_scroll_top_settings', [] );
+
+        ?>
+        <div class="easyel-scroll-top-popup">
+            <div class="ajax-search-close-icon">
+                <a class="easyel-scroll-top-popup-close-icon rbt-round-btn" href="#">
+                    <svg width="14" height="14" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.08366 1.73916L8.26116 0.916656L5.00033 4.17749L1.73949 0.916656L0.916992 1.73916L4.17783 4.99999L0.916992 8.26082L1.73949 9.08332L5.00033 5.82249L8.26116 9.08332L9.08366 8.26082L5.82283 4.99999L9.08366 1.73916Z" fill="currentColor"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="wrapper">
+                <h2 class="easyel-scroll-top-heading"><?php echo esc_html__( 'Scroll Top Settings', 'easy-elements' ); ?></h2>
+                <form method="post" action="">
+                    <div class="easyel-reading-progressbar-settings-main-wrapper">
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php echo esc_html__( 'Icon Type', 'easy-elements' ); ?>
+                            </span>
+                            <label class="easy-field-item">
+                                <select class="easyel-scroll-top-select" name="scroll_top_icon" id="scroll_top_icon_select">
+                                    <option value="arrow" <?php selected( $options['scroll_top_icon'] ?? 'arrow', 'arrow' ); ?>>
+                                        <?php esc_html_e( 'Arrow', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="chevron" <?php selected( $options['scroll_top_icon'] ?? 'arrow', 'chevron' ); ?>>
+                                        <?php esc_html_e( 'Chevron', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="double" <?php selected( $options['scroll_top_icon'] ?? 'arrow', 'double' ); ?>>
+                                        <?php esc_html_e( 'Double Arrow', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="custom_icon" <?php selected( $options['scroll_top_icon'] ?? 'arrow', 'custom_icon' ); ?>>
+                                        <?php esc_html_e( 'Custom Icon Class', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="custom_image" <?php selected( $options['scroll_top_icon'] ?? 'arrow', 'custom_image' ); ?>>
+                                        <?php esc_html_e( 'Custom Image', 'easy-elements' ); ?>
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-scroll-top-custom-icon-row" style="<?php echo ( ($options['scroll_top_icon'] ?? '') === 'custom_icon' ) ? '' : 'display:none;'; ?>">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Icon Class', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" name="scroll_top_custom_icon"
+                                placeholder="e.g. fas fa-arrow-up"
+                                value="<?php echo esc_attr( $options['scroll_top_custom_icon'] ?? '' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-scroll-top-custom-image-row" style="<?php echo ( ($options['scroll_top_icon'] ?? '') === 'custom_image' ) ? '' : 'display:none;'; ?>">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Upload Image', 'easy-elements' ); ?>
+                            </span>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <input type="hidden" name="scroll_top_custom_image" id="scroll_top_custom_image"
+                                    value="<?php echo esc_attr( $options['scroll_top_custom_image'] ?? '' ); ?>">
+                                <button type="button" class="button easyel-scroll-top-upload-btn">
+                                    <?php esc_html_e( 'Upload', 'easy-elements' ); ?>
+                                </button>
+                                <button type="button" class="button easyel-scroll-top-remove-btn" style="<?php echo empty( $options['scroll_top_custom_image'] ) ? 'display:none;' : ''; ?>">
+                                    <?php esc_html_e( 'Remove', 'easy-elements' ); ?>
+                                </button>
+                            </div>
+                            <?php if ( ! empty( $options['scroll_top_custom_image'] ) ) : ?>
+                                <img src="<?php echo esc_url( $options['scroll_top_custom_image'] ); ?>" class="easyel-scroll-top-image-preview" style="max-width:50px; max-height:50px; margin-top:8px;">
+                            <?php else : ?>
+                                <img src="" class="easyel-scroll-top-image-preview" style="max-width:50px; max-height:50px; margin-top:8px; display:none;">
+                            <?php endif; ?>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php echo esc_html__( 'Position', 'easy-elements' ); ?>
+                            </span>
+                            <label class="easy-field-item">
+                                <select class="easyel-scroll-top-select" name="scroll_top_position">
+                                    <option value="left" <?php selected( $options['scroll_top_position'] ?? 'right', 'left' ); ?>>
+                                        <?php esc_html_e( 'Left', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="center" <?php selected( $options['scroll_top_position'] ?? 'right', 'center' ); ?>>
+                                        <?php esc_html_e( 'Center', 'easy-elements' ); ?>
+                                    </option>
+                                    <option value="right" <?php selected( $options['scroll_top_position'] ?? 'right', 'right' ); ?>>
+                                        <?php esc_html_e( 'Right', 'easy-elements' ); ?>
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Background Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_bg_color"
+                                value="<?php echo esc_attr( $options['scroll_top_bg_color'] ?? '#333333' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Icon Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_icon_color"
+                                value="<?php echo esc_attr( $options['scroll_top_icon_color'] ?? '#ffffff' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Size (px)', 'easy-elements' ); ?>
+                            </span>
+                            <input type="number" name="scroll_top_size"
+                                min="30" max="80"
+                                value="<?php echo esc_attr( $options['scroll_top_size'] ?? '45' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Border Radius (%)', 'easy-elements' ); ?>
+                            </span>
+                            <input type="number" name="scroll_top_radius"
+                                min="0" max="50"
+                                value="<?php echo esc_attr( $options['scroll_top_radius'] ?? '50' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Border Width (px)', 'easy-elements' ); ?>
+                            </span>
+                            <input type="number" name="scroll_top_border_width"
+                                min="0" max="10"
+                                value="<?php echo esc_attr( $options['scroll_top_border_width'] ?? '0' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Border Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_border_color"
+                                value="<?php echo esc_attr( $options['scroll_top_border_color'] ?? '#cccccc' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Show After Scroll (px)', 'easy-elements' ); ?>
+                            </span>
+                            <input type="number" name="scroll_top_offset"
+                                min="0" max="2000"
+                                value="<?php echo esc_attr( $options['scroll_top_offset'] ?? '300' ); ?>">
+                        </div>
+
+                    </div>
+                    <div class="easyel-reading-progressbar-save">
+                        <input type="submit"
+                            class="scroll_top_popup_item_save"
+                            name="scroll_top_popup_item_save"
+                            value="<?php echo esc_attr__( 'Save Changes', 'easy-elements' ); ?>">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <?php
+    }
+
+    public function save_scroll_top_settings() {
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( __( 'Unauthorized', 'easy-elements' ) );
+        }
+
+        check_ajax_referer( 'easy_elements_nonce', 'nonce' );
+
+        if ( ! isset( $_POST['settings'] ) ) {
+            wp_send_json_error( [ 'message' => 'No settings received' ] );
+        }
+
+        $settings = map_deep( wp_unslash( $_POST['settings'] ), 'sanitize_text_field' );
+
+        update_option( 'easyel_scroll_top_settings', $settings );
+
+        wp_send_json_success( [ 'message' => 'Saved successfully' ] );
+    }
 
 }
 
