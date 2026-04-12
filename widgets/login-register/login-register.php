@@ -1714,7 +1714,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$form_type = !empty($settings['form_type']) ? $settings['form_type'] : 'login';
-		
+
 		if($form_type == 'login') {
 			$this->render_login_form($settings);
 		}elseif($form_type == 'register') {

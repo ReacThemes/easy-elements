@@ -23,6 +23,8 @@ class Easyel_Login_Register {
         $user_pass  = !empty($_POST['pwd']) ? wp_unslash( $_POST['pwd'] ) : '';
         $remember   = !empty($_POST['remember']);
 
+        
+
         $user = wp_authenticate( $user_login, $user_pass );
 
         if ( is_wp_error( $user ) ) {

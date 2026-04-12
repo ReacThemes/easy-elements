@@ -203,6 +203,7 @@ class Enqueue {
                 }
             }
         }
+
     }
 
     function easyel_enqueue_widget_assets() {

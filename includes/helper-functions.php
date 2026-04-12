@@ -244,7 +244,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_global_badge' => [
             'label'   => __('Global Badge', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/global-badge.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/global-badge/',
@@ -252,7 +252,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_megamenu_builder' => [
             'label'   => __('Megamenu Builder', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/live-copy.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/megamenu.svg',
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/megamenu-builder/',
@@ -260,7 +260,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_reading_progress_bar' => [
             'label'   => __('Reading Progress Bar', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progressbar.svg',
             'is_pro'  => false,
             'setting' => true,
             'group' => 'General Extensions',
@@ -278,13 +278,22 @@ function easyel_get_extension_fields() {
         ],
         'enable_popup_builder' => [
             'label'   => __('Popup Builder', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/popup-builder.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/popup-builder/',
             'docs_url'    => 'https://wpeasyelements.com/docs/popup-builder/',
-        ],        
+        ],  
+        'enable_quick_view' => [
+            'label'   => __('Quick View', 'easy-elements'),
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'is_pro'  => true,
+            'setting' => true,
+            'group' => 'WooCommerce Extensions',
+            'demo_url'    => 'https://wpeasyelements.com/extensions/quick-view/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/quick-view/',
+        ],       
     ];
 
     return apply_filters('easyel_extension_fields', $fields);

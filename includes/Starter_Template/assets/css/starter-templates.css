@@ -582,3 +582,10 @@
   color: #fff;
   opacity: 0.7;
 }
+
+.easyel-card .easyel-thumbnail,
+.easyel-pro-feature {
+  height: 250px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}

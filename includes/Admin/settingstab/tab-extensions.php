@@ -86,9 +86,21 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                         <i class="easyelIcon-document"></i>
                                         <?php esc_html_e('Doc', 'easy-elements'); ?>
                                     </a>
-                                    <?php 
-                                    if( $easyel_is_settings_enable && $easyel_key == 'enable_smooth_scroller' ) {
+                                    <?php
+                                    $easyel_settings_map = [
+                                        'enable_smooth_scroller'        => 'easyel-scroll-smoother-popup-setting',
+                                        'enable_reading_progress_bar'   => 'easyel-readingprogress-bar-popup-setting',
+                                        'enable_quick_view'             => 'easyel-quick-view-setting',
+                                    ];
+
+                                    if ( $easyel_is_settings_enable && isset( $easyel_settings_map[ $easyel_key ] ) ) {
+                                        $easyel_class = $easyel_settings_map[ $easyel_key ];
+                                        ?>
+                                        <span class="<?php echo esc_attr( $easyel_class ); ?> dashicons dashicons-admin-generic"></span>
+                                        <?php
+                                    }
                                     ?>
+<<<<<<< HEAD
                                     <span class="easyel-scroll-smoother-popup-setting dashicons dashicons-admin-generic"></span>
                                     <?php } ?>
                                     <?php
@@ -101,6 +113,8 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                     ?>
                                     <span class="easyel-scroll-top-popup-setting dashicons dashicons-admin-generic"></span>
                                     <?php } ?>
+=======
+>>>>>>> f6b63d88a729fadfd89706b4346d773f36f1bdb4
 
                                 </div>
                             </div>
@@ -137,5 +151,5 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
 <?php 
 do_action('easyel_smooth_scroller_popup');
 do_action('easyel_reading_progress_bar_popup');
-do_action('easyel_scroll_top_popup');
+do_action('easyel_quickview_popup');
 ?>
