@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, elementor addons, page buil
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,25 @@ Extensions (Pro):
 13. [Popup Builder](https://wpeasyelements.com/extensions/popup-builder/) - Create fully customizable popups in Elementor with powerful trigger options including **click**, **scroll**, **exit-intent**, and **timed delay**. Design eye-catching popups using the familiar Elementor visual builder with full styling control over **layout**, **animations**, **overlay**, and **close button**. Perfect for **lead generation**, **promotional offers**, **announcements**, and **email opt-ins**. Boost conversions and engage visitors with beautifully targeted messages—**no coding required**.
 
 
+👉 [Upgrade to Premium](https://wpeasyelements.com/pricing/)
+
+
+## 👋 WHAT’S NEXT?
+
+If you like **Easy Elements**, then consider checking our other WordPress Plugins:
+
+🖼️ **[Themewant Product Gallery](https://wordpress.org/plugins/themewant-product-gallery/)** – Advanced WooCommerce Product Gallery with image slider, variation gallery, video support, zoom, lightbox, and 360° product view.
+
+💱 **[Easy Currency](https://wordpress.org/plugins/easy-currency/)** – Display and switch WooCommerce prices in multiple currencies with auto-updated rates and seamless checkout.
+
+🏨 **[Easy Hotel Booking](https://wordpress.org/plugins/easy-hotel/)** – A simple yet powerful hotel booking solution for WordPress with room management, availability calendar, and online reservations.
+
+📋 **[RT Mega Menu](https://wordpress.org/plugins/rt-mega-menu/)** – Build stunning, fully customizable mega menus for WordPress with drag-and-drop ease and responsive layouts.
+
+---
+
+💚 **Satisfied with Easy Elements?**
+⭐ [__Rate us on WordPress__](https://wordpress.org/support/plugin/easy-elements/reviews/?filter=5) — Your Review, Our Inspiration!
 
 == Installation ==
 
@@ -198,7 +217,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.4.1 – 04/05/26 =
+= 1.4.1 – 04/12/26 =
+
+* Fixed: Archive post issue fixes.
+* Fixed: Post tag issue fixes
+* Fixed: post grid issue fixes
+* Fixed: CSS issue fixes
+
+= 1.4.0 – 04/05/26 =
 
 * Added: Dashboard Settings icon update.
 * Fixed: Login Register bug fixes

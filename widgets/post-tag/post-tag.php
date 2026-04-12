@@ -337,9 +337,18 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 		}
 
 		if ( $separator ) {
-			echo implode( '<span class="eel-tags-sep">' . esc_html( $separator ) . '</span>', $tag_links );
+			echo wp_kses(
+				implode(
+					'<span class="eel-tags-sep">' . esc_html( $separator ) . '</span>',
+					$tag_links
+				),
+				easyel_allowed_html()
+			);
 		} else {
-			echo implode( '', $tag_links );
+			echo wp_kses(
+				implode( '', $tag_links ),
+				easyel_allowed_html()
+			);
 		}
 
 		echo '</div>';
