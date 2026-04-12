@@ -297,11 +297,29 @@
         initAllExtensions: function() {
             let $extensionsTab = $('.easyel-tab-panel.extensions');
 
+            // On page load: hide settings icon for unchecked extensions
+            $('.easyel-extension-toggle').each(function () {
+                var $item = $(this).closest('.easyel-extension-item');
+                var $gear = $item.find('.dashicons-admin-generic');
+                if ($gear.length) {
+                    if (!$(this).is(':checked')) {
+                        $gear.hide();
+                    }
+                }
+            });
+
             $('.easyel-extension-toggle').on('change', function () {
                 let checkbox = $(this);
                 let key = checkbox.data('key');
                 let tab = checkbox.data('tab');
                 let status = checkbox.is(':checked') ? 1 : 0;
+
+                // Show/hide settings icon based on toggle
+                let $item = checkbox.closest('.easyel-extension-item');
+                let $gear = $item.find('.dashicons-admin-generic');
+                if ($gear.length) {
+                    status ? $gear.show() : $gear.hide();
+                }
 
                 let mainWrap   = $('.easyel-plugin-main-settings-page');
                 let indicator  = mainWrap.find('.easyel-saving-indicator');
@@ -404,6 +422,12 @@
                     let checkbox = $(this);
                     if (checkbox.closest('.easyel-extension-item').hasClass('easyel-pro-enable')) return;
                     checkbox.prop('checked', status === 1);
+
+                    // Show/hide settings icon
+                    let $gear = checkbox.closest('.easyel-extension-item').find('.dashicons-admin-generic');
+                    if ($gear.length) {
+                        status ? $gear.show() : $gear.hide();
+                    }
                 });
 
                 hiddenField.val(status);

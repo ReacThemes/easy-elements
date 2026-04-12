@@ -132,6 +132,25 @@ Extensions (Pro):
 13. [Popup Builder](https://wpeasyelements.com/extensions/popup-builder/) - Create fully customizable popups in Elementor with powerful trigger options including **click**, **scroll**, **exit-intent**, and **timed delay**. Design eye-catching popups using the familiar Elementor visual builder with full styling control over **layout**, **animations**, **overlay**, and **close button**. Perfect for **lead generation**, **promotional offers**, **announcements**, and **email opt-ins**. Boost conversions and engage visitors with beautifully targeted messages—**no coding required**.
 
 
+👉 [Upgrade to Premium](https://wpeasyelements.com/pricing/)
+
+
+## 👋 WHAT’S NEXT?
+
+If you like **Easy Elements**, then consider checking our other WordPress Plugins:
+
+🖼️ **[Themewant Product Gallery](https://wordpress.org/plugins/themewant-product-gallery/)** – Advanced WooCommerce Product Gallery with image slider, variation gallery, video support, zoom, lightbox, and 360° product view.
+
+💱 **[Easy Currency](https://wordpress.org/plugins/easy-currency/)** – Display and switch WooCommerce prices in multiple currencies with auto-updated rates and seamless checkout.
+
+🏨 **[Easy Hotel Booking](https://wordpress.org/plugins/easy-hotel/)** – A simple yet powerful hotel booking solution for WordPress with room management, availability calendar, and online reservations.
+
+📋 **[RT Mega Menu](https://wordpress.org/plugins/rt-mega-menu/)** – Build stunning, fully customizable mega menus for WordPress with drag-and-drop ease and responsive layouts.
+
+---
+
+💚 **Satisfied with Easy Elements?**
+⭐ [__Rate us on WordPress__](https://wordpress.org/support/plugin/easy-elements/reviews/?filter=5) — Your Review, Our Inspiration!
 
 == Installation ==
 

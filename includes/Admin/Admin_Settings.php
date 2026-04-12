@@ -1751,31 +1751,33 @@ class Admin_Settings {
                         <!-- Specific Page Select -->
                         <div class="easyel-reading-progressbar-item">
                             <span class="easy-field-label"><?php esc_html_e( 'Specific Page', 'easy-elements' ); ?></span>
-                            <select 
-                                class="easyel-readingprogress-barselect2" 
-                                name="reading_progressbar_specific_page[]" 
-                                multiple
-                                <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) echo 'disabled'; ?>
-                            >
-                                <option value=""><?php esc_html_e( 'Select a page', 'easy-elements' ); ?></option>
-                                <?php foreach( $pages as $page ): ?>
-                                    <option value="<?php echo esc_attr( $page->ID ); ?>" 
-                                        <?php 
-                                            if ( ! empty( $options['reading_progressbar_specific_page'] ) && 
-                                                in_array( $page->ID, (array) $options['reading_progressbar_specific_page'], true )
-                                            ) {
-                                                echo 'selected';
-                                            }
-                                        ?>
-                                    >
-                                        <?php echo esc_html( $page->post_title ); ?>
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
+                            <div class="easy-field-content">
+                                <select
+                                    class="easyel-readingprogress-barselect2"
+                                    name="reading_progressbar_specific_page[]"
+                                    multiple
+                                    <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) echo 'disabled'; ?>
+                                >
+                                    <option value=""><?php esc_html_e( 'Select a page', 'easy-elements' ); ?></option>
+                                    <?php foreach( $pages as $page ): ?>
+                                        <option value="<?php echo esc_attr( $page->ID ); ?>"
+                                            <?php
+                                                if ( ! empty( $options['reading_progressbar_specific_page'] ) &&
+                                                    in_array( $page->ID, (array) $options['reading_progressbar_specific_page'], true )
+                                                ) {
+                                                    echo 'selected';
+                                                }
+                                            ?>
+                                        >
+                                            <?php echo esc_html( $page->post_title ); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
 
-                            <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) : ?>
-                                <p class="easyel-pro-notice"><?php esc_html_e( 'Available in Pro.', 'easy-elements' ); ?></p>
-                            <?php endif; ?>
+                                <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) : ?>
+                                    <p class="easyel-pro-notice"><?php esc_html_e( 'Available in Pro.', 'easy-elements' ); ?></p>
+                                <?php endif; ?>
+                            </div>
                         </div>
 
 
