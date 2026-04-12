@@ -130,12 +130,12 @@ final class EasyelDuplicator {
 
 			if (in_array($key, ['_elementor_data', '_elementor_controls_usage'], true)) {
 				$raw_value = get_post_meta($post_id, $key, true);
-				update_post_meta($new_post_id, $key, $raw_value);
+				update_post_meta($new_post_id, $key, wp_slash($raw_value));
 				continue;
 			}
 
 			foreach ($values as $value) {
-				add_post_meta($new_post_id, $key, maybe_unserialize($value));
+				add_post_meta($new_post_id, $key, wp_slash(maybe_unserialize($value)));
 			}
 		}
 
@@ -145,22 +145,13 @@ final class EasyelDuplicator {
 
 			try {
 				$css_file = new \Elementor\Core\Files\CSS\Post( $new_post_id );
-				$css_file->update(); 
-			} catch ( Exception $e ) {
-				
-			}
+				$css_file->update();
+			} catch ( \Exception $e ) {
 
-			try {
-				$document = \Elementor\Plugin::$instance->documents->get( $new_post_id );
-				if ( $document ) {
-					$document->save( [] );
-				}
-			} catch ( Exception $e ) {
-				
 			}
 		}
 
-		wp_cache_flush();
+		clean_post_cache( $new_post_id );
 
 		// Redirect
 		wp_safe_redirect(

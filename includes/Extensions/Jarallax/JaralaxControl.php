@@ -41,8 +41,9 @@ class JaralaxControl {
                 'type' => Controls_Manager::SWITCHER,
                 'label_on' => esc_html__( 'Yes', 'easy-elements' ),
                 'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'return_value' => 'has-jarallax-img',
-                'prefix_class' => '',
+                'return_value' => 'yes',
+                'prefix_class' => 'eele-has-jarallax-img-',
+                'render_type'  => 'template',
             ]
         );
 
@@ -57,11 +58,11 @@ class JaralaxControl {
                     '%' => [ 'min' => 0, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax' => 'width: {{SIZE}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .has-jarallax-img .jarallax img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .elementor-widget-container .jarallax' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .jarallax img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'enable_jarallax' => 'has-jarallax-img',                    
+                    'enable_jarallax' => 'yes',
                 ]
             ]
         );
@@ -77,11 +78,11 @@ class JaralaxControl {
                     '%' => [ 'min' => 0, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .has-jarallax-img .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .has-jarallax-img .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'enable_jarallax' => 'has-jarallax-img',                    
+                    'enable_jarallax' => 'yes',
                 ]
             ]
         );
@@ -97,7 +98,7 @@ class JaralaxControl {
                     '{{WRAPPER}} .jarallax-container img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
                 'condition' => [
-                    'enable_jarallax' => 'has-jarallax-img',                    
+                    'enable_jarallax' => 'yes',
                 ]
             ]
         );

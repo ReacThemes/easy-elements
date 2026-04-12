@@ -409,6 +409,8 @@
 
 	$(window).on("elementor/frontend/init", function () {
 		var EasyJarallax = function ($scope, $) {
+			if (typeof jarallax === 'undefined') return;
+
 			var $wrappers = $scope.hasClass('eele-has-jarallax') ? $scope : $scope.find('.eele-has-jarallax, .eele-inner-jarallax');
 			if (!$wrappers.length) return;
 
@@ -418,43 +420,78 @@
 				var speed = $wrapper.data('jarallax-speed') || 0.5;
 				if (!bg) return;
 
-				var $jarallaxDiv = $wrapper.find('.jarallax');
-				if ($jarallaxDiv.length === 0) {
-					var jarallaxMarkup = '<div class="jarallax eele-jarallax-bg" data-speed="' + speed + '">\
-											<img class="jarallax-img" src="' + bg + '" alt="" decoding="async">\
-										</div>';
-					$wrapper.append(jarallaxMarkup);
-					$jarallaxDiv = $wrapper.find('.jarallax');
+				// Destroy previous instance if re-rendering in editor
+				var $oldJarallax = $wrapper.find('.jarallax');
+				if ($oldJarallax.length) {
+					$oldJarallax.each(function () {
+						jarallax(this, 'destroy');
+					});
+					$oldJarallax.remove();
 				}
 
-				// Initialize Jarallax
-				$jarallaxDiv.each(function () {
-					jarallax(this, {
-						speed: $(this).data('speed'),
-						imgPosition: '50% 50%',
-						imgRepeat: 'no-repeat',
-						imgSize: 'cover',
-						disableVideo: /iPad|iPhone|iPod/.test(navigator.userAgent),
-						zIndex: -100
-					});
+				var $div = $('<div>', { 'class': 'jarallax eele-jarallax-bg', 'data-speed': speed });
+				var $img = $('<img>', { 'class': 'jarallax-img', src: bg, alt: '', decoding: 'async' });
+				$div.append($img);
+				$wrapper.append($div);
+
+				jarallax($div[0], {
+					speed: speed,
+					imgPosition: '50% 50%',
+					imgRepeat: 'no-repeat',
+					imgSize: 'cover',
+					zIndex: -100
 				});
 			});
 		};
 
+		// Image widget parallax
+		var EasyJarallaxImage = function ($scope, $) {
+			if (typeof jarallax === 'undefined') return;
+			if (!$scope.hasClass('eele-has-jarallax-img-yes')) return;
+
+			var $img = $scope.find('.elementor-widget-container img').first();
+			if (!$img.length || !$img.attr('src')) return;
+
+			var $container = $img.closest('.elementor-widget-container');
+
+			// Destroy previous instance if re-rendering in editor
+			var $oldJarallax = $container.find('.jarallax');
+			if ($oldJarallax.length) {
+				$oldJarallax.each(function () {
+					jarallax(this, 'destroy');
+				});
+				$oldJarallax.remove();
+			}
+
+			var $div = $('<div>', { 'class': 'jarallax eele-jarallax-bg', 'data-speed': 0.5 });
+			var $jarallaxImg = $('<img>', { 'class': 'jarallax-img', src: $img.attr('src'), alt: $img.attr('alt') || '', decoding: 'async' });
+			$div.append($jarallaxImg);
+			$container.css('position', 'relative').append($div);
+
+			jarallax($div[0], {
+				speed: 0.5,
+				imgPosition: '50% 50%',
+				imgRepeat: 'no-repeat',
+				imgSize: 'cover',
+				zIndex: -100
+			});
+		};
+
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
+		elementorFrontend.hooks.addAction("frontend/element_ready/image.default", EasyJarallaxImage);
+		elementorFrontend.hooks.addAction("frontend/element_ready/eel-advance-image.default", EasyJarallaxImage);
 
 		// --- Lenis integration for Jarallax ---
-		if (typeof window.lenis !== 'undefined') {
-        const lenisRAF = (time) => {
-            window.lenis.raf(time); 
-
-            if (typeof jarallax !== 'undefined') {
-                jarallax(document.querySelectorAll('.jarallax'), 'onScroll');
-            }
-            requestAnimationFrame(lenisRAF);
-        };
-        requestAnimationFrame(lenisRAF);
-    }
+		function syncJarallaxWithLenis() {
+			if (window.lenis && typeof jarallax !== 'undefined') {
+				window.lenis.on('scroll', function () {
+					jarallax(document.querySelectorAll('.jarallax'), 'onScroll');
+				});
+			} else {
+				setTimeout(syncJarallaxWithLenis, 200);
+			}
+		}
+		syncJarallaxWithLenis();
 	});
 	
 	
@@ -898,23 +935,33 @@
 	}
 
 	jQuery(document).ready(function($){
-		var $sidebar = $('.sidebar-on-mobile-mega-nav');
+		var $allSidebars = $('.sidebar-on-mobile-mega-nav');
 		var $body = $('body');
 
-		if(!$sidebar.length) return;
+		if(!$allSidebars.length) return;
 
 		/* ========== Inject submenu icon ========== */
-		$sidebar.find('li.menu-item-has-children').each(function(){
+		$allSidebars.find('li.menu-item-has-children').each(function(){
 			if(!$(this).children('.submenu-parent-icon').length){
 				var svgIcon = '<span class="submenu-parent-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg></span>';
 				$(this).prepend(svgIcon);
 			}
 		});
 
-		// Open sidebar
+		// Open sidebar — match hamburger to its own sidebar via data attributes
 		$(document).on('click', '.eel-mega-menu-icon-mobile', function(e){
 			e.preventDefault();
 			e.stopPropagation();
+			var targetId = $(this).attr('data-mega-target');
+			var $sidebar;
+			if (targetId) {
+				$sidebar = $('.sidebar-on-mobile-mega-nav[data-mega-id="' + targetId + '"]');
+			}
+			// Fallback for old markup without data attributes
+			if (!$sidebar || !$sidebar.length) {
+				$sidebar = $allSidebars.first();
+			}
+			$allSidebars.not($sidebar).removeClass('easyel-open');
 			$sidebar.addClass('easyel-open');
 			$body.addClass('sidebar-on-mobile-mega-nav-active');
 		});
@@ -923,25 +970,25 @@
 		$(document).on('click', '.eel-mega-menu-icon-close', function(e){
 			e.preventDefault();
 			e.stopPropagation();
-			$sidebar.removeClass('easyel-open');
+			$(this).closest('.sidebar-on-mobile-mega-nav').removeClass('easyel-open');
 			$body.removeClass('sidebar-on-mobile-mega-nav-active');
 		});
 
 		// Click outside sidebar (overlay)
 		$(document).on('click', function(){
-			$sidebar.removeClass('easyel-open');
+			$allSidebars.removeClass('easyel-open');
 			$body.removeClass('sidebar-on-mobile-mega-nav-active');
 		});
 
 		// Prevent sidebar clicks from closing
-		$sidebar.on('click', function(e){
+		$(document).on('click', '.sidebar-on-mobile-mega-nav', function(e){
 			if (!$(e.target).closest('.eel-mega-menu-icon-close').length) {
 				e.stopPropagation();
 			}
 		});
 
 		/* ========== Submenu toggle ========== */
-		$('.submenu-parent-icon').on('click', function(e){
+		$(document).on('click', '.sidebar-on-mobile-mega-nav .submenu-parent-icon', function(e){
 			e.preventDefault();
 			e.stopPropagation();
 

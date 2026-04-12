@@ -667,6 +667,27 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    ]
 		);
 
+		$this->add_group_control(
+		    Group_Control_Border::get_type(),
+		    [
+		        'name' => 'description_border',
+		        'label' => __('Icon Border', 'easy-elements'),
+		        'selector' => '{{WRAPPER}} .eel-subtitle-price',
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'description_padding',
+		    [
+		        'label' => __('Padding', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', 'em', '%'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-subtitle-price' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
 		$this->add_responsive_control(
 		    'description_margin',
 		    [
@@ -879,6 +900,27 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    [
 		        'name' => 'features_des__text__typography',
 		        'selector' => '{{WRAPPER}} .eel-features-description',
+		    ]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name' => 'features_des_text_border',
+				'label' => __('Border', 'easy-elements'),
+				'selector' => '{{WRAPPER}} .eel-features-description',
+			]
+		);
+
+		$this->add_responsive_control(
+		    'features_description_padding',
+		    [
+		        'label' => __('Padding', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', 'em', '%'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-features-description' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
 		    ]
 		);
 

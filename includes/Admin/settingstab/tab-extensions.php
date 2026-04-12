@@ -91,6 +91,7 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                         'enable_smooth_scroller'        => 'easyel-scroll-smoother-popup-setting',
                                         'enable_reading_progress_bar'   => 'easyel-readingprogress-bar-popup-setting',
                                         'enable_quick_view'             => 'easyel-quick-view-setting',
+                                        'enable_scroll_top'             => 'easyel-scroll-top-popup-setting',
                                     ];
 
                                     if ( $easyel_is_settings_enable && isset( $easyel_settings_map[ $easyel_key ] ) ) {
