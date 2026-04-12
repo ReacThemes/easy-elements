@@ -141,4 +141,5 @@ do_action('easyel_reading_progress_bar_popup');
 do_action('easyel_quickview_popup');
 do_action('easyel_compare_popup');
 do_action('easyel_wishlist_popup');
+do_action('easyel_scroll_top_popup');
 ?>
