@@ -2,25 +2,41 @@
     "use strict";
     function handle_faq_($scope) {
         const $faqItems = $scope.find('.eel-faq-item');
+        const duration = 300;
+
         $faqItems.each(function () {
             const $item = $(this);
             const $question = $item.find('.eel-faq-question');
             const $answer = $item.find('.eel-faq-answer');
+
             $question.off('click.faqToggle');
+
+            // Initial state
             if ($item.hasClass('active')) {
-                $answer.css('max-height', $answer[0].scrollHeight + 'px');
+                $answer.stop().slideDown(0);
             } else {
-                $answer.css('max-height', '0');
+                $answer.stop().slideUp(0);
             }
+
             $question.on('click.faqToggle', function () {
                 const isActive = $item.hasClass('active');
-                $faqItems.removeClass('active')
-                         .find('.eel-faq-answer')
-                         .css('max-height', '0');
 
-                if (!isActive) {
+                // Close all other items
+                $faqItems.not($item).each(function () {
+                    var $other = $(this);
+                    if ($other.hasClass('active')) {
+                        $other.removeClass('active');
+                        $other.find('.eel-faq-answer').stop(true).slideUp(duration);
+                    }
+                });
+
+                // Toggle current
+                if (isActive) {
+                    $item.removeClass('active');
+                    $answer.stop(true).slideUp(duration);
+                } else {
                     $item.addClass('active');
-                    $answer.css('max-height', $answer[0].scrollHeight + 'px');
+                    $answer.stop(true).slideDown(duration);
                 }
             });
         });

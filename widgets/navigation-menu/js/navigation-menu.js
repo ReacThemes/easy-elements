@@ -1,8 +1,9 @@
 ( function( $ ) {
 	// Mobile Menu Sidebar
-	if ($('.sidebar-on-mobile').length) {
+	var $allNavSidebars = $('.sidebar-on-mobile');
+	if ($allNavSidebars.length) {
 		// Add icon inside each .sub-arrow dynamically
-		$('.sidebar-on-mobile ul > .menu-item-has-children a, .sidebar-on-mobile ul > li:has(.easyel--elementor-template-mega-menu) > a').each(function(){	
+		$allNavSidebars.find('ul > .menu-item-has-children a, ul > li:has(.easyel--elementor-template-mega-menu) > a').each(function(){
 			var $a = $(this);
 			var href = $a.attr('href');
 
@@ -11,17 +12,27 @@
 			}
 
 			$a.append('<i class="unicon-chevron-down"></i>');
-		});	
-		
-		// Sidebar toggle
-		$('.eel-nav-menu-icon').on('click', function(e){
+		});
+
+		// Sidebar toggle — match hamburger to its own sidebar via data attributes
+		$(document).on('click', '.eel-nav-menu-icon', function(e){
 			e.stopPropagation();
-			$('.sidebar-on-mobile').toggleClass('easyel-open');
+			var targetId = $(this).attr('data-nav-target');
+			var $sidebar;
+			if (targetId) {
+				$sidebar = $('.sidebar-on-mobile[data-nav-id="' + targetId + '"]');
+			}
+			// Fallback for old markup without data attributes
+			if (!$sidebar || !$sidebar.length) {
+				$sidebar = $allNavSidebars.first();
+			}
+			$allNavSidebars.not($sidebar).removeClass('easyel-open');
+			$sidebar.toggleClass('easyel-open');
 			$('body').toggleClass('sidebar-on-mobile-active');
 		});
 
 		// Submenu toggle on click of .sub-arrow OR .easyel-hash link
-		$('.sidebar-on-mobile').on('click', '.unicon-chevron-down, a.easyel-hash', function(e){
+		$(document).on('click', '.sidebar-on-mobile .unicon-chevron-down, .sidebar-on-mobile a.easyel-hash', function(e){
 			e.preventDefault();
 			e.stopPropagation();
 
@@ -44,22 +55,24 @@
 
 		// Click outside to close sidebar
 		$(document).on('click', function(){
-			$('.sidebar-on-mobile').removeClass('easyel-open');
+			$allNavSidebars.removeClass('easyel-open');
 			$('body').removeClass('sidebar-on-mobile-active');
-			$('.sidebar-on-mobile ul.sub-menu').slideUp(300);
-			$('.sidebar-on-mobile .sub-arrow').removeClass('active').attr('aria-expanded', false);
+			$allNavSidebars.find('ul.sub-menu').slideUp(300);
+			$allNavSidebars.find('.sub-arrow').removeClass('active').attr('aria-expanded', false);
 		});
 
-		$('.sidebar-on-mobile, .eel-nav-menu').on('click', 'li:not(.menu-item-has-children) a', function(e){
+		$(document).on('click', '.sidebar-on-mobile li:not(.menu-item-has-children) a, .eel-nav-menu li:not(.menu-item-has-children) a', function(e){
 			$('.sidebar-on-mobile li a, .eel-nav-menu li a').removeClass('eel-active');
 			$(this).addClass('eel-active');
-			$('.sidebar-on-mobile').removeClass('easyel-open');
+			$allNavSidebars.removeClass('easyel-open');
 			$('body').removeClass('sidebar-on-mobile-active');
 		});
 
 		// Prevent closing when clicking inside sidebar
-		$('.sidebar-on-mobile').on('click', function(e){
-			e.stopPropagation();
+		$(document).on('click', '.sidebar-on-mobile', function(e){
+			if (!$(e.target).closest('.eel-nav-menu-icon').length) {
+				e.stopPropagation();
+			}
 		});
 	}
 	

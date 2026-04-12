@@ -333,6 +333,18 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	private function get_dynamic_page_title() {
+
+		// Elementor editor mode — use the current document title
+		if ( \Elementor\Plugin::$instance->editor->is_edit_mode() || wp_doing_ajax() ) {
+			$document = \Elementor\Plugin::$instance->documents->get_current();
+			if ( $document ) {
+				$post_id = $document->get_main_id();
+				if ( $post_id ) {
+					return get_the_title( $post_id );
+				}
+			}
+		}
+
 		if ( is_home() ) {
 			return get_option( 'page_for_posts' ) ? get_the_title( get_option( 'page_for_posts' ) ) : __( 'Blog', 'easy-elements' );
 		} elseif ( is_category() ) {

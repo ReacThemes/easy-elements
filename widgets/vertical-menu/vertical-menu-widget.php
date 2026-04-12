@@ -158,13 +158,12 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		);
 
 		$menutype = [
-			'eel_click' => __( 'Click', 'easy-elements' ),
 			'eel_hover' => __( 'Hover', 'easy-elements' ),
 		];
 
-		if ( ! apply_filters('easyel/pro_enabled', false) ) {
-            $menutype['eel_click']   = __('Click (Pro)', 'easy-elements');
-        }
+		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+			$menutype['eel_click'] = __( 'Click', 'easy-elements' );
+		}
 
 		$this->add_control(
 			'submenu_type',
@@ -189,20 +188,15 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 
 		$animationOptions = [
 			'eel_animation_slide_down' => __( 'Animation Down', 'easy-elements' ),
-			'eel_animation_slide_up' => __( 'Animation Up', 'easy-elements' ),
-			'eel_animation_fade' => __( 'Animation Fade', 'easy-elements' ),
-			'eel_animation_right' => __( 'Animation Right', 'easy-elements' ),
-			'eel_animation_left' => __( 'Animation Left', 'easy-elements' ),
-			'eel_animation_zoom' => __( 'Animation Zoom', 'easy-elements' ),
 		];
 
-		if ( ! apply_filters('easyel/pro_enabled', false) ) {
-            $animationOptions['eel_animation_slide_up']   = __('Animation Up (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_fade']     = __('Animation Fade (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_right']     = __('Animation Right (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_left']     = __('Animation Left (Pro)', 'easy-elements');
-            $animationOptions['eel_animation_zoom']     = __('Animation Zoom (Pro)', 'easy-elements');
-        }
+		if ( apply_filters( 'easyel/pro_enabled', false ) ) {
+			$animationOptions['eel_animation_slide_up'] = __( 'Animation Up', 'easy-elements' );
+			$animationOptions['eel_animation_fade']     = __( 'Animation Fade', 'easy-elements' );
+			$animationOptions['eel_animation_right']    = __( 'Animation Right', 'easy-elements' );
+			$animationOptions['eel_animation_left']     = __( 'Animation Left', 'easy-elements' );
+			$animationOptions['eel_animation_zoom']     = __( 'Animation Zoom', 'easy-elements' );
+		}
 
 		$this->add_control(
 			'submenu_animation',
@@ -268,7 +262,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 					],
 				],
 				'selectors'  => [
-					'.sidebar-on-mobile-vertical-nav' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+					'{{WRAPPER}} .sidebar-on-mobile-vertical-nav' => 'max-width: {{SIZE}}{{UNIT}} !important;',
 				],
 			]
 		);
@@ -973,7 +967,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile-vertical-nav' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .sidebar-on-mobile-vertical-nav' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1037,7 +1031,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
         $this->add_control(
             'mobile_humburger_icon_heading',
             [
-                'label'     => esc_html__( 'Humburger Icon', 'easy-elements' ),
+                'label'     => esc_html__( 'Hamburger Icon', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::HEADING,
                 'separator' => 'before',
                 'condition' => [
@@ -1046,7 +1040,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
             ]
         );
 
-        // Humburger Icon Color
+        // Hamburger Icon Color
         $this->add_control(
             'mobile_humburger_icon_color',
             [
@@ -1062,7 +1056,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
             ]
         );
 
-        // Humburger Icon Size (Responsive)
+        // Hamburger Icon Size (Responsive)
         $this->add_responsive_control(
             'mobile_humburger_icon_size',
             [
@@ -1187,36 +1181,6 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		$this->end_controls_section();
 	}
 
-	public function get_menu_close_icon( $settings ) {
-		$menu_icon     = '';
-		$close_icon    = '';
-		$icons         = [];
-		$icon_settings = [
-			$settings['dropdown_icon'],
-			$settings['dropdown_close_icon'],
-		];
-
-		foreach ( $icon_settings as $icon ) {
-			if ( $this->is_elementor_updated() ) {
-				ob_start();
-				\Elementor\Icons_Manager::render_icon(
-					$icon,
-					[
-						'aria-hidden' => 'true',
-						'tabindex'    => '0',
-					]
-				);
-				$menu_icon = ob_get_clean();
-			} else {
-				$menu_icon = '<i class="' . esc_attr( $icon ) . '" aria-hidden="true" tabindex="0"></i>';
-			}
-
-			array_push( $icons, $menu_icon );
-		}
-
-		return $icons;
-	}
-
 	/**
 	 * Render Nav Menu output on the frontend.
 	 *
@@ -1231,7 +1195,6 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		if ( empty( $menus ) ) {
 			return false;
 		}
-		$submenu_parent_icon = '';
 		$submenu_parent_icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>';
 		
 		$mobile_icon = '';
@@ -1258,10 +1221,11 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		if ( !class_exists( 'Easy_Elements_Pro'  ) ) {
 			$submenu_animation =  'eel_animation_slide_down';
 			$submenu_type      =  'eel_hover';
+			$position_fixed    =  '';
 		} else {
 			$submenu_animation = ! empty( $settings['submenu_animation'] ) ? $settings['submenu_animation'] : '';
 			$submenu_type      = ! empty( $settings['submenu_type'] ) ? $settings['submenu_type'] : 'eel_hover';
-			$position_fixed    = ! empty( $settings['eel_position_fixed'] ) ? 'eel_position_fixed' : '';			 
+			$position_fixed    = ! empty( $settings['eel_position_fixed'] ) ? 'eel_position_fixed' : '';
 		}
 
 		$args = [
@@ -1279,16 +1243,13 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		];
 		echo wp_nav_menu( $args ); 
 
-		// Mobile Menu
-		static $vertical_mobile_rendered = false;
-		if ( ! $vertical_mobile_rendered ) {
-			$vertical_mobile_rendered = true;           
-			$settings = $this->get_settings_for_display();
-			$open_position = !empty( $settings['mobile_menu_open_position'] ) ? $settings['mobile_menu_open_position'] : 'right';
-			
-			if ( ! empty( $settings['mobile_menu_breakpoint'] ) ) :
-				$this->add_render_attribute( 'eel-vertical-menu-mobile', 'class', 'sidebar-on-mobile-vertical-nav eel-mobile-open-position-' . $open_position );
-				$widget_instance = $this;
+		// Mobile Menu — each widget renders its own sidebar
+		$settings = $this->get_settings_for_display();
+		$open_position = !empty( $settings['mobile_menu_open_position'] ) ? $settings['mobile_menu_open_position'] : 'right';
+
+		if ( ! empty( $settings['mobile_menu_breakpoint'] ) ) :
+			$this->add_render_attribute( 'eel-vertical-menu-mobile', 'class', 'sidebar-on-mobile-vertical-nav eel-mobile-open-position-' . $open_position );
+			$widget_instance = $this;
 
 				$submenu_parent_icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M201.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 338.7 54.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></svg>';
 				
@@ -1316,32 +1277,32 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 					<?php echo wp_nav_menu( $mobile_args ); ?>
 				</nav>
 				<?php
-			endif;
-		}
-        
+		endif;
+
 		$settings = $this->get_settings_for_display();
 
 		if ( ! empty( $settings['mobile_menu_breakpoint'] ) ) :
 			$mobile_breakpoint = absint( $settings['mobile_menu_breakpoint'] );
+			$widget_selector = '.elementor-element-' . $this->get_id();
 		?>
 		<style>
 			@media (max-width: <?php echo esc_attr( $mobile_breakpoint ); ?>px) {
-				.eel-vertical-menu-wrap > ul {
+				<?php echo esc_attr( $widget_selector ); ?> .eel-vertical-menu-wrap > ul {
 					display: none !important;
 				}
-				.eel-vertical-menu-icon-mobile {
+				<?php echo esc_attr( $widget_selector ); ?> .eel-vertical-menu-icon-mobile {
 					display: block !important;
 				}
-				.eel-vertical-menu-content-part.sub-menu{
+				<?php echo esc_attr( $widget_selector ); ?> .eel-vertical-menu-content-part.sub-menu{
 					width: 100% !important;
-				} 
+				}
 			}
-			@media (min-width: <?php echo esc_attr( $mobile_breakpoint + 1 ); ?>px) {				
-				.eel-vertical-menu-icon-mobile{
+			@media (min-width: <?php echo esc_attr( $mobile_breakpoint + 1 ); ?>px) {
+				<?php echo esc_attr( $widget_selector ); ?> .eel-vertical-menu-icon-mobile{
 					display: none !important;
 				}
 			}
-		</style>		
+		</style>
 		<?php endif;		
 	} 		
 } 

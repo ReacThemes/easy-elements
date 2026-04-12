@@ -1,21 +1,31 @@
-:root {
-    --e-global-color-primary: #FFD012;
-    --e-global-color-secondary: #0B3665;
-}
+.eel-post-tags-widget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
 
-
-.eel-post-tags-widget{
-    .eel-tags-label{
+    .eel-tags-label {
         font-size: 24px;
+        font-weight: 600;
     }
-    a{
+
+    a {
         padding: 8px 14px;
         border-radius: 6px;
         background: #0000000a;
-        color: var(--e-global-color-secondary);
+        color: inherit;
         font-size: 16px;
-        transition: 0.3s;
+        transition: all 0.3s ease;
         display: inline-block;
-        margin-bottom: 5px;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--e-global-color-primary);
+    }
+
+    .eel-tags-sep {
+        color: #999;
+        font-size: 14px;
     }
 }
