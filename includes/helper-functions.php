@@ -775,7 +775,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/quick-view/',
+            'demo_url'    => 'https://wpeasyelements.com/shop/',
             'docs_url'    => 'https://wpeasyelements.com/docs/quick-view/',
         ],  
         'enable_easyel_compare' => [
@@ -784,7 +784,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/compare/',
+            'demo_url'    => 'https://wpeasyelements.com/shop/',
             'docs_url'    => 'https://wpeasyelements.com/docs/compare/',
         ],   
         // 'enable_easyel_wishlist' => [
