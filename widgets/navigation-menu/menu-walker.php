@@ -76,14 +76,14 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		$item_output .= '</a>';
 		$item_output .= $args->after;
 
-		// ---------------------------
-		// Elementor Mega Menu Injection
-		// ---------------------------
-
 		if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_megamenu_builder' ) ) {
 			if ( class_exists( '\Elementor\Plugin' ) && ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
 				$template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
-				if ( $template_id !== false ) {
+				if ( ! empty( $template_id ) ) {
+					if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+						$css_file = new \Elementor\Core\Files\CSS\Post( $template_id );
+						$css_file->enqueue();
+					}
 					$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
 					if ( $template_content ) {
 						$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
