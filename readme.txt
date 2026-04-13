@@ -217,7 +217,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.4.1 – 04/12/26 =
+= 1.4.1 – 04/13/26 =
 
 * Improved: Testimonial widget improvements
 * Improved: Countdown widget improvements
@@ -229,6 +229,8 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Fixed: Post tag issue fixes
 * Fixed: post grid issue fixes
 * Fixed: CSS issue fixes
+* Fixed: Post meta widget fixes
+* Fixed: Blog Slider widget fixes
 
 
 = 1.4.0 – 04/05/26 =

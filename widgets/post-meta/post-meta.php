@@ -376,7 +376,7 @@ class Easyel_Free_Post_Meta_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
-			'meta_margin',
+			'easyel_post_meta_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'easy-elements' ),
 				'type'       => Controls_Manager::DIMENSIONS,
