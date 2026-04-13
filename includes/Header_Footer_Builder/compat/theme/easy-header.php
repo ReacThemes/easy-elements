@@ -28,8 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 </head>
 <body <?php body_class(); ?>>
 <?php do_action( 'wp_body_open' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound ?>
-<?php do_action( 'easy_after_body_open' ); ?>
-<div id="page" class="eel-hfeed eel-site">
+<div id="page" class="eel-hfeed eel-site">    
 <?php if( !is_404() ) { do_action( 'easy_header' ); }
 
 

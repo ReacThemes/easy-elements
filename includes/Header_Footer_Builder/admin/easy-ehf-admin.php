@@ -205,7 +205,6 @@ class Easy_EHF_Admin {
 			'show_in_nav_menus'   => true,
 			'exclude_from_search' => true,
 			'capability_type'     => 'post',
-			'map_meta_cap'        => true,
 			'hierarchical'        => false,
 			'menu_icon'           => 'dashicons-editor-kitchensink',
 			'supports'            => [ 'title', 'elementor' ],
