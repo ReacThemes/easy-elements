@@ -219,10 +219,17 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.4.1 – 04/12/26 =
 
+* Improved: Testimonial widget improvements
+* Improved: Countdown widget improvements
+* Improved: Feature list widget improvements
+* Improved: Pricing table widget improvements
+* Improved: Service table widget improvements
+* Improved: Pricing table widget improvements
 * Fixed: Archive post issue fixes.
 * Fixed: Post tag issue fixes
 * Fixed: post grid issue fixes
 * Fixed: CSS issue fixes
+
 
 = 1.4.0 – 04/05/26 =
 
