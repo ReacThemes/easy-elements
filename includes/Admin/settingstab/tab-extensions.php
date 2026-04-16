@@ -93,6 +93,7 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                                         'enable_quick_view'             => 'easyel-quick-view-setting',
                                         'enable_scroll_top'             => 'easyel-scroll-top-popup-setting',
                                         'enable_easyel_compare'             => 'easyel-compare-view-setting',
+                                        'enable_easyel_wishlist'             => 'easyel-wishlist-view-setting',
                                     ];
 
                                     if ( $easyel_is_settings_enable && isset( $easyel_settings_map[ $easyel_key ] ) ) {
