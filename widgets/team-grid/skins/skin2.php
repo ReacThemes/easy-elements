@@ -1,19 +1,19 @@
-<?php 
+<?php
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
 <div class="grid-item">
     <div class="ee--team-img">
-        <?php if ( $action_type === 'link' && $link ) : ?>
-            <a href="<?php echo esc_url( $link ); ?>"
-            <?php if ( $target ) : ?>target="<?php echo esc_attr( $target ); ?>"<?php endif; ?>
-            <?php if ( $nofollow ) : ?>rel="<?php echo esc_attr( $nofollow ); ?>"<?php endif; ?>>
-        <?php elseif ( $action_type === 'popup' ) : ?>
-            <a href="#<?php echo esc_attr($unique_id); ?>" class="eel-popup-trigger" data-popup-id="<?php echo esc_attr($unique_id); ?>">
-        <?php endif; ?>   
         <?php if ( $image_data ) : ?>
             <div class="eel-team-img-area">
+                <?php if ( $action_type === 'link' && $link ) : ?>
+                    <a href="<?php echo esc_url( $link ); ?>"
+                    <?php if ( $target ) : ?>target="<?php echo esc_attr( $target ); ?>"<?php endif; ?>
+                    <?php if ( $nofollow ) : ?>rel="<?php echo esc_attr( $nofollow ); ?>"<?php endif; ?>>
+                <?php elseif ( $action_type === 'popup' ) : ?>
+                    <a href="#<?php echo esc_attr($unique_id); ?>" class="eel-popup-trigger" data-popup-id="<?php echo esc_attr($unique_id); ?>">
+                <?php endif; ?>
                 <div class="eel-team-img-box">
                     <img class="eel-team-img"
                     src="<?php echo esc_url( $image_data[0] ); ?>"
@@ -26,6 +26,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                     <div class="eel-image-below-bg"></div>
                     <div class="eel-image-overlay"></div>
                 </div>
+                <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
+                    </a>
+                <?php endif; ?>
                 <?php if($settings['content_show'] == 'inside'):?>
                     <div class="eel-name-deg-wrap <?php echo esc_attr( $settings['content_show'] )?>">
                         <?php if ( ! empty( $name ) ) :
@@ -53,9 +56,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                                     <?php endforeach; ?>
                                 </ul>
                             </div>
-                        <?php endif; ?>                
+                        <?php endif; ?>
                     </div>
-                <?php endif; ?> 
+                <?php endif; ?>
             </div>
         <?php endif; ?>
         <?php if($settings['content_show'] != 'inside'):?>
@@ -65,7 +68,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 endif; ?>
                 <?php if ( ! empty( $designation ) ) : ?>
                     <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
-                <?php endif; ?>  
+                <?php endif; ?>
                 <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default' ): ?>
                     <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
                         <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
@@ -85,11 +88,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                             <?php endforeach; ?>
                         </ul>
                     </div>
-                <?php endif; ?>                 
+                <?php endif; ?>
             </div>
-        <?php endif; ?>  
-        <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
-            </a>
         <?php endif; ?>
         <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] != 'default' ): ?>
             <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
@@ -108,8 +108,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                             </a>
                         </li>
                     <?php endforeach; ?>
-                    </ul>
+                </ul>
             </div>
         <?php endif; ?>
-    </div>    
+    </div>
 </div>

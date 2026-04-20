@@ -293,8 +293,10 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    ],
 		    'selectors' => [
 		        '{{WRAPPER}} .eel-features .feature-icon' => 'color: {{VALUE}};',
-				'{{WRAPPER}} .eel-features .icon-only svg path' => 'fill: {{VALUE}};',
 		        '{{WRAPPER}} .eel-features .feature-icon svg path' => 'fill: {{VALUE}};',
+		        '{{WRAPPER}} .eel-features .icon-only svg path' => 'fill: {{VALUE}};',
+		        '{{WRAPPER}} .eel-features .icon-only i' => 'color: {{VALUE}};',
+				'{{WRAPPER}} .eel-features .icon-bg svg path' => 'fill: {{VALUE}};',
 		    ],
 		]);
 
@@ -627,6 +629,45 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		    ]
 		);
 
+		$this->add_control(
+		    'title_bg_color',
+		    [
+		        'label' => __('Background Color', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-price-title' => 'background-color: {{VALUE}};',
+		        ],
+		    ]
+		);
+		$this->add_group_control(
+		    \Elementor\Group_Control_Border::get_type(),
+		    [
+		        'name' => 'title_border',
+		        'selector' => '{{WRAPPER}} .eel-price-title',
+		    ]
+		);
+		$this->add_responsive_control(
+		    'title_border_radius',
+		    [
+		        'label' => __('Border Radius', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', '%'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-price-title' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+		$this->add_responsive_control(
+		    'title_padding',
+		    [
+		        'label' => __('Padding', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => ['px', 'em', '%'],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-price-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
 		$this->add_responsive_control(
 		    'title_margin',
 		    [
@@ -950,10 +991,22 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 		    'features_text_color',
 		    [
-		        'label' => __('Color', 'easy-elements'),
+		        'label' => __('Text Color', 'easy-elements'),
 		        'type' => \Elementor\Controls_Manager::COLOR,
 		        'selectors' => [
-		            '{{WRAPPER}} .eel-features li' => 'color: {{VALUE}};',
+		            '{{WRAPPER}} .eel-features li' => 'color: {{VALUE}};',		            
+		        ],
+		    ]
+		);
+
+		$this->add_control(
+		    'features_icon_color',
+		    [
+		        'label' => __('Icon Color', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-features li .feature-icon' => 'color: {{VALUE}};',
+		            '{{WRAPPER}} .eel-features li svg path' => 'fill: {{VALUE}};',
 		        ],
 		    ]
 		);
@@ -986,6 +1039,21 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		        'size_units' => ['px', 'em', '%'],
 		        'selectors' => [
 		            '{{WRAPPER}} .eel-features li' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'features_icon_gap',
+		    [
+		        'label' => __('Icon Gap', 'easy-elements'),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => ['px', 'em'],
+		        'range' => [
+		            'px' => ['min' => 0, 'max' => 50],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-features li' => 'display: flex; align-items: center; gap: {{SIZE}}{{UNIT}};',
 		        ],
 		    ]
 		);
@@ -1042,7 +1110,7 @@ class Easyel_Pricing_Table_Widget extends \Elementor\Widget_Base {
 		        'type' => \Elementor\Controls_Manager::COLOR,
 		        'selectors' => [
 		            '{{WRAPPER}} .eel-button .eel-icon-before, {{WRAPPER}} .eel-button .eel-icon-after' => 'color: {{VALUE}};',
-		            '{{WRAPPER}} .eel-button .eel-icon-before svg, {{WRAPPER}} .eel-button .eel-icon-after svg' => 'fill: {{VALUE}};',
+		            '{{WRAPPER}} .eel-button .eel-icon-before svg path, {{WRAPPER}} .eel-button .eel-icon-after svg path' => 'fill: {{VALUE}};',
 		        ],
 		    ]
 		);

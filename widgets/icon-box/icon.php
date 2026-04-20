@@ -301,6 +301,36 @@ $this->add_control(
         );
 
         $this->add_control(
+            'read_more_alignment',
+            [
+                'label' => esc_html__( 'Button Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                    'stretch' => [
+                        'title' => esc_html__( 'Stretch', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-justify',
+                    ],
+                ],
+                'prefix_class' => 'eel-btn-align-',
+                'condition' => [
+                    'show_read_more' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'title_tag',
             [
                 'label' => esc_html__( 'Title HTML Tag', 'easy-elements' ),
@@ -381,6 +411,7 @@ $this->add_control(
                 'condition' => [
                     'icon_direction' => ['left', 'right'],
                     'info_skin!' => 'skin-2',
+                    'icon_type' => 'icon',
                 ],
             ]
         );
@@ -408,8 +439,41 @@ $this->add_control(
                 'selectors' => [
                     '{{WRAPPER}} .ee--icon-box, {{WRAPPER}} .eel-pro-number' => 'text-align: {{VALUE}};',
                 ],
+                'condition' => [
+                    'icon_type' => 'icon',
+                ],
             ]
         );
+
+        $this->add_responsive_control(
+            '_textimg_align',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box, {{WRAPPER}} .eel-pro-number' => 'text-align: {{VALUE}};',
+                ],
+                'condition' => [
+                    'icon_type' => 'image',
+                ],
+            ]
+        );
+
         $this->add_responsive_control('item_spacing', [
             'label' => __('Item Spacing', 'easy-elements'),
             'type' => \Elementor\Controls_Manager::SLIDER,
@@ -561,19 +625,163 @@ $this->add_control(
         $this->add_responsive_control(
             'image_size',
             [
-                'label'      => esc_html__( 'Size', 'easy-elements' ),
+                'label'      => esc_html__( 'Image Size', 'easy-elements' ),
                 'type'       => Controls_Manager::SLIDER,
                 'range'      => [
                     'px' => [
                         'min' => 10,
-                        'max' => 150,
+                        'max' => 300,
                     ],
                 ],
                 'selectors'  => [
                     '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
                 ],
             ]
-        );       
+        );
+
+        $this->add_responsive_control(
+            'image_box_size',
+            [
+                'label'      => esc_html__( 'Box Size', 'easy-elements' ),
+                'type'       => Controls_Manager::SLIDER,
+                'range'      => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 300,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image' => 'min-width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->start_controls_tabs('image_style_tabs');
+
+        $this->start_controls_tab('image_style_normal', [
+            'label' => __('Normal', 'easy-elements'),
+        ]);
+
+        $this->add_control(
+            'image_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'image_bg_gradient',
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Border::get_type(),
+            [
+                'name' => 'image_border',
+                'selector' => '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image',
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'image_box_shadow',
+                'selector' => '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image',
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab('image_style_hover', [
+            'label' => __('Hover', 'easy-elements'),
+        ]);
+
+        $this->add_control(
+            'image_hover_bg_color',
+            [
+                'label' => esc_html__( 'Background Color', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box:hover .eel-icon.eel-icon-image' => 'background-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'image_hover_bg_gradient',
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover .eel-icon.eel-icon-image',
+            ]
+        );
+
+        $this->add_control(
+            'image_hover_border_color',
+            [
+                'label' => esc_html__( 'Border Color', 'easy-elements' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box:hover .eel-icon.eel-icon-image' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Box_Shadow::get_type(),
+            [
+                'name' => 'image_hover_box_shadow',
+                'selector' => '{{WRAPPER}} .ee--icon-box:hover .eel-icon.eel-icon-image',
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+
+        $this->add_control(
+            'image_box_border_radius',
+            [
+                'label' => esc_html__( 'Box Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'separator' => 'before',
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'image__border_radius',
+            [
+                'label' => esc_html__( 'Image Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'image_padding',
+            [
+                'label' => esc_html__( 'Padding', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->add_responsive_control(
             'image_margin',
@@ -585,41 +793,8 @@ $this->add_control(
                     '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
-        ); 
-
-        $this->add_responsive_control(
-            'image_padding',
-            [
-                'label' => esc_html__( 'Padding', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%', 'em', 'rem' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
         );
 
-        $this->add_control(
-            'image__border_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            \Elementor\Group_Control_Border::get_type(),
-            [
-                'name' => 'image_border',
-                'selector' => '{{WRAPPER}} .ee--icon-box .eel-icon.eel-icon-image img',
-            ]
-        );
-
-        // Vertical Alignment Control
         $this->add_responsive_control(
             'img_vertical_alignment',
             [
@@ -645,33 +820,6 @@ $this->add_control(
                 ],
                 'condition' => [
                     'icon_direction' => ['left', 'right'],
-                ],
-            ]
-        );
-
-
-        $this->add_responsive_control(
-            '_textimg_align',
-            [
-                'label' => esc_html__( 'Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'center',
-                'selectors' => [
-                    '{{WRAPPER}} .ee--icon-box, {{WRAPPER}} .eel-pro-number' => 'text-align: {{VALUE}};',
                 ],
             ]
         );
@@ -1295,11 +1443,6 @@ $this->add_control(
         );
 
         $this->end_controls_section();
-
-
-
-
-
 
         $this->start_controls_section(
             'section_button_style',

@@ -17,6 +17,7 @@
     width: 100%;
     max-width: 800px;
     margin-bottom: 20px;
+    display: block;
 }
 .eel-video-popup-overlay.active {
 	display: flex;
@@ -27,6 +28,7 @@
 	width: 100%;
 	max-width: 1100px;
 	background: #000;
+	margin: 0 20px;
 }
 
 .eel-video-popup-iframe-wrapper {
@@ -68,6 +70,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
 	svg,
 	i{
 		height: 1em;
@@ -185,5 +188,8 @@
 	.eel-video-popup-close {
 		top: 30px;
 		right: 10px;
+	}
+	.eel-video-popup-content {
+		margin: 0 10px;
 	}
 }
