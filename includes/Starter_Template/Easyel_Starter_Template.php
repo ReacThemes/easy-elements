@@ -92,7 +92,7 @@ class Easyel_Starter_Template {
 		return array(
 			array(
 				'import_file_name'           => 'Nexora',
-				'categories'                 => array( 'Nexora' ),
+				'categories'                 => array( 'business', 'agency' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/nexora/kit.zip',
@@ -104,7 +104,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Autova',
-				'categories'                 => array( 'Autova' ),
+				'categories'                 => array( 'automotive' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/autova/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/autova/kit.zip',
@@ -116,7 +116,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Finexa',
-				'categories'                 => array( 'Finexa' ),
+				'categories'                 => array( 'finance', 'business' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/finexa/kit.zip',
@@ -128,7 +128,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Formlab',
-				'categories'                 => array( 'Formlab' ),
+				'categories'                 => array( 'business', 'services' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/formlab/kit.zip',
@@ -140,7 +140,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Growlio',
-				'categories'                 => array( 'Growlio' ),
+				'categories'                 => array( 'marketing', 'agency' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growlio/kit.zip',
@@ -152,7 +152,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Growzen',
-				'categories'                 => array( 'Growzen' ),
+				'categories'                 => array( 'marketing', 'agency' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growzen/kit.zip',
@@ -164,7 +164,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Lawvista',
-				'categories'                 => array( 'Lawvista' ),
+				'categories'                 => array( 'law' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/lawvista/kit.zip',
@@ -176,7 +176,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Linecraft',
-				'categories'                 => array( 'Linecraft' ),
+				'categories'                 => array( 'portfolio', 'agency' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/linecraft/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/linecraft/kit.zip',
@@ -188,7 +188,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Novadigital',
-				'categories'                 => array( 'Novadigital' ),
+				'categories'                 => array( 'marketing', 'agency' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/novadigital/kit.zip',
@@ -200,7 +200,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Orbit',
-				'categories'                 => array( 'Orbit' ),
+				'categories'                 => array( 'saas', 'technology' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/orbit/kit.zip',
@@ -212,7 +212,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Securelife',
-				'categories'                 => array( 'Securelife' ),
+				'categories'                 => array( 'insurance' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/securelife/kit.zip',
@@ -224,7 +224,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Seocore',
-				'categories'                 => array( 'Seocore' ),
+				'categories'                 => array( 'seo', 'marketing' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/seocore/kit.zip',
@@ -236,7 +236,7 @@ class Easyel_Starter_Template {
 			),
 			array(
 				'import_file_name'           => 'Velowash',
-				'categories'                 => array( 'Velowash' ),
+				'categories'                 => array( 'services' ),
 				'default_homepage'           => 'Home',
 				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.xml',
 				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/velowash/kit.zip',
@@ -343,10 +343,20 @@ class Easyel_Starter_Template {
 	public function templates_page_html() {
 
 		$templates = $this->import_files();
-		$categories = array();
-		foreach( $templates as $template ) {
-			$categories[] = $template['categories'];
+
+		$total_count = count( $templates );
+		$free_count  = count( array_filter( $templates, function( $t ) { return empty( $t['is_pro'] ); } ) );
+		$pro_count   = count( array_filter( $templates, function( $t ) { return ! empty( $t['is_pro'] ); } ) );
+
+		// Build unique category slugs with template counts
+		$cat_counts = array();
+		foreach ( $templates as $template ) {
+			foreach ( $template['categories'] as $cat ) {
+				$cat = strtolower( $cat );
+				$cat_counts[ $cat ] = isset( $cat_counts[ $cat ] ) ? $cat_counts[ $cat ] + 1 : 1;
+			}
 		}
+		ksort( $cat_counts );
 	
 		$is_activated_plugins = true;
 
@@ -382,24 +392,48 @@ class Easyel_Starter_Template {
 
 		?>
 		<div class="wrap"><h1><?php echo esc_html__( 'Starter Templates', 'easy-elements' ); ?></h1>
-		
-			<div class="easyel-grid-wrapper">
-				<?php
-				if(!empty($categories)) {
-				?>
-				<div class="easyel-grid-filters">
-					<div class="easyel-grid-category-filter">
-						<ul>
-							<button data-category="all" class="active"><?php echo esc_html__( 'All', 'easy-elements' ); ?></button>
-							<?php foreach( $categories as $category ) { 
-								$category = implode(' ', $category);
-								?>
-								<button data-category="<?php echo esc_attr( $category ) ?>"><?php echo esc_html( $category ) ?></button>
-							<?php } ?>
-						</ul>
+
+			<div class="easyel-templates-header">
+				<div class="easyel-header-right">
+					<div class="easyel-templates-search">
+						<span class="dashicons dashicons-search" aria-hidden="true"></span>
+						<input type="search" id="easyel-search-input" placeholder="<?php echo esc_attr__( 'Search templates…', 'easy-elements' ); ?>" autocomplete="off">
+					</div>
+
+					<button type="button" class="easyel-icon-btn" id="easyel-favorites-toggle" title="<?php echo esc_attr__( 'Show favourites', 'easy-elements' ); ?>" aria-pressed="false">
+						<span class="dashicons dashicons-heart" aria-hidden="true"></span>
+					</button>
+
+					<button type="button" class="easyel-icon-btn" id="easyel-sync-btn" title="<?php echo esc_attr__( 'Sync library', 'easy-elements' ); ?>">
+						<span class="dashicons dashicons-update" aria-hidden="true"></span>
+					</button>
+
+					<div class="easyel-select-wrap">
+						<select id="easyel-type-filter" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
+							<option value="all"><?php printf( esc_html__( 'All (%d)', 'easy-elements' ), $total_count ); ?></option>
+							<option value="free"><?php printf( esc_html__( 'Free (%d)', 'easy-elements' ), $free_count ); ?></option>
+							<option value="pro"><?php printf( esc_html__( 'Pro (%d)', 'easy-elements' ), $pro_count ); ?></option>
+						</select>
+						<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
 					</div>
 				</div>
-				<?php } ?>
+			</div>
+
+			<div class="easyel-grid-wrapper">
+				<?php if ( ! empty( $cat_counts ) ) : ?>
+				<nav class="easyel-grid-filters" aria-label="<?php echo esc_attr__( 'Template categories', 'easy-elements' ); ?>">
+					<button type="button" class="easyel-tab is-active" data-category="all">
+						<?php echo esc_html__( 'All Templates', 'easy-elements' ); ?>
+						<span class="easyel-tab-count"><?php echo esc_html( $total_count ); ?></span>
+					</button>
+					<?php foreach ( $cat_counts as $cat_slug => $cat_count ) : ?>
+					<button type="button" class="easyel-tab" data-category="<?php echo esc_attr( $cat_slug ); ?>">
+						<?php echo esc_html( ucfirst( $cat_slug ) ); ?>
+						<span class="easyel-tab-count"><?php echo esc_html( $cat_count ); ?></span>
+					</button>
+					<?php endforeach; ?>
+				</nav>
+				<?php endif; ?>
 				<?php
 				if(!empty($templates)) {
 				?>
@@ -412,7 +446,7 @@ class Easyel_Starter_Template {
 						$import_file_url = $template['import_file_url'];
 						$import_file_kit_url = $template['import_file_kit_url'];
 						$import_file_easyel_settings_url = $template['import_file_easyel_settings_url'];
-						$categories = implode(' ', $template['categories']);
+						$template_cats = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
 						$is_pro = $template['is_pro'];
 
@@ -429,27 +463,37 @@ class Easyel_Starter_Template {
 
 
 						?>
-						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $categories ) ?>">
-							<div href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-card">
+						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo $is_pro ? 'pro' : 'free'; ?>">
+							<div class="easyel-card">
 								<div class="easyel-thumb">
 									<img src="<?php echo esc_url($thumb_url) ?>" class="easyel-thumbnail"/>
+									<button class="easyel-fav-btn" data-template-name="<?php echo esc_attr( $title ) ?>" title="<?php echo esc_attr__( 'Add to Favourites', 'easy-elements' ); ?>">
+										<span class="dashicons dashicons-heart"></span>
+									</button>
 									<div class="easyel-overlay">
 										<div class="easyel-action-btns">
-											<a href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-preview-btn"><span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?></a>
-											<?php 
+											<button class="easyel-preview-btn"
+												data-preview-url="<?php echo esc_url( $preview_url ) ?>"
+												data-template-name="<?php echo esc_attr( $title ) ?>"
+												data-import-file-url="<?php echo esc_url( $import_file_url ) ?>"
+												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url ) ?>"
+												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url ) ?>"
+												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
+												data-default-homepage="<?php echo esc_attr( $default_homepage ) ?>">
+												<span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?>
+											</button>
+											<?php
 												if( ! $is_pro  || ( $is_pro && $license_status === 'valid' ) ) { ?>
 													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
-											<?php } else {
-											?>
-											<a href="<?php echo esc_url( $pro_url )?>" data-import-file-url="#" data-import-file-kit-url="#" data-import-file-easyel-settings-url="#" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-invalid-license" target="__blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
+											<?php } else { ?>
+											<a href="<?php echo esc_url( $pro_url )?>" class="easyel-invalid-license" target="_blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
 											<?php } ?>
 										</div>
 									</div>
-									
 								</div>
 								<div class="easyel-meta">
 									<span class="easyel-title"><?php echo esc_html($title) ?></span>
-									<span class="easyel-groups"><?php echo esc_html($categories) ?></span>
+									<span class="easyel-groups"><?php echo esc_html( implode( ', ', array_map( 'ucfirst', $template['categories'] ) ) ); ?></span>
 								</div>
 							</div>
 						</div>
@@ -646,6 +690,42 @@ class Easyel_Starter_Template {
 					</div>
 				</div>
 			</div>
+
+			<!-- Preview Modal -->
+			<div id="easyel-preview-modal" style="display:none;">
+				<div class="easyel-preview-modal-header">
+					<button class="easyel-preview-back-btn">
+						<span class="dashicons dashicons-arrow-left-alt"></span>
+						<?php echo esc_html__( 'Back', 'easy-elements' ); ?>
+					</button>
+					<span class="easyel-preview-template-title"></span>
+					<div class="easyel-preview-device-controls">
+						<button class="easyel-device-btn active" data-device="desktop" title="<?php echo esc_attr__( 'Desktop', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-desktop"></span>
+						</button>
+						<button class="easyel-device-btn" data-device="tablet" title="<?php echo esc_attr__( 'Tablet', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-tablet"></span>
+						</button>
+						<button class="easyel-device-btn" data-device="mobile" title="<?php echo esc_attr__( 'Mobile', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-smartphone"></span>
+						</button>
+					</div>
+					<button class="easyel-preview-import-cta">
+						<span class="dashicons dashicons-download"></span>
+						<?php echo esc_html__( 'Import', 'easy-elements' ); ?>
+					</button>
+				</div>
+				<div class="easyel-preview-modal-body">
+					<div class="easyel-preview-iframe-container" data-device="desktop">
+						<div class="easyel-preview-loader" id="easyel-preview-loader">
+							<div class="easyel-preview-spinner"></div>
+							<span><?php echo esc_html__( 'Loading preview…', 'easy-elements' ); ?></span>
+						</div>
+						<iframe id="easyel-preview-iframe" src="about:blank"></iframe>
+					</div>
+				</div>
+			</div>
+
 		</div>
 		<?php
 	}

@@ -188,9 +188,9 @@ class Easyel_Theme_Builder_Front {
 
             if ( ( $type === 'single' && $sub === 'all' ) ) {
                 if ( class_exists('WooCommerce') && (
-                    is_singular('product') || 
-                    is_cart() || 
-                    is_checkout() || 
+                    is_singular('product') ||
+                    is_cart() ||
+                    is_checkout() ||
                     is_account_page()
                 ) ) {
                     return false;
@@ -198,6 +198,12 @@ class Easyel_Theme_Builder_Front {
                     if ( is_singular() || is_front_page() || is_404() ) {
                         return true;
                     }
+                }
+            }
+
+            if ( $type === 'single' && $sub === 'post' ) {
+                if ( is_singular('post') ) {
+                    return true;
                 }
             }
         }

@@ -1007,7 +1007,7 @@ class Easyel_Theme_Builder_CPT {
         ];
 
         $post_items = [
-            ['value'=>'post','label'=>__('Posts [Pro]','easy-elements'),'pro'=>true],
+            ['value'=>'post','label'=>__('Posts','easy-elements'),'pro'=>false],
             ['value'=>'in_category','label'=>__('In Category [Pro]','easy-elements'),'pro'=>true],
             ['value'=>'in_category_children','label'=>__('In child Categories [Pro]','easy-elements'),'pro'=>true],
             ['value'=>'in_post_tag','label'=>__('In Tag [Pro]','easy-elements'),'pro'=>true],
