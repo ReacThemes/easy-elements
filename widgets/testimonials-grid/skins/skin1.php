@@ -19,6 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
     <?php endif; ?>
 
+    <?php if ( ! empty( $item['quote_icon']['value'] ) && ! empty( $item['show_quote_icon_skin1'] ) && $item['show_quote_icon_skin1'] === 'yes' ) : ?>
+        <div class="eel-quote" aria-hidden="true">
+            <?php \Elementor\Icons_Manager::render_icon( $item['quote_icon'], [ 'aria-hidden' => 'true' ] ); ?>
+        </div>
+    <?php endif; ?>
+
     <?php if ( ! empty( $item['description'] ) ) : ?>
         <div class="eel-description"><?php echo esc_html( $item['description'] ); ?></div>
     <?php endif; ?>

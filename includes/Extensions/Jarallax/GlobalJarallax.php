@@ -118,10 +118,11 @@ class GlobalJarallax {
         ob_start();
         ?>
         <#
+            var jarallax_enabled = settings.easy_jarallax_switcher === 'yes';
             var bg  = settings.eel_jarallax_bg ? settings.eel_jarallax_bg.url : '';
             var spd = settings.eel_jarallax_speed ? settings.eel_jarallax_speed.size : 0.5;
 
-            if ( bg ) {
+            if ( jarallax_enabled && bg ) {
                 var wrapper_class = 'eele-has-jarallax, eele-inner-jarallax';
                 if ( elementorFrontend.isEditMode() ) {
                     wrapper_class += ' eele-editor-bg-wrap';
@@ -146,11 +147,13 @@ class GlobalJarallax {
     public function easyel_jarallax_before_render( $element ) {
         $settings = $element->get_settings_for_display();
 
+        if ( empty( $settings['easy_jarallax_switcher'] ) || $settings['easy_jarallax_switcher'] !== 'yes' ) return;
         if ( empty( $settings['eel_jarallax_bg']['url'] ) ) return;
 
         $bg  = $settings['eel_jarallax_bg']['url'];
         $spd = ! empty( $settings['eel_jarallax_speed']['size'] ) ? $settings['eel_jarallax_speed']['size'] : 0.5;
         $element->add_render_attribute( '_wrapper', 'class', 'eele-has-jarallax' );
+        $element->add_render_attribute( '_wrapper', 'class', 'easy-enable-jarallax-yes' );
 
         // background & speed data
         $element->add_render_attribute( '_wrapper', 'data-jarallax-bg', esc_url($bg) );

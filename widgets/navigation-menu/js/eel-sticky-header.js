@@ -28,11 +28,11 @@
 
 			// fixed-top-sticky
 			if (isTopSticky) {
-				if (scroll > 0) {
-					header.addClass('eel--fixed-top-sticky'); 
+				if (scroll > 100) {
+					header.addClass('eel--fixed-top-sticky');
 					header.css('margin-top', `-${topbarHeight}px`);
 				} else {
-					header.removeClass('eel--fixed-top-sticky'); 
+					header.removeClass('eel--fixed-top-sticky');
 					header.css('margin-top', '0px');
 				}
 				return;

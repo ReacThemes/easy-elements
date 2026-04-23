@@ -359,4 +359,49 @@
             }
         }
     }
+
+    /* Skin 04 - Hover Overlay (structural/positioning only — overridable styles are outside) */
+    &.skin4 {
+        .grid-item {
+            .ee--team-img {
+                position: relative;
+                overflow: hidden;
+
+                .eel-team-hover-content {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    z-index: 3;
+                    opacity: 0;
+                    pointer-events: none;
+                }
+
+                &:hover {
+                    .eel-team-hover-content {
+                        opacity: 1;
+                        pointer-events: auto;
+                    }
+                }
+            }
+
+        }
+    }
+}
+
+/* skin4 overridable defaults — 4-class specificity so Elementor inline controls (skin4_overlay_*) win */
+.eel-team-grid.skin4 .ee--team-img .eel-team-hover-content {
+    background: rgba(17, 17, 17, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.4s ease;
+    color: #fff;
+}
+
+/* skin4 .eel-name-deg-wrap reset — kept at 4-class specificity so Elementor wrap_* controls can win */
+.eel-team-grid.skin4 .ee--team-img .eel-name-deg-wrap {
+    background: transparent;
+}
+.eel-team-grid.skin4 .ee--team-img .eel-name-deg-wrap .eel-name {
+    margin: 0 0 4px;
 }

@@ -2165,7 +2165,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'label'     => __( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .eel--blog-category-badge' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eel--blog-category-badge a' => 'color: {{VALUE}};',
                 ],
             ]
         );
@@ -2185,7 +2185,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             [
                 'name'     => 'category_badge_typography',
                 'label'    => __( 'Typography', 'easy-elements' ),
-                'selector' => '{{WRAPPER}} .eel--blog-category-badge',
+                'selector' => '{{WRAPPER}} .eel--blog-category-badge a',
             ]
         );
 

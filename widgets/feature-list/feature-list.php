@@ -705,7 +705,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
         $settings        = $this->get_settings_for_display();
         $connector       = ( isset($settings['fea_connector']) && $settings['fea_connector'] === 'yes' ) ? 'eel-fea-list-connector' : '';
         $connector_left  = ( isset($settings['fea_connector_left']) && $settings['fea_connector_left'] === 'yes' ) ? 'eel-fea-list-connector-left' : '';
-        $title_tag       = ! empty($settings['title_tag']) ? $settings['title_tag'] : 'h3';
+        $title_tag       = ! empty($settings['title_tag']) ? \Elementor\Utils::validate_html_tag($settings['title_tag']) : 'h3';
 
         if ( empty( $settings['features_list'] ) ) {
             return;
@@ -776,9 +776,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
 
                 // Title
                 if ( ! empty( $item['fea_list_title'] ) ) {
-                    echo '<' . esc_attr($title_tag) . ' class="eel-fea-list-title">'
-                        . esc_html($item['fea_list_title'])
-                        . '</' . esc_attr($title_tag) . '>';
+                    printf( '<%1$s class="eel-fea-list-title">%2$s</%1$s>', esc_attr($title_tag), wp_kses_post($item['fea_list_title']) );
                 }
 
                 // Description
