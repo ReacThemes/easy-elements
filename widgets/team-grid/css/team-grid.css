@@ -1,3 +1,4 @@
+@charset "UTF-8";
 :root {
   --e-global-color-primary: #5933FF;
 }
@@ -328,6 +329,7 @@
 .eel-team-grid.skin4 .ee--team-img .eel-name-deg-wrap {
   background: transparent;
 }
+
 .eel-team-grid.skin4 .ee--team-img .eel-name-deg-wrap .eel-name {
   margin: 0 0 4px;
 }

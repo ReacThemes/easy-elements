@@ -45,4 +45,10 @@ if ( ! defined( 'EASY_EXTENSION_BADGE' ) ) {
 
 require_once __DIR__ . '/vendor/autoload.php';
 
+// Mini Cart AJAX handlers — load at the earliest possible point so the
+// wp_ajax_* actions are registered before admin-ajax.php runs do_action().
+// On WP 6.9+ admin-ajax.php returns 400 for unregistered actions, so any
+// race or load-order issue surfaces as a hard failure for the mini cart.
+require_once EASYELEMENTS_DIR_PATH . 'includes/Hooks/mini-cart-ajax.php';
+
 require_once EASYELEMENTS_DIR_PATH  . 'base.php';

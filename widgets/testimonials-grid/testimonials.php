@@ -184,13 +184,24 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     'value'   => 'fas fa-quote-right',
                     'library' => 'fa-solid',
                 ],
-                'separator' => 'after',
                 'description' => sprintf(
                     '<strong>%s</strong>',
                     __('Only Default skin supported', 'easy-elements')
                 ),
 
            ]
+        );
+        $repeater->add_control(
+            'show_quote_icon_skin1',
+            [
+                'label'        => esc_html__( 'Show Quote Icon on Skin 01', 'easy-elements' ),
+                'type'         => \Elementor\Controls_Manager::SWITCHER,
+                'label_on'     => esc_html__( 'Show', 'easy-elements' ),
+                'label_off'    => esc_html__( 'Hide', 'easy-elements' ),
+                'return_value' => 'yes',
+                'default'      => '',
+                'separator'    => 'after',
+            ]
         );
         $repeater->add_control(
             'rating',
@@ -322,6 +333,44 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .ee--tstml-inner-wrap.skin1 .eel-company-logo img, {{WRAPPER}} .eel-company-logo img' => 'height: {{SIZE}}{{UNIT}}; width:auto;',
                 ],
                 'condition' => [ 'testimonials_skin!' => 'default' ],
+                'description' => sprintf(
+                    '<strong>%s</strong>',
+                    esc_html__( 'Works only if a Logo is added to testimonial items', 'easy-elements' )
+                ),
+            ]
+        );
+
+        $this->add_responsive_control(
+            'testimonials_alignment',
+            [
+                'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => esc_html__( 'Left', 'easy-elements' ),
+                        'icon'  => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => esc_html__( 'Center', 'easy-elements' ),
+                        'icon'  => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => esc_html__( 'Right', 'easy-elements' ),
+                        'icon'  => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => '',
+                'selectors' => [
+                    '{{WRAPPER}} .ee--tstml-inner-wrap' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-description' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-author' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-name' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-designation' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-quote' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-company-logo' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-author-wrap' => 'justify-content: {{VALUE}}; text-align: {{VALUE}};',
+                    '{{WRAPPER}} .ee--tstml-inner-wrap .eel-rating' => 'justify-content: {{VALUE}}; text-align: {{VALUE}};',
+                ],
             ]
         );
 
@@ -690,6 +739,9 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .ee--tstml-inner-wrap.skin4 .eel-author' => 'text-align: {{VALUE}};',
                 ],
+                'condition' => [
+                    'testimonials_skin' => 'skin4',
+                ],
             ]
         );
 
@@ -717,7 +769,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'default' => [
-                    'size' => 100,
+                    'size' => 50,
                     'unit' => 'px',
                 ],
                 'selectors' => [
@@ -746,8 +798,11 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
             [
                 'label' => esc_html__( 'Quote Icon', 'easy-elements' ),
                 'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'testimonials_skin' => ['default', 'skin1'],
+                ],
             ]
-        ); 
+        );
         
         $this->add_control(
             'quote_icon_color',
@@ -758,6 +813,10 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .eel-quote svg' => 'fill: {{VALUE}};',
                     '{{WRAPPER}} .eel-quote svg path' => 'fill: {{VALUE}};',
                 ],
+                'description' => sprintf(
+                    '<strong>%s</strong>',
+                    esc_html__( 'Works only if a Quote Icon is added to testimonial items', 'easy-elements' )
+                ),
             ]
         );
         $this->add_responsive_control(
@@ -772,7 +831,7 @@ class Easyel_Testimonials__Widget extends \Elementor\Widget_Base {
         );
         $this->end_controls_section();
 
-        // Style 3 View All Button      
+        // Style 3 View All Button
         $this->start_controls_section(
             'style3_view_all_button',
             [

@@ -122,13 +122,13 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
             $this->add_control(
                 'details',
                 [
-                    'label' => esc_html__('Details', 'easy-elements'),
+                    'label' => esc_html__('Description', 'easy-elements'),
                     'type' => \Elementor\Controls_Manager::TEXTAREA,
                     'default' => '',
                     'rows' => 4,
-                    'placeholder' => esc_html__('Enter team member details here...', 'easy-elements'),
+                    'placeholder' => esc_html__('Enter description here...', 'easy-elements'),
                     'label_block' => true,
-                    'description' => esc_html__('This field is shown in the popup when Action Type is set to Popup.', 'easy-elements'),
+                    'description' => esc_html__('Shown below designation on the card (default, Skin 01, Skin 02), as the hover overlay text on Skin 03, and inside the popup when Action Type is set to Popup.', 'easy-elements'),
                 ]
             );
             
@@ -504,9 +504,33 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'selector' => '{{WRAPPER}} .eel-team-grid .ee--team-img',
                 ]
             );
+            $this->add_responsive_control(
+                'team_content_alignment',
+                [
+                    'label' => esc_html__( 'Alignment', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::CHOOSE,
+                    'options' => [
+                        'left' => [
+                            'title' => esc_html__( 'Left', 'easy-elements' ),
+                            'icon'  => 'eicon-text-align-left',
+                        ],
+                        'center' => [
+                            'title' => esc_html__( 'Center', 'easy-elements' ),
+                            'icon'  => 'eicon-text-align-center',
+                        ],
+                        'right' => [
+                            'title' => esc_html__( 'Right', 'easy-elements' ),
+                            'icon'  => 'eicon-text-align-right',
+                        ],
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'text-align: {{VALUE}};',
+                    ],
+                ]
+            );
 
         $this->end_controls_section();
-        
+
         // Image
         $this->start_controls_section(
             'section_image',
@@ -683,30 +707,6 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     ],
                 ]
             );
-            $this->add_responsive_control(
-                'team_content_alignment',
-                [
-                    'label' => esc_html__( 'Alignment', 'easy-elements' ),
-                    'type' => \Elementor\Controls_Manager::CHOOSE,
-                    'options' => [
-                        'left' => [
-                            'title' => esc_html__( 'Left', 'easy-elements' ),
-                            'icon'  => 'eicon-text-align-left',
-                        ],
-                        'center' => [
-                            'title' => esc_html__( 'Center', 'easy-elements' ),
-                            'icon'  => 'eicon-text-align-center',
-                        ],
-                        'right' => [
-                            'title' => esc_html__( 'Right', 'easy-elements' ),
-                            'icon'  => 'eicon-text-align-right',
-                        ],
-                    ],
-                    'selectors' => [
-                        '{{WRAPPER}} .eel-team-grid .ee--team-img .eel-name-deg-wrap' => 'text-align: {{VALUE}};',
-                    ],
-                ]
-            );
 
         $this->end_controls_section();
 
@@ -867,6 +867,64 @@ class Easyel_Team_Grid__Widget extends \Elementor\Widget_Base {
                     'name' => 'designation_typography',
                     'label' => esc_html__( 'Typography', 'easy-elements' ),
                     'selector' => '{{WRAPPER}} .eel-designation',
+                ]
+            );
+
+        $this->end_controls_section();
+
+        // Description (default, skin1, skin2)
+        $this->start_controls_section(
+            'section_team_description',
+            [
+                'label' => esc_html__( 'Description', 'easy-elements' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'team_skin' => [ 'default', 'skin1', 'skin2' ],
+                ],
+            ]
+        );
+
+            $this->add_control(
+                'team_description_color',
+                [
+                    'label' => esc_html__( 'Color', 'easy-elements' ),
+                    'type' => Controls_Manager::COLOR,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-description' => 'color: {{VALUE}};',
+                    ],
+                ]
+            );
+
+            $this->add_group_control(
+                \Elementor\Group_Control_Typography::get_type(),
+                [
+                    'name' => 'team_description_typography',
+                    'label' => esc_html__( 'Typography', 'easy-elements' ),
+                    'selector' => '{{WRAPPER}} .eel-team-description',
+                ]
+            );
+
+            $this->add_responsive_control(
+                'team_description_margin',
+                [
+                    'label' => esc_html__( 'Margin', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-description' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'team_description_padding',
+                [
+                    'label' => esc_html__( 'Padding', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                    'size_units' => [ 'px', 'em', '%' ],
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-description' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
                 ]
             );
 
@@ -1377,6 +1435,9 @@ $this->end_controls_section();
                                             endif; ?>
                                             <?php if ( ! empty( $designation ) ) : ?>
                                                 <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
+                                                <?php if ( ! empty( $details ) ) : ?>
+                                                    <div class="eel-team-description"><?php echo nl2br( esc_html( $details ) ); ?></div>
+                                                <?php endif; ?>
                                                 <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default'): ?>
                                                     <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
                                                         <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
@@ -1409,6 +1470,9 @@ $this->end_controls_section();
                                     endif; ?>
                                     <?php if ( ! empty( $designation ) ) : ?>
                                         <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
+                                    <?php endif; ?>
+                                    <?php if ( ! empty( $details ) ) : ?>
+                                        <div class="eel-team-description"><?php echo nl2br( esc_html( $details ) ); ?></div>
                                     <?php endif; ?>
                                     <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default'): ?>
                                         <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">

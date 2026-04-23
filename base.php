@@ -21,6 +21,11 @@ final class Easyel_Elements_Elementor_Extension {
 		// Load AJAX handlers
 		require_once EASYELEMENTS_DIR_PATH . 'widgets/login-register/class.login-register.php';
 
+		// Mini Cart AJAX handlers are loaded from the main plugin file
+		// (easy-elements.php) so wp_ajax_* actions are registered as early as
+		// possible — required on WP 6.9+ where admin-ajax.php returns 400 for
+		// unregistered actions instead of the previous silent 200 + "0".
+
 		add_action( 'init', [ $this, 'init' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
@@ -634,6 +639,27 @@ final class Easyel_Elements_Elementor_Extension {
 				'tab'   => 'widget',
 			]
 		];
+
+		// WooCommerce-dependent widgets — only register when WooCommerce is active.
+		if ( class_exists( 'WooCommerce' ) ) {
+			$widgets['product_grid_lite'] = [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Product_Grid_Lite_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/product-grid-lite/product-grid-lite.php',
+				'tab'   => 'widget',
+			];
+
+			// Skip if an older version of Easy Elements Pro still bundles the Mini Cart widget.
+			$legacy_pro_mini_cart = defined( 'EASYELEMENTS_PRO_PATH' )
+				&& file_exists( rtrim( EASYELEMENTS_PRO_PATH, '/\\' ) . '/widgets/mini-cart/mini-cart.php' );
+
+			if ( ! $legacy_pro_mini_cart ) {
+				$widgets['mini_cart'] = [
+					'class' => '\Easyel\EasyElements\Widgets\Easyel_Free_Mini_Cart_Widget',
+					'file'  => EASYELEMENTS_DIR_PATH . '/widgets/mini-cart/mini-cart.php',
+					'tab'   => 'widget',
+				];
+			}
+		}
 
 		foreach ( $widgets as $key => $data ) {
 			$option_name = 'easy_element_' . $data['tab'] . '_' . $key;

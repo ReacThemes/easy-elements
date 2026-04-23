@@ -37,6 +37,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                         <?php if ( ! empty( $designation ) ) : ?>
                             <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
                         <?php endif; ?>
+                        <?php if ( ! empty( $details ) ) : ?>
+                            <div class="eel-team-description"><?php echo nl2br( esc_html( $details ) ); ?></div>
+                        <?php endif; ?>
                         <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default' ): ?>
                             <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
                                 <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>
@@ -68,6 +71,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                 endif; ?>
                 <?php if ( ! empty( $designation ) ) : ?>
                     <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
+                <?php endif; ?>
+                <?php if ( ! empty( $details ) ) : ?>
+                    <div class="eel-team-description"><?php echo nl2br( esc_html( $details ) ); ?></div>
                 <?php endif; ?>
                 <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default' ): ?>
                     <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
