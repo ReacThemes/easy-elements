@@ -789,7 +789,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 
 	$this->end_controls_tabs();
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'resp_align',
 			[
 				'label'                => __( 'Hamburger Alignment', 'easy-elements' ),

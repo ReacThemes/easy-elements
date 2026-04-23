@@ -1,4 +1,4 @@
-<?php 
+<?php
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <?php if ( $nofollow ) : ?>rel="<?php echo esc_attr( $nofollow ); ?>"<?php endif; ?>>
         <?php elseif ( $action_type === 'popup' ) : ?>
             <a href="#<?php echo esc_attr($unique_id); ?>" class="eel-popup-trigger" data-popup-id="<?php echo esc_attr($unique_id); ?>">
-        <?php endif; ?>   
+        <?php endif; ?>
 
         <?php if ( $image_data ) : ?>
             <div class="eel-team-img-area">
@@ -43,9 +43,12 @@ if ( ! defined( 'ABSPATH' ) ) {
                 endif; ?>
                 <?php if ( ! empty( $designation ) ) : ?>
                     <div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
-                <?php endif; ?>               
+                <?php endif; ?>
             </div>
         </div>
+        <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
+            </a>
+        <?php endif; ?>
         <div class="eel-social-media">
             <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] == 'default'): ?>
                 <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
@@ -66,11 +69,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                         <?php endforeach; ?>
                     </ul>
                 </div>
-            <?php endif; ?>    
+            <?php endif; ?>
         </div>
-        <?php if ( ($action_type === 'link' && $link) || $action_type === 'popup' ) : ?>
-            </a>
-        <?php endif; ?>                            
         <?php if ( $settings['social_links'] && $settings['show_social_icon'] == 'yes' && $settings['social_icon_position'] != 'default'): ?>
             <div class="eel-team-grid-social <?php echo esc_attr( $settings['social_icon_position'].' '.$settings['social_icon_show'] )?>">
                 <?php if( $settings['social_icon_show'] =='hover_show' && !empty( $settings['social_hover_icon']['value']) ): ?>

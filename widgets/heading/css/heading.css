@@ -6,7 +6,7 @@
 
 .e-e-title {
   color: var(--e-global-color-secondary);
-  margin-bottom: 16px;
+  margin: 0;
 }
 
 .e-e-title a {

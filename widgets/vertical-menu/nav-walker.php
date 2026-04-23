@@ -100,6 +100,10 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
         // Custom arrow icon
         $vertical_menu_custom_icon = isset($args->menu_arrow_vertical_custom) ? $args->menu_arrow_vertical_custom : '';
 
+        // Before/after item icons (from widget settings)
+        $menu_before_icon = isset($args->menu_before_icon) ? $args->menu_before_icon : '';
+        $menu_after_icon  = isset($args->menu_after_icon) ? $args->menu_after_icon : '';
+
         // Output
         $item_output = sprintf(
             '%1$s<a%2$s>%3$s%4$s%5$s%6$s</a>',
@@ -115,9 +119,11 @@ class Easyel_vertical_Menu_Nav_Walker extends \Walker_Nav_Menu {
                     <div class="eel-menu-text-inner">' .
                         $vertical_menu_custom_icon .
                         $menu_item_icon .
+                        $menu_before_icon .
                         '<span>'. esc_html($item->title) .'</span>' .
                         $menu_description .
                     '</div>' .
+                    $menu_after_icon .
                     $dropdown_icon .
                     $vertical_icon .
                 '</div>',

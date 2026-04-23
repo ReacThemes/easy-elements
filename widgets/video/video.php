@@ -140,6 +140,48 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		    ]
 		);
 
+		$this->add_responsive_control(
+		    'video_max_width',
+		    [
+		        'label' => __( 'Video Max Width', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', '%' ],
+		        'range' => [
+		            'px' => [
+		                'min' => 100,
+		                'max' => 1920,
+		            ],
+		            '%' => [
+		                'min' => 10,
+		                'max' => 100,
+		            ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-video-popup-wrapper iframe.eel-normal-video' => 'max-width: {{SIZE}}{{UNIT}};',
+		            '{{WRAPPER}} .eel-video-popup-wrapper video.eel-normal-video' => 'max-width: {{SIZE}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		        	'display_type' => 'normal',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'video_border_radius_normal',
+		    [
+		        'label' => __( 'Video Border Radius', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-video-popup-wrapper iframe.eel-normal-video' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		            '{{WRAPPER}} .eel-video-popup-wrapper video.eel-normal-video' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		        	'display_type' => 'normal',
+		        ],
+		    ]
+		);
+
 		$this->add_group_control(
 			\Elementor\Group_Control_Css_Filter::get_type(),
 			[
@@ -287,7 +329,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		        'type'  => Controls_Manager::COLOR,
 		        'selectors' => [
 		            '{{WRAPPER}} .eel-video-popup-btn i'   => 'color: {{VALUE}};',
-		            '{{WRAPPER}} .eel-video-popup-btn svg' => 'fill: {{VALUE}};',
+		            '{{WRAPPER}} .eel-video-popup-btn svg' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .eel-video-popup-btn svg path' => 'fill: {{VALUE}};',
 
 		        ],
@@ -624,6 +666,36 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'yt_suggested',
+			[
+				'label' => __( 'Suggested Videos', 'easy-elements' ),
+				'type' => Controls_Manager::SWITCHER,
+				'label_on' => __( 'Show', 'easy-elements' ),
+				'label_off'=> __( 'Hide', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => '',
+				'description' => __( 'Show suggested videos at end', 'easy-elements' ),
+				'condition' => [
+					'video_type' => 'youtube',
+				],
+			]
+		);
+
+		$this->add_control(
+			'yt_start_time',
+			[
+				'label' => __( 'Start Time (seconds)', 'easy-elements' ),
+				'type' => Controls_Manager::NUMBER,
+				'min' => 0,
+				'default' => '',
+				'description' => __( 'Start video from specific second', 'easy-elements' ),
+				'condition' => [
+					'video_type' => 'youtube',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 
@@ -883,6 +955,109 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'popup_style_section',
+			[
+				'label' => __( 'Popup Style', 'easy-elements' ),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'display_type' => 'popup',
+				],
+			]
+		);
+
+		$this->add_control(
+			'popup_overlay_bg',
+			[
+				'label' => __( 'Overlay Background', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'default' => '',
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-overlay' => 'background: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'popup_content_max_width',
+			[
+				'label' => __( 'Popup Max Width', 'easy-elements' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%' ],
+				'range' => [
+					'px' => [
+						'min' => 300,
+						'max' => 1920,
+					],
+					'%' => [
+						'min' => 30,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-content' => 'max-width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'popup_content_height',
+			[
+				'label' => __( 'Popup Height', 'easy-elements' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'vh' ],
+				'range' => [
+					'px' => [
+						'min' => 200,
+						'max' => 1080,
+					],
+					'vh' => [
+						'min' => 20,
+						'max' => 100,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-iframe-wrapper' => 'height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'popup_content_border_radius',
+			[
+				'label' => __( 'Popup Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-content' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}; overflow: hidden;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'popup_close_color',
+			[
+				'label' => __( 'Close Button Color', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-close' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'popup_close_bg',
+			[
+				'label' => __( 'Close Button Background', 'easy-elements' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-video-popup-close' => 'background: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
 	}
 
 	private function get_youtube_id( $url ) {
@@ -929,11 +1104,13 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 
 			// Image Overlay
 			if ( ! empty( $settings['show_image_overlay'] ) && $settings['show_image_overlay'] === 'yes' && ! empty( $settings['overlay_image']['url'] ) ) {
-				$overlay_url = esc_url( $settings['overlay_image']['url'] );
 				$overlay_size = ! empty( $settings['overlay_image_size'] ) ? $settings['overlay_image_size'] : 'full';
+				$overlay_id   = ! empty( $settings['overlay_image']['id'] ) ? $settings['overlay_image']['id'] : 0;
+				$overlay_url  = $overlay_id ? wp_get_attachment_image_url( $overlay_id, $overlay_size ) : $settings['overlay_image']['url'];
+				$overlay_url  = esc_url( $overlay_url );
 				$bg_style = "background-image: url('{$overlay_url}'); background-size: cover; background-position: center;";
 				$overlay_lightbox = ! empty( $settings['overlay_lightbox'] ) && $settings['overlay_lightbox'] === 'yes' ? 'yes' : 'no';
-				$lightbox_animation = ! empty( $settings['lightbox_animation'] ) ? esc_attr( $settings['lightbox_animation'] ) : '';
+				$lightbox_animation = ! empty( $settings['lightbox_animation'] ) ? $settings['lightbox_animation'] : '';
 				echo '<div class="eel-video-overlay" 
 					style="' . esc_attr($bg_style) . '"
 					data-lightbox="' . esc_attr( $overlay_lightbox ) . '"
@@ -942,13 +1119,17 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 					data-popup-id="' . esc_attr( $video_id ) . '"
 					data-animation="' . esc_attr( $lightbox_animation ) . '">';					
 				if ( ! empty( $settings['overlay_play_icon'] ) && $settings['overlay_play_icon'] === 'yes' ) {
-					$icon_html = '';
-					if ( ! empty( $settings['overlay_icon']['value'] ) ) {
-						$icon_html = '<i class="' . esc_attr( $settings['overlay_icon']['value'] ) . '"></i>';
-					} else {
+					$icon_html    = '';
+					$icon_setting = $settings['overlay_icon'];
+					if ( ! empty( $icon_setting['value'] ) ) {
+						ob_start();
+						\Elementor\Icons_Manager::render_icon( $icon_setting, [ 'aria-hidden' => 'true' ] );
+						$icon_html = ob_get_clean();
+					}
+					if ( empty( $icon_html ) ) {
 						$icon_html = '<i class="unicon-play"></i>';
 					}
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted output from Elementor Icons_Manager or hardcoded HTML.
 					echo '<span class="eel-overlay-play-icon">' . $icon_html . '</span>';
 				}
 
@@ -969,19 +1150,20 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 
 			// Self Hosted Video
 			if ( $embed_type === 'self_hosted' ) {
-				$attrs = [];
+				$bool_attrs = [];
 				if ( ! empty( $settings['self_hosted_autoplay'] ) ) {
-					$attrs[] = 'autoplay';
-					$attrs[] = 'muted';
+					$bool_attrs[] = 'autoplay';
+					$bool_attrs[] = 'muted';
 				}
-				if ( ! empty( $settings['self_hosted_loop'] ) ) $attrs[] = 'loop';
-				if ( ! empty( $settings['self_hosted_muted'] ) ) $attrs[] = 'muted';
-				if ( ! empty( $settings['self_hosted_controls'] ) ) $attrs[] = 'controls';
-				$attrs[] = 'playsinline';
-				$attrs[] = 'preload="none"';
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<video class="eel-normal-video" src="' . esc_url( $video_url ) . '" ' . implode( ' ', array_map( 'esc_attr', $attrs ) ) . '></video>';
+				if ( ! empty( $settings['self_hosted_loop'] ) ) $bool_attrs[] = 'loop';
+				if ( ! empty( $settings['self_hosted_muted'] ) ) $bool_attrs[] = 'muted';
+				if ( ! empty( $settings['self_hosted_controls'] ) ) $bool_attrs[] = 'controls';
+				$bool_attrs[] = 'playsinline';
+				$bool_attrs   = array_unique( $bool_attrs );
+				$attr_string  = implode( ' ', array_map( 'esc_attr', $bool_attrs ) ) . ' preload="none"';
+				// All attributes are hardcoded whitelisted boolean values — safe to output.
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $attr_string contains only whitelisted boolean attrs and hardcoded preload="none".
+			echo '<video class="eel-normal-video" src="' . esc_url( $video_url ) . '" ' . $attr_string . '></video>';
 			} else {
 				// YouTube/Vimeo
 				$params = [
@@ -994,6 +1176,12 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				if ( $embed_type === 'youtube' ) {
 					$yt_id = $this->get_youtube_id( $video_url );
 					if ( ! $yt_id ) { echo '</div>'; return; }
+					if ( empty( $settings['yt_suggested'] ) ) {
+						$params['rel'] = '0';
+					}
+					if ( ! empty( $settings['yt_start_time'] ) ) {
+						$params['start'] = absint( $settings['yt_start_time'] );
+					}
 					$yt_domain = ! empty( $settings['privacy_mode'] ) ? 'www.youtube-nocookie.com' : 'www.youtube.com';
 					$embed_url = 'https://' . $yt_domain . '/embed/' . $yt_id . '?' . http_build_query( $params );
 				} elseif ( $embed_type === 'vimeo' ) {
@@ -1013,16 +1201,12 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 			$icon_html    = '';
 			$icon_setting = $settings['popup_trigger_icon'];
 
-			if ( isset( $icon_setting['library'] ) && $icon_setting['library'] === 'svg' && ! empty( $icon_setting['value']['url'] ) ) {
-				$response = wp_remote_get( $icon_setting['value']['url'] );
-				if ( ! is_wp_error( $response ) && ! empty( $response['body'] ) ) {
-					$icon_html = $response['body'];
-				}
-			} elseif ( isset( $icon_setting['library'] ) && $icon_setting['library'] === 'image' && ! empty( $icon_setting['value']['url'] ) ) {
-				$icon_html = wp_get_attachment_image( attachment_url_to_postid( $icon_setting['value']['url'] ), 'full' );
-			} elseif ( ! empty( $icon_setting['value'] ) ) {
-				$icon_html = '<i class="' . esc_attr( $icon_setting['value'] ) . '"></i>';
-			} else {
+			if ( ! empty( $icon_setting['value'] ) ) {
+				ob_start();
+				\Elementor\Icons_Manager::render_icon( $icon_setting, [ 'aria-hidden' => 'true' ] );
+				$icon_html = ob_get_clean();
+			}
+			if ( empty( $icon_html ) ) {
 				$icon_html = '<i class="unicon-play"></i>';
 			}
 
@@ -1035,15 +1219,19 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 				data-popup-id="<?php echo esc_attr( $video_id ); ?>"
 				aria-label="<?php echo esc_attr( $label ); ?>">
 				<?php if ( $settings['popup_icon_show'] === 'yes' && $settings['popup_icon_position'] === 'before' ) : ?>
-					<span class="eel-icon-wrap"><?php echo wp_kses_post($icon_html); ?>
+					<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted output from Elementor Icons_Manager. ?>
+					<span class="eel-icon-wrap"><?php echo $icon_html; ?>
 						<?php if(!empty($settings['popup_play_overlay'])): ?>
 							<span class="eel-overlay-play"><?php echo esc_html( $settings['popup_play_overlay'] ); ?> </span>
 						<?php endif; ?>
 					</span>
 				<?php endif; ?>
-				<span class="eel-trigger-text"><?php echo esc_html( $settings['popup_trigger_text'] ); ?></span>
+				<?php if ( ! empty( $settings['popup_trigger_text'] ) ) : ?>
+					<span class="eel-trigger-text"><?php echo esc_html( $settings['popup_trigger_text'] ); ?></span>
+				<?php endif; ?>
 				<?php if ( $settings['popup_icon_show'] === 'yes' && $settings['popup_icon_position'] === 'after' ) : ?>
-					<span class="eel-icon-wrap"><?php echo wp_kses_post($icon_html); ?> 
+					<?php // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Trusted output from Elementor Icons_Manager. ?>
+					<span class="eel-icon-wrap"><?php echo $icon_html; ?>
 					<?php if(!empty($settings['popup_play_overlay'])): ?>
 						<span class="eel-overlay-play"><?php echo esc_html( $settings['popup_play_overlay'] ); ?> </span>
 					<?php endif; ?>

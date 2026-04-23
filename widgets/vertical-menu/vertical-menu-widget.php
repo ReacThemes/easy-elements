@@ -157,6 +157,48 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			]
 		);
 
+		$this->add_control(
+			'menu_icon_position',
+			[
+				'label'   => __( 'Item Icon Position', 'easy-elements' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'none',
+				'options' => [
+					'none'   => __( 'None', 'easy-elements' ),
+					'before' => __( 'Before Item', 'easy-elements' ),
+					'after'  => __( 'After Item', 'easy-elements' ),
+				],
+			]
+		);
+
+		$this->add_control(
+			'menu_item_position_icon',
+			[
+				'label'     => __( 'Item Icon', 'easy-elements' ),
+				'type'      => Controls_Manager::ICONS,
+				'condition' => [
+					'menu_icon_position!' => 'none',
+				],
+			]
+		);
+
+		$this->add_control(
+			'menu_icon_show_on',
+			[
+				'label'        => __( 'Show Icon On', 'easy-elements' ),
+				'type'         => Controls_Manager::SELECT,
+				'default'      => 'all',
+				'options'      => [
+					'all'    => __( 'All Items', 'easy-elements' ),
+					'active' => __( 'Active Item Only', 'easy-elements' ),
+				],
+				'prefix_class' => 'eel-icon-show-',
+				'condition'    => [
+					'menu_icon_position!' => 'none',
+				],
+			]
+		);
+
 		$menutype = [
 			'eel_hover' => __( 'Hover', 'easy-elements' ),
 		];
@@ -218,6 +260,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
                 'type' => Controls_Manager::SELECT,
                 'default' => '992',
                 'options' => [
+                    ''     => __( 'None - Disable Mobile Menu', 'easy-elements' ),
                     '480'  => __( '480px - Small devices', 'easy-elements' ),
                     '576'  => __( '576px - Medium devices', 'easy-elements' ),
                     '768'  => __( '768px - Tablets', 'easy-elements' ),
@@ -237,6 +280,9 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 				'options'      => [
 					'top'   => __( 'Top', 'easy-elements' ),
 					'right' => __( 'Right', 'easy-elements' ),
+				],
+				'condition' => [
+					'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
 				],
 			]
 		);
@@ -263,6 +309,9 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 				],
 				'selectors'  => [
 					'{{WRAPPER}} .sidebar-on-mobile-vertical-nav' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+				],
+				'condition' => [
+					'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
 				],
 			]
 		);
@@ -780,6 +829,225 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 		$this->end_controls_section();
 
 		$this->start_controls_section(
+			'section_style_before_after_icon',
+			[
+				'label' => esc_html__( 'Before / After Icon', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_control(
+			'before_icon_heading',
+			[
+				'label' => esc_html__( 'Before Icon', 'easy-elements' ),
+				'type'  => Controls_Manager::HEADING,
+			]
+		);
+
+		$this->start_controls_tabs( 'before_icon_tabs' );
+
+			$this->start_controls_tab( 'before_icon_normal_tab', [ 'label' => esc_html__( 'Normal', 'easy-elements' ) ] );
+				$this->add_control(
+					'before_icon_color',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .eel-menu-before-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .eel-menu-before-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+			$this->start_controls_tab( 'before_icon_hover_tab', [ 'label' => esc_html__( 'Hover', 'easy-elements' ) ] );
+				$this->add_control(
+					'before_icon_color_hover',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .menu-item:hover > a .eel-menu-before-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .menu-item:hover > a .eel-menu-before-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+			$this->start_controls_tab( 'before_icon_active_tab', [ 'label' => esc_html__( 'Active', 'easy-elements' ) ] );
+				$this->add_control(
+					'before_icon_color_active',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .menu-item.current-menu-item > a .eel-menu-before-icon, {{WRAPPER}} .menu-item.current-menu-ancestor > a .eel-menu-before-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .menu-item.current-menu-item > a .eel-menu-before-icon svg, {{WRAPPER}} .menu-item.current-menu-ancestor > a .eel-menu-before-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+		$this->add_responsive_control(
+			'before_icon_size',
+			[
+				'label' => esc_html__( 'Size', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem' ],
+				'range' => [
+					'px'  => [ 'min' => 6, 'max' => 80 ],
+					'em'  => [ 'min' => 0.2, 'max' => 5, 'step' => 0.1 ],
+					'rem' => [ 'min' => 0.2, 'max' => 5, 'step' => 0.1 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-before-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-menu-before-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'before_icon_spacing',
+			[
+				'label' => esc_html__( 'Spacing (Right)', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range' => [
+					'px' => [ 'min' => 0, 'max' => 50 ],
+					'em' => [ 'min' => 0, 'max' => 5, 'step' => 0.1 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-before-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'before_icon_offset_y',
+			[
+				'label' => esc_html__( 'Offset Top/Bottom', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [ 'min' => -30, 'max' => 30 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-before-icon' => 'position: relative; top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'after_icon_heading',
+			[
+				'label' => esc_html__( 'After Icon', 'easy-elements' ),
+				'type'  => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->start_controls_tabs( 'after_icon_tabs' );
+
+			$this->start_controls_tab( 'after_icon_normal_tab', [ 'label' => esc_html__( 'Normal', 'easy-elements' ) ] );
+				$this->add_control(
+					'after_icon_color',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .eel-menu-after-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .eel-menu-after-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+			$this->start_controls_tab( 'after_icon_hover_tab', [ 'label' => esc_html__( 'Hover', 'easy-elements' ) ] );
+				$this->add_control(
+					'after_icon_color_hover',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .menu-item:hover > a .eel-menu-after-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .menu-item:hover > a .eel-menu-after-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+			$this->start_controls_tab( 'after_icon_active_tab', [ 'label' => esc_html__( 'Active', 'easy-elements' ) ] );
+				$this->add_control(
+					'after_icon_color_active',
+					[
+						'label' => esc_html__( 'Color', 'easy-elements' ),
+						'type'  => Controls_Manager::COLOR,
+						'selectors' => [
+							'{{WRAPPER}} .menu-item.current-menu-item > a .eel-menu-after-icon, {{WRAPPER}} .menu-item.current-menu-ancestor > a .eel-menu-after-icon' => 'color: {{VALUE}};',
+							'{{WRAPPER}} .menu-item.current-menu-item > a .eel-menu-after-icon svg, {{WRAPPER}} .menu-item.current-menu-ancestor > a .eel-menu-after-icon svg' => 'fill: {{VALUE}};',
+						],
+					]
+				);
+			$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+		$this->add_responsive_control(
+			'after_icon_size',
+			[
+				'label' => esc_html__( 'Size', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem' ],
+				'range' => [
+					'px'  => [ 'min' => 6, 'max' => 80 ],
+					'em'  => [ 'min' => 0.2, 'max' => 5, 'step' => 0.1 ],
+					'rem' => [ 'min' => 0.2, 'max' => 5, 'step' => 0.1 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-after-icon' => 'font-size: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-menu-after-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'after_icon_spacing',
+			[
+				'label' => esc_html__( 'Spacing (Left)', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range' => [
+					'px' => [ 'min' => 0, 'max' => 50 ],
+					'em' => [ 'min' => 0, 'max' => 5, 'step' => 0.1 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-after-icon' => 'padding-left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'after_icon_offset_y',
+			[
+				'label' => esc_html__( 'Offset Top/Bottom', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [ 'min' => -30, 'max' => 30 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-menu-after-icon' => 'position: relative; top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'section_style_menu_arrow_icon',
 			[
 				'label' => esc_html__( 'Dropdown Arrow', 'easy-elements' ),
@@ -957,6 +1225,9 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			[
 				'label' => __( 'Mobile Menu', 'easy-elements' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
+				],
 			]
 		);
 
@@ -1228,20 +1499,99 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			$position_fixed    = ! empty( $settings['eel_position_fixed'] ) ? 'eel_position_fixed' : '';
 		}
 
+		$menu_before_icon_html = '';
+		$menu_after_icon_html  = '';
+		$icon_position         = isset( $settings['menu_icon_position'] ) ? $settings['menu_icon_position'] : 'none';
+
+		if ( 'none' !== $icon_position && ! empty( $settings['menu_item_position_icon']['value'] ) ) {
+			ob_start();
+			\Elementor\Icons_Manager::render_icon( $settings['menu_item_position_icon'], [ 'aria-hidden' => 'true' ] );
+			$icon_markup = ob_get_clean();
+
+			$allowed_icon_tags = [
+				'i'     => [
+					'class'       => true,
+					'aria-hidden' => true,
+				],
+				'span'  => [
+					'class'       => true,
+					'aria-hidden' => true,
+					'style'       => true,
+				],
+				'svg'   => [
+					'class'               => true,
+					'xmlns'               => true,
+					'xmlns:xlink'         => true,
+					'width'               => true,
+					'height'              => true,
+					'viewbox'             => true,
+					'aria-hidden'         => true,
+					'role'                => true,
+					'focusable'           => true,
+					'fill'                => true,
+					'preserveaspectratio' => true,
+					'style'               => true,
+				],
+				'path'   => [
+					'd'              => true,
+					'fill'           => true,
+					'stroke'         => true,
+					'stroke-width'   => true,
+					'stroke-linecap' => true,
+				],
+				'g'      => [
+					'fill'      => true,
+					'transform' => true,
+				],
+				'circle' => [
+					'cx'   => true,
+					'cy'   => true,
+					'r'    => true,
+					'fill' => true,
+				],
+				'rect'   => [
+					'x'      => true,
+					'y'      => true,
+					'width'  => true,
+					'height' => true,
+					'fill'   => true,
+				],
+				'defs'   => [],
+				'symbol' => [
+					'id'      => true,
+					'viewbox' => true,
+				],
+				'use'    => [
+					'href'       => true,
+					'xlink:href' => true,
+				],
+				'title'  => [],
+			];
+			$icon_markup = wp_kses( $icon_markup, $allowed_icon_tags );
+
+			if ( 'before' === $icon_position ) {
+				$menu_before_icon_html = '<span class="eel-menu-before-icon">' . $icon_markup . '</span>';
+			} elseif ( 'after' === $icon_position ) {
+				$menu_after_icon_html = '<span class="eel-menu-after-icon">' . $icon_markup . '</span>';
+			}
+		}
+
 		$args = [
 			'echo'        => false,
-			'menu'        => $settings['menu'],					
+			'menu'        => $settings['menu'],
 			'fallback_cb' => '__return_empty_string',
 			'menu_class'      => 'menu desktop-menu eel-vertical-verticalmenu ' . $submenu_animation . ' ' . $submenu_type . ' ' . $position_fixed,
 			'container_class'	=> 'eel-vertical-menu-elelmentor-widget menu-wrapper eel-vertical-menu-container eel-vertical-menu-area',
 			'items_wrap'      => $items_wrap,
 			'submenu_parent_icon' => $submenu_parent_icon,
 			'is_mobile_menu'	=> '',
-			'walker'          	=> new \Easyel_vertical_Menu_Nav_Walker(),			
+			'walker'          	=> new \Easyel_vertical_Menu_Nav_Walker(),
 			'easyel_navigation_vertical_menu' => true,
 			'submenu_type'      => $submenu_type,
+			'menu_before_icon'  => $menu_before_icon_html,
+			'menu_after_icon'   => $menu_after_icon_html,
 		];
-		echo wp_nav_menu( $args ); 
+		echo wp_nav_menu( $args );
 
 		// Mobile Menu — each widget renders its own sidebar
 		$settings = $this->get_settings_for_display();
@@ -1257,11 +1607,13 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 					'echo'            => false,
 					'menu'            => $settings['menu'],
 					'fallback_cb'     => '__return_empty_string',
-					'menu_class'      => 'menu mobile-menu eel-vertical-verticalmenu',                  
+					'menu_class'      => 'menu mobile-menu eel-vertical-verticalmenu',
 					'container'       => false,
 					'walker'          => new \Easyel_vertical_Menu_Nav_Walker(),
 					'easyel_navigation_vertical_menu' => true,
 					'submenu_parent_icon' => $submenu_parent_icon,
+					'menu_before_icon'    => $menu_before_icon_html,
+					'menu_after_icon'     => $menu_after_icon_html,
 				];
 				?>
 				<nav <?php $widget_instance->print_render_attribute_string( 'eel-vertical-menu-mobile' ); ?>>

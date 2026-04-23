@@ -763,26 +763,41 @@
 			// Handle popup button clicks (for display_type = 'popup')
 			const popupBtn = wrapper.find('.entro-all-video-popup');
 			if (popupBtn.length) {
-				// Remove existing handler to prevent duplicate
-				popupBtn.off('click.eelVideoPopup');
-				popupBtn.on('click.eelVideoPopup', function(e) {
-					e.preventDefault();
-					e.stopPropagation();
-					const $btn = $(this);
-					const videoType = $btn.data('video-type');
-					const videoUrl = $btn.data('video-src');
-					const popupId = $btn.data('popup-id');
-					const lightboxOverlay = $('#' + popupId);
-					const animation = lightboxOverlay.data('animation') || '';
-					
-					if (videoType && videoUrl && popupId) {
-						// Check if lightbox is already open to prevent duplicate
-						if (lightboxOverlay.hasClass('active')) {
-							return;
-						}
-						openLightbox(videoType, videoUrl, popupId, animation);
+				// If the global popup (from pro plugin) exists, let eel-popup.js handle it
+				// to avoid transform/motion effect containment issues with position:fixed
+				const globalPopup = document.querySelector('.entro-all-video-popup-wrap');
+				if (globalPopup) {
+					// Global popup exists — do not bind per-widget handler.
+					// The pro plugin's eel-popup.js will handle it since it's already in body.
+				} else {
+					// No global popup — use per-widget overlay, moved to body
+					const popupOverlay = wrapper.find('.eel-video-popup-overlay');
+					if (popupOverlay.length && !popupOverlay.data('moved-to-body')) {
+						popupOverlay.data('moved-to-body', true);
+						popupOverlay.appendTo('body');
 					}
-				});
+
+					// Remove existing handler to prevent duplicate
+					popupBtn.off('click.eelVideoPopup');
+					popupBtn.on('click.eelVideoPopup', function(e) {
+						e.preventDefault();
+						e.stopPropagation();
+						const $btn = $(this);
+						const videoType = $btn.data('video-type');
+						const videoUrl = $btn.data('video-src');
+						const popupId = $btn.data('popup-id');
+						const lightboxOverlay = $('#' + popupId);
+						const animation = lightboxOverlay.data('animation') || '';
+
+						if (videoType && videoUrl && popupId) {
+							// Check if lightbox is already open to prevent duplicate
+							if (lightboxOverlay.hasClass('active')) {
+								return;
+							}
+							openLightbox(videoType, videoUrl, popupId, animation);
+						}
+					});
+				}
 			}
 		});
 
@@ -1049,32 +1064,30 @@
 				}
 
 				/* ========== Submenu Toggle (Accordion) ========== */
-				$scope.find('.submenu-parent-icon').off('click').on('click', function(e){
-					if (window.innerWidth <= 991) {
-						e.preventDefault();
-						e.stopPropagation();
+				$sidebar.find('.submenu-parent-icon').off('click').on('click', function(e){
+					e.preventDefault();
+					e.stopPropagation();
 
-						var $this = jQuery(this);
-						var $li = $this.closest('li.menu-item-has-children');
-						var $submenu = $li.children('ul.sub-menu');
-						$li.siblings('li.menu-item-has-children').each(function(){
-							var $sibling = jQuery(this);
-							$sibling.removeClass('eel-sub-open is-open-vertical');
-							$sibling.children('ul.sub-menu').slideUp(300);
-							$sibling.children('.submenu-parent-icon').removeClass('active');
-							$sibling.find('> a').removeClass('eel-vertical-open');
-						});             
-						if ($li.hasClass('eel-sub-open')) {
-							$submenu.slideUp(300);
-							$li.removeClass('eel-sub-open is-open-vertical');
-							$this.removeClass('active');
-							$li.find('> a').removeClass('eel-vertical-open');
-						} else {
-							$submenu.slideDown(300);
-							$li.addClass('eel-sub-open is-open-vertical');
-							$this.addClass('active');
-							$li.find('> a').addClass('eel-vertical-open');
-						}
+					var $this = jQuery(this);
+					var $li = $this.closest('li.menu-item-has-children');
+					var $submenu = $li.children('ul.sub-menu');
+					$li.siblings('li.menu-item-has-children').each(function(){
+						var $sibling = jQuery(this);
+						$sibling.removeClass('eel-sub-open is-open-vertical');
+						$sibling.children('ul.sub-menu').slideUp(300);
+						$sibling.children('.submenu-parent-icon').removeClass('active');
+						$sibling.find('> a').removeClass('eel-vertical-open');
+					});
+					if ($li.hasClass('eel-sub-open')) {
+						$submenu.slideUp(300);
+						$li.removeClass('eel-sub-open is-open-vertical');
+						$this.removeClass('active');
+						$li.find('> a').removeClass('eel-vertical-open');
+					} else {
+						$submenu.slideDown(300);
+						$li.addClass('eel-sub-open is-open-vertical');
+						$this.addClass('active');
+						$li.find('> a').addClass('eel-vertical-open');
 					}
 				});
 			}
@@ -1216,7 +1229,7 @@
 		elementorFrontend.hooks.addAction('frontend/element_ready/eel-vertical-navigation.default', function($scope) {
 			const menuContainer = $scope.find('.eel-vertical-verticalmenu.eel_click');
 			if (menuContainer.length) {
-				const icons = $scope.find('.submenu-parent-icon');
+				const icons = $scope.find('.eel-vertical-menu-area .submenu-parent-icon');
 
 				icons.on('click', function(e) {
 					e.preventDefault();
