@@ -7,6 +7,9 @@ class Easyel_Starter_Template {
 	private $recommeneded_theme;
 	protected static $instance = null;
 
+	const API_ENDPOINT   = 'https://wpeasyelements.com/demotemplate/wp-json/rtTemplates/v1/starter-templates';
+	const TRANSIENT_KEY  = 'easyel_starter_templates_cache';
+
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'admin_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'templates_css' ) );
@@ -19,6 +22,7 @@ class Easyel_Starter_Template {
         add_action( 'wp_ajax_easyel_install_theme', array( $this, 'install_theme' ) );
         add_action( 'wp_ajax_easyel_activate_theme', array( $this, 'activate_theme' ) );
         add_action( 'wp_ajax_easyel_import_content', array( $this, 'import_content' ) );
+        add_action( 'wp_ajax_easyel_sync_library', array( $this, 'ajax_sync_library' ) );
     }
 
 	/**
@@ -88,166 +92,88 @@ class Easyel_Starter_Template {
 	}
 
 	public function import_files() {
+		return $this->get_all();
+	}
 
-		return array(
-			array(
-				'import_file_name'           => 'Nexora',
-				'categories'                 => array( 'business', 'agency' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/nexora/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/nexora/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/nexora/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Autova',
-				'categories'                 => array( 'automotive' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/autova/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/autova/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/autova/settings.json',
-				'import_preview_image_url'   => 'https://wpeasyelements.com/demotemplate/autova/wp-content/uploads/sites/15/2026/02/banner-image-768x902.webp',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/autova/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Finexa',
-				'categories'                 => array( 'finance', 'business' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/finexa/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/finexa/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/finexa/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Formlab',
-				'categories'                 => array( 'business', 'services' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/formlab/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/formlab/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/formlab/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Growlio',
-				'categories'                 => array( 'marketing', 'agency' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growlio/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growlio/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/growlio/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Growzen',
-				'categories'                 => array( 'marketing', 'agency' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growzen/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growzen/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/growzen/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Lawvista',
-				'categories'                 => array( 'law' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/lawvista/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/lawvista/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/lawvista/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Linecraft',
-				'categories'                 => array( 'portfolio', 'agency' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/linecraft/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/linecraft/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/linecraft/settings.json',
-				'import_preview_image_url'   => 'https://wpeasyelements.com/demotemplate/wp-content/uploads/2026/03/linecraft.webp',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/linecraft/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Novadigital',
-				'categories'                 => array( 'marketing', 'agency' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/novadigital/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/novadigital/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/novadigital/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Orbit',
-				'categories'                 => array( 'saas', 'technology' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/orbit/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/orbit/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/orbit/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Securelife',
-				'categories'                 => array( 'insurance' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/securelife/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/securelife/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/securelife/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Seocore',
-				'categories'                 => array( 'seo', 'marketing' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/seocore/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/seocore/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/seocore/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Velowash',
-				'categories'                 => array( 'services' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/velowash/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/velowash/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/velowash/',
-				'is_pro' => true,     
-			),
-			
-		);
+	public function get_all() {
+		$cached = get_transient( self::TRANSIENT_KEY );
+
+		if ( is_array( $cached ) && ! empty( $cached ) ) {
+			return $cached;
+		}
+
+		$templates = $this->fetch_from_api();
+		set_transient( self::TRANSIENT_KEY, $templates, DAY_IN_SECONDS );
+		return $templates;
+	}
+
+	public function sync_library() {
+		delete_transient( self::TRANSIENT_KEY );
+
+		$templates = $this->fetch_from_api();
+		set_transient( self::TRANSIENT_KEY, $templates, DAY_IN_SECONDS );
+		return $templates;
+	}
+
+	public function ajax_sync_library() {
+		check_ajax_referer( 'easyel_starter_templates_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'easy-elements' ) ) );
+		}
+
+		$templates = $this->sync_library();
+
+		if ( empty( $templates ) ) {
+			wp_send_json_error( array( 'message' => __( 'Could not fetch templates from the API.', 'easy-elements' ) ) );
+		}
+
+		wp_send_json_success( array( 'count' => count( $templates ) ) );
+	}
+
+	private function fetch_from_api() {
+		$response = wp_remote_get( self::API_ENDPOINT, array( 'timeout' => 20 ) );
+
+		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+			return array();
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( ! is_array( $body ) || empty( $body['starter_templates'] ) ) {
+			return array();
+		}
+
+		return $this->normalize_api_data( $body['starter_templates'] );
+	}
+
+	private function normalize_api_data( array $items ) {
+		$notice = esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' );
+		$normalized = array();
+
+		foreach ( $items as $item ) {
+			$categories = array();
+			foreach ( (array) ( $item['categories'] ?? array() ) as $cat ) {
+				if ( ! empty( $cat['name'] ) ) {
+					$categories[] = str_replace( ' ', '-', strtolower( $cat['name'] ) );
+				}
+			}
+
+			$normalized[] = array(
+				'import_file_name'                => $item['title'] ?? '',
+				'categories'                      => $categories,
+				'default_homepage'                => 'Home',
+				'import_file_url'                 => $item['xml'] ?? '',
+				'import_file_kit_url'             => $item['kit'] ?? '',
+				'import_file_easyel_settings_url' => $item['settings'] ?? '',
+				'import_preview_image_url'        => $item['thumbnail_url'] ?? '',
+				'import_notice'                   => $notice,
+				'preview_url'                     => $item['live_demo_url'] ?? '',
+				'is_pro'                          => (bool) ( $item['is_pro'] ?? false ),
+			);
+		}
+
+		return $normalized;
 	}
 
 	public function required_plugins() {
@@ -428,7 +354,7 @@ class Easyel_Starter_Template {
 					</button>
 					<?php foreach ( $cat_counts as $cat_slug => $cat_count ) : ?>
 					<button type="button" class="easyel-tab" data-category="<?php echo esc_attr( $cat_slug ); ?>">
-						<?php echo esc_html( ucfirst( $cat_slug ) ); ?>
+						<?php echo esc_html( ucwords( str_replace( '-', ' ', $cat_slug ) ) ); ?>
 						<span class="easyel-tab-count"><?php echo esc_html( $cat_count ); ?></span>
 					</button>
 					<?php endforeach; ?>
@@ -493,7 +419,7 @@ class Easyel_Starter_Template {
 								</div>
 								<div class="easyel-meta">
 									<span class="easyel-title"><?php echo esc_html($title) ?></span>
-									<span class="easyel-groups"><?php echo esc_html( implode( ', ', array_map( 'ucfirst', $template['categories'] ) ) ); ?></span>
+									<span class="easyel-groups"><?php echo esc_html( implode( ', ', array_map( function( $c ) { return ucwords( str_replace( '-', ' ', $c ) ); }, $template['categories'] ) ) ); ?></span>
 								</div>
 							</div>
 						</div>

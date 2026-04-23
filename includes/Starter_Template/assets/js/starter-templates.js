@@ -207,7 +207,17 @@ class StarterTemplates {
             const icon = btn.querySelector('.dashicons');
             icon.classList.add('easyel-spin');
             btn.disabled = true;
-            setTimeout(() => window.location.reload(), 800);
+
+            jQuery.ajax({
+                url: easyElementsStarterTemplatesajax.ajaxUrl,
+                type: 'POST',
+                data: {
+                    action: 'easyel_sync_library',
+                    nonce: easyElementsStarterTemplatesajax.nonce,
+                },
+            }).always(() => {
+                window.location.reload();
+            });
         });
     }
 
