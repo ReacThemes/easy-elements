@@ -1038,6 +1038,9 @@
                 scroll_top_offset: $popup.find('input[name="scroll_top_offset"]').val() || '300',
                 scroll_top_border_width: $popup.find('input[name="scroll_top_border_width"]').val() || '0',
                 scroll_top_border_color: $popup.find('input[name="scroll_top_border_color"]').val() || '#cccccc',
+                scroll_top_hover_bg_color: $popup.find('input[name="scroll_top_hover_bg_color"]').val() || '#000000',
+                scroll_top_hover_icon_color: $popup.find('input[name="scroll_top_hover_icon_color"]').val() || '#ffffff',
+                scroll_top_hover_border_color: $popup.find('input[name="scroll_top_hover_border_color"]').val() || '#cccccc',
                 scroll_top_custom_icon: $popup.find('input[name="scroll_top_custom_icon"]').val() || '',
                 scroll_top_custom_image: $popup.find('input[name="scroll_top_custom_image"]').val() || '',
             };
