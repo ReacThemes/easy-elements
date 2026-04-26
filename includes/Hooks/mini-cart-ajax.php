@@ -25,7 +25,7 @@ if ( ! function_exists( 'eel_mini_cart_add_count_fragment' ) ) {
 	 * @param array $fragments Existing fragments.
 	 * @return array Modified fragments.
 	 */
-	function eel_mini_cart_add_count_fragment( $fragments ) {
+	function eel_mini_cart_add_count_fragment( $fragments ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound -- "eel_" is the Easy Elements plugin prefix.
 		if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
 			return $fragments;
 		}
