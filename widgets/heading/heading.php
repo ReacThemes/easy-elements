@@ -149,9 +149,10 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'title_tag',
 			[
-				'label'   => esc_html__('Select Tag', 'easy-elements'),
+				'label'   => esc_html__('HTML Tag', 'easy-elements'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h2',
+				'description' => esc_html__('Choose the HTML tag for SEO. Use H1 once per page only.', 'easy-elements'),
 				'options' => [
 					'h1' => 'H1',
 					'h2' => 'H2',
@@ -320,6 +321,9 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .easy_gradiant_border::before' => '--grad-border-radius: {{SIZE}}{{UNIT}};',
 				],
+				'condition' => [
+					'show_gradient_border' => 'yes',
+				],
 			]
 		);
 		
@@ -380,7 +384,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'icon_color',
 			[
-				'label'     => esc_html__('Color', 'easy-elements'),
+				'label'     => esc_html__('Icon Color', 'easy-elements'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .eel-sub-heading i, {{WRAPPER}} .eel-sub-heading svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
@@ -442,7 +446,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 		    'separator_',
 		    [
-		        'label' => __( 'Choose Option', 'easy-elements' ),
+		        'label' => __( 'Separator Type', 'easy-elements' ),
 		        'type' => \Elementor\Controls_Manager::SELECT,
 		        'options' => [
 		            'none' => __( 'None', 'easy-elements' ),
@@ -452,9 +456,11 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		            'image' => __( 'Image', 'easy-elements' ),
 		        ],
 		        'default' => 'none',
+		        'description' => esc_html__( 'Pick a separator style: solid bar, dotted dots, a font icon, or your own image.', 'easy-elements' ),
 		    ]
 		);
 
+		// Solid / Dotted: color + size
 		$this->add_control(
 		    'solid_color',
 		    [
@@ -469,6 +475,45 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		    ]
 		);
 
+		$this->add_responsive_control(
+		    'separator_bar_width',
+		    [
+		        'label' => esc_html__( 'Width', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'range' => [
+		            'px' => [ 'min' => 5, 'max' => 500 ],
+		            '%'  => [ 'min' => 1, 'max' => 100 ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel--separator-icon' => 'width: {{SIZE}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		            'separator_' => ['solid', 'dotted'],
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'separator_bar_height',
+		    [
+		        'label' => esc_html__( 'Height (Solid)', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', 'em' ],
+		        'range' => [
+		            'px' => [ 'min' => 1, 'max' => 50 ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel--separator-icon' => 'height: {{SIZE}}{{UNIT}};',
+		        ],
+		        'description' => esc_html__( 'Bar thickness. Applies to the Solid type.', 'easy-elements' ),
+		        'condition' => [
+		            'separator_' => ['solid'],
+		        ],
+		    ]
+		);
+
+		// Icon: picker + color + size
 		$this->add_control(
 		    'select_icon_',
 		    [
@@ -486,6 +531,41 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_control(
+		    'separator_icon_color',
+		    [
+		        'label' => esc_html__( 'Icon Color', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::COLOR,
+		        'selectors' => [
+		            '{{WRAPPER}} .eel--separator-icon-wrap i, {{WRAPPER}} .eel--separator-icon-wrap svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+		        ],
+		        'condition' => [
+		            'separator_' => ['icon'],
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'separator_icon_size',
+		    [
+		        'label' => esc_html__( 'Icon Size', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', 'em' ],
+		        'range' => [
+		            'px' => [ 'min' => 6, 'max' => 200 ],
+		            'em' => [ 'min' => 0.5, 'max' => 10 ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel--separator-icon-wrap i' => 'font-size: {{SIZE}}{{UNIT}};',
+		            '{{WRAPPER}} .eel--separator-icon-wrap svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		            'separator_' => ['icon'],
+		        ],
+		    ]
+		);
+
+		// Image: upload + size
+		$this->add_control(
 		    'sep_image',
 		    [
 		        'label' => esc_html__( 'Upload Image', 'easy-elements' ),
@@ -499,6 +579,27 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		    ]
 		);
 
+		$this->add_responsive_control(
+		    'separator_image_width',
+		    [
+		        'label' => esc_html__( 'Image Width', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', '%', 'em' ],
+		        'range' => [
+		            'px' => [ 'min' => 10, 'max' => 500 ],
+		            '%'  => [ 'min' => 1, 'max' => 100 ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-separator-img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+		        ],
+		        'description' => esc_html__( 'Height stays auto to keep aspect ratio.', 'easy-elements' ),
+		        'condition' => [
+		            'separator_' => 'image',
+		        ],
+		    ]
+		);
+
+		// Position + Margin (apply to all types)
 		$this->add_control(
 		    'separator_position',
 		    [
@@ -506,10 +607,14 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		        'type' => \Elementor\Controls_Manager::SELECT,
 		        'default' => 'below',
 		        'options' => [
-		            'top'     => esc_html__( 'Top', 'easy-elements' ),
-		            'above'   => esc_html__( 'Above Title', 'easy-elements' ),
-		            'below'   => esc_html__( 'Title Below', 'easy-elements' ),
-		            'bottom'  => esc_html__( 'Bottom', 'easy-elements' ),
+		            'top'     => esc_html__( 'Top of Widget', 'easy-elements' ),
+		            'above'   => esc_html__( 'Above Heading Title', 'easy-elements' ),
+		            'below'   => esc_html__( 'Below Heading Title', 'easy-elements' ),
+		            'bottom'  => esc_html__( 'Bottom of Widget', 'easy-elements' ),
+		        ],
+		        'description' => esc_html__( 'Where the separator sits inside the widget.', 'easy-elements' ),
+		        'condition' => [
+		            'separator_!' => 'none',
 		        ],
 		    ]
 		);
@@ -522,6 +627,9 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		        'size_units' => [ 'px', '%', 'em' ],
 		        'selectors' => [
 		            '{{WRAPPER}} .eel--separator-icon, {{WRAPPER}} .eel--separator-icon-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		            'separator_!' => 'none',
 		        ],
 		    ]
 		);
@@ -571,7 +679,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 		    '_mark_color',
 		    [
-		        'label' => esc_html__('Color', 'easy-elements'),
+		        'label' => esc_html__('Text Color', 'easy-elements'),
 		        'type' => \Elementor\Controls_Manager::COLOR,
 		        'default' => '',
 		        'selectors' => [
@@ -657,10 +765,11 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		        ],
 		        'range' => [
 		            'px' => [
-		                'min' => 0,
+		                'min' => -10,
 		                'max' => 9999,
 		            ],
 		        ],
+		        'description' => esc_html__('Use a negative value (e.g. -1) to keep the watermark behind the heading.', 'easy-elements'),
 		        'selectors' => [
 		            '{{WRAPPER}} .eel-watermark' => 'z-index: {{SIZE}};',
 		        ],
@@ -972,6 +1081,69 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
+		    'subtext_image_size',
+		    [
+		        'label' => esc_html__( 'Image Width', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', 'em', '%' ],
+		        'range' => [
+		            'px' => [
+		                'min' => 10,
+		                'max' => 300,
+		            ],
+		            '%' => [
+		                'min' => 1,
+		                'max' => 100,
+		            ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading img' => 'width: {{SIZE}}{{UNIT}}; height: auto;',
+		        ],
+		        'description' => esc_html__( 'Adjust the image width. Height stays auto to keep aspect ratio (override below).', 'easy-elements' ),
+		        'condition' => [
+		            'sub_heading_type' => 'image',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'subtext_image_height',
+		    [
+		        'label' => esc_html__( 'Image Height', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::SLIDER,
+		        'size_units' => [ 'px', 'em', '%' ],
+		        'range' => [
+		            'px' => [
+		                'min' => 10,
+		                'max' => 300,
+		            ],
+		        ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading img' => 'height: {{SIZE}}{{UNIT}};',
+		        ],
+		        'description' => esc_html__( 'Optional. Set a fixed height. Leave empty to keep auto height.', 'easy-elements' ),
+		        'condition' => [
+		            'sub_heading_type' => 'image',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
+		    'subtext_image_radius',
+		    [
+		        'label' => esc_html__( 'Image Border Radius', 'easy-elements' ),
+		        'type' => \Elementor\Controls_Manager::DIMENSIONS,
+		        'size_units' => [ 'px', '%' ],
+		        'selectors' => [
+		            '{{WRAPPER}} .eel-sub-heading img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+		        ],
+		        'condition' => [
+		            'sub_heading_type' => 'image',
+		        ],
+		    ]
+		);
+
+		$this->add_responsive_control(
 		    'subtext_border_radius',
 		    [
 		        'label' => esc_html__( 'Border Radius', 'easy-elements' ),
@@ -1107,10 +1279,10 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typography',
-				'label'    => esc_html__('Title Typography', 'easy-elements'),
+				'label'    => esc_html__('Typography', 'easy-elements'),
 				'selector' => '{{WRAPPER}} .e-e-heading .e-e-description',
 			]
-		);	
+		);
 		$this->add_responsive_control(
 			'description_margin',
 			[
