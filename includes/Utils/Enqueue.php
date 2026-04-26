@@ -201,13 +201,6 @@ class Enqueue {
                                 'nonce'   => wp_create_nonce( 'easy_elements_nonce' ),
                             ] );
                         }
-
-                        if ( $handle === 'eel-mini-cart' ) {
-                            wp_localize_script( $handle, 'eel_mini_cart_params', [
-                                'ajax_url' => admin_url( 'admin-ajax.php' ),
-                                'nonce'    => wp_create_nonce( 'eel_mini_cart_nonce' ),
-                            ] );
-                        }
                     }
                 }
             }
@@ -378,7 +371,6 @@ class Enqueue {
             ],
             'eel-mini-cart' => [
                 'css' => ['widgets/mini-cart/css/mini-cart.min.css'],
-                'js'  => ['widgets/mini-cart/js/eel-mini-cart.js'],
             ],
         ];
         return $widgets_assets;
