@@ -66,7 +66,7 @@ foreach ( $available_elements as $easyel_key => $easyel_widget ) {
                         <div class="easyel-widget-text">
                             <div class="widget-header">
                                 <strong><?php echo esc_html($easyel_widget['title']); ?></strong>
-                                
+
                             </div>
                             <div class="easyel-demo-link easyel-dflex easyel-align-center">
                                 <?php if ( ! empty( $easyel_widget['demo_url'] ) ) : ?>

@@ -7,6 +7,9 @@ class Easyel_Starter_Template {
 	private $recommeneded_theme;
 	protected static $instance = null;
 
+	const API_ENDPOINT   = 'https://wpeasyelements.com/demotemplate/wp-json/rtTemplates/v1/starter-templates';
+	const TRANSIENT_KEY  = 'easyel_starter_templates_cache';
+
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'admin_menus' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'templates_css' ) );
@@ -19,6 +22,7 @@ class Easyel_Starter_Template {
         add_action( 'wp_ajax_easyel_install_theme', array( $this, 'install_theme' ) );
         add_action( 'wp_ajax_easyel_activate_theme', array( $this, 'activate_theme' ) );
         add_action( 'wp_ajax_easyel_import_content', array( $this, 'import_content' ) );
+        add_action( 'wp_ajax_easyel_sync_library', array( $this, 'ajax_sync_library' ) );
     }
 
 	/**
@@ -88,166 +92,88 @@ class Easyel_Starter_Template {
 	}
 
 	public function import_files() {
+		return $this->get_all();
+	}
 
-		return array(
-			array(
-				'import_file_name'           => 'Nexora',
-				'categories'                 => array( 'Nexora' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/nexora/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/nexora/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/nexora/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/nexora/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Autova',
-				'categories'                 => array( 'Autova' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/autova/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/autova/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/autova/settings.json',
-				'import_preview_image_url'   => 'https://wpeasyelements.com/demotemplate/autova/wp-content/uploads/sites/15/2026/02/banner-image-768x902.webp',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/autova/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Finexa',
-				'categories'                 => array( 'Finexa' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/finexa/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/finexa/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/finexa/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/finexa/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Formlab',
-				'categories'                 => array( 'Formlab' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/formlab/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/formlab/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/formlab/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/formlab/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Growlio',
-				'categories'                 => array( 'Growlio' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growlio/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growlio/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/growlio/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/growlio/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Growzen',
-				'categories'                 => array( 'Growzen' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/growzen/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/growzen/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/growzen/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/growzen/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Lawvista',
-				'categories'                 => array( 'Lawvista' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/lawvista/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/lawvista/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/lawvista/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/lawvista/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Linecraft',
-				'categories'                 => array( 'Linecraft' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/linecraft/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/linecraft/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/linecraft/settings.json',
-				'import_preview_image_url'   => 'https://wpeasyelements.com/demotemplate/wp-content/uploads/2026/03/linecraft.webp',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/linecraft/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Novadigital',
-				'categories'                 => array( 'Novadigital' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/novadigital/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/novadigital/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/novadigital/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/novadigital/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Orbit',
-				'categories'                 => array( 'Orbit' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/orbit/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/orbit/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/orbit/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/orbit/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Securelife',
-				'categories'                 => array( 'Securelife' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/securelife/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/securelife/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/securelife/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/securelife/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Seocore',
-				'categories'                 => array( 'Seocore' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/seocore/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/seocore/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/seocore/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/seocore/',
-				'is_pro' => true,     
-			),
-			array(
-				'import_file_name'           => 'Velowash',
-				'categories'                 => array( 'Velowash' ),
-				'default_homepage'           => 'Home',
-				'import_file_url'            => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.xml',
-				'import_file_kit_url'        => 'https://themewant.com/products/plugins/easy-templates/velowash/kit.zip',
-				'import_file_easyel_settings_url'   => 'https://themewant.com/products/plugins/easy-templates/velowash/settings.json',
-				'import_preview_image_url'   => 'https://themewant.com/products/plugins/easy-templates/velowash/demo.jpg',
-				'import_notice'              => esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' ),
-				'preview_url'                => 'https://wpeasyelements.com/demotemplate/velowash/',
-				'is_pro' => true,     
-			),
-			
-		);
+	public function get_all() {
+		$cached = get_transient( self::TRANSIENT_KEY );
+
+		if ( is_array( $cached ) && ! empty( $cached ) ) {
+			return $cached;
+		}
+
+		$templates = $this->fetch_from_api();
+		set_transient( self::TRANSIENT_KEY, $templates, DAY_IN_SECONDS );
+		return $templates;
+	}
+
+	public function sync_library() {
+		delete_transient( self::TRANSIENT_KEY );
+
+		$templates = $this->fetch_from_api();
+		set_transient( self::TRANSIENT_KEY, $templates, DAY_IN_SECONDS );
+		return $templates;
+	}
+
+	public function ajax_sync_library() {
+		check_ajax_referer( 'easyel_starter_templates_nonce', 'nonce' );
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => __( 'Permission denied.', 'easy-elements' ) ) );
+		}
+
+		$templates = $this->sync_library();
+
+		if ( empty( $templates ) ) {
+			wp_send_json_error( array( 'message' => __( 'Could not fetch templates from the API.', 'easy-elements' ) ) );
+		}
+
+		wp_send_json_success( array( 'count' => count( $templates ) ) );
+	}
+
+	private function fetch_from_api() {
+		$response = wp_remote_get( self::API_ENDPOINT, array( 'timeout' => 20 ) );
+
+		if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+			return array();
+		}
+
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( ! is_array( $body ) || empty( $body['starter_templates'] ) ) {
+			return array();
+		}
+
+		return $this->normalize_api_data( $body['starter_templates'] );
+	}
+
+	private function normalize_api_data( array $items ) {
+		$notice = esc_html__( 'Caution: For importing demo data please click on "Import Demo Data" button. During demo data installation please do not refresh the page.', 'easy-elements' );
+		$normalized = array();
+
+		foreach ( $items as $item ) {
+			$categories = array();
+			foreach ( (array) ( $item['categories'] ?? array() ) as $cat ) {
+				if ( ! empty( $cat['name'] ) ) {
+					$categories[] = str_replace( ' ', '-', strtolower( $cat['name'] ) );
+				}
+			}
+
+			$normalized[] = array(
+				'import_file_name'                => $item['title'] ?? '',
+				'categories'                      => $categories,
+				'default_homepage'                => 'Home',
+				'import_file_url'                 => $item['xml'] ?? '',
+				'import_file_kit_url'             => $item['kit'] ?? '',
+				'import_file_easyel_settings_url' => $item['settings'] ?? '',
+				'import_preview_image_url'        => $item['thumbnail_url'] ?? '',
+				'import_notice'                   => $notice,
+				'preview_url'                     => $item['live_demo_url'] ?? '',
+				'is_pro'                          => (bool) ( $item['is_pro'] ?? false ),
+			);
+		}
+
+		return $normalized;
 	}
 
 	public function required_plugins() {
@@ -343,10 +269,20 @@ class Easyel_Starter_Template {
 	public function templates_page_html() {
 
 		$templates = $this->import_files();
-		$categories = array();
-		foreach( $templates as $template ) {
-			$categories[] = $template['categories'];
+
+		$total_count = count( $templates );
+		$free_count  = count( array_filter( $templates, function( $t ) { return empty( $t['is_pro'] ); } ) );
+		$pro_count   = count( array_filter( $templates, function( $t ) { return ! empty( $t['is_pro'] ); } ) );
+
+		// Build unique category slugs with template counts
+		$cat_counts = array();
+		foreach ( $templates as $template ) {
+			foreach ( $template['categories'] as $cat ) {
+				$cat = strtolower( $cat );
+				$cat_counts[ $cat ] = isset( $cat_counts[ $cat ] ) ? $cat_counts[ $cat ] + 1 : 1;
+			}
 		}
+		ksort( $cat_counts );
 	
 		$is_activated_plugins = true;
 
@@ -382,24 +318,48 @@ class Easyel_Starter_Template {
 
 		?>
 		<div class="wrap"><h1><?php echo esc_html__( 'Starter Templates', 'easy-elements' ); ?></h1>
-		
-			<div class="easyel-grid-wrapper">
-				<?php
-				if(!empty($categories)) {
-				?>
-				<div class="easyel-grid-filters">
-					<div class="easyel-grid-category-filter">
-						<ul>
-							<button data-category="all" class="active"><?php echo esc_html__( 'All', 'easy-elements' ); ?></button>
-							<?php foreach( $categories as $category ) { 
-								$category = implode(' ', $category);
-								?>
-								<button data-category="<?php echo esc_attr( $category ) ?>"><?php echo esc_html( $category ) ?></button>
-							<?php } ?>
-						</ul>
+
+			<div class="easyel-templates-header">
+				<div class="easyel-header-right">
+					<div class="easyel-templates-search">
+						<span class="dashicons dashicons-search" aria-hidden="true"></span>
+						<input type="search" id="easyel-search-input" placeholder="<?php echo esc_attr__( 'Search templates…', 'easy-elements' ); ?>" autocomplete="off">
+					</div>
+
+					<button type="button" class="easyel-icon-btn" id="easyel-favorites-toggle" title="<?php echo esc_attr__( 'Show favourites', 'easy-elements' ); ?>" aria-pressed="false">
+						<span class="dashicons dashicons-heart" aria-hidden="true"></span>
+					</button>
+
+					<button type="button" class="easyel-icon-btn" id="easyel-sync-btn" title="<?php echo esc_attr__( 'Sync library', 'easy-elements' ); ?>">
+						<span class="dashicons dashicons-update" aria-hidden="true"></span>
+					</button>
+
+					<div class="easyel-select-wrap">
+						<select id="easyel-type-filter" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
+							<option value="all"><?php printf( esc_html__( 'All (%d)', 'easy-elements' ), $total_count ); ?></option>
+							<option value="free"><?php printf( esc_html__( 'Free (%d)', 'easy-elements' ), $free_count ); ?></option>
+							<option value="pro"><?php printf( esc_html__( 'Pro (%d)', 'easy-elements' ), $pro_count ); ?></option>
+						</select>
+						<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
 					</div>
 				</div>
-				<?php } ?>
+			</div>
+
+			<div class="easyel-grid-wrapper">
+				<?php if ( ! empty( $cat_counts ) ) : ?>
+				<nav class="easyel-grid-filters" aria-label="<?php echo esc_attr__( 'Template categories', 'easy-elements' ); ?>">
+					<button type="button" class="easyel-tab is-active" data-category="all">
+						<?php echo esc_html__( 'All Templates', 'easy-elements' ); ?>
+						<span class="easyel-tab-count"><?php echo esc_html( $total_count ); ?></span>
+					</button>
+					<?php foreach ( $cat_counts as $cat_slug => $cat_count ) : ?>
+					<button type="button" class="easyel-tab" data-category="<?php echo esc_attr( $cat_slug ); ?>">
+						<?php echo esc_html( ucwords( str_replace( '-', ' ', $cat_slug ) ) ); ?>
+						<span class="easyel-tab-count"><?php echo esc_html( $cat_count ); ?></span>
+					</button>
+					<?php endforeach; ?>
+				</nav>
+				<?php endif; ?>
 				<?php
 				if(!empty($templates)) {
 				?>
@@ -412,7 +372,7 @@ class Easyel_Starter_Template {
 						$import_file_url = $template['import_file_url'];
 						$import_file_kit_url = $template['import_file_kit_url'];
 						$import_file_easyel_settings_url = $template['import_file_easyel_settings_url'];
-						$categories = implode(' ', $template['categories']);
+						$template_cats = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
 						$is_pro = $template['is_pro'];
 
@@ -429,27 +389,37 @@ class Easyel_Starter_Template {
 
 
 						?>
-						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $categories ) ?>">
-							<div href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-card">
+						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo $is_pro ? 'pro' : 'free'; ?>">
+							<div class="easyel-card">
 								<div class="easyel-thumb">
 									<img src="<?php echo esc_url($thumb_url) ?>" class="easyel-thumbnail"/>
+									<button class="easyel-fav-btn" data-template-name="<?php echo esc_attr( $title ) ?>" title="<?php echo esc_attr__( 'Add to Favourites', 'easy-elements' ); ?>">
+										<span class="dashicons dashicons-heart"></span>
+									</button>
 									<div class="easyel-overlay">
 										<div class="easyel-action-btns">
-											<a href="<?php echo esc_url( $preview_url )?>" target="_blank" class="easyel-preview-btn"><span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?></a>
-											<?php 
+											<button class="easyel-preview-btn"
+												data-preview-url="<?php echo esc_url( $preview_url ) ?>"
+												data-template-name="<?php echo esc_attr( $title ) ?>"
+												data-import-file-url="<?php echo esc_url( $import_file_url ) ?>"
+												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url ) ?>"
+												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url ) ?>"
+												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
+												data-default-homepage="<?php echo esc_attr( $default_homepage ) ?>">
+												<span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?>
+											</button>
+											<?php
 												if( ! $is_pro  || ( $is_pro && $license_status === 'valid' ) ) { ?>
 													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
-											<?php } else {
-											?>
-											<a href="<?php echo esc_url( $pro_url )?>" data-import-file-url="#" data-import-file-kit-url="#" data-import-file-easyel-settings-url="#" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-invalid-license" target="__blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
+											<?php } else { ?>
+											<a href="<?php echo esc_url( $pro_url )?>" class="easyel-invalid-license" target="_blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
 											<?php } ?>
 										</div>
 									</div>
-									
 								</div>
 								<div class="easyel-meta">
 									<span class="easyel-title"><?php echo esc_html($title) ?></span>
-									<span class="easyel-groups"><?php echo esc_html($categories) ?></span>
+									<span class="easyel-groups"><?php echo esc_html( implode( ', ', array_map( function( $c ) { return ucwords( str_replace( '-', ' ', $c ) ); }, $template['categories'] ) ) ); ?></span>
 								</div>
 							</div>
 						</div>
@@ -646,6 +616,42 @@ class Easyel_Starter_Template {
 					</div>
 				</div>
 			</div>
+
+			<!-- Preview Modal -->
+			<div id="easyel-preview-modal" style="display:none;">
+				<div class="easyel-preview-modal-header">
+					<button class="easyel-preview-back-btn">
+						<span class="dashicons dashicons-arrow-left-alt"></span>
+						<?php echo esc_html__( 'Back', 'easy-elements' ); ?>
+					</button>
+					<span class="easyel-preview-template-title"></span>
+					<div class="easyel-preview-device-controls">
+						<button class="easyel-device-btn active" data-device="desktop" title="<?php echo esc_attr__( 'Desktop', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-desktop"></span>
+						</button>
+						<button class="easyel-device-btn" data-device="tablet" title="<?php echo esc_attr__( 'Tablet', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-tablet"></span>
+						</button>
+						<button class="easyel-device-btn" data-device="mobile" title="<?php echo esc_attr__( 'Mobile', 'easy-elements' ); ?>">
+							<span class="dashicons dashicons-smartphone"></span>
+						</button>
+					</div>
+					<button class="easyel-preview-import-cta">
+						<span class="dashicons dashicons-download"></span>
+						<?php echo esc_html__( 'Import', 'easy-elements' ); ?>
+					</button>
+				</div>
+				<div class="easyel-preview-modal-body">
+					<div class="easyel-preview-iframe-container" data-device="desktop">
+						<div class="easyel-preview-loader" id="easyel-preview-loader">
+							<div class="easyel-preview-spinner"></div>
+							<span><?php echo esc_html__( 'Loading preview…', 'easy-elements' ); ?></span>
+						</div>
+						<iframe id="easyel-preview-iframe" src="about:blank"></iframe>
+					</div>
+				</div>
+			</div>
+
 		</div>
 		<?php
 	}
