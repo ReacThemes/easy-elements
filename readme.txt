@@ -219,11 +219,11 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.4.2 – 04/26/26 =
 
-* Added: WooCommerce Mini cart
-* Added: Product grid  style 
-* Improved: Starter Templates ui Improved
-* Fixed: CSS bug fix
-* Fixed: Team grid bug fix
+* Added: WooCommerce Mini Cart feature
+* Added: New Product Grid style 
+* Improved: Starter Templates design and layout
+* Fixed: Overall CSS styling and responsiveness.
+* Fixed: Team Grid escaping bugs.
 
 
 = 1.4.1 – 04/13/26 =
