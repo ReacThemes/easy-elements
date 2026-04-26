@@ -1050,6 +1050,26 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'sub_heading_icon_text_gap',
+			[
+				'label' => esc_html__( 'Icon/Image to Text Gap', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', 'rem' ],
+				'range' => [
+					'px' => [ 'min' => 0, 'max' => 100 ],
+					'em' => [ 'min' => 0, 'max' => 10 ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-sub-heading.left, {{WRAPPER}} .eel-sub-heading.right' => 'gap: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eel-sub-heading.top i, {{WRAPPER}} .eel-sub-heading.top svg, {{WRAPPER}} .eel-sub-heading.top img' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'sub_heading_type' => [ 'icon', 'image' ],
+				],
+			]
+		);
+
 		$this->add_group_control(
 		    \Elementor\Group_Control_Border::get_type(),
 		    [
