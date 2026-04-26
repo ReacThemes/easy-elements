@@ -1310,6 +1310,7 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 		$args['order']   = $order;
 
 		// Always exclude products hidden from catalog/search.
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Required to filter by product visibility/category like WooCommerce core does.
 		$args['tax_query'] = array(
 			'relation' => 'AND',
 			array(
@@ -1330,6 +1331,7 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 		}
 
 		if ( ! empty( $settings['exclude_products'] ) && is_array( $settings['exclude_products'] ) ) {
+			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- User-configured exclude list, expected to be small.
 			$args['post__not_in'] = array_map( 'absint', $settings['exclude_products'] );
 		}
 
@@ -1364,6 +1366,7 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 		}
 
 		if ( ! empty( $meta_query ) ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to honour the "hide out of stock" widget setting like WooCommerce core does.
 			$args['meta_query'] = $meta_query;
 		}
 
@@ -1419,8 +1422,8 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 		while ( $query->have_posts() ) {
 			$query->the_post();
 
-			global $product;
-			$product = wc_get_product( get_the_ID() );
+			global $product; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce core global, expected by template hooks.
+			$product = wc_get_product( get_the_ID() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- WooCommerce core global, expected by template hooks.
 
 			if ( ! $product instanceof \WC_Product ) {
 				continue;
