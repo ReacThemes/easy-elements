@@ -160,6 +160,7 @@ class StarterTemplates {
                     importFileUrl:              btn.getAttribute('data-import-file-url'),
                     importFileKitUrl:           btn.getAttribute('data-import-file-kit-url'),
                     importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
+                    importFileFormUrl:          btn.getAttribute('data-import-file-form-url'),
                     defaultHomepage:            btn.getAttribute('data-default-homepage'),
                     isPro:                      btn.getAttribute('data-import-file-is-pro') === 'true'
                 };
@@ -240,6 +241,7 @@ class StarterTemplates {
                     importFileUrl:              btn.getAttribute('data-import-file-url'),
                     importFileKitUrl:           btn.getAttribute('data-import-file-kit-url'),
                     importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
+                    importFileFormUrl:          btn.getAttribute('data-import-file-form-url'),
                     defaultHomepage:            btn.getAttribute('data-default-homepage')
                 };
                 this.showModal();
@@ -367,6 +369,7 @@ class StarterTemplates {
             import_file_url:                    this.currentTemplate.importFileUrl,
             import_file_kit_url:                this.currentTemplate.importFileKitUrl,
             import_file_easyel_settings_url:    this.currentTemplate.importFileEasyelSettingsUrl,
+            import_file_form_url:               this.currentTemplate.importFileFormUrl,
             default_homepage:                   this.currentTemplate.defaultHomepage,
             activated_theme:                    activatedTheme
         });

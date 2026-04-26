@@ -166,6 +166,7 @@ class Easyel_Starter_Template {
 				'import_file_url'                 => $item['xml'] ?? '',
 				'import_file_kit_url'             => $item['kit'] ?? '',
 				'import_file_easyel_settings_url' => $item['settings'] ?? '',
+				'import_file_form_url'            => $item['form'] ?? '',
 				'import_preview_image_url'        => $item['thumbnail_url'] ?? '',
 				'import_notice'                   => $notice,
 				'preview_url'                     => $item['live_demo_url'] ?? '',
@@ -336,9 +337,9 @@ class Easyel_Starter_Template {
 
 					<div class="easyel-select-wrap">
 						<select id="easyel-type-filter" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
-							<option value="all"><?php printf( esc_html__( 'All (%d)', 'easy-elements' ), $total_count ); ?></option>
-							<option value="free"><?php printf( esc_html__( 'Free (%d)', 'easy-elements' ), $free_count ); ?></option>
-							<option value="pro"><?php printf( esc_html__( 'Pro (%d)', 'easy-elements' ), $pro_count ); ?></option>
+							<option value="all"><?php /* translators: %d: total number of templates */ echo esc_html( sprintf( __( 'All (%d)', 'easy-elements' ), $total_count ) ); ?></option>
+							<option value="free"><?php /* translators: %d: number of free templates */ echo esc_html( sprintf( __( 'Free (%d)', 'easy-elements' ), $free_count ) ); ?></option>
+							<option value="pro"><?php /* translators: %d: number of pro templates */ echo esc_html( sprintf( __( 'Pro (%d)', 'easy-elements' ), $pro_count ) ); ?></option>
 						</select>
 						<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
 					</div>
@@ -372,6 +373,7 @@ class Easyel_Starter_Template {
 						$import_file_url = $template['import_file_url'];
 						$import_file_kit_url = $template['import_file_kit_url'];
 						$import_file_easyel_settings_url = $template['import_file_easyel_settings_url'];
+						$import_file_form_url = $template['import_file_form_url'];
 						$template_cats = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
 						$is_pro = $template['is_pro'];
@@ -404,13 +406,14 @@ class Easyel_Starter_Template {
 												data-import-file-url="<?php echo esc_url( $import_file_url ) ?>"
 												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url ) ?>"
 												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url ) ?>"
+												data-import-file-form-url="<?php echo esc_url( $import_file_form_url ) ?>"
 												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
 												data-default-homepage="<?php echo esc_attr( $default_homepage ) ?>">
 												<span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?>
 											</button>
 											<?php
 												if( ! $is_pro  || ( $is_pro && $license_status === 'valid' ) ) { ?>
-													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
+													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-import-file-form-url="<?php echo esc_url( $import_file_form_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
 											<?php } else { ?>
 											<a href="<?php echo esc_url( $pro_url )?>" class="easyel-invalid-license" target="_blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
 											<?php } ?>
@@ -832,6 +835,7 @@ class Easyel_Starter_Template {
         $import_file_url = isset( $_POST['import_file_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_url'] ) ) : '';
 		$import_file_kit_url = isset( $_POST['import_file_kit_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_kit_url'] ) ) : '';
 		$import_file_easyel_settings_url = isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_easyel_settings_url'] ) ) : '';
+		$import_file_form_url = isset( $_POST['import_file_form_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_form_url'] ) ) : '';
 		$default_homepage = isset( $_POST['default_homepage'] ) ? sanitize_text_field( wp_unslash( $_POST['default_homepage'] ) ) : '';
 
         if ( empty( $import_file_url ) ) {
@@ -846,6 +850,10 @@ class Easyel_Starter_Template {
             wp_send_json_error( array( 'message' => __( 'Import Easy Elements settings file URL is missing.', 'easy-elements' ) ) );
         }
 
+		if ( empty( $import_file_form_url ) ) {
+            wp_send_json_error( array( 'message' => __( 'Import form file URL is missing.', 'easy-elements' ) ) );
+        }
+
         // Ensure wordpress-importer is installed and active before proceeding
         self::install_wordpress_importer();
 
@@ -858,7 +866,8 @@ class Easyel_Starter_Template {
 		$easyel_settings_imported = $this->process_easyel_settings_import( $import_file_easyel_settings_url );
 		$kit_imported = $this->process_kit_import( $import_file_kit_url );
 		$xml_imported = $this->process_xml_import( $import_file_url );
-		if ( $kit_imported && $xml_imported && $easyel_settings_imported ) {
+		$form_imported = $this->process_form_import( $import_file_form_url );
+		if ( $kit_imported && $xml_imported && $easyel_settings_imported && $form_imported ) {
 			$this->assign_menu();
 			
 			$activated_theme = isset( $_POST['activated_theme'] ) ? sanitize_text_field( wp_unslash( $_POST['activated_theme'] ) ) : '';
@@ -1149,7 +1158,7 @@ class Easyel_Starter_Template {
 
 	// Import settings
     public function process_easyel_settings_import($file) {
-      
+
 		if($file === false) {
 			return;
 		}
@@ -1159,9 +1168,29 @@ class Easyel_Starter_Template {
         // Save all imported settings
 		if ( ! is_array($settings) ) {
             return;
-        }		
+        }
 
         foreach ($settings as $option_name => $option_value) {
+            update_option($option_name, $option_value);
+        }
+
+		return true;
+    }
+
+	// Import form
+    public function process_form_import($file) {
+
+		if($file === false) {
+			return;
+		}
+        $content = file_get_contents($file);
+        $forms = json_decode($content, true);
+
+		if ( ! is_array($forms) ) {
+            return;
+        }
+
+        foreach ($forms as $option_name => $option_value) {
             update_option($option_name, $option_value);
         }
 

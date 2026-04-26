@@ -103,6 +103,7 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 		 *
 		 * @param \Elementor\Widget_Base $widget The mini cart widget instance.
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "eel_" is the Easy Elements plugin prefix.
 		do_action( 'eel_mini_cart_after_count_controls', $this );
 
 		$this->end_controls_section();
@@ -368,6 +369,7 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 		 *
 		 * @param \Elementor\Widget_Base $widget The mini cart widget instance.
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "eel_" is the Easy Elements plugin prefix.
 		do_action( 'eel_mini_cart_after_style_sections', $this );
 	}
 
@@ -391,6 +393,7 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 		 *                                         $widget->add_render_attribute().
 		 * @param array                  $settings Widget settings.
 		 */
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "eel_" is the Easy Elements plugin prefix.
 		do_action( 'eel_mini_cart_render_attributes', $this, $settings );
 		?>
 		<div <?php echo $this->get_render_attribute_string( 'mini-cart' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
@@ -408,6 +411,7 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 				 *
 				 * @param array $settings Widget settings.
 				 */
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "eel_" is the Easy Elements plugin prefix.
 				do_action( 'eel_mini_cart_after_toggle_count', $settings );
 				?>
 			</a>
@@ -418,6 +422,7 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 			 *
 			 * @param array $settings Widget settings.
 			 */
+			// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- "eel_" is the Easy Elements plugin prefix.
 			do_action( 'eel_mini_cart_after_toggle', $settings );
 			?>
 		</div>
