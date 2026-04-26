@@ -52,6 +52,12 @@ class ScrollTop {
         $border_width = isset( $settings['scroll_top_border_width'] ) ? absint( $settings['scroll_top_border_width'] ) : 0;
         $border_color_raw = ! empty( $settings['scroll_top_border_color'] ) ? sanitize_hex_color( $settings['scroll_top_border_color'] ) : null;
         $border_color = $border_color_raw ? $border_color_raw : '#cccccc';
+        $hover_bg_color_raw = ! empty( $settings['scroll_top_hover_bg_color'] ) ? sanitize_hex_color( $settings['scroll_top_hover_bg_color'] ) : null;
+        $hover_bg_color = $hover_bg_color_raw ? $hover_bg_color_raw : '#000000';
+        $hover_icon_color_raw = ! empty( $settings['scroll_top_hover_icon_color'] ) ? sanitize_hex_color( $settings['scroll_top_hover_icon_color'] ) : null;
+        $hover_icon_color = $hover_icon_color_raw ? $hover_icon_color_raw : '#ffffff';
+        $hover_border_color_raw = ! empty( $settings['scroll_top_hover_border_color'] ) ? sanitize_hex_color( $settings['scroll_top_hover_border_color'] ) : null;
+        $hover_border_color = $hover_border_color_raw ? $hover_border_color_raw : '#cccccc';
 
         switch ( $position ) {
             case 'left':
@@ -69,6 +75,9 @@ class ScrollTop {
             .easyel-scroll-top-btn {
                 --easyel-scroll-top-bg: {$bg_color};
                 --easyel-scroll-top-color: {$icon_color};
+                --easyel-scroll-top-hover-bg: {$hover_bg_color};
+                --easyel-scroll-top-hover-color: {$hover_icon_color};
+                --easyel-scroll-top-hover-border: {$hover_border_color};
                 --easyel-scroll-top-size: {$size}px;
                 --easyel-scroll-top-radius: {$radius}%;
                 border: {$border_width}px solid {$border_color};

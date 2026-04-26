@@ -594,7 +594,7 @@ class Admin_Settings {
             'easy-elements-admin',
             EASYELEMENTS_DIR_URL . 'assets/js/admin.js',
             ['jquery'],
-            '1.0.0',
+            EASYELEMENTS_VER,
             true
         );
 
@@ -2123,6 +2123,33 @@ class Admin_Settings {
                             <input type="text" class="easyel-color-picker"
                                 name="scroll_top_border_color"
                                 value="<?php echo esc_attr( $options['scroll_top_border_color'] ?? '#cccccc' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Hover Background Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_hover_bg_color"
+                                value="<?php echo esc_attr( $options['scroll_top_hover_bg_color'] ?? '#000000' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Hover Icon Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_hover_icon_color"
+                                value="<?php echo esc_attr( $options['scroll_top_hover_icon_color'] ?? '#ffffff' ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label">
+                                <?php esc_html_e( 'Hover Border Color', 'easy-elements' ); ?>
+                            </span>
+                            <input type="text" class="easyel-color-picker"
+                                name="scroll_top_hover_border_color"
+                                value="<?php echo esc_attr( $options['scroll_top_hover_border_color'] ?? '#cccccc' ); ?>">
                         </div>
 
                         <div class="easyel-reading-progressbar-item">
