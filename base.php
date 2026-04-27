@@ -168,7 +168,7 @@ final class Easyel_Elements_Elementor_Extension {
 			<div class="easyel-promo-content">
 				<div class="easyel-promo-left">
 					<span class="orange">Exclusive Deals Available</span> • <span></span> Discount Up To 
-					<span style="color:#ff7dcb;">65%</span> OFF
+					<span style="color:#ff7dcb;">40%</span> OFF
 					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
 						Grab the Deal →
 					</a>
