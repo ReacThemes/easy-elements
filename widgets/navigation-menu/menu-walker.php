@@ -19,10 +19,20 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		$rel_blank   = '';
 
 		$classes = ! empty( $item->classes ) && is_array( $item->classes ) ? $item->classes : [];
-		$submenu = $args->has_children ? ' eel-has-submenu' : '';
+
+		// Mega menu (Elementor template) ke o has_children hisebe treat kori,
+		// jate dropdown icon, submenu class ar aria attributes thik moto add hoy.
+		$has_megamenu_template = false;
+		if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( 'enable_megamenu_builder' ) ) {
+			$mm_template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
+			if ( ! empty( $mm_template_id ) ) $has_megamenu_template = true;
+		}
+		$has_children_or_megamenu = $args->has_children || $has_megamenu_template;
+
+		$submenu = $has_children_or_megamenu ? ' eel-has-submenu' : '';
 
 		if ( 0 === $depth ) array_push( $classes, 'parent' );
-		if ( $args->has_children ) array_push( $classes, 'menu-item-has-children' );
+		if ( $has_children_or_megamenu ) array_push( $classes, 'menu-item-has-children' );
 
 		// last-item logic
 		$is_last_item = false;
@@ -57,7 +67,7 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		$attributes .= ! empty( $item->target ) ? ' target="' . esc_attr( $item->target ) . '"' : '';
 		$attributes .= ! empty( $item->xfn ) ? ' rel="' . esc_attr( $item->xfn ) . $rel_xfn . '"' : '' . $rel_blank;
 		$attributes .= ! empty( $item->url ) ? ' href="' . esc_url( $item->url ) . '"' : '';
-		if ( $args->has_children ) $attributes .= ' aria-haspopup="true" aria-expanded="false"';
+		if ( $has_children_or_megamenu ) $attributes .= ' aria-haspopup="true" aria-expanded="false"';
 
 		$atts = apply_filters( 'Easyel_Menu_Walker_nav_menu_attrs', $attributes );
 

@@ -216,6 +216,22 @@ $this->add_control(
             ]
         );
 
+        $this->add_control(
+            'enable_box_link',
+            [
+                'label' => esc_html__('Enable Full Box Link', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::SWITCHER,
+                'label_on' => esc_html__('Yes', 'easy-elements'),
+                'label_off' => esc_html__('No', 'easy-elements'),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'description' => esc_html__('Off korle sudhu Read More button clickable thakbe.', 'easy-elements'),
+                'condition' => [
+                    'link[url]!' => '',
+                ],
+            ]
+        );
+
 
         $this->add_control(
             'show_read_more',
@@ -1861,12 +1877,14 @@ $this->add_control(
 
         ?>
         <div class="eel-icon-box-wraps">
-            <?php 
+            <?php
                 $icon_direction     = isset($settings['icon_direction']) ? esc_attr($settings['icon_direction']) : '';
                 $link               = isset($settings['link']['url']) ? esc_url($settings['link']['url']) : '';
                 $target             = ! empty( $settings['link']['is_external'] ) ? ' target="_blank"' : '';
                 $nofollow           = ! empty( $settings['link']['nofollow'] ) ? ' rel="nofollow"' : '';
                 $item_hover_styles  = !empty( $settings['item_bg_hover_styles'] ) ? $settings['item_bg_hover_styles'] : '';
+                // Old widgets settings e ei key thakbe na — tokhon default enabled (backward compat).
+                $enable_box_link    = ! isset( $settings['enable_box_link'] ) || $settings['enable_box_link'] === 'yes';
 
             ?>
 

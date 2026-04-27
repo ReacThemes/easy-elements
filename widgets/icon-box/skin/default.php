@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 ?>
 
 <div class="ee--icon-box <?php echo esc_attr($icon_direction); ?> eel-bf-<?php echo esc_attr( $item_hover_styles ); ?> eel-info-<?php echo esc_attr($info_skin); ?>">
-        <?php if ( $link ) : ?>
+        <?php if ( $link && $enable_box_link ) : ?>
             <a class="eel-box-link" href="<?php echo esc_url($link); ?>"<?php
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded attribute strings, not user input.
                 echo $target . $nofollow;
@@ -64,6 +64,12 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
         <?php if ( !empty($settings['show_read_more']) && $settings['show_read_more'] === 'yes' ) : ?>
             <div class="eel-read-more">
+                <?php if ( $link ) : ?>
+                    <a class="eel-read-more-link" href="<?php echo esc_url($link); ?>"<?php
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Hardcoded attribute strings, not user input.
+                        echo $target . $nofollow;
+                    ?>>
+                <?php endif; ?>
                 <?php if ( $settings['read_more_type'] === 'read_icon' ) : ?>
                     <span class="eel-read-more-icon">
                         <?php
@@ -110,6 +116,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
                         }
                         ?>
                     </span>
+                <?php endif; ?>
+                <?php if ( $link ) : ?>
+                    </a>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
