@@ -643,7 +643,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					],
 				],
 				'selectors'  => [
-					'{{WRAPPER}} .sidebar-on-mobile' => 'max-width: {{SIZE}}{{UNIT}} !important;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"]' => 'max-width: {{SIZE}}{{UNIT}} !important;',
 				],
 			]
 		);
@@ -665,9 +665,9 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			'color_menu_item_m',
 			[
 				'label'     => __( 'Text Color', 'easy-elements' ),
-				'type'      => Controls_Manager::COLOR,		
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item' => 'color: {{VALUE}} !important;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
@@ -681,7 +681,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Background Color (Full Sidebar)', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile' => 'background-color: {{VALUE}};',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"]' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -692,7 +692,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li > a' => 'background-color: {{VALUE}};',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .sub-menu:not(.easyel--elementor-template-mega-menu) li > a' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -702,7 +702,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'color_menu_item_m_typography',
 				'label' => esc_html__('Typography', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item a',
+				'selector' => '.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a',
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
 				],
@@ -727,7 +727,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item > a.eel-menu-item:hover, {{WRAPPER}} .sidebar-on-mobile li.menu-item > a:hover, {{WRAPPER}} .eel-mobile .sub-menu a.eel-sub-menu-item:hover, {{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .eel-mobile .menu-item a.eel-menu-item.highlighted' => 'color: {{VALUE}} !important;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a:hover, .sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a.highlighted' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
@@ -741,7 +741,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li > a:hover' => 'background-color: {{VALUE}};',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .sub-menu:not(.easyel--elementor-template-mega-menu) li > a:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -764,8 +764,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Text Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .eel-mobile .menu-item.current-menu-item > a.eel-menu-item, {{WRAPPER}} .sidebar-on-mobile li.menu-item.current-menu-item > a, {{WRAPPER}} .sidebar-on-mobile li.menu-item a.eel-active,
-					{{WRAPPER}} .eel-mobile .menu-item.current-menu-ancestor > a.eel-menu-item' => 'color: {{VALUE}} !important;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item.current-menu-item a, .sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item.current-menu-ancestor a, .sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a.eel-active' => 'color: {{VALUE}} !important;',
 				],
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
@@ -779,7 +778,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Background Color', 'easy-elements' ),
 				'type'  => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile .sub-menu:not(.easyel--elementor-template-mega-menu) li.current-menu-item > a' => 'background-color: {{VALUE}};',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .sub-menu:not(.easyel--elementor-template-mega-menu) li.current-menu-item > a' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1489,8 +1488,8 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'fill: {{VALUE}}',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon' => 'color: {{VALUE}}',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon svg' => 'fill: {{VALUE}}',
 				],
 			]
 		);
@@ -1501,7 +1500,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'label'     => __( 'Background Color', 'easy-elements' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'background-color: {{VALUE}}; padding: 0.35em;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon' => 'background-color: {{VALUE}}; padding: 0.35em;',
 				],
 			]
 		);
@@ -1511,7 +1510,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'toggle_border_close',
 				'label' => __( 'Border', 'easy-elements' ),
-				'selector' => '{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon',
+				'selector' => '.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon',
 			]
 		);
 
@@ -1526,8 +1525,8 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					],
 				],
 				'selectors'          => [
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon'     => 'font-size: {{SIZE}}{{UNIT}}',
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon svg' => 'font-size: {{SIZE}}px;line-height: {{SIZE}}px;height: {{SIZE}}px;width: {{SIZE}}px;',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon'     => 'font-size: {{SIZE}}{{UNIT}}',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon svg' => 'font-size: {{SIZE}}px;line-height: {{SIZE}}px;height: {{SIZE}}px;width: {{SIZE}}px;',
 				],
 				'frontend_available' => true,
 				'separator'          => 'before',
@@ -1541,7 +1540,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 				'type'               => Controls_Manager::SLIDER,
 				'size_units'         => [ 'px', '%' ],
 				'selectors'          => [
-					'{{WRAPPER}} .sidebar-on-mobile .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
+					'.sidebar-on-mobile[data-nav-id="{{ID}}"] .eel-nav-menu-icon' => 'border-radius: {{SIZE}}{{UNIT}}',
 				],
 				'frontend_available' => true,
 			]

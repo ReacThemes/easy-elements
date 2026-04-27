@@ -293,6 +293,11 @@ header{
 .eel-nav-menu .menu-item-has-children:not(.easyel-mega--current-active) a{
     position: relative;
 }
+
+.eel-nav-menu.horizontal ul > li.easyel-mega--current-active > a{
+    position: relative;
+}
+
 .eel-nav-menu .menu-item-has-children > a:before{
     content: '\e93f';
     font-family: 'Unicons' !important;
