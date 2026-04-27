@@ -268,6 +268,13 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
 
+		// Preloader extension — only load the class file when the extension is enabled
+		// (avoids parsing/instantiation cost when user has it turned off).
+		if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( 'enable_preloader' ) ) {
+			require_once EASYELEMENTS_DIR_PATH . 'includes/Extensions/Preloader/preloader.php';
+			\Easyel\EasyElements\Extensions\Preloader\EasyelPreloader::get_instance();
+		}
+
 
 		if ( ! class_exists( '\Appsero\Client' ) ) {
 			return;

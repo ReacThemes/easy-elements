@@ -760,6 +760,15 @@ function easyel_get_extension_fields() {
             'demo_url'    => '',
             'docs_url'    => '',
         ],
+        'enable_preloader' => [
+            'label'    => __( 'Preloader', 'easy-elements' ),
+            'icon'     => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'is_pro'   => false,
+            'setting'  => true,
+            'group'    => 'General Extensions',
+            'demo_url' => '',
+            'docs_url' => '',
+        ],
         'enable_popup_builder' => [
             'label'   => __('Popup Builder', 'easy-elements'),
             'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/popup-builder.svg',

@@ -1072,5 +1072,185 @@
         });
     });
 
+    // Preloader: open popup + init color pickers + media uploader (mirrors Scroll Top extension pattern)
+    $(document).ready(function() {
+        var preloaderColorInitialized = false;
+
+        function easyelPreloaderToggleFields() {
+            var $popup = $('.easyel-preloader-popup');
+            var style  = $popup.find('select[name="preloader_style"]').val();
+
+            var hasSecondary = (style === 'circle' || style === 'custom_logo');
+            var isCustomLogo = (style === 'custom_logo');
+
+            $popup.find('.easyel-preloader-field-logo-only').toggle(isCustomLogo);
+            $popup.find('.easyel-preloader-field-secondary-only').toggle(hasSecondary);
+        }
+
+        $('.easyel-preloader-popup-setting').on('click', function(e) {
+            e.preventDefault();
+            $('.easyel-preloader-popup').addClass('active');
+            $('html').addClass('popup-opened');
+
+            easyelPreloaderToggleFields();
+
+            if (!preloaderColorInitialized && typeof $.fn.wpColorPicker === 'function') {
+                preloaderColorInitialized = true;
+                $('.easyel-preloader-popup .easyel-color-picker').each(function() {
+                    var $input = $(this);
+                    if ($input.closest('.wp-picker-container').length) {
+                        return;
+                    }
+                    $input.wpColorPicker({
+                        change: function(event, ui) {
+                            $(event.target).val(ui.color.toString());
+                            $('.easyel_preloader_popup_item_save').prop('disabled', false).val('Save Changes');
+                        },
+                        clear: function() {
+                            $('.easyel_preloader_popup_item_save').prop('disabled', false).val('Save Changes');
+                        }
+                    });
+                });
+            }
+        });
+
+        $('.easyel-preloader-popup-close-icon').on('click', function(e) {
+            e.preventDefault();
+            $('.easyel-preloader-popup').removeClass('active');
+            $('html').removeClass('popup-opened');
+        });
+
+        // Style change toggles fields
+        $(document).on('change', '.easyel-preloader-popup select[name="preloader_style"]', function() {
+            easyelPreloaderToggleFields();
+        });
+
+        // Logo upload via WP media
+        $(document).on('click', '.easyel-preloader-upload-btn', function(e) {
+            e.preventDefault();
+            var frame = wp.media({
+                title: 'Select Preloader Logo',
+                multiple: false,
+                library: { type: 'image' }
+            });
+            frame.on('select', function() {
+                var attachment = frame.state().get('selection').first().toJSON();
+                $('.easyel-preloader-logo-input').val(attachment.url);
+                $('.easyel-preloader-remove-btn').show();
+                $('.easyel_preloader_popup_item_save').prop('disabled', false).val('Save Changes');
+            });
+            frame.open();
+        });
+
+        // Remove logo
+        $(document).on('click', '.easyel-preloader-remove-btn', function(e) {
+            e.preventDefault();
+            $('.easyel-preloader-logo-input').val('');
+            $(this).hide();
+            $('.easyel_preloader_popup_item_save').prop('disabled', false).val('Save Changes');
+        });
+    });
+
+    // Preloader: AJAX save
+    $(document).ready(function($){
+
+        var $popup = $('.easyel-preloader-popup');
+
+        function easyelPreloaderEnableSaveBtn() {
+            $('.easyel_preloader_popup_item_save')
+                .prop('disabled', false)
+                .removeAttr('disabled')
+                .val('Save Changes');
+        }
+
+        function easyelPreloaderDisableSaveBtn() {
+            $('.easyel_preloader_popup_item_save')
+                .prop('disabled', true);
+        }
+
+        // Initial state — disabled
+        easyelPreloaderDisableSaveBtn();
+
+        // Native delegate for text/number/select/checkbox
+        $popup.on('input change', 'input, select', easyelPreloaderEnableSaveBtn);
+
+        // Snapshot baseline color values; poll for color changes (wpColorPicker doesn't fire native events reliably).
+        var preloaderColorBaseline = {};
+        function easyelPreloaderCaptureColors() {
+            $popup.find('.easyel-color-picker').each(function() {
+                var $i = $(this);
+                preloaderColorBaseline[ $i.attr('name') ] = $i.val();
+            });
+        }
+
+        // Capture baseline once popup opens (after wpColorPicker init has set initial values)
+        $('.easyel-preloader-popup-setting').on('click', function() {
+            setTimeout(easyelPreloaderCaptureColors, 200);
+        });
+
+        // Poll every 250ms while popup is open
+        setInterval(function() {
+            if ( ! $popup.hasClass('active') ) {
+                return;
+            }
+            $popup.find('.easyel-color-picker').each(function() {
+                var $i = $(this);
+                var name = $i.attr('name');
+                var current = $i.val();
+                if ( preloaderColorBaseline[ name ] !== undefined && preloaderColorBaseline[ name ] !== current ) {
+                    preloaderColorBaseline[ name ] = current;
+                    easyelPreloaderEnableSaveBtn();
+                }
+            });
+        }, 250);
+
+        $(document).on('click', '.easyel_preloader_popup_item_save', function(event){
+            event.preventDefault();
+
+            var saveButton = $(this);
+            saveButton.prop('disabled', true).val('Saving...');
+
+            var settings = {
+                preloader_style:           $popup.find('select[name="preloader_style"]').val() || 'circle',
+                preloader_bg_color:        $popup.find('input[name="preloader_bg_color"]').val() || '#ffffff',
+                preloader_color:           $popup.find('input[name="preloader_color"]').val() || '#5933ff',
+                preloader_secondary_color: $popup.find('input[name="preloader_secondary_color"]').val() || '#e0e0e0',
+                preloader_size:            $popup.find('input[name="preloader_size"]').val() || '60',
+                preloader_speed:           $popup.find('input[name="preloader_speed"]').val() || '1',
+                preloader_min_time:        $popup.find('input[name="preloader_min_time"]').val() || '500',
+                preloader_fadeout_time:    $popup.find('input[name="preloader_fadeout_time"]').val() || '600',
+                preloader_logo:            $popup.find('input[name="preloader_logo"]').val() || '',
+                preloader_logo_width:      $popup.find('input[name="preloader_logo_width"]').val() || '36',
+                preloader_logo_height:     $popup.find('input[name="preloader_logo_height"]').val() || '36',
+                preloader_disable_mobile:  $popup.find('input[name="preloader_disable_mobile"]').is(':checked') ? 1 : 0
+            };
+
+            $.ajax({
+                url: ajaxurl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    action: 'easyel_save_preloader_settings',
+                    nonce: easyElementsData.nonce,
+                    settings: settings
+                },
+                success: function(response){
+                    if (response.success) {
+                        easyelDisplayMessage('Settings Saved', 'success');
+                        saveButton.val('Saved All Data').prop('disabled', true);
+                    } else {
+                        easyelDisplayMessage('Error saving settings', 'error');
+                        saveButton.val('Save Changes').prop('disabled', false);
+                    }
+                },
+                error: function(jqXHR, textStatus, errorThrown){
+                    console.log('AJAX error:', textStatus, errorThrown);
+                    easyelDisplayMessage('AJAX error: ' + textStatus, 'error');
+                    saveButton.val('Save Changes').prop('disabled', false);
+                }
+            });
+        });
+    });
+
 
 })(jQuery);
