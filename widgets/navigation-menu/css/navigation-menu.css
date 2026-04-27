@@ -252,7 +252,7 @@ header {
   display: block;
 }
 
-.eel-nav-menu .menu-item-has-children a {
+.eel-nav-menu .menu-item-has-children:not(.easyel-mega--current-active) a {
   position: relative;
 }
 
@@ -573,13 +573,13 @@ header.eel-up-scroll {
   right: 0;
   max-width: 420px;
   width: 100%;
-  height: 110vh;
+  height: 100vh;
   background: #fff;
   transition: transform 0.3s ease;
   z-index: 9999;
   padding: 60px 25px 40px 25px;
   overflow-y: auto;
-  display: grid;
+  display: block;
 }
 .sidebar-on-mobile .eel-nav-menu-icon {
   position: absolute;

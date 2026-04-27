@@ -2,6 +2,14 @@
 	// Mobile Menu Sidebar
 	var $allNavSidebars = $('.sidebar-on-mobile');
 	if ($allNavSidebars.length) {
+		// Move sidebars to <body> so parent transforms (Elementor Motion Effects, etc.)
+		// don't break the position:fixed sidebar.
+		$allNavSidebars.each(function () {
+			var $s = $(this);
+			if ( ! $s.parent().is('body') ) {
+				$s.appendTo('body');
+			}
+		});
 		// Add icon inside each .sub-arrow dynamically
 		$allNavSidebars.find('ul > .menu-item-has-children a, ul > li:has(.easyel--elementor-template-mega-menu) > a').each(function(){
 			var $a = $(this);
