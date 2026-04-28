@@ -2214,3 +2214,84 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content {
   margin-top: 30px;
   cursor: pointer;
 }
+
+/* Preloader Settings Popup */
+.easyel-preloader-popup-setting {
+  cursor: pointer;
+}
+
+.easyel-preloader-popup {
+  position: fixed;
+  top: 100px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-top: 1px solid #f1f0f3;
+  box-shadow: 0px 10px 30px 5px rgba(19, 65, 98, 0.1);
+  visibility: hidden;
+  opacity: 0;
+  padding: 30px 20px;
+  transition: opacity 0.3s linear, clip 0.6s linear, visibility 0s 0.2s;
+  transform: translateZ(0);
+  border-radius: 12px;
+  z-index: 1010;
+  overflow: hidden !important;
+}
+.easyel-preloader-popup .wrapper {
+  font-weight: 400;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.easyel-preloader-popup.active {
+  visibility: visible;
+  opacity: 1;
+  transition: clip 0.6s linear, opacity 0.2s linear;
+  overflow: visible !important;
+}
+.easyel-preloader-popup .easyel-preloader-popup-close-icon {
+  position: absolute;
+  right: -38px;
+  top: -50px;
+  width: 35px;
+  height: 35px;
+  z-index: 1020;
+  border-radius: 50%;
+  border: 1px solid #E3E0F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  cursor: pointer;
+}
+.easyel-preloader-popup .easyel-preloader-popup-close-icon:hover {
+  background: var(--easy-primary-color);
+  color: var(--easy-white-color);
+}
+.easyel-preloader-popup .easyel-preloader-popup-close-icon:hover svg path {
+  fill: #fff !important;
+}
+.easyel-preloader-popup .easyel-preloader-popup-close-icon:focus {
+  outline: none;
+  border: none;
+  box-shadow: unset !important;
+}
+
+.easyel-preloader-heading {
+  margin-bottom: 40px;
+}
+
+.easyel_preloader_popup_item_save {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 30px;
+  padding: 2px 15px;
+  background: var(--easy-primary-color);
+  color: var(--easy-white-color);
+  border: 1px solid #0074e0;
+  border-radius: 5px;
+  margin-top: 30px;
+  cursor: pointer;
+}
