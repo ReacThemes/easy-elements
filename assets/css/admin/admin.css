@@ -2202,7 +2202,20 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content {
   margin-bottom: 40px;
 }
 
-/* Preloader popup */
+.scroll_top_popup_item_save {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 30px;
+  padding: 2px 15px;
+  background: var(--easy-primary-color);
+  color: var(--easy-white-color);
+  border: 1px solid #0074e0;
+  border-radius: 5px;
+  margin-top: 30px;
+  cursor: pointer;
+}
+
+/* Preloader Settings Popup */
 .easyel-preloader-popup-setting {
   cursor: pointer;
 }
@@ -2229,6 +2242,8 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content {
 }
 .easyel-preloader-popup .wrapper {
   font-weight: 400;
+  max-height: 70vh;
+  overflow-y: auto;
 }
 .easyel-preloader-popup.active {
   visibility: visible;
@@ -2269,19 +2284,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content {
 }
 
 .easyel_preloader_popup_item_save {
-  font-size: 14px;
-  font-weight: bold;
-  line-height: 30px;
-  padding: 2px 15px;
-  background: var(--easy-primary-color);
-  color: var(--easy-white-color);
-  border: 1px solid #0074e0;
-  border-radius: 5px;
-  margin-top: 30px;
-  cursor: pointer;
-}
-
-.scroll_top_popup_item_save {
   font-size: 14px;
   font-weight: bold;
   line-height: 30px;
