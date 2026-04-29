@@ -227,13 +227,21 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.4.2 – 04/26/26 =
+= 1.4.2 – 04/29/26 =
 
 * Added: WooCommerce Mini Cart feature
 * Added: New Product Grid style 
+* Added: Screen Preloader new added
+* Added: Admin icon add
 * Improved: Starter Templates design and layout
 * Fixed: Overall CSS styling and responsiveness.
 * Fixed: Team Grid escaping bugs.
+* Fixed: Menu and icon box
+* Fixed: Discount deals text change
+* Fixed: Admin Scroll to top
+* Fixed: Team grid issues
+* Fixed: Vertical Menu issues
+* Fixed: Navigation Menu issues
 
 
 = 1.4.1 – 04/13/26 =
