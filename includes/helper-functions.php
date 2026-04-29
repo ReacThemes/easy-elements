@@ -802,7 +802,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/wishlist/',
+            'demo_url'    => 'https://wpeasyelements.com/shop/',
             'docs_url'    => 'https://wpeasyelements.com/docs/wishlist/',
         ],        
     ];

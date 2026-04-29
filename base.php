@@ -242,6 +242,8 @@ final class Easyel_Elements_Elementor_Extension {
 
 		if( is_admin() ) {
 			\Easyel\EasyElements\Admin\Admin_Settings::get_instance();	
+			\Easyel\EasyElements\NoticeDashboard\NoticeDashboard::get_instance();
+			
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
