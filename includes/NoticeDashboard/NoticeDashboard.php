@@ -51,6 +51,7 @@ class NoticeDashboard {
         add_action( 'wp_dashboard_setup', array( $this, 'easyel_notice_add_to_dashboard_widget' ), 0 );
         add_action( 'wp_ajax_easyel_notice_ignore_plugin_notice', array( $this, 'easyel_notice_ignore_plugin_notice' ) );
         add_action( 'admin_enqueue_scripts', array( $this, 'easyel_notice_enqueue_widget_assets' ) );
+        add_filter( 'get_user_option_meta-box-order_dashboard', array( $this, 'easyel_notice_force_widget_to_top' ) );
     }
 
     /**
@@ -244,26 +245,48 @@ class NoticeDashboard {
 
     public function easyel_notice_add_to_dashboard_widget() {
 
-        wp_add_dashboard_widget(
+        // Register at 'high' priority so it sits above all 'core'/'default' widgets.
+        add_meta_box(
             'easyel_notice_widget',
             'ThemeWant Stories',
-            array( $this, 'easyel_notice_widget_callback' )
+            array( $this, 'easyel_notice_widget_callback' ),
+            'dashboard',
+            'normal',
+            'high'
         );
 
+        // Make sure ours is the very first entry within the 'high' bucket.
         global $wp_meta_boxes;
 
-        if ( ! isset( $wp_meta_boxes['dashboard']['normal']['core']['easyel_notice_widget'] ) ) {
+        if ( ! isset( $wp_meta_boxes['dashboard']['normal']['high']['easyel_notice_widget'] ) ) {
             return;
         }
 
-        $my_widget = array(
-            'easyel_notice_widget' => $wp_meta_boxes['dashboard']['normal']['core']['easyel_notice_widget'],
-        );
+        $high_widgets = $wp_meta_boxes['dashboard']['normal']['high'];
+        $our_widget   = array( 'easyel_notice_widget' => $high_widgets['easyel_notice_widget'] );
+        unset( $high_widgets['easyel_notice_widget'] );
 
-        unset( $wp_meta_boxes['dashboard']['normal']['core']['easyel_notice_widget'] );
+        $wp_meta_boxes['dashboard']['normal']['high'] = $our_widget + $high_widgets;
+    }
 
-        $wp_meta_boxes['dashboard']['normal']['core'] =
-            $my_widget + $wp_meta_boxes['dashboard']['normal']['core'];
+    /**
+     * Override the user's saved meta-box order so the Stories widget always
+     * appears at the top of the 'normal' column. Without this filter, a user
+     * who has previously dragged widgets around would keep the saved order
+     * and our widget would end up wherever they left it.
+     */
+    public function easyel_notice_force_widget_to_top( $order ) {
+        if ( ! is_array( $order ) || empty( $order['normal'] ) ) {
+            return $order;
+        }
+
+        $ids = array_filter( explode( ',', $order['normal'] ) );
+        $ids = array_values( array_diff( $ids, array( 'easyel_notice_widget' ) ) );
+        array_unshift( $ids, 'easyel_notice_widget' );
+
+        $order['normal'] = implode( ',', $ids );
+
+        return $order;
     }
 
     public function easyel_notice_widget_callback() {
