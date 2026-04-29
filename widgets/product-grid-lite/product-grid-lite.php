@@ -498,6 +498,24 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 			)
 		);
 
+		$this->add_responsive_control(
+			'card_bottom_gap',
+			array(
+				'label'      => esc_html__( 'Bottom Gap', 'easy-elements' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => array( 'px', 'em', 'rem' ),
+				'range'      => array(
+					'px' => array(
+						'min' => 0,
+						'max' => 200,
+					),
+				),
+				'selectors'  => array(
+					'{{WRAPPER}} .eel-pgl-grid' => 'row-gap: {{SIZE}}{{UNIT}};',
+				),
+			)
+		);
+
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			array(
