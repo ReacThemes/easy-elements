@@ -762,7 +762,7 @@ function easyel_get_extension_fields() {
         ],
         'enable_preloader' => [
             'label'    => __( 'Preloader', 'easy-elements' ),
-            'icon'     => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'     => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/loader.svg',
             'is_pro'   => false,
             'setting'  => true,
             'group'    => 'General Extensions',
@@ -780,7 +780,7 @@ function easyel_get_extension_fields() {
         ],  
         'enable_quick_view' => [
             'label'   => __('Quick View', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/quickview.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
@@ -789,7 +789,7 @@ function easyel_get_extension_fields() {
         ],  
         'enable_easyel_compare' => [
             'label'   => __('Compare', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/compare.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
@@ -798,7 +798,7 @@ function easyel_get_extension_fields() {
         ],   
         'enable_easyel_wishlist' => [
             'label'   => __('Wishlist', 'easy-elements'),
-            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/progess.svg',
+            'icon'        => EASYELEMENTS_DIR_URL . 'includes/Admin/icons/extension/wishlist.svg',
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
