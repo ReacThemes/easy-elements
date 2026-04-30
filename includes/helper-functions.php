@@ -659,8 +659,8 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-smoother/',
-            'docs_url'    => 'https://wpeasyelements.com/extensions/docs/scroll-smoother/',
+            'demo_url'    => 'https://wpeasyelements.com/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/scroll-smoother/',
         ],
         'enable_bounce_animation' => [
             'label'   => __('Bounce Animation', 'easy-elements'),

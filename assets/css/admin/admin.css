@@ -2218,6 +2218,24 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content {
 /* Preloader Settings Popup */
 .easyel-preloader-popup-setting {
   cursor: pointer;
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 1;
+  color: rgba(9, 9, 20, 0.5019607843);
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.easyel-preloader-popup-setting::before {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  line-height: 1;
+}
+.easyel-preloader-popup-setting:hover {
+  color: var(--easy-primary-color);
 }
 
 .easyel-preloader-popup {

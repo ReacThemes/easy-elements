@@ -2088,6 +2088,26 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 /* Preloader Settings Popup */
 .easyel-preloader-popup-setting {
     cursor: pointer;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    line-height: 1;
+    color: #09091480;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        line-height: 1;
+    }
+
+    &:hover {
+        color: var(--easy-primary-color);
+    }
 }
 
 .easyel-preloader-popup {
