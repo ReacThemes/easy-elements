@@ -7,13 +7,22 @@ class StarterTemplates {
         this.typeFilter     = 'all';
         this.showFavourites = false;
         this.favourites     = JSON.parse(localStorage.getItem('easyel_favourites') || '[]');
+
+        this.allItems       = [];
+        this.filteredItems  = [];
+        this.renderedCount  = 0;
+        this.initialBatch   = 12;
+        this.batchSize      = 12;
+        this.isLoading      = false;
+        this.grid           = null;
+        this.loadTarget     = null;
+        this.io             = null;
+
         this.init();
     }
 
     init() {
-        this.initIsotope();
         this.initCategoryFilters();
-        this.filterTemplates();
         this.initImporterModal();
         this.initSearch();
         this.initFavouritesToggle();
@@ -21,45 +30,87 @@ class StarterTemplates {
         this.initTypeFilter();
         this.initPreviewModal();
         this.initSync();
+
+        this.cacheItems();
+        this.applyFilters();
+        this.initInfiniteScroll();
     }
 
-    initIsotope() {
-        this.iso = null;
-        const grid = document.querySelector('#easyel-importer-steps-grid');
-        if (grid) {
-            this.iso = new Isotope(grid, {
-                itemSelector: '#easyel-importer-steps-grid .easyel-item',
-                layoutMode: 'masonry'
-            });
-            this.iso.layout();
-        }
+    cacheItems() {
+        this.grid       = document.querySelector('#easyel-importer-steps-grid');
+        this.loadTarget = document.querySelector('.easyel-load-target');
+        if (!this.grid) return;
+
+        this.allItems = Array.from(this.grid.querySelectorAll('.easyel-item'));
+        this.allItems.forEach(item => item.parentNode.removeChild(item));
     }
 
-    filterTemplates() {
-        const iso        = this.iso;
-        const category   = this.currentCategory;
+    applyFilters() {
+        if (!this.grid) return;
+
         const search     = this.searchQuery.toLowerCase();
+        const category   = this.currentCategory;
         const typeFilter = this.typeFilter;
         const showFav    = this.showFavourites;
         const favourites = this.favourites;
 
-        if (!iso) return;
+        this.filteredItems = this.allItems.filter(item => {
+            const cats  = (item.getAttribute('data-category') || '').split(' ');
+            const title = (item.getAttribute('data-title') || '').toLowerCase();
+            const type  = item.getAttribute('data-type') || 'free';
 
-        iso.arrange({
-            filter: function () {
-                const item      = this;
-                const itemCats  = (item.getAttribute('data-category') || '').split(' ');
-                const itemTitle = (item.getAttribute('data-title') || '').toLowerCase();
-                const itemType  = item.getAttribute('data-type') || 'free';
-
-                const matchesSearch = !search || itemTitle.includes(search);
-                const matchesType   = typeFilter === 'all' || itemType === typeFilter;
-                const matchesCat    = category === 'all' || itemCats.includes(category);
-                const matchesFav    = !showFav || favourites.includes(item.getAttribute('data-title'));
-
-                return matchesSearch && matchesType && matchesCat && matchesFav;
-            }
+            return (!search || title.includes(search))
+                && (typeFilter === 'all' || type === typeFilter)
+                && (category === 'all' || cats.includes(category))
+                && (!showFav || favourites.includes(item.getAttribute('data-title')));
         });
+
+        this.grid.innerHTML = '';
+        this.renderedCount = 0;
+        this.renderBatch(this.initialBatch);
+    }
+
+    renderBatch(size) {
+        if (!this.grid || this.renderedCount >= this.filteredItems.length) {
+            this.updateLoadTarget();
+            return;
+        }
+
+        const next = this.filteredItems.slice(this.renderedCount, this.renderedCount + size);
+        const frag = document.createDocumentFragment();
+        next.forEach(item => frag.appendChild(item));
+        this.grid.appendChild(frag);
+        this.renderedCount += next.length;
+
+        this.updateLoadTarget();
+    }
+
+    updateLoadTarget() {
+        if (!this.loadTarget) return;
+        const hasMore = this.renderedCount < this.filteredItems.length;
+        this.loadTarget.style.display = hasMore ? 'block' : 'none';
+    }
+
+    initInfiniteScroll() {
+        if (!this.loadTarget || typeof IntersectionObserver === 'undefined') return;
+
+        this.io = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting || this.isLoading) return;
+                if (this.renderedCount >= this.filteredItems.length) return;
+
+                this.isLoading = true;
+                this.grid.classList.add('loading');
+
+                setTimeout(() => {
+                    this.renderBatch(this.batchSize);
+                    this.grid.classList.remove('loading');
+                    this.isLoading = false;
+                }, 250);
+            });
+        }, { rootMargin: '300px 0px' });
+
+        this.io.observe(this.loadTarget);
     }
 
     initCategoryFilters() {
@@ -69,7 +120,7 @@ class StarterTemplates {
                 btns.forEach(b => b.classList.remove('is-active'));
                 btn.classList.add('is-active');
                 this.currentCategory = btn.getAttribute('data-category');
-                this.filterTemplates();
+                this.applyFilters();
             });
         });
     }
@@ -79,7 +130,7 @@ class StarterTemplates {
         if (!input) return;
         input.addEventListener('input', e => {
             this.searchQuery = e.target.value;
-            this.filterTemplates();
+            this.applyFilters();
         });
     }
 
@@ -88,7 +139,7 @@ class StarterTemplates {
         if (!select) return;
         select.addEventListener('change', () => {
             this.typeFilter = select.value;
-            this.filterTemplates();
+            this.applyFilters();
         });
     }
 
@@ -102,7 +153,7 @@ class StarterTemplates {
             this.showFavourites = !this.showFavourites;
             btn.setAttribute('aria-pressed', String(this.showFavourites));
             btn.classList.toggle('active', this.showFavourites);
-            this.filterTemplates();
+            this.applyFilters();
         });
     }
 
@@ -121,7 +172,7 @@ class StarterTemplates {
                 }
                 localStorage.setItem('easyel_favourites', JSON.stringify(this.favourites));
                 if (this.showFavourites) {
-                    this.filterTemplates();
+                    this.applyFilters();
                 }
             });
         });

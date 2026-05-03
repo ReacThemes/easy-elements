@@ -89,22 +89,24 @@ nav.easyel-grid-filters {
 
 .easyel-grid-wrapper .easyel-grid {
   display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
 .easyel-grid-wrapper .easyel-grid.loading:after {
-  content: "Loading...";
-  font-size: 16px;
-  text-align: center;
+  content: "";
   display: block;
   grid-column: 1/-1;
-  padding: 15px;
-  color: #777;
+  margin: 24px auto;
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e0dbff;
+  border-top-color: #7455ff;
+  border-radius: 50%;
+  animation: easyel-rotate 0.75s linear infinite;
 }
 
 .easyel-grid-wrapper .easyel-item {
-  width: calc(25% - 35px);
-  margin: 15px;
   border: 1px solid #eaeaea;
   border-radius: 8px;
   overflow: hidden;
@@ -892,39 +894,59 @@ nav.easyel-grid-filters {
 /* ── Favourite heart button on card ── */
 .easyel-fav-btn {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  top: 10px;
+  right: 10px;
   z-index: 3;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
   border: none;
   border-radius: 50%;
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   padding: 0;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
 .easyel-fav-btn .dashicons {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  color: #ccc;
-  transition: color 0.2s;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #7455ff;
+  transition: all 0.2s ease;
 }
 
 .easyel-fav-btn:hover {
   background: #fff;
+  transform: scale(1.12);
+  box-shadow: 0 4px 14px rgba(116, 85, 255, 0.32), 0 0 0 1px rgba(116, 85, 255, 0.12);
+}
+
+.easyel-fav-btn:hover .dashicons {
+  color: #5d40e0;
   transform: scale(1.1);
 }
 
-.easyel-fav-btn:hover .dashicons,
+.easyel-fav-btn.active {
+  background: linear-gradient(135deg, #8b6dff 0%, #5d40e0 100%);
+  box-shadow: 0 4px 14px rgba(116, 85, 255, 0.45), 0 0 0 1px rgba(116, 85, 255, 0.2);
+}
+
 .easyel-fav-btn.active .dashicons {
-  color: #e74c3c;
+  color: #fff;
+}
+
+.easyel-fav-btn.active:hover {
+  background: linear-gradient(135deg, #8b6dff 0%, #5d40e0 100%);
+  transform: scale(1.12);
+}
+
+.easyel-fav-btn.active:hover .dashicons {
+  color: #fff;
 }
 
 /* ── Preview iframe modal ── */

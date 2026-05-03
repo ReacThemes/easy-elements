@@ -348,7 +348,7 @@
                             const widgetEl  = $('.easy-widget-item[data-widget-key="' + widgetKey + '"]');
 
                             if (status === 0) {
-                                
+
                                 widgetEl.slideUp(200, function () {
                                     $(this).remove();
                                 });
