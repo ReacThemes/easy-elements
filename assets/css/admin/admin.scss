@@ -1783,10 +1783,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     overflow-x: hidden;
 }
 
-.easyel-quickview-popup.active {
-    overflow: visible !important;
-}
-
 .easyel-reading-progressbar-popup-close-icon i.feather-search::before {
     content: "\ea02";
 }
@@ -1812,12 +1808,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     cursor: pointer;
 }
 
-.easyel-quickview-popup .easyel-quickview-popup-close-icon {
-    right: -18px;
-    top: -20px;
-}
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon i {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i {
     color: #04122B;
     text-align: center;
     font-family: "Font Awesome 6 Pro";
@@ -1828,8 +1819,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     cursor: pointer;
 }
 
-.easyel-reading-progressbar-popup,
-.easyel-quickview-popup {
+.easyel-reading-progressbar-popup {
     position: fixed;
     top: 100px;
     left: 0;
@@ -1849,27 +1839,22 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     opacity: 0;
     z-index: 1010;
 }
- 
-.easyel-reading-progressbar-popup.active,
-.easyel-quickview-popup.active {
+
+.easyel-reading-progressbar-popup.active {
     visibility: visible;
     opacity: 1;
     transition: clip 0.6s linear, opacity 0.2s linear;
 }
 
-.easyel-reading-progressbar-popup,
-.easyel-quickview-popup {
+.easyel-reading-progressbar-popup {
     overflow-x: hidden;
     overflow: visible !important;
 }
 
-.easyel-quickview-popup.active,
 .easyel-reading-progressbar-popup.active {
     overflow-x: hidden;
-    // overflow: visible !important;
 }
 
-.easyel-quickview-popup-close-icon i.feather-search::before,
 .easyel-reading-progressbar-popup-close-icon i.feather-search::before {
     content: "\ea02";
 }
@@ -1900,21 +1885,18 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     transition: all 0.7s;
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:focus,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:focus {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:focus {
     outline: none;
     border: none;
     box-shadow: unset!important;
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover ,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:hover {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover {
     background: var(--easy-primary-color);
     color: var(--easy-white-color);
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover svg path,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:hover svg path {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover svg path {
     fill: #fff!important;
 }
 
@@ -1924,8 +1906,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     justify-content: flex-end;
 }
 
-.reading_progressbar_popup_item_save,
-.easyel_quickview_popup_item_save {
+.reading_progressbar_popup_item_save {
     font-size: 14px;
     font-weight: bold;
     line-height: 30px;
@@ -1935,9 +1916,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     border: 1px solid #0074e0;
     border-radius: 5px;
     cursor: pointer;
-    margin-top: 20px;
-}
-.easyel_quickview_popup_item_reset {
     margin-top: 20px;
 }
 
@@ -2073,6 +2051,113 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 }
 
 .scroll_top_popup_item_save {
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 30px;
+    padding: 2px 15px;
+    background: var(--easy-primary-color);
+    color: var(--easy-white-color);
+    border: 1px solid #0074e0;
+    border-radius: 5px;
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+/* Preloader Settings Popup */
+.easyel-preloader-popup-setting {
+    cursor: pointer;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    line-height: 1;
+    color: #09091480;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        line-height: 1;
+    }
+
+    &:hover {
+        color: var(--easy-primary-color);
+    }
+}
+
+.easyel-preloader-popup {
+    position: fixed;
+    top: 100px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    border-top: 1px solid #f1f0f3;
+    box-shadow: 0px 10px 30px 5px rgba(19, 65, 98, 0.1);
+    visibility: hidden;
+    opacity: 0;
+    padding: 30px 20px;
+    transition: opacity 0.3s linear, clip 0.6s linear, visibility 0s 0.2s;
+    transform: translateZ(0);
+    border-radius: 12px;
+    z-index: 1010;
+    overflow: hidden !important;
+
+    .wrapper {
+        font-weight: 400;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+
+    &.active {
+        visibility: visible;
+        opacity: 1;
+        transition: clip 0.6s linear, opacity 0.2s linear;
+        overflow: visible !important;
+    }
+
+    .easyel-preloader-popup-close-icon {
+        position: absolute;
+        right: -38px;
+        top: -50px;
+        width: 35px;
+        height: 35px;
+        z-index: 1020;
+        border-radius: 50%;
+        border: 1px solid #E3E0F5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+        cursor: pointer;
+
+        &:hover {
+            background: var(--easy-primary-color);
+            color: var(--easy-white-color);
+
+            svg path {
+                fill: #fff !important;
+            }
+        }
+
+        &:focus {
+            outline: none;
+            border: none;
+            box-shadow: unset !important;
+        }
+    }
+}
+
+.easyel-preloader-heading {
+    margin-bottom: 40px;
+}
+
+.easyel_preloader_popup_item_save {
     font-size: 14px;
     font-weight: bold;
     line-height: 30px;

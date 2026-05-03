@@ -21,6 +21,7 @@ class Admin_Settings {
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
         add_action( 'easyel_reading_progress_bar_popup', array( $this, 'easyel_reading_progressbar_popup_callback' ), 6 );
         add_action( 'easyel_scroll_top_popup', array( $this, 'easyel_scroll_top_popup_callback' ), 7 );
+        add_action( 'easyel_preloader_popup', array( $this, 'easyel_preloader_popup_callback' ), 8 );
 
         add_action( "admin_footer", array( $this,"easyel_settings_toggle_popup_modal" ) );
 
@@ -53,6 +54,8 @@ class Admin_Settings {
 
         add_action('wp_ajax_save_scroll_top_settings', array( $this, 'save_scroll_top_settings'));
         add_action('wp_ajax_nopriv_save_scroll_top_settings', array( $this, 'save_scroll_top_settings') );
+
+        add_action('wp_ajax_easyel_save_preloader_settings', array( $this, 'easyel_save_preloader_settings' ) );
 
     }
 
@@ -2191,6 +2194,224 @@ class Admin_Settings {
         update_option( 'easyel_scroll_top_settings', $settings );
 
         wp_send_json_success( [ 'message' => 'Saved successfully' ] );
+    }
+
+    /**
+     * Render Preloader settings popup callback (free extension).
+     */
+    public function easyel_preloader_popup_callback() {
+        $this->easyel_preloader_popup_display();
+    }
+
+    /**
+     * Render the Preloader settings modal markup.
+     */
+    public function easyel_preloader_popup_display() {
+
+        $defaults = array(
+            'preloader_style'           => 'circle',
+            'preloader_bg_color'        => '#ffffff',
+            'preloader_color'           => '#5933ff',
+            'preloader_secondary_color' => '#e0e0e0',
+            'preloader_size'            => 60,
+            'preloader_speed'           => 1.0,
+            'preloader_min_time'        => 500,
+            'preloader_fadeout_time'    => 600,
+            'preloader_logo'            => '',
+            'preloader_logo_width'      => 36,
+            'preloader_logo_height'     => 36,
+            'preloader_disable_mobile'  => 0,
+        );
+
+        $saved   = get_option( 'easyel_preloader_settings', array() );
+        $options = wp_parse_args( is_array( $saved ) ? $saved : array(), $defaults );
+
+        $styles = array(
+            'circle'        => __( 'Circle Spinner', 'easy-elements' ),
+            'dotted_circle' => __( 'Dotted Circle Spinner', 'easy-elements' ),
+            'dots'          => __( 'Bouncing Dots', 'easy-elements' ),
+            'bars'          => __( 'Audio Bars', 'easy-elements' ),
+            'pulse'         => __( 'Pulse', 'easy-elements' ),
+            'custom_logo'   => __( 'Custom Logo', 'easy-elements' ),
+        );
+        ?>
+        <div class="easyel-preloader-popup">
+            <div class="ajax-search-close-icon">
+                <a class="easyel-preloader-popup-close-icon rbt-round-btn" href="#">
+                    <svg width="14" height="14" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9.08366 1.73916L8.26116 0.916656L5.00033 4.17749L1.73949 0.916656L0.916992 1.73916L4.17783 4.99999L0.916992 8.26082L1.73949 9.08332L5.00033 5.82249L8.26116 9.08332L9.08366 8.26082L5.82283 4.99999L9.08366 1.73916Z" fill="currentColor"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="wrapper">
+                <h2 class="easyel-preloader-heading"><?php esc_html_e( 'Preloader Settings', 'easy-elements' ); ?></h2>
+                <form method="post" action="">
+                    <div class="easyel-reading-progressbar-settings-main-wrapper">
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Style', 'easy-elements' ); ?></span>
+                            <label class="easy-field-item">
+                                <select class="easyel-preloader-select" name="preloader_style">
+                                    <?php foreach ( $styles as $value => $label ) : ?>
+                                        <option value="<?php echo esc_attr( $value ); ?>" <?php selected( $options['preloader_style'], $value ); ?>>
+                                            <?php echo esc_html( $label ); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-preloader-field-logo-only">
+                            <span class="easy-field-label"><?php esc_html_e( 'Logo Image URL', 'easy-elements' ); ?></span>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <input type="text" class="easyel-preloader-logo-input"
+                                    name="preloader_logo"
+                                    placeholder="https://example.com/logo.png"
+                                    value="<?php echo esc_attr( $options['preloader_logo'] ); ?>">
+                                <button type="button" class="button easyel-preloader-upload-btn">
+                                    <?php esc_html_e( 'Upload', 'easy-elements' ); ?>
+                                </button>
+                                <button type="button" class="button easyel-preloader-remove-btn" style="<?php echo empty( $options['preloader_logo'] ) ? 'display:none;' : ''; ?>">
+                                    <?php esc_html_e( 'Remove', 'easy-elements' ); ?>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-preloader-field-logo-only">
+                            <span class="easy-field-label"><?php esc_html_e( 'Logo Width (px)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_logo_width"
+                                min="5" max="500" step="1"
+                                value="<?php echo esc_attr( $options['preloader_logo_width'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-preloader-field-logo-only">
+                            <span class="easy-field-label"><?php esc_html_e( 'Logo Height (px)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_logo_height"
+                                min="5" max="500" step="1"
+                                value="<?php echo esc_attr( $options['preloader_logo_height'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Background Color', 'easy-elements' ); ?></span>
+                            <input type="text" class="easyel-color-picker"
+                                name="preloader_bg_color"
+                                value="<?php echo esc_attr( $options['preloader_bg_color'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Spinner Color', 'easy-elements' ); ?></span>
+                            <input type="text" class="easyel-color-picker"
+                                name="preloader_color"
+                                value="<?php echo esc_attr( $options['preloader_color'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item easyel-preloader-field-secondary-only">
+                            <span class="easy-field-label"><?php esc_html_e( 'Spinner Secondary Color', 'easy-elements' ); ?></span>
+                            <input type="text" class="easyel-color-picker"
+                                name="preloader_secondary_color"
+                                value="<?php echo esc_attr( $options['preloader_secondary_color'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Size (px)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_size"
+                                min="10" max="200" step="1"
+                                value="<?php echo esc_attr( $options['preloader_size'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Animation Speed (s)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_speed"
+                                min="0.1" max="5" step="0.1"
+                                value="<?php echo esc_attr( $options['preloader_speed'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Minimum Display Time (ms)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_min_time"
+                                min="0" max="10000" step="50"
+                                value="<?php echo esc_attr( $options['preloader_min_time'] ); ?>">
+                        </div>
+
+                        <div class="easyel-reading-progressbar-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Fade Out Duration (ms)', 'easy-elements' ); ?></span>
+                            <input type="number" name="preloader_fadeout_time"
+                                min="0" max="3000" step="50"
+                                value="<?php echo esc_attr( $options['preloader_fadeout_time'] ); ?>">
+                        </div>
+
+                        <div class="easyel-smooth-scroll-item">
+                            <span class="easy-field-label"><?php esc_html_e( 'Disable on Mobile', 'easy-elements' ); ?></span>
+                            <label class="easy-field-item easy-toggle-switch">
+                                <input type="checkbox" name="preloader_disable_mobile" value="1"
+                                    <?php checked( ! empty( $options['preloader_disable_mobile'] ), true ); ?>>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                    </div>
+                    <div class="easyel-reading-progressbar-save">
+                        <input type="submit"
+                            class="easyel_preloader_popup_item_save"
+                            name="easyel_preloader_popup_item_save"
+                            value="<?php echo esc_attr__( 'Save Changes', 'easy-elements' ); ?>">
+                    </div>
+                </form>
+            </div>
+        </div>
+        <?php
+    }
+
+    /**
+     * AJAX handler to save Preloader settings.
+     */
+    public function easyel_save_preloader_settings() {
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( __( 'Unauthorized', 'easy-elements' ) );
+        }
+
+        check_ajax_referer( 'easy_elements_nonce', 'nonce' );
+
+        if ( ! isset( $_POST['settings'] ) ) {
+            wp_send_json_error( array( 'message' => __( 'No settings received', 'easy-elements' ) ) );
+        }
+
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+        $raw = wp_unslash( $_POST['settings'] );
+        if ( ! is_array( $raw ) ) {
+            $raw = array();
+        }
+
+        $allowed_styles = array( 'circle', 'dotted_circle', 'dots', 'bars', 'pulse', 'custom_logo' );
+
+        $clean = array(
+            'preloader_style'           => isset( $raw['preloader_style'] ) && in_array( $raw['preloader_style'], $allowed_styles, true )
+                                            ? $raw['preloader_style']
+                                            : 'circle',
+            'preloader_bg_color'        => isset( $raw['preloader_bg_color'] )
+                                            ? ( sanitize_hex_color( $raw['preloader_bg_color'] ) ? sanitize_hex_color( $raw['preloader_bg_color'] ) : '#ffffff' )
+                                            : '#ffffff',
+            'preloader_color'           => isset( $raw['preloader_color'] )
+                                            ? ( sanitize_hex_color( $raw['preloader_color'] ) ? sanitize_hex_color( $raw['preloader_color'] ) : '#5933ff' )
+                                            : '#5933ff',
+            'preloader_secondary_color' => isset( $raw['preloader_secondary_color'] )
+                                            ? ( sanitize_hex_color( $raw['preloader_secondary_color'] ) ? sanitize_hex_color( $raw['preloader_secondary_color'] ) : '#e0e0e0' )
+                                            : '#e0e0e0',
+            'preloader_size'            => isset( $raw['preloader_size'] ) ? max( 10, min( 200, absint( $raw['preloader_size'] ) ) ) : 60,
+            'preloader_speed'           => isset( $raw['preloader_speed'] ) ? max( 0.1, min( 5, (float) $raw['preloader_speed'] ) ) : 1.0,
+            'preloader_min_time'        => isset( $raw['preloader_min_time'] ) ? max( 0, min( 10000, absint( $raw['preloader_min_time'] ) ) ) : 500,
+            'preloader_fadeout_time'    => isset( $raw['preloader_fadeout_time'] ) ? max( 0, min( 3000, absint( $raw['preloader_fadeout_time'] ) ) ) : 600,
+            'preloader_logo'            => isset( $raw['preloader_logo'] ) ? esc_url_raw( $raw['preloader_logo'] ) : '',
+            'preloader_logo_width'      => isset( $raw['preloader_logo_width'] ) ? max( 5, min( 500, absint( $raw['preloader_logo_width'] ) ) ) : 36,
+            'preloader_logo_height'     => isset( $raw['preloader_logo_height'] ) ? max( 5, min( 500, absint( $raw['preloader_logo_height'] ) ) ) : 36,
+            'preloader_disable_mobile'  => ! empty( $raw['preloader_disable_mobile'] ) ? 1 : 0,
+        );
+
+        update_option( 'easyel_preloader_settings', $clean );
+
+        wp_send_json_success( array( 'message' => __( 'Saved successfully', 'easy-elements' ) ) );
     }
 
 }

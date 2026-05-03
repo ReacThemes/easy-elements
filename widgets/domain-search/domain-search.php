@@ -64,6 +64,8 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
     }
 
     protected function register_controls() {
+
+        // ===== Content Tab =====
         $this->start_controls_section(
             'domain_section',
             [
@@ -72,19 +74,20 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-       $this->add_control(
+        $this->add_control(
             'action_url',
             [
                 'label'       => esc_html__( 'Action URL', 'easy-elements' ),
                 'type'        => Controls_Manager::URL,
-                'placeholder' => esc_html__( 'https://example.com/search?domain=', 'easy-elements' ),
+                'placeholder' => esc_html__( 'https://example.com/search', 'easy-elements' ),
                 'default'     => [
                     'url' => '#',
                 ],
+                'show_external' => true,
+                'description' => esc_html__( 'On submit the form will append ?domain=YOUR_INPUT to this URL. Do not add ?domain= yourself.', 'easy-elements' ),
             ]
         );
 
-        // Input Placeholder
         $this->add_control(
             'placeholder_text',
             [
@@ -94,7 +97,6 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        // Button Text
         $this->add_control(
             'button_text',
             [
@@ -104,7 +106,30 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        // Input text color
+        $this->add_control(
+            'show_search_icon',
+            [
+                'label' => esc_html__( 'Show Search Icon', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Show', 'easy-elements' ),
+                'label_off' => esc_html__( 'Hide', 'easy-elements' ),
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'description' => esc_html__( 'Toggle the magnifier icon inside the input.', 'easy-elements' ),
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ===== Style Tab — Input =====
+        $this->start_controls_section(
+            'input_style_section',
+            [
+                'label' => esc_html__( 'Input Style', 'easy-elements' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->add_control(
             'input_text_color',
             [
@@ -116,7 +141,17 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
             ]
         );
 
-        // Input background
+        $this->add_control(
+            'input_placeholder_color',
+            [
+                'label' => __('Placeholder Color', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-domain-search form input[type="text"]::placeholder' => 'color: {{VALUE}}; opacity: 1;',
+                ],
+            ]
+        );
+
         $this->add_control(
             'input_bg_color',
             [
@@ -127,6 +162,15 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
                     '{{WRAPPER}} .eel-domain-search form input[type="text"]:hover' => 'background-color: {{VALUE}};',
                     '{{WRAPPER}} .eel-domain-search form input[type="text"]:focus' => 'background-color: {{VALUE}};',
                 ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Typography::get_type(),
+            [
+                'name'     => 'input_typography',
+                'label'    => __( 'Typography', 'easy-elements' ),
+                'selector' => '{{WRAPPER}} .eel-domain-search form input[type="text"]',
             ]
         );
 
@@ -163,8 +207,49 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->add_control(
+            'input_icon_color',
+            [
+                'label' => __('Search Icon Color', 'easy-elements'),
+                'type' => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-domain-search .unicon-search' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'show_search_icon' => 'yes',
+                ],
+            ]
+        );
 
-        // Start Button Tabs
+        $this->add_responsive_control(
+            'input_icon_size',
+            [
+                'label' => __( 'Search Icon Size', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em' ],
+                'range' => [
+                    'px' => [ 'min' => 8, 'max' => 60 ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-domain-search .unicon-search' => 'font-size: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'show_search_icon' => 'yes',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
+
+        // ===== Style Tab — Button =====
+        $this->start_controls_section(
+            'button_style_section',
+            [
+                'label' => esc_html__( 'Button Style', 'easy-elements' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+            ]
+        );
+
         $this->start_controls_tabs('button_style_tabs');
 
         // Normal tab
@@ -292,15 +377,18 @@ class Easyel_Domain_Search_Widget extends \Elementor\Widget_Base {
 
     protected function render() {
         $settings    = $this->get_settings_for_display();
-        $base_url    = ! empty( $settings['action_url']['url'] ) ? esc_url( $settings['action_url']['url'] ) : '#';
+        $base_url    = ! empty( $settings['action_url']['url'] ) ? $settings['action_url']['url'] : '#';
         $placeholder = ! empty( $settings['placeholder_text'] ) ? $settings['placeholder_text'] : 'Search domain...';
         $button_text = ! empty( $settings['button_text'] ) ? $settings['button_text'] : 'Create my website';
+        $show_icon   = ! isset( $settings['show_search_icon'] ) || $settings['show_search_icon'] === 'yes';
         ?>
         <div class="eel-domain-search">
             <form method="get" action="<?php echo esc_url( $base_url ); ?>" target="_blank">
-                <i class="unicon-search"> </i>
-                <input type="text" name="domain" placeholder="<?php echo esc_attr( $placeholder ); ?>" required> 
-                <button type="submit"> <?php echo esc_html( $button_text ); ?></button>
+                <?php if ( $show_icon ) : ?>
+                    <i class="unicon-search"></i>
+                <?php endif; ?>
+                <input type="text" name="domain" placeholder="<?php echo esc_attr( $placeholder ); ?>" required>
+                <button type="submit"><?php echo esc_html( $button_text ); ?></button>
             </form>
         </div>
         <?php

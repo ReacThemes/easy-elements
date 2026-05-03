@@ -168,7 +168,7 @@ final class Easyel_Elements_Elementor_Extension {
 			<div class="easyel-promo-content">
 				<div class="easyel-promo-left">
 					<span class="orange">Exclusive Deals Available</span> • <span></span> Discount Up To 
-					<span style="color:#ff7dcb;">65%</span> OFF
+					<span style="color:#ff7dcb;">40%</span> OFF
 					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
 						Grab the Deal →
 					</a>
@@ -242,6 +242,8 @@ final class Easyel_Elements_Elementor_Extension {
 
 		if( is_admin() ) {
 			\Easyel\EasyElements\Admin\Admin_Settings::get_instance();	
+			\Easyel\EasyElements\NoticeDashboard\NoticeDashboard::get_instance();
+			
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
@@ -267,6 +269,13 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\Jarallax\GlobalJarallax::get_instance();
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
+
+		// Preloader extension — only load the class file when the extension is enabled
+		// (avoids parsing/instantiation cost when user has it turned off).
+		if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( 'enable_preloader' ) ) {
+			require_once EASYELEMENTS_DIR_PATH . 'includes/Extensions/Preloader/preloader.php';
+			\Easyel\EasyElements\Extensions\Preloader\EasyelPreloader::get_instance();
+		}
 
 
 		if ( ! class_exists( '\Appsero\Client' ) ) {

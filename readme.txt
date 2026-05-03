@@ -79,13 +79,14 @@ Get access to 90+ beautifully designed, high-impact widgets that elevate your El
 29. [Single Navigation Menu](https://wpeasyelements.com/single-navigation/) - With Easy One Page Navigation, navigating a one-page website becomes simple and seamless. It helps you build a visually engaging single-page design and ensures a better browsing experience for your visitors.
 
 
-Extensions (Free):
+### Extensions (Free):
 
 1. [Wrapper Link](https://wpeasyelements.com/extensions/wrapper-link/) - The Smart Way to Add Click Actions
 2. [Duplicator](https://wpeasyelements.com/docs/post-page-duplicate/) - Duplicate any page or post in a single click
 3. [Easy Export](https://wpeasyelements.com/extensions/docs/easy-export/) - You can export any page or page developed by elementor 
 4. [Background Jarallax](https://wpeasyelements.com/simple-jarallax/) - Apply engaging jarallax effects to background images in a section, column, or container, adding depth and smooth motion as users scroll.
 5. [Reading progress bar](https://wpeasyelements.com/reading-progress-bar/) - The Reading Progress Bar helps keep visitors engaged by visually tracking how much content they’ve read. This flexible extension allows you to place a progress indicator anywhere on your website and customize its appearance to perfectly match your design.
+6. [Preloader] - Show an eye-catching loading screen when visitors enter your site, with multiple preloader styles like spinner, dots, bars, pulse, or custom logo.
 
 ### More Elements on [Premium Version](https://wpeasyelements.com/pricing) 
 
@@ -115,7 +116,7 @@ Extensions (Free):
 24. [Table of Content](https://wpeasyelements.com/table-of-contents/) - The Table of Contents widget dynamically creates a structured list of links from the headings used in your content. You don’t have to add links manually—the widget scans your page for headings such as H1, H2, and more, then organizes them into an interactive navigation list.
 
 
-Extensions (Pro):
+### Extensions (Pro):
 
 1. [Magic Cursor](https://wpeasyelements.com/parallax-scrolling/) - Add a custom animated cursor effect to your website
 2. [Sticky Elements](https://wpeasyelements.com/sticky-elements/) - Make any element stick on scroll for better navigation
@@ -130,6 +131,13 @@ Extensions (Pro):
 11. [Scroll Smoother](https://wpeasyelements.com/simple-jarallax/) - Enable smooth and intuitive website navigation for users.
 12. [Global Badge](https://wpeasyelements.com/extensions/global-badge/) - Attach a badge—icon, image, Lottie, or SVG blob—to any container.
 13. [Popup Builder](https://wpeasyelements.com/extensions/popup-builder/) - Create fully customizable popups in Elementor with powerful trigger options including **click**, **scroll**, **exit-intent**, and **timed delay**. Design eye-catching popups using the familiar Elementor visual builder with full styling control over **layout**, **animations**, **overlay**, and **close button**. Perfect for **lead generation**, **promotional offers**, **announcements**, and **email opt-ins**. Boost conversions and engage visitors with beautifully targeted messages—**no coding required**.
+
+
+### WooCommerce Extensions Premium 
+
+1. [Quick View Module](https://wpeasyelements.com/shop/) [PRO] - This module improves your WooCommerce store by allowing customers to quickly view product details without leaving the shop or current page.
+2. [Compare Module](https://wpeasyelements.com/shop/) [PRO] - This module enhances your WooCommerce store by enabling customers to compare multiple products side by side through a structured comparison table, helping them evaluate features, pricing, and key details to make informed purchase decisions.
+3. [Wishlist Module](https://wpeasyelements.com/shop/) [PRO] - The Wishlist Module adds a powerful wishlist feature to your WooCommerce store, allowing customers to save their favorite products for future purchases. Users can create personal collections, easily manage desired items, and return later to complete their orders. This improves the shopping experience, increases customer engagement, and can help boost overall sales.
 
 
 👉 [Upgrade to Premium](https://wpeasyelements.com/pricing/)
@@ -166,6 +174,8 @@ to retrieve template data.
 
 No user personal data is sent to this service.
 This service is provided by: Themewant (https://wpeasyelements.com/demotemplate/)
+
+This plugin may send non-sensitive data to https://reactheme.com/products/license/ to load dashboard widget content. No personal data is collected, and all requests are made securely over HTTPS.
 
 ## Privacy Policy 
 Easy Elements for Elementor &#8211; Elementor Addons &amp; Website Templates Powered by GSAP uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
@@ -217,13 +227,21 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.4.2 – 04/26/26 =
+= 1.4.2 – 04/29/26 =
 
 * Added: WooCommerce Mini Cart feature
 * Added: New Product Grid style 
+* Added: Screen Preloader new added
+* Added: Admin icon add
 * Improved: Starter Templates design and layout
 * Fixed: Overall CSS styling and responsiveness.
 * Fixed: Team Grid escaping bugs.
+* Fixed: Menu and icon box
+* Fixed: Discount deals text change
+* Fixed: Admin Scroll to top
+* Fixed: Team grid issues
+* Fixed: Vertical Menu issues
+* Fixed: Navigation Menu issues
 
 
 = 1.4.1 – 04/13/26 =

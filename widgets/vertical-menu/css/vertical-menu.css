@@ -19,7 +19,7 @@
   background: #f3f3f3;
   margin: 0 0 5px;
   color: #010101;
-  transition: none;
+  transition: all 0.3s ease-in-out;
 }
 .eel-vertical-menu-area ul.eel-vertical-verticalmenu ul.sub-menu {
   padding-left: 0;

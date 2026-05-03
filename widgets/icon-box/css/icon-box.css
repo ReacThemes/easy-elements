@@ -248,6 +248,13 @@
   z-index: 2;
 }
 
+.ee--icon-box .eel-read-more .eel-read-more-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
 /* Button Alignment */
 [class*=eel-btn-align-] .eel-read-more {
   display: flex;
