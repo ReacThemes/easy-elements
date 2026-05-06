@@ -1242,7 +1242,7 @@
   src: url("../fonts/unicons/Unicons.eot#iefix") format("embedded-opentype"), url("../fonts/unicons/Unicons.ttf") format("truetype"), url("../fonts/unicons/Unicons.woff") format("woff"), url("../fonts/unicons/Unicons.svg#Unicons") format("svg");
   font-weight: normal;
   font-style: normal;
-  font-display: block;
+  font-display: swap;
 }
 [class^=unicon-],
 [class*=" unicon-"] {
@@ -3888,7 +3888,7 @@ body {
 }
 
 .hover-zoom-in .elementor-widget-image img {
-  transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hover-zoom-in:hover .elementor-widget-image img {
@@ -3896,7 +3896,7 @@ body {
 }
 
 .hover-scale .elementor-widget-image img {
-  transition: all 2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .hover-scale:hover .elementor-widget-image img {
@@ -3947,8 +3947,8 @@ body::-webkit-scrollbar-thumb,
 }
 
 /* Swiper Navigation and Pagination */
-.swiper-prev,
-.swiper-next {
+.elementor-widget .swiper-prev,
+.elementor-widget .swiper-next {
   background-color: #5933FF;
   color: #fff;
   width: 40px;
@@ -3956,19 +3956,19 @@ body::-webkit-scrollbar-thumb,
   border-radius: 8px;
 }
 
-.swiper-prev::after,
-.swiper-next::after {
+.elementor-widget .swiper-prev::after,
+.elementor-widget .swiper-next::after {
   font-size: 18px;
 }
 
-.swiper-prev svg,
-.swiper-next svg {
+.elementor-widget .swiper-prev svg,
+.elementor-widget .swiper-next svg {
   height: 1em;
   fill: currentColor;
 }
 
-.swiper-navigation .swiper-next,
-.swiper-navigation .swiper-prev {
+.elementor-widget .swiper-navigation .swiper-next,
+.elementor-widget .swiper-navigation .swiper-prev {
   cursor: pointer;
   position: absolute;
   top: 50%;
@@ -3981,24 +3981,25 @@ body::-webkit-scrollbar-thumb,
   justify-content: center;
 }
 
-.swiper-navigation .swiper-next {
+.elementor-widget .swiper-navigation .swiper-next {
   left: auto;
   right: 10px;
 }
 
-.swiper-pagination .swiper-pagination-bullet {
+.elementor-widget .swiper-pagination .swiper-pagination-bullet {
   background: #5933FF;
   width: 10px;
   height: 10px;
   border-radius: 100px;
 }
 
-.swiper-pagination .swiper-pagination-bullet-active {
+.elementor-widget .swiper-pagination .swiper-pagination-bullet-active {
   width: 30px;
 }
 
-.swiper-button-next:after, .swiper-button-prev:after {
-  font-size: 14px;
+.elementor-widget .swiper-button-next i, .elementor-widget .swiper-button-prev i,
+.elementor-widget .swiper-button-next:after, .elementor-widget .swiper-button-prev:after {
+  font-size: 16px;
 }
 
 @media (min-width: 1024px) {
