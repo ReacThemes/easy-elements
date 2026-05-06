@@ -500,6 +500,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/button/button.php',
 				'tab'   => 'widget'
 			],
+			'copyright' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Copyright_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/copyright/copyright.php',
+				'tab'   => 'widget'
+			],
 			'process_grid' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Process_Grid_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/process-grid/process-grid.php',

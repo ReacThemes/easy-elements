@@ -72,6 +72,10 @@
   padding-left: 10px;
 }
 
+.elementor-widget-eel-blog-grid .grid-item-inner {
+  overflow: hidden;
+}
+
 .eel-post-grid-wrap .eel--blog-meta {
   margin: 20px 0 5px;
   padding: 0;

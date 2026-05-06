@@ -133,3 +133,13 @@
 .easyelIcon-calculator:before { content: '\e84c'; } /* '' */
 .easyelIcon-setting:before { content: '\e84d'; } /* '' */
 .easyelIcon-license-pro:before { content: '\e84e'; } /* '' */
+
+/* Custom Copyright icon (uses real © character, not glyph from font file) */
+.easyelIcon-copyright:before {
+  content: '\00A9'; /* © */
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  font-size: 1.05em;
+  line-height: 1;
+  display: inline-block;
+}

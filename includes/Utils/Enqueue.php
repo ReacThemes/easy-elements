@@ -224,6 +224,9 @@ class Enqueue {
             'eel-button' => [
                 'css' => ['widgets/button/css/button.min.css'],
             ],
+            'eel-copyright' => [
+                'css' => ['widgets/copyright/css/copyright.min.css'],
+            ],
             'eel-cf7' => [
                 'css' => ['widgets/cf7/css/cf7.min.css'],
             ],
