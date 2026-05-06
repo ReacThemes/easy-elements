@@ -228,8 +228,9 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 == Changelog ==
 
 = 1.4.3 – 05/03/26 =
-* Added: Starter Templates import require plugin installing button support
+* Added: Starter Templates import require plugin installing button added.
 * Fixed: Starter Templates bug fixes.
+* Fixed: Starter template form plugin json import issue fixes.
 
 
 = 1.4.2 – 04/29/26 =

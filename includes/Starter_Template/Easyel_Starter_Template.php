@@ -1277,70 +1277,24 @@ class Easyel_Starter_Template {
 			return false;
 		}
 
-		global $wpdb;
-
 		\BoldForm_Lite_Activator::activate();
 
-		$forms_table = $wpdb->prefix . 'boldform_forms';
-		$id_map      = array();
-
-		if ( ! empty( $data['forms'] ) && is_array( $data['forms'] ) ) {
-			foreach ( $data['forms'] as $form ) {
-				$old_id = isset( $form['id'] ) ? (int) $form['id'] : 0;
-
-				$inserted = $wpdb->insert(
-					$forms_table,
-					array(
-						'title'         => isset( $form['title'] ) ? sanitize_text_field( (string) $form['title'] ) : '',
-						'status'        => isset( $form['status'] ) ? sanitize_key( (string) $form['status'] ) : 'draft',
-						'fields_json'   => isset( $form['fields_json'] ) ? wp_unslash( (string) $form['fields_json'] ) : '{}',
-						'settings_json' => isset( $form['settings_json'] ) ? wp_unslash( (string) $form['settings_json'] ) : '{}',
-						'created_by'    => get_current_user_id(),
-					),
-					array( '%s', '%s', '%s', '%s', '%d' )
-				);
-
-				if ( $inserted ) {
-					$id_map[ $old_id ] = (int) $wpdb->insert_id;
-				}
-			}
+		if ( ! class_exists( 'BoldForm_Lite' ) || ! class_exists( 'BoldForm_Lite_Export_Import' ) ) {
+			return false;
 		}
 
-		if ( ! empty( $data['entries'] ) && is_array( $data['entries'] ) ) {
-			$entries_table = $wpdb->prefix . 'boldform_entries';
+		$export_import = \BoldForm_Lite::get_instance()->get_export_import();
 
-			foreach ( $data['entries'] as $entry ) {
-				$old_form_id = isset( $entry['form_id'] ) ? (int) $entry['form_id'] : 0;
-				$new_form_id = isset( $id_map[ $old_form_id ] ) ? $id_map[ $old_form_id ] : $old_form_id;
-
-				$wpdb->insert(
-					$entries_table,
-					array(
-						'form_id'         => $new_form_id,
-						'entry_data_json' => isset( $entry['entry_data_json'] ) ? wp_unslash( (string) $entry['entry_data_json'] ) : '{}',
-						'submission_key'  => isset( $entry['submission_key'] ) ? sanitize_text_field( (string) $entry['submission_key'] ) : '',
-						'user_id'         => isset( $entry['user_id'] ) ? absint( $entry['user_id'] ) : 0,
-						'user_ip'         => isset( $entry['user_ip'] ) ? sanitize_text_field( (string) $entry['user_ip'] ) : '',
-						'user_agent'      => isset( $entry['user_agent'] ) ? sanitize_textarea_field( (string) $entry['user_agent'] ) : '',
-						'status'          => isset( $entry['status'] ) ? sanitize_key( (string) $entry['status'] ) : 'unread',
-						'created_at'      => isset( $entry['created_at'] ) ? sanitize_text_field( (string) $entry['created_at'] ) : current_time( 'mysql', true ),
-					),
-					array( '%d', '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
-				);
-			}
+		if ( ! $export_import instanceof \BoldForm_Lite_Export_Import ) {
+			return false;
 		}
 
-		if ( ! empty( $data['settings'] ) && is_array( $data['settings'] ) ) {
-			$existing = get_option( 'boldform_lite_settings', array() );
-
-			if ( ! is_array( $existing ) ) {
-				$existing = array();
-			}
-
-			$imported_settings = $data['settings'];
-			unset( $imported_settings['smtp_password'] );
-
-			update_option( 'boldform_lite_settings', array_merge( $existing, $imported_settings ) );
+		try {
+			$method = new \ReflectionMethod( $export_import, 'import_data' );
+			$method->setAccessible( true );
+			$method->invoke( $export_import, $data );
+		} catch ( \ReflectionException $e ) {
+			return false;
 		}
 
 		return true;
