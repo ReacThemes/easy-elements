@@ -54,11 +54,16 @@ class Easyel_Starter_Template {
 			return;
 		}
 
+		$css_path = EASYELEMENTS_DIR_PATH . 'includes/Starter_Template/assets/css/starter-templates.css';
+		$js_path  = EASYELEMENTS_DIR_PATH . 'includes/Starter_Template/assets/js/starter-templates.js';
+		$css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : EASYELEMENTS_VER;
+		$js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : EASYELEMENTS_VER;
+
 		wp_enqueue_style(
 			'easy-elements-starter-templates-css',
 			EASYELEMENTS_DIR_URL . 'includes/Starter_Template/assets/css/starter-templates.css',
 			[],
-			EASYELEMENTS_VER
+			$css_ver
 		);
 
 		wp_enqueue_script(
@@ -81,7 +86,7 @@ class Easyel_Starter_Template {
 				'wp-element',
 				'imagesloaded',
 			],
-			EASYELEMENTS_VER,
+			$js_ver,
 			true
 		);
 		wp_localize_script('easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', [

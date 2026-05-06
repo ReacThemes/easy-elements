@@ -659,8 +659,8 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'GSAP Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/scroll-smoother/',
-            'docs_url'    => 'https://wpeasyelements.com/extensions/docs/scroll-smoother/',
+            'demo_url'    => 'https://wpeasyelements.com/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/scroll-smoother/',
         ],
         'enable_bounce_animation' => [
             'label'   => __('Bounce Animation', 'easy-elements'),
@@ -668,7 +668,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'group' => 'GSAP Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/bounce-animation/',
-            'docs_url'    => 'https://wpeasyelements.com/extensions/docs/bounce-animation/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/bounce-animation/',
         ],        
         'enable_wrapper_link' => [
             'label'   => __('Wrapper Link', 'easy-elements'),
@@ -692,7 +692,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => false,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
-            'docs_url'    => 'https://wpeasyelements.com/extensions/docs/easy-export/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/easy-export/',
         ],
         'enable_visibility_control' => [
             'label'   => __('Visibility Control', 'easy-elements'),
@@ -724,7 +724,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/docs/custom-css/',
-            'docs_url'    => '#',
+            'docs_url'    => 'https://wpeasyelements.com/docs/custom-css/',
         ],
         'enable_global_badge' => [
             'label'   => __('Global Badge', 'easy-elements'),
@@ -732,7 +732,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'group' => 'General Extensions',
             'demo_url'    => 'https://wpeasyelements.com/extensions/global-badge/',
-            'docs_url'    => 'https://wpeasyelements.com/extensions/docs/global-badge/',
+            'docs_url'    => 'https://wpeasyelements.com/docs/global-badge/',
         ],
         'enable_megamenu_builder' => [
             'label'   => __('Megamenu Builder', 'easy-elements'),
@@ -758,7 +758,7 @@ function easyel_get_extension_fields() {
             'setting' => true,
             'group' => 'General Extensions',
             'demo_url'    => '',
-            'docs_url'    => '',
+            'docs_url'    => 'https://wpeasyelements.com/docs/scroll-to-top/',
         ],
         'enable_preloader' => [
             'label'    => __( 'Preloader', 'easy-elements' ),
@@ -767,7 +767,7 @@ function easyel_get_extension_fields() {
             'setting'  => true,
             'group'    => 'General Extensions',
             'demo_url' => '',
-            'docs_url' => '',
+            'docs_url' => 'https://wpeasyelements.com/docs/preloader/',
         ],
         'enable_popup_builder' => [
             'label'   => __('Popup Builder', 'easy-elements'),
@@ -802,7 +802,7 @@ function easyel_get_extension_fields() {
             'is_pro'  => true,
             'setting' => true,
             'group' => 'WooCommerce Extensions',
-            'demo_url'    => 'https://wpeasyelements.com/extensions/wishlist/',
+            'demo_url'    => 'https://wpeasyelements.com/shop/',
             'docs_url'    => 'https://wpeasyelements.com/docs/wishlist/',
         ],        
     ];

@@ -348,7 +348,7 @@
                             const widgetEl  = $('.easy-widget-item[data-widget-key="' + widgetKey + '"]');
 
                             if (status === 0) {
-                                
+
                                 widgetEl.slideUp(200, function () {
                                     $(this).remove();
                                 });
@@ -974,9 +974,9 @@
         }
     );
 
-    // reading progressbar popup color js (exclude scroll-top popup — initialized separately)
-    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').length ) {
-        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').wpColorPicker();
+    // reading progressbar popup color js (exclude scroll-top + preloader popups — initialized separately)
+    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').not('.easyel-preloader-popup .easyel-color-picker').length ) {
+        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').not('.easyel-preloader-popup .easyel-color-picker').wpColorPicker();
     }
 
     if( $('.easyel-readingprogress-barselect2').length ) {
@@ -987,8 +987,8 @@
         });
     }
 
-    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').length ) {
-        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').wpColorPicker({
+    if ( $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').not('.easyel-preloader-popup .easyel-color-picker').length ) {
+        $('.easyel-color-picker').not('.easyel-scroll-top-popup .easyel-color-picker').not('.easyel-preloader-popup .easyel-color-picker').wpColorPicker({
             change: function (event, ui) {
                 var color = ui.color.toString();
 
@@ -1076,6 +1076,9 @@
     $(document).ready(function() {
         var preloaderColorInitialized = false;
 
+        // Force the popup hidden on initial load so it never flashes before a click.
+        $('.easyel-preloader-popup').removeClass('active').hide();
+
         function easyelPreloaderToggleFields() {
             var $popup = $('.easyel-preloader-popup');
             var style  = $popup.find('select[name="preloader_style"]').val();
@@ -1087,9 +1090,10 @@
             $popup.find('.easyel-preloader-field-secondary-only').toggle(hasSecondary);
         }
 
-        $('.easyel-preloader-popup-setting').on('click', function(e) {
+        $(document).on('click', '.easyel-preloader-popup-setting', function(e) {
             e.preventDefault();
-            $('.easyel-preloader-popup').addClass('active');
+            e.stopPropagation();
+            $('.easyel-preloader-popup').show().addClass('active');
             $('html').addClass('popup-opened');
 
             easyelPreloaderToggleFields();
@@ -1114,10 +1118,16 @@
             }
         });
 
-        $('.easyel-preloader-popup-close-icon').on('click', function(e) {
+        $(document).on('click', '.easyel-preloader-popup-close-icon', function(e) {
             e.preventDefault();
-            $('.easyel-preloader-popup').removeClass('active');
+            var $popup = $('.easyel-preloader-popup');
+            $popup.removeClass('active');
             $('html').removeClass('popup-opened');
+            setTimeout(function() {
+                if ( ! $popup.hasClass('active') ) {
+                    $popup.hide();
+                }
+            }, 300);
         });
 
         // Style change toggles fields
@@ -1184,7 +1194,7 @@
         }
 
         // Capture baseline once popup opens (after wpColorPicker init has set initial values)
-        $('.easyel-preloader-popup-setting').on('click', function() {
+        $(document).on('click', '.easyel-preloader-popup-setting', function() {
             setTimeout(easyelPreloaderCaptureColors, 200);
         });
 

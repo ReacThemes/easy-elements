@@ -1783,10 +1783,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     overflow-x: hidden;
 }
 
-.easyel-quickview-popup.active {
-    overflow: visible !important;
-}
-
 .easyel-reading-progressbar-popup-close-icon i.feather-search::before {
     content: "\ea02";
 }
@@ -1812,12 +1808,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     cursor: pointer;
 }
 
-.easyel-quickview-popup .easyel-quickview-popup-close-icon {
-    right: -18px;
-    top: -20px;
-}
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon i {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon i {
     color: #04122B;
     text-align: center;
     font-family: "Font Awesome 6 Pro";
@@ -1828,8 +1819,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     cursor: pointer;
 }
 
-.easyel-reading-progressbar-popup,
-.easyel-quickview-popup {
+.easyel-reading-progressbar-popup {
     position: fixed;
     top: 100px;
     left: 0;
@@ -1849,27 +1839,22 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     opacity: 0;
     z-index: 1010;
 }
- 
-.easyel-reading-progressbar-popup.active,
-.easyel-quickview-popup.active {
+
+.easyel-reading-progressbar-popup.active {
     visibility: visible;
     opacity: 1;
     transition: clip 0.6s linear, opacity 0.2s linear;
 }
 
-.easyel-reading-progressbar-popup,
-.easyel-quickview-popup {
+.easyel-reading-progressbar-popup {
     overflow-x: hidden;
     overflow: visible !important;
 }
 
-.easyel-quickview-popup.active,
 .easyel-reading-progressbar-popup.active {
     overflow-x: hidden;
-    // overflow: visible !important;
 }
 
-.easyel-quickview-popup-close-icon i.feather-search::before,
 .easyel-reading-progressbar-popup-close-icon i.feather-search::before {
     content: "\ea02";
 }
@@ -1900,21 +1885,18 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     transition: all 0.7s;
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:focus,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:focus {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:focus {
     outline: none;
     border: none;
     box-shadow: unset!important;
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover ,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:hover {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover {
     background: var(--easy-primary-color);
     color: var(--easy-white-color);
 }
 
-.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover svg path,
-.easyel-quickview-popup .easyel-quickview-popup-close-icon:hover svg path {
+.easyel-reading-progressbar-popup .easyel-reading-progressbar-popup-close-icon:hover svg path {
     fill: #fff!important;
 }
 
@@ -1924,8 +1906,7 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     justify-content: flex-end;
 }
 
-.reading_progressbar_popup_item_save,
-.easyel_quickview_popup_item_save {
+.reading_progressbar_popup_item_save {
     font-size: 14px;
     font-weight: bold;
     line-height: 30px;
@@ -1935,9 +1916,6 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
     border: 1px solid #0074e0;
     border-radius: 5px;
     cursor: pointer;
-    margin-top: 20px;
-}
-.easyel_quickview_popup_item_reset {
     margin-top: 20px;
 }
 
@@ -2088,6 +2066,26 @@ body.toplevel_page_easy-elements-dashboard #wpbody-content{
 /* Preloader Settings Popup */
 .easyel-preloader-popup-setting {
     cursor: pointer;
+    font-size: 14px;
+    width: 14px;
+    height: 14px;
+    line-height: 1;
+    color: #09091480;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        line-height: 1;
+    }
+
+    &:hover {
+        color: var(--easy-primary-color);
+    }
 }
 
 .easyel-preloader-popup {
