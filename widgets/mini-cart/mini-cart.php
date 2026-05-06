@@ -429,27 +429,10 @@ class Easyel_Free_Mini_Cart_Widget extends \Elementor\Widget_Base {
 		<?php
 	}
 
-	protected function content_template() {
-		?>
-		<#
-		var cartCount = 0;
-		#>
-		<div class="eel-mini-cart" data-show-count="{{ settings.show_cart_count }}">
-			<a class="eel-mini-cart-toggle" href="#">
-				<span class="eel-mini-cart-icon">
-					<# if ( settings.cart_icon && settings.cart_icon.value ) { #>
-						<i class="{{ settings.cart_icon.value }}" aria-hidden="true"></i>
-					<# } else { #>
-						<i class="fas fa-shopping-cart" aria-hidden="true"></i>
-					<# } #>
-				</span>
-				<# if ( settings.show_cart_count === 'yes' ) { #>
-					<span class="eel-cart-count">{{ cartCount }}</span>
-				<# } #>
-			</a>
-		</div>
-		<?php
-	}
+	// content_template() is intentionally omitted: render() relies on PHP
+	// do_action hooks (cart panel, subtotal, render attributes) that JS
+	// templates cannot replicate, so Elementor must re-render via AJAX on
+	// every control change to keep the editor preview consistent.
 }
 
 // AJAX handlers are registered in plugin.php to ensure they load on all pages.

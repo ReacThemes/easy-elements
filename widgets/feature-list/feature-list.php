@@ -721,71 +721,102 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
                     ICON / NUMBER / IMAGE WRAPPER
                 ------------------------------------- */
 
-               $classes = [
-                    'eel-fea-list-icon',
-                    'eel-fea-list-type-' . $item['icon_type'],
-                ];
+                $has_icon = false;
 
-                echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
-
-                // IMAGE
+                // check IMAGE
                 if (
                     $item['icon_type'] === 'image' &&
-                    ! empty( $item['fea_list_img']['url'] )
+                    ! empty($item['fea_list_img']) &&
+                    ! empty($item['fea_list_img']['url'])
                 ) {
-
-                    $alt = ! empty( $item['fea_list_img']['alt'] )
-                        ? $item['fea_list_img']['alt']
-                        : $item['fea_list_title'];
-
-                    echo '<img 
-                        src="' . esc_url( $item['fea_list_img']['url'] ) . '" 
-                        alt="' . esc_attr( $alt ) . '" 
-                        class="eel-fea-list-img"
-                    >';
-                }
-                // ICON
-                elseif ( $item['icon_type'] === 'icon' && ! empty( $item['fea_list_icon']['value'] ) ) {
-
-                    \Elementor\Icons_Manager::render_icon(
-                        $item['fea_list_icon'],
-                        [ 'aria-hidden' => 'true' ]
-                    );
-
+                    $has_icon = true;
                 }
 
-                // NUMBER
-                elseif ( $item['icon_type'] === 'number' && ! empty( $item['fea_list_number_title'] ) ) {
-
-                    echo '<span class="eel-fea-list-number">'
-                        . esc_html( $item['fea_list_number_title'] ) .
-                    '</span>';
-
+                // check ICON
+                elseif (
+                    $item['icon_type'] === 'icon' &&
+                    ! empty($item['fea_list_icon']) &&
+                    ! empty($item['fea_list_icon']['value'])
+                ) {
+                    $has_icon = true;
                 }
 
-                echo '</div>'; // .eel-fea-list-icon end
-
-
-            /* ------------------------------------
-                    TEXT CONTENT WRAPPER
-            ------------------------------------- */
-
-            if ( ! empty($item['fea_list_title']) || ! empty($item['fea_list_desc']) ) {
-
-                echo '<div class="eel-fea-list-info">';
-
-                // Title
-                if ( ! empty( $item['fea_list_title'] ) ) {
-                    printf( '<%1$s class="eel-fea-list-title">%2$s</%1$s>', esc_attr($title_tag), wp_kses_post($item['fea_list_title']) );
+                // check NUMBER (0 allow )
+                elseif (
+                    $item['icon_type'] === 'number' &&
+                    isset($item['fea_list_number_title']) &&
+                    $item['fea_list_number_title'] !== ''
+                ) {
+                    $has_icon = true;
                 }
 
-                // Description
-                if ( ! empty( $item['fea_list_desc'] ) ) {
-                    echo '<p class="eel-fea-list-desc">' . esc_html($item['fea_list_desc']) . '</p>';
+                if ($has_icon) {
+
+                $classes = [
+                        'eel-fea-list-icon',
+                        'eel-fea-list-type-' . $item['icon_type'],
+                    ];
+
+                    echo '<div class="' . esc_attr( implode( ' ', $classes ) ) . '">';
+
+                    // IMAGE
+                    if (
+                        $item['icon_type'] === 'image' &&
+                        ! empty( $item['fea_list_img']['url'] )
+                    ) {
+
+                        $alt = ! empty( $item['fea_list_img']['alt'] )
+                            ? $item['fea_list_img']['alt']
+                            : $item['fea_list_title'];
+
+                        echo '<img 
+                            src="' . esc_url( $item['fea_list_img']['url'] ) . '" 
+                            alt="' . esc_attr( $alt ) . '" 
+                            class="eel-fea-list-img"
+                        >';
+                    }
+                    // ICON
+                    elseif ( $item['icon_type'] === 'icon' && ! empty( $item['fea_list_icon']['value'] ) ) {
+
+                        \Elementor\Icons_Manager::render_icon(
+                            $item['fea_list_icon'],
+                            [ 'aria-hidden' => 'true' ]
+                        );
+
+                    }
+
+                    // NUMBER
+                    elseif ( $item['icon_type'] === 'number' && ! empty( $item['fea_list_number_title'] ) ) {
+
+                        echo '<span class="eel-fea-list-number">'
+                            . esc_html( $item['fea_list_number_title'] ) .
+                        '</span>';
+
+                    }
+
+                    echo '</div>'; // .eel-fea-list-icon end
                 }
 
-                echo '</div>'; // info end
-            }
+                /* ------------------------------------
+                        TEXT CONTENT WRAPPER
+                ------------------------------------- */
+
+                if ( ! empty($item['fea_list_title']) || ! empty($item['fea_list_desc']) ) {
+
+                    echo '<div class="eel-fea-list-info">';
+
+                    // Title
+                    if ( ! empty( $item['fea_list_title'] ) ) {
+                        printf( '<%1$s class="eel-fea-list-title">%2$s</%1$s>', esc_attr($title_tag), wp_kses_post($item['fea_list_title']) );
+                    }
+
+                    // Description
+                    if ( ! empty( $item['fea_list_desc'] ) ) {
+                        echo '<p class="eel-fea-list-desc">' . esc_html($item['fea_list_desc']) . '</p>';
+                    }
+
+                    echo '</div>'; // info end
+                }
 
             echo '</div>'; // single item end
         }

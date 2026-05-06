@@ -509,9 +509,6 @@ ul.eel-nav-menu .menu-item-has-children a:hover::before{
     .eel-pointer__double-line .menu-item.parent a.eel-menu-item::before, .eel-pointer__double-line .menu-item.parent a.eel-menu-item::after, .eel-pointer__underline .menu-item.parent a.eel-menu-item::before, .eel-pointer__underline .menu-item.parent a.eel-menu-item::after, .eel-pointer__overline .menu-item.parent a.eel-menu-item::before, .eel-pointer__overline .menu-item.parent a.eel-menu-item::after{
         display: none !important;
     }
-    .sub-menu li.menu-item:first-child{
-        border: none !important;
-    }
     .eel-nav-menu .eel-layout-horizontal li+li{
         border-top: 1px solid #f0f0f0;
         margin-top: 0px !important;
@@ -715,6 +712,7 @@ body.logged-in{
     width: auto;
     font-size: 20px;
     line-height: 104%;
+    color: #0a0a0a;
 }
 
 .sidebar-on-mobile li+li a {
