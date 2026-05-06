@@ -30,10 +30,118 @@ class StarterTemplates {
         this.initTypeFilter();
         this.initPreviewModal();
         this.initSync();
+        this.initPluginActivateBtns();
+        this.initThemeActivateBtns();
+        this.initProLockModal();
 
         this.cacheItems();
         this.applyFilters();
         this.initInfiniteScroll();
+    }
+
+    initPluginActivateBtns() {
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.easyel-plugin-activate-btn');
+            if (!btn) return;
+
+            e.preventDefault();
+
+            const item = btn.closest('.easyel-plugin-item');
+            if (!item) return;
+
+            const slug        = item.getAttribute('data-slug');
+            const source      = item.getAttribute('data-source');
+            const isInstalled = item.getAttribute('data-installed') === 'true';
+
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.classList.add('is-loading');
+            btn.textContent = isInstalled ? 'Activating…' : 'Installing…';
+
+            try {
+                if (!isInstalled) {
+                    await this.installPlugin(slug, source);
+                    item.setAttribute('data-installed', 'true');
+                    btn.textContent = 'Activating…';
+                }
+                await this.activatePlugin(slug);
+
+                item.setAttribute('data-active', 'true');
+                const statusEl = item.querySelector('.easyel-importer-step-status');
+                if (statusEl) {
+                    statusEl.classList.remove('inactive');
+                    statusEl.classList.add('active');
+                    statusEl.textContent = 'Active';
+                }
+                btn.remove();
+
+                this.refreshActivationWarning();
+            } catch (err) {
+                console.error(`Failed to install/activate ${slug}:`, err);
+                btn.disabled = false;
+                btn.classList.remove('is-loading');
+                btn.textContent = originalText;
+                alert('Error: ' + err.message);
+            }
+        });
+    }
+
+    initThemeActivateBtns() {
+        document.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.easyel-theme-activate-btn');
+            if (!btn) return;
+
+            e.preventDefault();
+
+            const item = btn.closest('.easyel-theme-item');
+            if (!item) return;
+
+            const slug        = item.getAttribute('data-slug');
+            const source      = item.getAttribute('data-source');
+            const isInstalled = item.getAttribute('data-installed') === 'true';
+
+            const originalText = btn.textContent;
+            btn.disabled = true;
+            btn.classList.add('is-loading');
+            btn.textContent = isInstalled ? 'Activating…' : 'Installing…';
+
+            try {
+                if (!isInstalled) {
+                    await this.installTheme(slug, source);
+                    item.setAttribute('data-installed', 'true');
+                    btn.textContent = 'Activating…';
+                }
+                await this.activateTheme(slug);
+
+                item.setAttribute('data-active', 'true');
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                if (checkbox) {
+                    checkbox.checked = true;
+                    checkbox.setAttribute('data-installed', 'true');
+                }
+                const statusEl = item.querySelector('.easyel-importer-step-status');
+                if (statusEl) {
+                    statusEl.classList.remove('inactive');
+                    statusEl.classList.add('active');
+                    statusEl.textContent = 'Active';
+                }
+                btn.remove();
+            } catch (err) {
+                console.error(`Failed to install/activate theme ${slug}:`, err);
+                btn.disabled = false;
+                btn.classList.remove('is-loading');
+                btn.textContent = originalText;
+                alert('Error: ' + err.message);
+            }
+        });
+    }
+
+    refreshActivationWarning() {
+        const anyInactive = document.querySelector('.easyel-plugin-item[data-active="false"]');
+        const warning = document.querySelector('.easyel-importer-step-checkbox-warning');
+        if (!anyInactive && warning) {
+            warning.style.display = 'none';
+        }
     }
 
     cacheItems() {
@@ -242,6 +350,13 @@ class StarterTemplates {
 
         if (importCta) {
             importCta.addEventListener('click', () => {
+                if (this.previewTemplate.isPro && !this.canImportPro()) {
+                    modal.style.display = 'none';
+                    hideLoader();
+                    iframe.src = 'about:blank';
+                    this.showProLockModal();
+                    return;
+                }
                 modal.style.display = 'none';
                 iframe.src = 'about:blank';
                 if (this.previewTemplate) {
@@ -250,6 +365,55 @@ class StarterTemplates {
                 this.showModal();
             });
         }
+    }
+
+    canImportPro() {
+        const cfg = easyElementsStarterTemplatesajax || {};
+        return Boolean(cfg.hasPro) && Boolean(cfg.licenseValid);
+    }
+
+    initProLockModal() {
+        const modal = document.getElementById('easyel-pro-lock-modal');
+        if (!modal) return;
+        const close = () => { modal.style.display = 'none'; };
+        const closer = modal.querySelector('.easyel-pro-lock-closer');
+        const overlay = modal.querySelector('.easyel-pro-lock-overlay');
+        if (closer) closer.addEventListener('click', close);
+        if (overlay) overlay.addEventListener('click', close);
+    }
+
+    showProLockModal() {
+        const modal = document.getElementById('easyel-pro-lock-modal');
+        if (!modal) return;
+        const cfg = easyElementsStarterTemplatesajax || {};
+        const i18n = cfg.i18n || {};
+        const cta = modal.querySelector('.easyel-pro-lock-cta');
+        const ctaText = modal.querySelector('.easyel-pro-lock-cta-text');
+        const ctaIcon = modal.querySelector('.easyel-pro-lock-cta .dashicons');
+
+        if (cta && ctaText) {
+            if (!cfg.hasPro) {
+                cta.href = cfg.proUpgradeUrl || '#';
+                cta.target = '_blank';
+                cta.rel = 'noopener noreferrer';
+                ctaText.textContent = i18n.upgradeBtn || 'Upgrade to Pro';
+                if (ctaIcon) {
+                    ctaIcon.classList.remove('dashicons-admin-network');
+                    ctaIcon.classList.add('dashicons-star-filled');
+                }
+            } else {
+                cta.href = cfg.licenseActivateUrl || '#';
+                cta.target = '_self';
+                cta.removeAttribute('rel');
+                ctaText.textContent = i18n.activateLicenseBtn || 'Activate License';
+                if (ctaIcon) {
+                    ctaIcon.classList.remove('dashicons-star-filled');
+                    ctaIcon.classList.add('dashicons-admin-network');
+                }
+            }
+        }
+
+        modal.style.display = 'flex';
     }
 
     initSync() {

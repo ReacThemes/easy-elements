@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, elementor addons, page buil
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,12 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.4.3 – 05/03/26 =
+* Added: Starter Templates import require plugin installing button added.
+* Fixed: Starter Templates bug fixes.
+* Fixed: Starter template form plugin json import issue fixes.
+
 
 = 1.4.2 – 04/29/26 =
 

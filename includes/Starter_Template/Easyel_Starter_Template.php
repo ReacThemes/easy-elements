@@ -47,7 +47,39 @@ class Easyel_Starter_Template {
 		);
 	}
 
-	public static function templates_css() {
+	public function get_license_info() {
+		$has_pro        = class_exists( 'Easy_Elements_Pro' );
+		$license_status = 'invalid';
+
+		if ( $has_pro ) {
+			$pro_version = function_exists( 'easyel_get_pro_clean_version' ) ? easyel_get_pro_clean_version() : '';
+
+			if ( $pro_version && version_compare( $pro_version, '1.0.8', '>=' ) ) {
+				if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) ) {
+					$manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
+					if ( method_exists( $manager, 'check_license_validity' ) ) {
+						$license_status = $manager->check_license_validity();
+					}
+				}
+			} else {
+				if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
+					$license_manager = new \Easyel_License_Manager();
+					if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
+						$license_status = $license_manager->check_license_validity();
+					}
+				}
+			}
+		}
+
+		return array(
+			'has_pro'              => $has_pro,
+			'license_status'       => $license_status,
+			'pro_upgrade_url'      => 'https://wpeasyelements.com/pricing/',
+			'license_activate_url' => admin_url( 'admin.php?page=easy-elements-dashboard#activate_license' ),
+		);
+	}
+
+	public function templates_css() {
 		$screen = get_current_screen();
 
 		if($screen->id !== 'easy-elements_page_starter-templates-dashboard') {
@@ -89,10 +121,22 @@ class Easyel_Starter_Template {
 			$js_ver,
 			true
 		);
+		$license_info = $this->get_license_info();
+
 		wp_localize_script('easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', [
-			'previewBaseUrl' => "https://wpeasyelements.com/demotemplate/", 
-			'ajaxUrl' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('easyel_starter_templates_nonce'),
+			'previewBaseUrl'     => "https://wpeasyelements.com/demotemplate/",
+			'ajaxUrl'            => admin_url('admin-ajax.php'),
+			'nonce'              => wp_create_nonce('easyel_starter_templates_nonce'),
+			'hasPro'             => $license_info['has_pro'],
+			'licenseValid'       => 'valid' === $license_info['license_status'],
+			'proUpgradeUrl'      => $license_info['pro_upgrade_url'],
+			'licenseActivateUrl' => $license_info['license_activate_url'],
+			'i18n'               => [
+				'unlockTitle'        => __( 'Unlock Premium Templates', 'easy-elements' ),
+				'unlockText'         => __( 'This is a premium template. Upgrade to Pro to import and use all premium templates instantly.', 'easy-elements' ),
+				'upgradeBtn'         => __( 'Upgrade to Pro', 'easy-elements' ),
+				'activateLicenseBtn' => __( 'Activate License', 'easy-elements' ),
+			],
 		]);
 	}
 
@@ -195,8 +239,9 @@ class Easyel_Starter_Template {
 				'required' 	=> true,
 			),
 			array(
-				'name' 		=> 'MetForm',
-				'slug' 		=> 'metform',
+				'name' 		=> 'BoldForm Lite',
+				'slug' 		=> 'boldform-lite',
+				'source' 	=> 'https://themewant.com/products/plugins/boldform-lite.zip',
 				'required' 	=> true,
 			),
 			array(
@@ -508,6 +553,7 @@ class Easyel_Starter_Template {
 															<span class="easyel-importer-step-status active"><?php echo esc_html__( 'Active', 'easy-elements' ); ?></span>
 														<?php else : ?>
 															<span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Inactive', 'easy-elements' ); ?></span>
+															<button type="button" class="easyel-plugin-activate-btn"><?php echo esc_html__( 'Activate', 'easy-elements' ); ?></button>
 														<?php endif; ?>
 													</li>
 													<?php
@@ -532,13 +578,14 @@ class Easyel_Starter_Template {
                                         $is_theme_installed = $theme_obj->exists();
 										?>
 										<ul class="easyel-importer-step-item-list">
-											<li>
+											<li class="easyel-theme-item" data-slug="<?php echo esc_attr( $this->recommeneded_theme['slug'] ); ?>" data-source="<?php echo esc_attr( $this->recommeneded_theme['source'] ); ?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" data-active="<?php echo $is_theme_active ? 'true' : 'false'; ?>">
 												<input type="checkbox" name="recommened-theme" value="<?php echo esc_attr( $this->recommeneded_theme['slug'] )?>" data-source="<?php echo esc_attr($this->recommeneded_theme['source']); ?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" <?php checked( $is_theme_active ); ?>>
 												<?php echo esc_html( $this->recommeneded_theme['name'] ); ?>
                                                 <?php if ( $is_theme_active ) : ?>
 												    <span class="easyel-importer-step-status active"><?php echo esc_html__( 'Active', 'easy-elements' ); ?></span>
                                                 <?php else : ?>
                                                     <span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Inactive', 'easy-elements' ); ?></span>
+                                                    <button type="button" class="easyel-theme-activate-btn"><?php echo esc_html__( 'Activate', 'easy-elements' ); ?></button>
                                                 <?php endif; ?>
 											</li>
 										</ul>
@@ -621,6 +668,23 @@ class Easyel_Starter_Template {
 								</a>
 							</div>
 						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Pro Lock Modal -->
+			<div id="easyel-pro-lock-modal" role="dialog" aria-modal="true" aria-labelledby="easyel-pro-lock-title" style="display:none;">
+				<div class="easyel-pro-lock-overlay"></div>
+				<div class="easyel-pro-lock-body">
+					<button type="button" class="easyel-pro-lock-closer" aria-label="<?php echo esc_attr__( 'Close', 'easy-elements' ); ?>"><span class="dashicons dashicons-no-alt"></span></button>
+					<div class="easyel-pro-lock-content">
+						<span class="easyel-pro-lock-icon dashicons dashicons-lock" aria-hidden="true"></span>
+						<h2 class="easyel-pro-lock-title" id="easyel-pro-lock-title"><?php echo esc_html__( 'Unlock Premium Templates', 'easy-elements' ); ?></h2>
+						<p class="easyel-pro-lock-text"><?php echo esc_html__( 'This is a premium template. Upgrade to Pro to import and use all premium templates instantly.', 'easy-elements' ); ?></p>
+						<a href="#" class="easyel-pro-lock-cta">
+							<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
+							<span class="easyel-pro-lock-cta-text"><?php echo esc_html__( 'Upgrade to Pro', 'easy-elements' ); ?></span>
+						</a>
 					</div>
 				</div>
 			</div>
@@ -1183,21 +1247,55 @@ class Easyel_Starter_Template {
     }
 
 	// Import form
-    public function process_form_import($file) {
+    public function process_form_import( $url ) {
 
-		if($file === false) {
-			return;
+		if ( empty( $url ) ) {
+			return false;
 		}
-        $content = file_get_contents($file);
-        $forms = json_decode($content, true);
 
-		if ( ! is_array($forms) ) {
-            return;
-        }
+		if ( ! class_exists( 'BoldForm_Lite_Activator' ) ) {
+			return false;
+		}
 
-        foreach ($forms as $option_name => $option_value) {
-            update_option($option_name, $option_value);
-        }
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+
+		$tmp_file = download_url( $url );
+		if ( is_wp_error( $tmp_file ) ) {
+			return false;
+		}
+
+		$content = file_get_contents( $tmp_file );
+		wp_delete_file( $tmp_file );
+
+		if ( empty( $content ) ) {
+			return false;
+		}
+
+		$data = json_decode( $content, true );
+
+		if ( ! is_array( $data ) || empty( $data['plugin'] ) || 'boldform-lite' !== $data['plugin'] ) {
+			return false;
+		}
+
+		\BoldForm_Lite_Activator::activate();
+
+		if ( ! class_exists( 'BoldForm_Lite' ) || ! class_exists( 'BoldForm_Lite_Export_Import' ) ) {
+			return false;
+		}
+
+		$export_import = \BoldForm_Lite::get_instance()->get_export_import();
+
+		if ( ! $export_import instanceof \BoldForm_Lite_Export_Import ) {
+			return false;
+		}
+
+		try {
+			$method = new \ReflectionMethod( $export_import, 'import_data' );
+			$method->setAccessible( true );
+			$method->invoke( $export_import, $data );
+		} catch ( \ReflectionException $e ) {
+			return false;
+		}
 
 		return true;
     }
