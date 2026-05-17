@@ -1554,6 +1554,16 @@ class Admin_Settings {
                 'group'       => 'WooCommerce Widgets',
                 'tab'         => 'widget',
             ],
+            'product_category_tab' => [
+                'icon'        => 'easyelIcon-process-grid',
+                'title'       => 'Product Category Tab',
+                'description' => 'Tabbed WooCommerce categories with a banner and product cards per tab.',
+                'demo_url'    => 'https://wpeasyelements.com/product-category-tab/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/product-category-tab/',
+                'is_pro'      => true,
+                'group'       => 'WooCommerce Widgets',
+                'tab'         => 'widget',
+            ],
             'product_collections' => [
                 'icon'        => 'easyelIcon-process-grid',
                 'title'       => 'Product Collection',
