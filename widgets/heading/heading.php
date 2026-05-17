@@ -1300,6 +1300,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 		        'name'     => 'water_mark_typography',
 		        'label'    => esc_html__('Typography', 'easy-elements'),
 		        'selector' => '{{WRAPPER}} .eel-watermark',
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
 		        'exclude'  => ['font_size'],
 		    ]
 		);

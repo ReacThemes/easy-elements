@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$skin4_hover_overlay = $settings['skin4_hover_overlay'] ?? 'overlay1';
+$easyel_skin4_hover_overlay = $settings['skin4_hover_overlay'] ?? 'overlay1';
 ?>
 <div class="grid-item">
 	<div class="ee--team-img">
@@ -34,7 +34,7 @@ $skin4_hover_overlay = $settings['skin4_hover_overlay'] ?? 'overlay1';
 			</a>
 		<?php endif; ?>
 
-		<div class="eel-team-hover-content <?php echo esc_attr( $skin4_hover_overlay ); ?>">
+		<div class="eel-team-hover-content <?php echo esc_attr( $easyel_skin4_hover_overlay ); ?>">
 			<div class="eel-name-deg-wrap">
 				<?php if ( ! empty( $name ) ) :
 					echo wp_kses_post( $name );
