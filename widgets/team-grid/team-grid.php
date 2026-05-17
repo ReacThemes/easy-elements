@@ -1323,6 +1323,52 @@ $this->end_controls_section();
                 ]
             );
 
+            // Normal Box Shadow
+            $this->add_group_control(
+                \Elementor\Group_Control_Box_Shadow::get_type(),
+                [
+                    'name' => 'item_box_shadow',
+                    'label' => esc_html__( 'Box Shadow', 'easy-elements' ),
+                    'selector' => '{{WRAPPER}} .eel-team-grid-social ul li a',
+                    'condition' => [
+                        'enable_multiple_shadow!' => 'yes',
+                    ],
+                ]
+            );
+
+            // Multiple Shadow Switcher
+            $this->add_control(
+                'enable_multiple_shadow',
+                [
+                    'label' => esc_html__( 'Enable Multiple Shadow', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::SWITCHER,
+                    'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                    'label_off' => esc_html__( 'No', 'easy-elements' ),
+                    'return_value' => 'yes',
+                    'default' => '',
+                ]
+            );
+
+            // Multiple Shadow Control
+            $this->add_control(
+                'multiple_box_shadow',
+                [
+                    'label' => esc_html__( 'Multiple Box Shadow', 'easy-elements' ),
+                    'type' => \Elementor\Controls_Manager::TEXTAREA,
+                    'rows' => 4,
+                    'default' => '',
+                    'label_block' => true,
+                    'selectors' => [
+                        '{{WRAPPER}} .eel-team-grid-social ul li a' => 'box-shadow: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'enable_multiple_shadow' => 'yes',
+                    ],
+                ]
+            );
+
+
+
         $this->end_controls_section();
         
         // Popup
