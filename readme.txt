@@ -2,9 +2,9 @@
 Contributors: themewant
 Tags: elementor, elementor widgets, custom elements, elementor addons, page builder
 Requires at least: 6.3
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -226,6 +226,11 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.4.6 – 05/19/26 =
+* Tested: WordPress 7.0 compatable.
+* Improved: Admin feature improvements.
+
 
 = 1.4.5 – 05/17/26 =
 * Added: New Team Grid layout added.

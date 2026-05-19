@@ -15,7 +15,6 @@ class Easyel_Starter_Template {
 		add_action( 'admin_enqueue_scripts', array( $this, 'templates_css' ) );
 		add_action( 'in_admin_header', array( $this, 'suppress_admin_notices' ), 1 );
 		add_filter( 'admin_body_class', array( $this, 'add_body_class' ) );
-		add_action( 'admin_head', array( $this, 'fullscreen_head_style' ) );
 
 		$this->required_plugins = $this->required_plugins();
 		$this->recommeneded_theme = $this->recommeneded_theme();
@@ -39,22 +38,27 @@ class Easyel_Starter_Template {
 	}
 
 	public function add_body_class( $classes ) {
-		if ( $this->is_starter_screen() ) {
+		if ( $this->is_starter_screen() && $this->is_elementor_active() ) {
 			$classes .= ' easyel-starter-fullscreen';
 		}
 		return $classes;
 	}
 
-	public function fullscreen_head_style() {
-		if ( ! $this->is_starter_screen() ) {
-			return;
-		}
-		echo '<style>html.wp-toolbar{padding-top:0 !important;}</style>';
-	}
-
 	private function is_starter_screen() {
 		$screen = get_current_screen();
 		return $screen && 'easy-elements_page_starter-templates-dashboard' === $screen->id;
+	}
+
+	private function is_elementor_active() {
+		if ( did_action( 'elementor/loaded' ) ) {
+			return true;
+		}
+
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		return is_plugin_active( 'elementor/elementor.php' );
 	}
 
 	/**
@@ -77,38 +81,10 @@ class Easyel_Starter_Template {
 			'starter-templates-dashboard',
 			array( $this, 'templates_page_html' )
 		);
-	}
 
-	public function get_license_info() {
-		$has_pro        = class_exists( 'Easy_Elements_Pro' );
-		$license_status = 'invalid';
-
-		if ( $has_pro ) {
-			$pro_version = function_exists( 'easyel_get_pro_clean_version' ) ? easyel_get_pro_clean_version() : '';
-
-			if ( $pro_version && version_compare( $pro_version, '1.0.8', '>=' ) ) {
-				if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) ) {
-					$manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
-					if ( method_exists( $manager, 'check_license_validity' ) ) {
-						$license_status = $manager->check_license_validity();
-					}
-				}
-			} else {
-				if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
-					$license_manager = new \Easyel_License_Manager();
-					if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
-						$license_status = $license_manager->check_license_validity();
-					}
-				}
-			}
+		if ( ! $this->is_elementor_active() ) {
+			remove_submenu_page( 'easy-elements-dashboard', 'starter-templates-dashboard' );
 		}
-
-		return array(
-			'has_pro'              => $has_pro,
-			'license_status'       => $license_status,
-			'pro_upgrade_url'      => 'https://wpeasyelements.com/pricing/',
-			'license_activate_url' => admin_url( 'admin.php?page=easy-elements-dashboard#activate_license' ),
-		);
 	}
 
 	public function templates_css() {
@@ -119,9 +95,7 @@ class Easyel_Starter_Template {
 		}
 
 		$css_path = EASYELEMENTS_DIR_PATH . 'includes/Starter_Template/assets/css/starter-templates.css';
-		$js_path  = EASYELEMENTS_DIR_PATH . 'includes/Starter_Template/assets/js/starter-templates.js';
 		$css_ver  = file_exists( $css_path ) ? filemtime( $css_path ) : EASYELEMENTS_VER;
-		$js_ver   = file_exists( $js_path ) ? filemtime( $js_path ) : EASYELEMENTS_VER;
 
 		wp_enqueue_style(
 			'easy-elements-starter-templates-css',
@@ -129,6 +103,15 @@ class Easyel_Starter_Template {
 			[],
 			$css_ver
 		);
+
+		// Library JS only matters when Elementor is active; the notice page
+		// is static and doesn't need it.
+		if ( ! $this->is_elementor_active() ) {
+			return;
+		}
+
+		$js_path = EASYELEMENTS_DIR_PATH . 'includes/Starter_Template/assets/js/starter-templates.js';
+		$js_ver  = file_exists( $js_path ) ? filemtime( $js_path ) : EASYELEMENTS_VER;
 
 		wp_enqueue_script(
 			'easy-elements-starter-templates-isotope-js',
@@ -153,23 +136,27 @@ class Easyel_Starter_Template {
 			$js_ver,
 			true
 		);
-		$license_info = $this->get_license_info();
-
-		wp_localize_script('easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', [
-			'previewBaseUrl'     => "https://wpeasyelements.com/demotemplate/",
-			'ajaxUrl'            => admin_url('admin-ajax.php'),
-			'nonce'              => wp_create_nonce('easyel_starter_templates_nonce'),
-			'hasPro'             => $license_info['has_pro'],
-			'licenseValid'       => 'valid' === $license_info['license_status'],
-			'proUpgradeUrl'      => $license_info['pro_upgrade_url'],
-			'licenseActivateUrl' => $license_info['license_activate_url'],
-			'i18n'               => [
-				'unlockTitle'        => __( 'Unlock Premium Templates', 'easy-elements' ),
-				'unlockText'         => __( 'This is a premium template. Upgrade to Pro to import and use all premium templates instantly.', 'easy-elements' ),
-				'upgradeBtn'         => __( 'Upgrade to Pro', 'easy-elements' ),
-				'activateLicenseBtn' => __( 'Activate License', 'easy-elements' ),
+		$js_config = [
+			'previewBaseUrl' => 'https://wpeasyelements.com/demotemplate/',
+			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
+			'nonce'          => wp_create_nonce( 'easyel_starter_templates_nonce' ),
+			// Default to false. Premium templates are listed in the free plugin
+			// as a preview of what the companion Pro plugin offers; the actual
+			// import handler lives in Pro and flips this flag via filter.
+			'canImportPro'   => false,
+			'proCta'         => [
+				'title'    => __( 'Premium Template', 'easy-elements' ),
+				'message'  => __( 'This template is part of the Easy Elements Pro plugin. Get Pro to import and use all premium templates.', 'easy-elements' ),
+				'btnText'  => __( 'Get Easy Elements Pro', 'easy-elements' ),
+				'btnUrl'   => 'https://wpeasyelements.com/pricing/',
+				'btnBlank' => true,
 			],
-		]);
+		];
+
+		// Extensions (e.g. the Pro plugin) can swap or extend these keys.
+		$js_config = (array) apply_filters( 'easyel_starter_templates_js_config', $js_config );
+
+		wp_localize_script( 'easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', $js_config );
 	}
 
 	public function import_files() {
@@ -178,7 +165,9 @@ class Easyel_Starter_Template {
 
 	public function get_all() {
 		$payload = $this->get_cached_payload();
-		return $payload['templates'];
+		$all     = is_array( $payload['templates'] ) ? $payload['templates'] : array();
+
+		return apply_filters( 'easyel_starter_templates', $all );
 	}
 
 	public function get_category_tree() {
@@ -490,8 +479,80 @@ class Easyel_Starter_Template {
         }
     }
 
+	/**
+	 * Rendered in place of the Starter Templates library when the Elementor
+	 * plugin is not installed/activated. Replaces WordPress's default
+	 * "Sorry, you are not allowed to access this page." with a friendly,
+	 * actionable notice that mirrors the Animation Addons style.
+	 */
+	private function render_elementor_required_page() {
+		$elementor_file = 'elementor/elementor.php';
+		$is_installed   = file_exists( WP_PLUGIN_DIR . '/' . $elementor_file );
+
+		if ( $is_installed ) {
+			$action_url = wp_nonce_url(
+				self_admin_url( 'plugins.php?action=activate&plugin=' . $elementor_file ),
+				'activate-plugin_' . $elementor_file
+			);
+			$button_label = esc_html__( 'Activate', 'easy-elements' );
+		} else {
+			$action_url = wp_nonce_url(
+				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
+				'install-plugin_elementor'
+			);
+			$button_label = esc_html__( 'Install Elementor', 'easy-elements' );
+		}
+
+		$dashboard_url = admin_url( 'admin.php?page=easy-elements-dashboard' );
+		?>
+		<div class="wrap easyel-elementor-required-wrap">
+			<div class="easyel-elementor-required-notice" role="alert">
+				<span class="easyel-elementor-required-notice__icon" aria-hidden="true">!</span>
+				<div class="easyel-elementor-required-notice__text">
+					<?php
+					printf(
+						/* translators: 1: Plugin feature name, 2: Required plugin name */
+						esc_html__( '%1$s requires %2$s plugin to be installed and activated.', 'easy-elements' ),
+						'<strong>' . esc_html__( 'Easy Elements Starter Templates', 'easy-elements' ) . '</strong>',
+						'<strong>' . esc_html__( 'Elementor', 'easy-elements' ) . '</strong>'
+					);
+					?>
+				</div>
+				<a href="<?php echo esc_url( $action_url ); ?>" class="easyel-elementor-required-notice__button">
+					<span class="dashicons dashicons-admin-network" aria-hidden="true"></span>
+					<?php echo esc_html( $button_label ); ?>
+				</a>
+			</div>
+
+			<div class="easyel-elementor-required-body">
+				<h2><?php esc_html_e( 'Elementor is required for Starter Templates', 'easy-elements' ); ?></h2>
+				<p>
+					<?php esc_html_e( 'The Easy Elements Starter Templates library lets you import full ready-made websites in one click. To browse and import any template, you need the Elementor plugin installed and activated first.', 'easy-elements' ); ?>
+				</p>
+				<p>
+					<?php
+					if ( $is_installed ) {
+						esc_html_e( 'Elementor is already installed — just activate it using the button above to continue.', 'easy-elements' );
+					} else {
+						esc_html_e( 'Click "Install Elementor" above to install the free Elementor plugin from WordPress.org.', 'easy-elements' );
+					}
+					?>
+				</p>
+				<a href="<?php echo esc_url( $dashboard_url ); ?>" class="easyel-back-link">
+					&larr; <?php esc_html_e( 'Back to Easy Elements Dashboard', 'easy-elements' ); ?>
+				</a>
+			</div>
+		</div>
+		<?php
+	}
+
 	// Starter Templates Page HTML
 	public function templates_page_html() {
+
+		if ( ! $this->is_elementor_active() ) {
+			$this->render_elementor_required_page();
+			return;
+		}
 
 		$templates = $this->import_files();
 
@@ -502,36 +563,6 @@ class Easyel_Starter_Template {
 		$category_tree = $this->get_category_tree();
 	
 		$is_activated_plugins = true;
-
-		$license_status = 'invalid';
-
-		$pro_version = easyel_get_pro_clean_version();
-
-		if (
-			$pro_version &&
-			version_compare( $pro_version, '1.0.8', '>=' )
-		) {
-
-			if (
-				did_action( 'plugins_loaded' ) &&
-				class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) 
-			) {
-				$manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
-
-				if ( method_exists( $manager, 'check_license_validity' ) ) {
-					$license_status = $manager->check_license_validity();
-				}
-			}
-                            
-        } else {
-			if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
-				$license_manager = new \Easyel_License_Manager();
-
-				if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
-					$license_status = $license_manager->check_license_validity();
-				}
-			} 
-		}
 
 		$dashboard_url = admin_url( 'admin.php?page=easy-elements-dashboard' );
 		?>
@@ -676,25 +707,15 @@ class Easyel_Starter_Template {
 						$import_file_form_url = $template['import_file_form_url'];
 						$template_cats = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
-						$is_pro = $template['is_pro'];
-
-						$pro_class = ( $is_pro == true ) ? 'easyel-pro-feature' : '';
-
-						if( !class_exists( 'Easy_Elements_Pro' ) ) {
-							$pro_url = 'https://wpeasyelements.com/pricing/';
-							$pro_text = 'Upgrade to pro';
-						}
-						elseif( class_exists( 'Easy_Elements_Pro' ) && $license_status == 'invalid' ) {
-							$pro_url  = admin_url( 'admin.php?page=easy-elements-dashboard#activate_license' );
-							$pro_text = 'Activate License';
-						}
-
-
+						$is_pro = ! empty( $template['is_pro'] );
 						?>
-						<div class="easyel-item <?php echo esc_attr( $pro_class ); ?>" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo $is_pro ? 'pro' : 'free'; ?>">
+						<div class="easyel-item" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo $is_pro ? 'pro' : 'free'; ?>">
 							<div class="easyel-card">
 								<div class="easyel-thumb">
 									<img src="<?php echo esc_url($thumb_url) ?>" class="easyel-thumbnail"/>
+									<?php if ( $is_pro ) : ?>
+										<span class="easyel-badge easyel-badge-pro"><?php echo esc_html__( 'PRO', 'easy-elements' ); ?></span>
+									<?php endif; ?>
 									<button class="easyel-fav-btn" data-template-name="<?php echo esc_attr( $title ) ?>" title="<?php echo esc_attr__( 'Add to Favourites', 'easy-elements' ); ?>">
 										<span class="dashicons dashicons-heart"></span>
 									</button>
@@ -711,12 +732,14 @@ class Easyel_Starter_Template {
 												data-default-homepage="<?php echo esc_attr( $default_homepage ) ?>">
 												<span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?>
 											</button>
-											<?php
-												if( ! $is_pro  || ( $is_pro && $license_status === 'valid' ) ) { ?>
-													<a href="#" data-import-file-url="<?php echo esc_url( $import_file_url )?>" data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>" data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>" data-import-file-form-url="<?php echo esc_url( $import_file_form_url )?>" data-default-homepage="<?php echo esc_attr( $default_homepage )?>" class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
-											<?php } else { ?>
-											<a href="<?php echo esc_url( $pro_url )?>" class="easyel-invalid-license" target="_blank"><span class="dashicons dashicons-download"></span> <?php echo esc_html( $pro_text ); ?></a>
-											<?php } ?>
+											<a href="#"
+												data-import-file-url="<?php echo esc_url( $import_file_url )?>"
+												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>"
+												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>"
+												data-import-file-form-url="<?php echo esc_url( $import_file_form_url )?>"
+												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
+												data-default-homepage="<?php echo esc_attr( $default_homepage )?>"
+												class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
 										</div>
 									</div>
 								</div>
@@ -770,7 +793,7 @@ class Easyel_Starter_Template {
 
 												foreach ( $this->required_plugins as $plugin ) {
 
-                                                    // Find the plugin file based on the slug (folder name)
+                                                   
                                                     $plugin_file = '';
                                                     $is_active = false;
                                                     
@@ -781,7 +804,7 @@ class Easyel_Starter_Template {
                                                         }
                                                     }
                                                     
-                                                    // Fallback for plugins in the root directory or if slug matches filename
+
                                                     if ( empty( $plugin_file ) && isset( $all_plugins[ $plugin['slug'] . '.php' ] ) ) {
                                                         $plugin_file = $plugin['slug'] . '.php';
                                                     }
@@ -922,18 +945,18 @@ class Easyel_Starter_Template {
 				</div>
 			</div>
 
-			<!-- Pro Lock Modal -->
+			<!-- Pro CTA Modal (marketing notice for premium templates) -->
 			<div id="easyel-pro-lock-modal" role="dialog" aria-modal="true" aria-labelledby="easyel-pro-lock-title" style="display:none;">
 				<div class="easyel-pro-lock-overlay"></div>
 				<div class="easyel-pro-lock-body">
 					<button type="button" class="easyel-pro-lock-closer" aria-label="<?php echo esc_attr__( 'Close', 'easy-elements' ); ?>"><span class="dashicons dashicons-no-alt"></span></button>
 					<div class="easyel-pro-lock-content">
-						<span class="easyel-pro-lock-icon dashicons dashicons-lock" aria-hidden="true"></span>
-						<h2 class="easyel-pro-lock-title" id="easyel-pro-lock-title"><?php echo esc_html__( 'Unlock Premium Templates', 'easy-elements' ); ?></h2>
-						<p class="easyel-pro-lock-text"><?php echo esc_html__( 'This is a premium template. Upgrade to Pro to import and use all premium templates instantly.', 'easy-elements' ); ?></p>
+						<span class="easyel-pro-lock-icon dashicons dashicons-star-filled" aria-hidden="true"></span>
+						<h2 class="easyel-pro-lock-title" id="easyel-pro-lock-title"></h2>
+						<p class="easyel-pro-lock-text"></p>
 						<a href="#" class="easyel-pro-lock-cta">
-							<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-							<span class="easyel-pro-lock-cta-text"><?php echo esc_html__( 'Upgrade to Pro', 'easy-elements' ); ?></span>
+							<span class="dashicons dashicons-external" aria-hidden="true"></span>
+							<span class="easyel-pro-lock-cta-text"></span>
 						</a>
 					</div>
 				</div>
@@ -1156,6 +1179,17 @@ class Easyel_Starter_Template {
 		$import_file_easyel_settings_url = isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_easyel_settings_url'] ) ) : '';
 		$import_file_form_url = isset( $_POST['import_file_form_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_form_url'] ) ) : '';
 		$default_homepage = isset( $_POST['default_homepage'] ) ? sanitize_text_field( wp_unslash( $_POST['default_homepage'] ) ) : '';
+		$is_pro_template = isset( $_POST['is_pro'] ) && '1' === wp_unslash( $_POST['is_pro'] );
+
+		// Free plugin only imports free templates. Extensions (e.g. the Pro
+		// plugin) filter this to allow their own imports.
+		$can_import = (bool) apply_filters( 'easyel_can_import_starter_template', ! $is_pro_template, $is_pro_template );
+		if ( ! $can_import ) {
+			wp_send_json_error( array(
+				'message'  => __( 'This template is not available for import.', 'easy-elements' ),
+				'context'  => 'pro_template',
+			) );
+		}
 
         if ( empty( $import_file_url ) ) {
             wp_send_json_error( array( 'message' => __( 'Import file URL is missing.', 'easy-elements' ) ) );
@@ -1248,7 +1282,6 @@ class Easyel_Starter_Template {
             define( 'WP_LOAD_IMPORTERS', true );
         }
 
-        // Load WordPress admin import infrastructure
         require_once ABSPATH . 'wp-admin/includes/import.php';
         if ( ! class_exists( 'WP_Importer' ) ) {
             $class_wp_importer = ABSPATH . 'wp-admin/includes/class-wp-importer.php';
@@ -1260,7 +1293,6 @@ class Easyel_Starter_Template {
         // Ensure wordpress-importer is installed
         self::install_wordpress_importer();
 
-        // Locate the installed wordpress-importer plugin directory
         $wp_importer_dir = WP_PLUGIN_DIR . '/wordpress-importer';
         if ( ! is_dir( $wp_importer_dir ) ) {
             // Fallback: scan plugin dirs for it
@@ -1285,12 +1317,11 @@ class Easyel_Starter_Template {
             require_once $wp_importer_dir . '/compat.php';
         }
 
-        // Load the php-toolkit autoloader (provides WordPress\DataLiberation\URL\WPURL etc.)
+       
         if ( ! class_exists( 'WordPress\\XML\\XMLProcessor' ) && file_exists( $wp_importer_dir . '/php-toolkit/load.php' ) ) {
             require_once $wp_importer_dir . '/php-toolkit/load.php';
         }
 
-        // Load all XML parsers
         $parsers_dir = $wp_importer_dir . '/parsers';
         if ( is_dir( $parsers_dir ) ) {
             foreach ( array(
@@ -1322,23 +1353,11 @@ class Easyel_Starter_Template {
 
 
         $importer = new \WP_Import();
-        // Disable attachment fetching to prevent Apache timeout.
-        // Starter templates use Elementor data where media URLs are embedded.
-        // Downloading 200+ remote media files over AJAX causes fatal Apache timeouts.
         $importer->fetch_attachments = false;
-        // Initialize options to prevent "Undefined array key rewrite_urls" warnings
-        // when bypassing the normal import() entry point.
+     
 		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
         $importer->options = apply_filters( 'wp_import_options', array( 'rewrite_urls' => false ) );
 
-        // -------------------------------------------------------
-        // KEY FIX: Do NOT call $importer->import() directly.
-        // That method calls import_start() which calls die() on
-        // ANY parse error — killing the entire AJAX process on
-        // Apache and causing the 500 Internal Server Error.
-        // Instead, we call parse() and process steps manually
-        // so we can handle errors gracefully.
-        // -------------------------------------------------------
 
         // 1. Parse the WXR file
         ob_start();
