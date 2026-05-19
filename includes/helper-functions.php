@@ -510,6 +510,20 @@ if ( ! function_exists( 'easyel_get_pro_clean_version' ) ) {
     }
 }
 
+if ( ! function_exists( 'easyel_get_license_status' ) ) {
+   
+    function easyel_get_license_status() {
+        return (string) apply_filters( 'easyel_license_status', 'invalid' );
+    }
+}
+
+if ( ! function_exists( 'easyel_get_license_activate_url' ) ) {
+   
+    function easyel_get_license_activate_url() {
+        return (string) apply_filters( 'easyel_license_activate_url', '' );
+    }
+}
+
 if ( ! function_exists( 'easyel_enable_svg_upload' ) ) {
     function easyel_enable_svg_upload( $mimes ) {
         $mimes['svg']  = 'image/svg+xml';

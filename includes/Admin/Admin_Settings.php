@@ -106,14 +106,20 @@ class Admin_Settings {
         $submenu[$slug][] = [ __('Widgets', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#widget' ];
         $submenu[$slug][] = [ __('All Extensions', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#extensions' ];
 
-        // Header & Footer Submenu
-        add_submenu_page(
-            'easy-elements-dashboard',
-            __('Header & Footer', 'easy-elements'),
-            __('Header & Footer', 'easy-elements'),
-            'manage_options',
-            'edit.php?post_type=ee-elementor-hf'
-        );
+        // Header & Footer Submenu — only when Elementor is active, since
+        // the ee-elementor-hf post type is Elementor-dependent.
+        if ( ! function_exists( 'is_plugin_active' ) ) {
+            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+        }
+        if ( did_action( 'elementor/loaded' ) || is_plugin_active( 'elementor/elementor.php' ) ) {
+            add_submenu_page(
+                'easy-elements-dashboard',
+                __('Header & Footer', 'easy-elements'),
+                __('Header & Footer', 'easy-elements'),
+                'manage_options',
+                'edit.php?post_type=ee-elementor-hf'
+            );
+        }
 
         // Upload Custom Fonts Submenu
         add_submenu_page(
@@ -191,42 +197,8 @@ class Admin_Settings {
 
         // Main slug
         $slug = 'easy-elements-dashboard';
-        /**
-         * ----------------------------------------
-         * Activate License
-         * ----------------------------------------
-         */
-        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) {
-            $submenu[ $slug ][] = [
-                __( 'Activate License', 'easy-elements' ),
-                'manage_options',
-                'admin.php?page=' . $slug . '#activate_license',
-            ];
-        }
 
-        $license_status = 'invalid';
-
-        $pro_version = easyel_get_pro_clean_version();
-
-        if ( $pro_version && version_compare( $pro_version, '1.0.8', '>=' ) ) {
-
-            if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) ) {
-                $manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
-                if ( method_exists( $manager, 'check_license_validity' ) ) {
-                    $license_status = $manager->check_license_validity();
-                }
-            }
-
-        } else {
-
-            if ( did_action( 'plugins_loaded' ) && class_exists( '\Easyel_License_Manager' ) ) {
-                $license_manager = new \Easyel_License_Manager();
-                if ( $license_manager && method_exists( $license_manager, 'check_license_validity' ) ) {
-                    $license_status = $license_manager->check_license_validity();
-                }
-            }
-
-        }
+        $license_status = easyel_get_license_status();
 
         if ( 'valid' !== $license_status ) {
 
@@ -457,14 +429,10 @@ class Admin_Settings {
             'extensions' => __('All Extensions', 'easy-elements'),
             'advsettings' => __('Advanced Settings', 'easy-elements'),
             'userData' => __('API Settings', 'easy-elements'),
-           
         ];
 
-        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) {
-            $easyel_tabs['activate_license'] = __('Activate License', 'easy-elements');
-        }
-
-        $easyel_tab_list = apply_filters("easyel_all_tab_list",  $easyel_tabs );
+        // Extensions (e.g. the companion Pro plugin) can append tabs here.
+        $easyel_tabs = (array) apply_filters( 'easyel_all_tab_list', $easyel_tabs );
 
         ?>
         <div class="easyel-plugin-main-settings-page">
@@ -482,10 +450,24 @@ class Admin_Settings {
                         <a href="#widget" class="easyel-nav-tab" data-tab="widget"><i class="easyelIcon-widgets"></i><?php esc_html_e('All Widgets','easy-elements'); ?></a>
                         <a href="#extensions" class="easyel-nav-tab" data-tab="extensions"><i class="easyelIcon-extension"></i><?php esc_html_e('All Extensions','easy-elements'); ?></a>
                         <a href="#userData" class="easyel-nav-tab" data-tab="userData"><i class="easyelIcon-setting"></i><?php esc_html_e('API Settings','easy-elements'); ?></a>
+                        <?php
+                        
+                        if ( ! function_exists( 'is_plugin_active' ) ) {
+                            require_once ABSPATH . 'wp-admin/includes/plugin.php';
+                        }
+                        $easyel_elementor_active = did_action( 'elementor/loaded' ) || is_plugin_active( 'elementor/elementor.php' );
+                        if ( $easyel_elementor_active ) : ?>
                         <a href="<?php echo esc_url( admin_url( 'admin.php?page=starter-templates-dashboard' ) ); ?>" class="easyel-nav-tab"><i class="easyelIcon-monitor"></i><?php esc_html_e('Starter Templates','easy-elements'); ?></a>
-                        <?php if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) : ?>
-                        <a href="#activate_license" class="easyel-nav-tab" data-tab="activate_license"><i class="easyelIcon-license-pro"></i><?php esc_html_e('Activate License','easy-elements'); ?></a>
                         <?php endif; ?>
+                        <?php
+                        /**
+                         * Render extra nav-tab links.
+                         *
+                         * Free plugin renders nothing; the companion Pro plugin
+                         * hooks in to draw its Activate License tab link.
+                         */
+                        do_action( 'easyel_render_settings_extra_tabs' );
+                        ?>
                         <div class="easyel-tab-pro-link">
                             <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
                                 <i class="easyelIcon-crown"></i>
@@ -534,37 +516,16 @@ class Admin_Settings {
                                 include $tab_file; 
                             } 
 
-                            $pro_version = easyel_get_pro_clean_version();
-
-                            if (
-                                $pro_version &&
-                                version_compare( $pro_version, '1.0.8', '>=' )
-                            ) {
-                                if (
-                                    did_action( 'plugins_loaded' ) &&
-                                    class_exists( '\EasyElements_Elementor\Pro\Licenses\EasyelLicense' ) &&
-                                    $tab_slug === 'activate_license'
-                                ) {
-                                    $manager = \EasyElements_Elementor\Pro\Licenses\EasyelLicense::get_instance();
-
-                                    if ( method_exists( $manager, 'license_page_html' ) ) {
-                                        $manager->license_page_html();
-                                    }
-                                }
-
-                            } else {
-                                if (
-                                    did_action( 'plugins_loaded' ) &&
-                                    class_exists( '\Easyel_License_Manager' ) &&
-                                    $tab_slug === 'activate_license'
-                                ) {
-                                    $manager = new \Easyel_License_Manager();
-                                    if ( method_exists( $manager, 'license_page_html' ) ) {
-                                        $manager->license_page_html();
-                                    }
-                                }
+                            if ( $tab_slug === 'activate_license' ) {
+                                /**
+                                 * Render the Activate License panel.
+                                 *
+                                 * Free plugin renders nothing; the companion Pro plugin
+                                 * hooks in to draw its own license UI.
+                                 */
+                                do_action( 'easyel_render_license_page' );
                             }
-                        
+
                             ?>
                         </div>
                     <?php endforeach; ?>
@@ -848,6 +809,7 @@ class Admin_Settings {
                 'demo_url'    => 'https://wpeasyelements.com/contact-form-7',
                 'docx_url'    => 'https://wpeasyelements.com/docs/contact-form-7',
                 'is_pro'      => false,
+                'group'       => 'Form Widgets',
                 'tab' => 'widget',
             ],      
             'video' => [

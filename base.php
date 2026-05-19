@@ -247,10 +247,14 @@ final class Easyel_Elements_Elementor_Extension {
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
-			\Easyel\EasyElements\Template_Library\Easyel_Templates_Library::get_instance();	
-			\Easyel\EasyElements\Starter_Template\Easyel_Starter_Template::get_instance();	
+			\Easyel\EasyElements\Template_Library\Easyel_Templates_Library::get_instance();
 			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::get_instance();
 		}
+
+		// Always load Starter Templates so the page can render an
+		// "Elementor required" notice instead of WordPress's 403 when
+		// Elementor is missing.
+		\Easyel\EasyElements\Starter_Template\Easyel_Starter_Template::get_instance();
 
 		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_CPT::get_instance();
 
@@ -317,27 +321,128 @@ final class Easyel_Elements_Elementor_Extension {
 				self_admin_url( 'plugins.php?action=activate&plugin=' . $elementor ),
 				'activate-plugin_' . $elementor
 			);
-
 			$button_label = esc_html__( 'Activate Elementor', 'easy-elements' );
-			$notice_text  = esc_html__( 'Easy Elements is not working because the Elementor plugin is inactive.', 'easy-elements' );
-
 		} else {
 			$action_url = wp_nonce_url(
 				self_admin_url( 'update.php?action=install-plugin&plugin=elementor' ),
 				'install-plugin_elementor'
 			);
-
 			$button_label = esc_html__( 'Install Elementor', 'easy-elements' );
-			$notice_text  = esc_html__( 'Easy Elements requires the Elementor plugin to be installed.', 'easy-elements' );
 		}
 
-		$message  = '<p>' . $notice_text . '</p>';
-		$message .= '<p><a href="' . esc_url( $action_url ) . '" class="button-primary">' . $button_label . '</a></p>';
-
-		printf(
-			'<div class="notice notice-error is-dismissible">%s</div>',
-			wp_kses_post( $message )
-		);
+		// Highlighted notice — matches the Starter Templates "Elementor
+		// required" page so users get a consistent, hard-to-miss callout
+		// across the WP admin.
+		?>
+		<style>
+			.easyel-missing-elementor-notice {
+				position: relative;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				background: linear-gradient(135deg, #ede4ff 0%, #d8c6ff 60%, #c5b0ff 100%);
+				border: 1px solid #b69cff;
+				border-left: 5px solid #7455ff;
+				border-radius: 8px;
+				padding: 16px 20px;
+				color: #1a1240;
+				margin: 15px 20px 5px 0;
+				box-shadow: 0 4px 14px rgba(116, 85, 255, 0.18), 0 1px 3px rgba(116, 85, 255, 0.12);
+				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+				overflow: hidden;
+			}
+			.easyel-missing-elementor-notice::before {
+				content: "";
+				position: absolute;
+				inset: 0;
+				border-radius: 8px;
+				pointer-events: none;
+				box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45);
+			}
+			.easyel-missing-elementor-notice__icon {
+				flex: 0 0 auto;
+				width: 26px;
+				height: 26px;
+				border-radius: 50%;
+				background: #7455ff;
+				color: #fff;
+				font-weight: 700;
+				font-size: 15px;
+				line-height: 1;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				box-shadow: 0 0 0 4px rgba(116, 85, 255, 0.22);
+			}
+			.easyel-missing-elementor-notice__text {
+				flex: 1 1 auto;
+				font-size: 24px;
+				line-height: 1.4;
+				color: #1a1240;
+				font-weight: 500;
+				letter-spacing: 0.1px;
+				text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+			}
+			.easyel-missing-elementor-notice__text strong {
+				font-weight: 700;
+				color: #4a2ed9;
+			}
+			.easyel-missing-elementor-notice__button {
+				flex: 0 0 auto;
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+				background: #e02424;
+				color: #fff !important;
+				font-weight: 600;
+				font-size: 13px;
+				padding: 9px 18px;
+				border-radius: 6px;
+				text-decoration: none;
+				box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0);
+				transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
+				border: none;
+				animation: easyelMissingElementorPulse 2s infinite;
+			}
+			.easyel-missing-elementor-notice__button:hover,
+			.easyel-missing-elementor-notice__button:focus {
+				background: #b91c1c;
+				color: #fff !important;
+				box-shadow: 0 0 0 3px rgba(224, 36, 36, 0.30);
+				outline: none;
+				transform: translateY(-1px);
+				animation: none;
+			}
+			@keyframes easyelMissingElementorPulse {
+				0%   { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0.55); }
+				70%  { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 8px rgba(224, 36, 36, 0); }
+				100% { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0); }
+			}
+			.easyel-missing-elementor-notice__button .dashicons {
+				width: 16px;
+				height: 16px;
+				font-size: 16px;
+				line-height: 1;
+			}
+		</style>
+		<div class="easyel-missing-elementor-notice" role="alert">
+			<span class="easyel-missing-elementor-notice__icon" aria-hidden="true">!</span>
+			<div class="easyel-missing-elementor-notice__text">
+				<?php
+				printf(
+					/* translators: 1: Plugin name (Easy Elements), 2: Required plugin name (Elementor) */
+					esc_html__( '%1$s requires %2$s plugin to be installed and activated.', 'easy-elements' ),
+					'<strong>' . esc_html__( 'Easy Elements', 'easy-elements' ) . '</strong>',
+					'<strong>' . esc_html__( 'Elementor', 'easy-elements' ) . '</strong>'
+				);
+				?>
+			</div>
+			<a href="<?php echo esc_url( $action_url ); ?>" class="easyel-missing-elementor-notice__button">
+				<span class="dashicons dashicons-admin-network" aria-hidden="true"></span>
+				<?php echo esc_html( $button_label ); ?>
+			</a>
+		</div>
+		<?php
 	}
 
 	// Container Full site

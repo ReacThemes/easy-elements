@@ -32,11 +32,51 @@ class StarterTemplates {
         this.initSync();
         this.initPluginActivateBtns();
         this.initThemeActivateBtns();
-        this.initProLockModal();
+        this.initProCtaModal();
 
         this.cacheItems();
         this.applyFilters();
         this.initInfiniteScroll();
+    }
+
+    canImportPro() {
+        return Boolean((easyElementsStarterTemplatesajax || {}).canImportPro);
+    }
+
+    initProCtaModal() {
+        const modal = document.getElementById('easyel-pro-lock-modal');
+        if (!modal) return;
+        const close = () => { modal.style.display = 'none'; };
+        const closer = modal.querySelector('.easyel-pro-lock-closer');
+        const overlay = modal.querySelector('.easyel-pro-lock-overlay');
+        if (closer) closer.addEventListener('click', close);
+        if (overlay) overlay.addEventListener('click', close);
+    }
+
+    showProCtaModal() {
+        const modal = document.getElementById('easyel-pro-lock-modal');
+        if (!modal) return;
+        const cta = (easyElementsStarterTemplatesajax || {}).proCta || {};
+        const titleEl = modal.querySelector('.easyel-pro-lock-title');
+        const textEl  = modal.querySelector('.easyel-pro-lock-text');
+        const btnEl   = modal.querySelector('.easyel-pro-lock-cta');
+        const btnText = modal.querySelector('.easyel-pro-lock-cta-text');
+
+        if (titleEl) titleEl.textContent = cta.title || 'Premium Template';
+        if (textEl)  textEl.textContent  = cta.message || 'This template requires the Pro plugin.';
+        if (btnEl) {
+            btnEl.href = cta.btnUrl || '#';
+            if (cta.btnBlank) {
+                btnEl.target = '_blank';
+                btnEl.rel = 'noopener noreferrer';
+            } else {
+                btnEl.target = '_self';
+                btnEl.removeAttribute('rel');
+            }
+        }
+        if (btnText) btnText.textContent = cta.btnText || 'Get Pro';
+
+        modal.style.display = 'flex';
     }
 
     initPluginActivateBtns() {
@@ -543,11 +583,11 @@ class StarterTemplates {
 
         if (importCta) {
             importCta.addEventListener('click', () => {
-                if (this.previewTemplate.isPro && !this.canImportPro()) {
+                if (this.previewTemplate && this.previewTemplate.isPro && !this.canImportPro()) {
                     modal.style.display = 'none';
                     hideLoader();
                     iframe.src = 'about:blank';
-                    this.showProLockModal();
+                    this.showProCtaModal();
                     return;
                 }
                 modal.style.display = 'none';
@@ -558,55 +598,6 @@ class StarterTemplates {
                 this.showModal();
             });
         }
-    }
-
-    canImportPro() {
-        const cfg = easyElementsStarterTemplatesajax || {};
-        return Boolean(cfg.hasPro) && Boolean(cfg.licenseValid);
-    }
-
-    initProLockModal() {
-        const modal = document.getElementById('easyel-pro-lock-modal');
-        if (!modal) return;
-        const close = () => { modal.style.display = 'none'; };
-        const closer = modal.querySelector('.easyel-pro-lock-closer');
-        const overlay = modal.querySelector('.easyel-pro-lock-overlay');
-        if (closer) closer.addEventListener('click', close);
-        if (overlay) overlay.addEventListener('click', close);
-    }
-
-    showProLockModal() {
-        const modal = document.getElementById('easyel-pro-lock-modal');
-        if (!modal) return;
-        const cfg = easyElementsStarterTemplatesajax || {};
-        const i18n = cfg.i18n || {};
-        const cta = modal.querySelector('.easyel-pro-lock-cta');
-        const ctaText = modal.querySelector('.easyel-pro-lock-cta-text');
-        const ctaIcon = modal.querySelector('.easyel-pro-lock-cta .dashicons');
-
-        if (cta && ctaText) {
-            if (!cfg.hasPro) {
-                cta.href = cfg.proUpgradeUrl || '#';
-                cta.target = '_blank';
-                cta.rel = 'noopener noreferrer';
-                ctaText.textContent = i18n.upgradeBtn || 'Upgrade to Pro';
-                if (ctaIcon) {
-                    ctaIcon.classList.remove('dashicons-admin-network');
-                    ctaIcon.classList.add('dashicons-star-filled');
-                }
-            } else {
-                cta.href = cfg.licenseActivateUrl || '#';
-                cta.target = '_self';
-                cta.removeAttribute('rel');
-                ctaText.textContent = i18n.activateLicenseBtn || 'Activate License';
-                if (ctaIcon) {
-                    ctaIcon.classList.remove('dashicons-star-filled');
-                    ctaIcon.classList.add('dashicons-admin-network');
-                }
-            }
-        }
-
-        modal.style.display = 'flex';
     }
 
     initSync() {
@@ -645,12 +636,18 @@ class StarterTemplates {
         document.querySelectorAll('.easyel-import-btn').forEach(btn => {
             btn.addEventListener('click', e => {
                 e.preventDefault();
+                const isPro = btn.getAttribute('data-import-file-is-pro') === 'true';
+                if (isPro && !this.canImportPro()) {
+                    this.showProCtaModal();
+                    return;
+                }
                 this.currentTemplate = {
                     importFileUrl:              btn.getAttribute('data-import-file-url'),
                     importFileKitUrl:           btn.getAttribute('data-import-file-kit-url'),
                     importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
                     importFileFormUrl:          btn.getAttribute('data-import-file-form-url'),
-                    defaultHomepage:            btn.getAttribute('data-default-homepage')
+                    defaultHomepage:            btn.getAttribute('data-default-homepage'),
+                    isPro:                      isPro
                 };
                 this.showModal();
             });
@@ -779,6 +776,7 @@ class StarterTemplates {
             import_file_easyel_settings_url:    this.currentTemplate.importFileEasyelSettingsUrl,
             import_file_form_url:               this.currentTemplate.importFileFormUrl,
             default_homepage:                   this.currentTemplate.defaultHomepage,
+            is_pro:                             this.currentTemplate.isPro ? '1' : '0',
             activated_theme:                    activatedTheme
         });
     }
