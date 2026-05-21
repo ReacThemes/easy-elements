@@ -2041,7 +2041,9 @@ body.sticky-enabled-overlap{
     height: 20px;
 }
 
-html,
+/* overflow-x: hidden only on body — applying to html breaks
+   IntersectionObserver behavior on mobile Safari/Chrome, causing
+   Elementor motion fx to detect viewport entry late on scroll. */
 body{
     overflow-x: hidden;
 }
