@@ -1,7 +1,7 @@
 <?php
 namespace Easyel\EasyElements\Tracking;
 
-use Appsero\Client;
+use Easyel\Vendor\Appsero\Client;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 

@@ -16,6 +16,7 @@ class Admin_Settings {
 
         add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu' )  );
         add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu2' ) ,999 );
+        add_action( 'admin_enqueue_scripts', array( $this, 'easyel_enqueue_upgrade_menu_assets' ) );
         add_action( 'admin_init', array( $this, 'easyel_elements_register_settings' ) );
 
         add_action( 'easyel_smooth_scroller_popup', array( $this, 'easyel_smooth_scroller_popup_callback' ), 5 );
@@ -106,8 +107,6 @@ class Admin_Settings {
         $submenu[$slug][] = [ __('Widgets', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#widget' ];
         $submenu[$slug][] = [ __('All Extensions', 'easy-elements'), 'manage_options', 'admin.php?page='.$slug.'#extensions' ];
 
-        // Header & Footer Submenu — only when Elementor is active, since
-        // the ee-elementor-hf post type is Elementor-dependent.
         if ( ! function_exists( 'is_plugin_active' ) ) {
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
         }
@@ -198,42 +197,38 @@ class Admin_Settings {
         // Main slug
         $slug = 'easy-elements-dashboard';
 
-        $license_status = easyel_get_license_status();
-
-        if ( 'valid' !== $license_status ) {
+        if ( 'valid' !== easyel_get_license_status() ) {
 
             $submenu[ $slug ][] = [
                 __( 'Upgrade to Pro', 'easy-elements' ),
                 'manage_options',
                 'https://wpeasyelements.com/pricing/',
-                '', 
-                '', 
+                '',
+                '',
             ];
-
-            // Hook CSS to highlight it
-            add_action('admin_head', function() use ($slug) {
-                ?>
-                <style>
-                    #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"] {
-                        color: #fff !important;
-                        background-color: #7455FF !important;
-                        font-weight: bold;
-                        border-radius: 4px;
-                    }
-
-                    #toplevel_page_<?php echo esc_attr($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"]:hover {
-                        background-color: #7455FF !important;
-                        color: #fff !important;
-                    }
-                </style>
-                <script>
-                    jQuery(document).ready(function($){
-                        $('#toplevel_page_<?php echo esc_js($slug); ?> .wp-submenu li a[href="https://wpeasyelements.com/pricing/"]').attr('target','_blank');
-                    });
-                </script>
-                <?php
-            });
         }
+    }
+
+    public function easyel_enqueue_upgrade_menu_assets() {
+
+        if ( 'valid' === easyel_get_license_status() ) {
+            return;
+        }
+
+        wp_enqueue_style(
+            'easy-elements-upgrade-menu',
+            EASYELEMENTS_DIR_URL . 'assets/css/admin/upgrade-menu.css',
+            array(),
+            EASYELEMENTS_VER
+        );
+
+        wp_enqueue_script(
+            'easy-elements-upgrade-menu',
+            EASYELEMENTS_DIR_URL . 'assets/js/admin-upgrade-menu.js',
+            array( 'jquery' ),
+            EASYELEMENTS_VER,
+            true
+        );
     }
 
     public function easyel_elements_register_settings() {
@@ -264,7 +259,7 @@ class Admin_Settings {
         $available_elements = $this->easyel_elements_get_available_widgets();
         $updated_count = 0;
 
-        $is_pro_active = class_exists('Easy_Elements_Pro');
+        $is_pro_active = easyel_premium_addon_active();
 
         foreach ($available_elements as $key => $widget) {
 
@@ -348,6 +343,20 @@ class Admin_Settings {
             wp_send_json_error(['message' => __('Invalid key', 'easy-elements')]);
         }
 
+        if ( function_exists( 'easyel_get_extension_fields' ) ) {
+            $extension_fields = easyel_get_extension_fields();
+            if (
+                isset( $extension_fields[ $key ] )
+                && ! empty( $extension_fields[ $key ]['is_pro'] )
+                && ! easyel_premium_addon_active()
+            ) {
+                wp_send_json_error( [
+                    'message'        => '',
+                    'requires_addon' => true,
+                ] );
+            }
+        }
+
         $settings = get_option('easy_element_' . $tab, []);
         $settings[$key] = $status;
 
@@ -364,23 +373,34 @@ class Admin_Settings {
             wp_send_json_error(__('Unauthorized', 'easy-elements'));
         }
         check_ajax_referer('easy_elements_widget_settings_nonce', 'nonce');
-        
+
         $widget_key = isset($_POST['widget_key']) ? sanitize_text_field( wp_unslash($_POST['widget_key'] ) ) : '';
         $status = isset($_POST['status']) && $_POST['status'] === '1' ? '1' : '0';
         $tab_slug   = isset($_POST['tab']) ? sanitize_text_field( wp_unslash( $_POST['tab'] ) ) : 'widget';
-        
-        if (!empty( $widget_key ) ) {
-            $option_name = 'easy_element_' . $tab_slug . '_' . $widget_key;
 
-            update_option($option_name, $status);
-
-            wp_send_json_success([
-                'message' => __('Widget setting updated successfully', 'easy-elements'),
-                'status'  => $status,
-            ]);
-        } else {
+        if ( empty( $widget_key ) ) {
             wp_send_json_error(['message' => __('Invalid widget key', 'easy-elements')]);
         }
+
+        $available_elements = $this->easyel_elements_get_available_widgets();
+        if (
+            isset( $available_elements[ $widget_key ] )
+            && ! empty( $available_elements[ $widget_key ]['is_pro'] )
+            && ! easyel_premium_addon_active()
+        ) {
+            wp_send_json_error( [
+                'message'        => '',
+                'requires_addon' => true,
+            ] );
+        }
+
+        $option_name = 'easy_element_' . $tab_slug . '_' . $widget_key;
+        update_option($option_name, $status);
+
+        wp_send_json_success([
+            'message' => __('Widget setting updated successfully', 'easy-elements'),
+            'status'  => $status,
+        ]);
     }
 
     // AJAX handler for bulk actions
@@ -397,7 +417,7 @@ class Admin_Settings {
         $available_elements = $this->easyel_elements_get_available_widgets();
         $updated_count = 0;
 
-        $is_pro_active = class_exists('Easy_Elements_Pro');
+        $is_pro_active = easyel_premium_addon_active();
 
         foreach ($available_elements as $key => $widget) {
             if (isset($widget['tab']) && $widget['tab'] === $tab) {
@@ -508,13 +528,21 @@ class Admin_Settings {
                                     </div>
                                 </div>
                             <?php endif; ?>
-                            <?php 
+                            <?php
+                          
+                            $tab_slug_safe = preg_replace( '/[^a-zA-Z0-9_-]/', '', (string) $tab_slug );
+                            $tabs_root  = realpath( EASYELEMENTS_DIR_PATH . 'includes/Admin/settingstab' );
+                            $tab_target = ( '' !== $tab_slug_safe && false !== $tabs_root )
+                                ? realpath( $tabs_root . DIRECTORY_SEPARATOR . 'tab-' . $tab_slug_safe . '.php' )
+                                : false;
 
-                            $tab_file = EASYELEMENTS_DIR_PATH . 'includes/Admin/settingstab/tab-' . $tab_slug . '.php';
-                        
-                            if ( file_exists( $tab_file ) ) {
-                                include $tab_file; 
-                            } 
+                            if ( false !== $tab_target
+                                && false !== $tabs_root
+                                && 0 === strpos( $tab_target, $tabs_root . DIRECTORY_SEPARATOR )
+                                && substr( $tab_target, -4 ) === '.php'
+                            ) {
+                                include $tab_target;
+                            }
 
                             if ( $tab_slug === 'activate_license' ) {
                                 /**

@@ -21,11 +21,6 @@ final class Easyel_Elements_Elementor_Extension {
 		// Load AJAX handlers
 		require_once EASYELEMENTS_DIR_PATH . 'widgets/login-register/class.login-register.php';
 
-		// Mini Cart AJAX handlers are loaded from the main plugin file
-		// (easy-elements.php) so wp_ajax_* actions are registered as early as
-		// possible — required on WP 6.9+ where admin-ajax.php returns 400 for
-		// unregistered actions instead of the previous silent 200 + "0".
-
 		add_action( 'init', [ $this, 'init' ] );
 		add_action( 'elementor/widgets/register', [ $this, 'init_widgets' ] );
 		add_action( 'elementor/elements/categories_registered', [ $this, 'add_elementor_categories' ] );
@@ -168,7 +163,7 @@ final class Easyel_Elements_Elementor_Extension {
 			<div class="easyel-promo-content">
 				<div class="easyel-promo-left">
 					<span class="orange">Exclusive Deals Available</span> • <span></span> Discount Up To 
-					<span style="color:#ff7dcb;">40%</span> OFF
+					<span style="color:#ff7dcb;">60%</span> OFF
 					<a class="easyel-promo-btn" href="https://wpeasyelements.com/pricing/" target="_blank">
 						Grab the Deal →
 					</a>
@@ -251,9 +246,6 @@ final class Easyel_Elements_Elementor_Extension {
 			\Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Elementor::get_instance();
 		}
 
-		// Always load Starter Templates so the page can render an
-		// "Elementor required" notice instead of WordPress's 403 when
-		// Elementor is missing.
 		\Easyel\EasyElements\Starter_Template\Easyel_Starter_Template::get_instance();
 
 		\Easyel\EasyElements\Theme_Builder\Easyel_Theme_Builder_CPT::get_instance();
@@ -274,15 +266,13 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
 
-		// Preloader extension — only load the class file when the extension is enabled
-		// (avoids parsing/instantiation cost when user has it turned off).
 		if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( 'enable_preloader' ) ) {
 			require_once EASYELEMENTS_DIR_PATH . 'includes/Extensions/Preloader/preloader.php';
 			\Easyel\EasyElements\Extensions\Preloader\EasyelPreloader::get_instance();
 		}
 
 
-		if ( ! class_exists( '\Appsero\Client' ) ) {
+		if ( ! class_exists( '\Easyel\Vendor\Appsero\Client' ) ) {
 			return;
 		}
 
@@ -330,101 +320,13 @@ final class Easyel_Elements_Elementor_Extension {
 			$button_label = esc_html__( 'Install Elementor', 'easy-elements' );
 		}
 
-		// Highlighted notice — matches the Starter Templates "Elementor
-		// required" page so users get a consistent, hard-to-miss callout
-		// across the WP admin.
+		wp_enqueue_style(
+			'easyel-missing-elementor-notice',
+			EASYELEMENTS_DIR_URL . 'assets/css/admin/missing-elementor-notice.css',
+			[],
+			self::VERSION
+		);
 		?>
-		<style>
-			.easyel-missing-elementor-notice {
-				position: relative;
-				display: flex;
-				align-items: center;
-				gap: 16px;
-				background: linear-gradient(135deg, #ede4ff 0%, #d8c6ff 60%, #c5b0ff 100%);
-				border: 1px solid #b69cff;
-				border-left: 5px solid #7455ff;
-				border-radius: 8px;
-				padding: 16px 20px;
-				color: #1a1240;
-				margin: 15px 20px 5px 0;
-				box-shadow: 0 4px 14px rgba(116, 85, 255, 0.18), 0 1px 3px rgba(116, 85, 255, 0.12);
-				font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-				overflow: hidden;
-			}
-			.easyel-missing-elementor-notice::before {
-				content: "";
-				position: absolute;
-				inset: 0;
-				border-radius: 8px;
-				pointer-events: none;
-				box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45);
-			}
-			.easyel-missing-elementor-notice__icon {
-				flex: 0 0 auto;
-				width: 26px;
-				height: 26px;
-				border-radius: 50%;
-				background: #7455ff;
-				color: #fff;
-				font-weight: 700;
-				font-size: 15px;
-				line-height: 1;
-				display: flex;
-				align-items: center;
-				justify-content: center;
-				box-shadow: 0 0 0 4px rgba(116, 85, 255, 0.22);
-			}
-			.easyel-missing-elementor-notice__text {
-				flex: 1 1 auto;
-				font-size: 24px;
-				line-height: 1.4;
-				color: #1a1240;
-				font-weight: 500;
-				letter-spacing: 0.1px;
-				text-shadow: 0 1px 0 rgba(255,255,255,0.35);
-			}
-			.easyel-missing-elementor-notice__text strong {
-				font-weight: 700;
-				color: #4a2ed9;
-			}
-			.easyel-missing-elementor-notice__button {
-				flex: 0 0 auto;
-				display: inline-flex;
-				align-items: center;
-				gap: 8px;
-				background: #e02424;
-				color: #fff !important;
-				font-weight: 600;
-				font-size: 13px;
-				padding: 9px 18px;
-				border-radius: 6px;
-				text-decoration: none;
-				box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0);
-				transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
-				border: none;
-				animation: easyelMissingElementorPulse 2s infinite;
-			}
-			.easyel-missing-elementor-notice__button:hover,
-			.easyel-missing-elementor-notice__button:focus {
-				background: #b91c1c;
-				color: #fff !important;
-				box-shadow: 0 0 0 3px rgba(224, 36, 36, 0.30);
-				outline: none;
-				transform: translateY(-1px);
-				animation: none;
-			}
-			@keyframes easyelMissingElementorPulse {
-				0%   { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0.55); }
-				70%  { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 8px rgba(224, 36, 36, 0); }
-				100% { box-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 0 0 0 rgba(224, 36, 36, 0); }
-			}
-			.easyel-missing-elementor-notice__button .dashicons {
-				width: 16px;
-				height: 16px;
-				font-size: 16px;
-				line-height: 1;
-			}
-		</style>
 		<div class="easyel-missing-elementor-notice" role="alert">
 			<span class="easyel-missing-elementor-notice__icon" aria-hidden="true">!</span>
 			<div class="easyel-missing-elementor-notice__text">
@@ -799,8 +701,12 @@ final class Easyel_Elements_Elementor_Extension {
 	}
 
 	public function easyel_setting_page_link( $links ) {
-		$action_link = sprintf("<a href='%s'>%s</a>",admin_url('admin.php?page=easy-elements-dashboard'),__('Settings','easy-elements'));
-		array_push( $links,$action_link );
+		$action_link = sprintf(
+			'<a href="%s">%s</a>',
+			esc_url( admin_url( 'admin.php?page=easy-elements-dashboard' ) ),
+			esc_html__( 'Settings', 'easy-elements' )
+		);
+		array_push( $links, $action_link );
 		return $links;
 	}
 

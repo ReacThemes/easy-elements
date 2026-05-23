@@ -47,7 +47,7 @@ class EasyelCustomCss {
             return;
         }
 
-        if ( ! class_exists( 'Easy_Elements_Pro' ) ) {
+        if ( ! easyel_premium_addon_active() ) {
             self::easy_add_free_promo_section( $element );
         } else {
             if ( did_action( 'plugins_loaded' ) && function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_easy_custom_css' ) ) {

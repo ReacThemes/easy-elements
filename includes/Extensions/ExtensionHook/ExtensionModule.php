@@ -58,7 +58,7 @@ class ExtensionModule {
 
 		foreach( $sections as $id => $section ) {
 
-			if ( in_array( $id, [ 'cursor_hover', 'cursor_move','scroll_trigger','background_parallax','sticky_elements' ], true ) && class_exists( 'Easy_Elements_Pro' ) ) {
+			if ( in_array( $id, [ 'cursor_hover', 'cursor_move','scroll_trigger','background_parallax','sticky_elements' ], true ) && easyel_premium_addon_active() ) {
 				continue;
 			}
 
@@ -70,7 +70,7 @@ class ExtensionModule {
 				]
 			);
 
-			if ( ! class_exists( 'Easy_Elements_Pro' ) ) {
+			if ( ! easyel_premium_addon_active() ) {
 				HookControl::register_controls( $element, $section['promo_key'] );
 			} 
 

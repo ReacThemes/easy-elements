@@ -90,7 +90,6 @@ class StarterTemplates {
             if (!item) return;
 
             const slug        = item.getAttribute('data-slug');
-            const source      = item.getAttribute('data-source');
             const isInstalled = item.getAttribute('data-installed') === 'true';
 
             const originalText = btn.textContent;
@@ -100,7 +99,7 @@ class StarterTemplates {
 
             try {
                 if (!isInstalled) {
-                    await this.installPlugin(slug, source);
+                    await this.installPlugin(slug);
                     item.setAttribute('data-installed', 'true');
                     btn.textContent = 'Activating…';
                 }
@@ -137,7 +136,6 @@ class StarterTemplates {
             if (!item) return;
 
             const slug        = item.getAttribute('data-slug');
-            const source      = item.getAttribute('data-source');
             const isInstalled = item.getAttribute('data-installed') === 'true';
 
             const originalText = btn.textContent;
@@ -147,7 +145,7 @@ class StarterTemplates {
 
             try {
                 if (!isInstalled) {
-                    await this.installTheme(slug, source);
+                    await this.installTheme(slug);
                     item.setAttribute('data-installed', 'true');
                     btn.textContent = 'Activating…';
                 }
@@ -476,11 +474,19 @@ class StarterTemplates {
     }
 
     initTypeFilter() {
-        const select = document.getElementById('easyel-type-filter');
-        if (!select) return;
-        select.addEventListener('change', () => {
-            this.typeFilter = select.value;
-            this.applyFilters();
+        const group = document.getElementById('easyel-type-filter');
+        if (!group) return;
+
+        const pills = group.querySelectorAll('.easyel-type-pill');
+        const radios = group.querySelectorAll('input[name="easyel-type-filter"]');
+
+        radios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (!radio.checked) return;
+                this.typeFilter = radio.value;
+                pills.forEach(p => p.classList.toggle('is-active', p.dataset.type === radio.value));
+                this.applyFilters();
+            });
         });
     }
 
@@ -700,35 +706,32 @@ class StarterTemplates {
     }
 
     async processPlugins(updateProgress) {
+        // Verify only — never install/activate without an explicit user click.
+        // The per-plugin "Activate" buttons are the only sanctioned path to
+        // changing plugin state, because each click is an explicit user action.
         const plugins = document.querySelectorAll('.easyel-plugin-item');
-        const total   = plugins.length;
-        let current   = 0;
-        const step    = 30 / (total || 1);
+        const inactive = [];
 
         for (const plugin of plugins) {
-            const slug      = plugin.getAttribute('data-slug');
-            const source    = plugin.getAttribute('data-source');
-            const isActive  = plugin.getAttribute('data-active') === 'true';
-
+            const isActive = plugin.getAttribute('data-active') === 'true';
             if (!isActive) {
-                const isInstalled = plugin.getAttribute('data-installed') === 'true';
-                try {
-                    if (!isInstalled) {
-                        updateProgress(10 + (current * step), `Installing ${slug}...`);
-                        await this.installPlugin(slug, source);
-                    }
-                    updateProgress(10 + (current * step) + (step / 2), `Activating ${slug}...`);
-                    await this.activatePlugin(slug);
-                } catch (e) {
-                    console.error(`Failed to install/activate ${slug}:`, e);
-                }
+                inactive.push(plugin.getAttribute('data-slug'));
             }
-            current++;
         }
+
+        if (inactive.length) {
+            const err = new Error(
+                `Please activate the required plugin(s) before importing: ${inactive.join(', ')}`
+            );
+            err.code = 'inactive_required_plugins';
+            throw err;
+        }
+
+        updateProgress(35, 'Required plugins are active.');
     }
 
-    async installPlugin(slug, source) {
-        return this.ajaxRequest('easyel_install_plugin', { slug, source });
+    async installPlugin(slug) {
+        return this.ajaxRequest('easyel_install_plugin', { slug });
     }
 
     async activatePlugin(slug) {
@@ -736,23 +739,30 @@ class StarterTemplates {
     }
 
     async processTheme(updateProgress) {
+        // Verify only — the user activates the theme via the explicit
+        // "Activate" button on the theme row. We never switch the theme
+        // silently from this step.
         const themeCheckbox = document.querySelector('input[name="recommened-theme"]');
-        if (themeCheckbox && themeCheckbox.checked) {
-            const slug        = themeCheckbox.value;
-            const source      = themeCheckbox.getAttribute('data-source');
-            const isInstalled = themeCheckbox.getAttribute('data-installed') === 'true';
-
-            if (!isInstalled) {
-                updateProgress(45, `Installing Theme ${slug}...`);
-                await this.installTheme(slug, source);
-            }
-            updateProgress(50, `Activating Theme ${slug}...`);
-            await this.activateTheme(slug);
+        if (!themeCheckbox || !themeCheckbox.checked) {
+            return;
         }
+
+        const themeItem = themeCheckbox.closest('.easyel-theme-item');
+        const isActive  = themeItem && themeItem.getAttribute('data-active') === 'true';
+
+        if (!isActive) {
+            const err = new Error(
+                `Please activate the recommended theme (${themeCheckbox.value}) before importing.`
+            );
+            err.code = 'inactive_recommended_theme';
+            throw err;
+        }
+
+        updateProgress(50, 'Recommended theme is active.');
     }
 
-    async installTheme(slug, source) {
-        return this.ajaxRequest('easyel_install_theme', { slug, source });
+    async installTheme(slug) {
+        return this.ajaxRequest('easyel_install_theme', { slug });
     }
 
     async activateTheme(slug) {
@@ -764,20 +774,13 @@ class StarterTemplates {
 
         updateProgress(70, 'Importing Content...');
 
-        let activatedTheme = '';
-        const themeCheckbox = document.querySelector('input[name="recommened-theme"]');
-        if (themeCheckbox && themeCheckbox.checked) {
-            activatedTheme = themeCheckbox.value;
-        }
-
         await this.ajaxRequest('easyel_import_content', {
             import_file_url:                    this.currentTemplate.importFileUrl,
             import_file_kit_url:                this.currentTemplate.importFileKitUrl,
             import_file_easyel_settings_url:    this.currentTemplate.importFileEasyelSettingsUrl,
             import_file_form_url:               this.currentTemplate.importFileFormUrl,
             default_homepage:                   this.currentTemplate.defaultHomepage,
-            is_pro:                             this.currentTemplate.isPro ? '1' : '0',
-            activated_theme:                    activatedTheme
+            is_pro:                             this.currentTemplate.isPro ? '1' : '0'
         });
     }
 

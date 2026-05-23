@@ -6,10 +6,10 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Appsero\\Client' => $vendorDir . '/appsero/client/src/Client.php',
-    'Appsero\\Insights' => $vendorDir . '/appsero/client/src/Insights.php',
-    'Appsero\\License' => $vendorDir . '/appsero/client/src/License.php',
     'Composer\\InstalledVersions' => $vendorDir . '/composer/InstalledVersions.php',
+    'Easyel\\Vendor\\Appsero\\Client' => $vendorDir . '/appsero/client/src/Client.php',
+    'Easyel\\Vendor\\Appsero\\Insights' => $vendorDir . '/appsero/client/src/Insights.php',
+    'Easyel\\Vendor\\Appsero\\License' => $vendorDir . '/appsero/client/src/License.php',
     'Easyel\\EasyElements\\Admin\\Admin_Settings' => $baseDir . '/includes/Admin/Admin_Settings.php',
     'Easyel\\EasyElements\\CustomCode\\Easyel_Custom_Code' => $baseDir . '/includes/CustomCode/Easyel_Custom_Code.php',
     'Easyel\\EasyElements\\Extensions\\CustomCss\\EasyelCustomCss' => $baseDir . '/includes/Extensions/CustomCss/EasyelCustomCss.php',

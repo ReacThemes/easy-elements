@@ -14,11 +14,8 @@ class ComposerStaticInit1b43dd21c1ca28f374a641878a025cea
         'E' =>
         array (
             'Easyel\\EasyElements\\Widgets\\' => 28,
+            'Easyel\\Vendor\\Appsero\\' => 22,
             'Easyel\\EasyElements\\' => 20,
-        ),
-        'A' =>
-        array (
-            'Appsero\\' => 8,
         ),
     );
 
@@ -27,21 +24,21 @@ class ComposerStaticInit1b43dd21c1ca28f374a641878a025cea
         array (
             0 => __DIR__ . '/../..' . '/widgets',
         ),
+        'Easyel\\Vendor\\Appsero\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/appsero/client/src',
+        ),
         'Easyel\\EasyElements\\' =>
         array (
             0 => __DIR__ . '/../..' . '/includes',
         ),
-        'Appsero\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/appsero/client/src',
-        ),
     );
 
     public static $classMap = array (
-        'Appsero\\Client' => __DIR__ . '/..' . '/appsero/client/src/Client.php',
-        'Appsero\\Insights' => __DIR__ . '/..' . '/appsero/client/src/Insights.php',
-        'Appsero\\License' => __DIR__ . '/..' . '/appsero/client/src/License.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Easyel\\Vendor\\Appsero\\Client' => __DIR__ . '/..' . '/appsero/client/src/Client.php',
+        'Easyel\\Vendor\\Appsero\\Insights' => __DIR__ . '/..' . '/appsero/client/src/Insights.php',
+        'Easyel\\Vendor\\Appsero\\License' => __DIR__ . '/..' . '/appsero/client/src/License.php',
         'Easyel\\EasyElements\\Admin\\Admin_Settings' => __DIR__ . '/../..' . '/includes/Admin/Admin_Settings.php',
         'Easyel\\EasyElements\\CustomCode\\Easyel_Custom_Code' => __DIR__ . '/../..' . '/includes/CustomCode/Easyel_Custom_Code.php',
         'Easyel\\EasyElements\\Extensions\\CustomCss\\EasyelCustomCss' => __DIR__ . '/../..' . '/includes/Extensions/CustomCss/EasyelCustomCss.php',

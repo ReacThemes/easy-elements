@@ -324,13 +324,21 @@ class Easy_Header_Footer_Elementor {
 			'rshfe_template'
 		);
 
-		$id = ! empty( $atts['id'] ) ? apply_filters( 'hfe_render_template_id', intval( $atts['id'] ) ) : ''; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		$id = ! empty( $atts['id'] ) ? apply_filters( 'hfe_render_template_id', intval( $atts['id'] ) ) : 0; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 		if ( empty( $id ) ) {
 			return '';
 		}
 
-		return self::$elementor_instance->frontend->get_builder_content_for_display( $id );
+		// Buffer the Elementor-rendered template HTML so the shortcode returns
+		// captured output instead of a raw method return value. The HTML is
+		// produced by Elementor's frontend render pipeline, which sanitises
+		// builder content during rendering — re-running it through wp_kses_*
+		// would strip valid Elementor data-attributes, inline styles, and
+		// classes the builder requires to function.
+		ob_start();
+		echo self::$elementor_instance->frontend->get_builder_content_for_display( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Output is HTML built by Elementor's render pipeline; further escaping would break the template.
+		return ob_get_clean();
 	}
 }
 

@@ -1489,7 +1489,7 @@ class Easyel_vertical_Menu_Widget extends \Elementor\Widget_Base  {
 			<ul id="%1$s" class="%2$s">%3$s</ul>
 		</div>';
 
-		if ( !class_exists( 'Easy_Elements_Pro'  ) ) {
+		if ( ! easyel_premium_addon_active() ) {
 			$submenu_animation =  'eel_animation_slide_down';
 			$submenu_type      =  'eel_hover';
 			$position_fixed    =  '';

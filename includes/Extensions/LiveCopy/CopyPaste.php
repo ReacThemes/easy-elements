@@ -49,11 +49,11 @@ class CopyPaste {
 
         $enable_live_copy = get_option( 'easy_live_copy_btn_enable', true );
 
-        if(  ( int ) $enable_live_copy !== 1 && class_exists( 'Easy_Elements_Pro' ) ) {
+        if(  ( int ) $enable_live_copy !== 1 && easyel_premium_addon_active() ) {
             return;
         }
 
-        if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) || ! class_exists( 'Easy_Elements_Pro' ) ) { 
+        if ( function_exists( 'easy_element_is_enabled' ) &&  easy_element_is_enabled( 'enable_live_copy_paste' ) || ! easyel_premium_addon_active() ) { 
 
             $element->start_controls_section(
                 'easy_live_copy_section',
@@ -71,7 +71,7 @@ class CopyPaste {
      * Register visibility controls in Elementor panel
     */
     public function easy_live_copy_register_controls( $element, $args ) {
-        if(  ! class_exists( 'Easy_Elements_Pro' ) ) {
+        if(  ! easyel_premium_addon_active() ) {
 
             HookControl::register_controls( $element, "live_copy_promo_key" );
         } else {

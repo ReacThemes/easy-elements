@@ -140,9 +140,6 @@ class Easyel_Starter_Template {
 			'previewBaseUrl' => 'https://wpeasyelements.com/demotemplate/',
 			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 			'nonce'          => wp_create_nonce( 'easyel_starter_templates_nonce' ),
-			// Default to false. Premium templates are listed in the free plugin
-			// as a preview of what the companion Pro plugin offers; the actual
-			// import handler lives in Pro and flips this flag via filter.
 			'canImportPro'   => false,
 			'proCta'         => [
 				'title'    => __( 'Premium Template', 'easy-elements' ),
@@ -153,7 +150,6 @@ class Easyel_Starter_Template {
 			],
 		];
 
-		// Extensions (e.g. the Pro plugin) can swap or extend these keys.
 		$js_config = (array) apply_filters( 'easyel_starter_templates_js_config', $js_config );
 
 		wp_localize_script( 'easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', $js_config );
@@ -404,7 +400,6 @@ class Easyel_Starter_Template {
 			array(
 				'name' 		=> 'BoldForm Lite',
 				'slug' 		=> 'boldform-lite',
-				'source' 	=> 'https://themewant.com/products/plugins/boldform-lite.zip',
 				'required' 	=> true,
 			),
 			array(
@@ -421,63 +416,43 @@ class Easyel_Starter_Template {
 		return array(
 			'name' => 'Hello Elementor',
 			'slug' => 'hello-elementor',
-			'source' => 'https://downloads.wordpress.org/theme/hello-elementor.3.4.5.zip',
 		);
 	}
 
-	public static function install_wordpress_importer() {
-        if ( ! function_exists( 'is_plugin_active' ) ) {
-            require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        }
+	/**
+	 * Locate the wordpress-importer plugin file (if installed) and report
+	 * whether it is currently active. We never install or activate it
+	 * ourselves — the user must do that explicitly from the Required
+	 * Plugins step in the modal.
+	 */
+	public static function get_wordpress_importer_status() {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+		if ( ! function_exists( 'get_plugins' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
 
-        $slug = 'wordpress-importer';
-        $plugin_file = 'wordpress-importer/wordpress-importer.php';
-        
-        $is_installed = false;
-        if ( file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
-            $is_installed = true;
-        } else {
-             // Fallback: scan for the plugin file if the directory name differs
-             if ( ! function_exists( 'get_plugins' ) ) {
-                 require_once ABSPATH . 'wp-admin/includes/plugin.php';
-             }
-             $all_plugins = get_plugins();
-             foreach ( array_keys( $all_plugins ) as $ph ) {
-                 if ( dirname( $ph ) === $slug || basename( $ph ) === 'wordpress-importer.php' ) {
-                     $plugin_file = $ph;
-                     $is_installed = true;
-                     break;
-                 }
-             }
-        }
+		$slug        = 'wordpress-importer';
+		$plugin_file = 'wordpress-importer/wordpress-importer.php';
+		$installed   = file_exists( WP_PLUGIN_DIR . '/' . $plugin_file );
 
-        if ( ! $is_installed ) {
-            include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
-            include_once ABSPATH . 'wp-admin/includes/plugin-install.php';
+		if ( ! $installed ) {
+			foreach ( array_keys( get_plugins() ) as $ph ) {
+				if ( dirname( $ph ) === $slug || basename( $ph ) === 'wordpress-importer.php' ) {
+					$plugin_file = $ph;
+					$installed   = true;
+					break;
+				}
+			}
+		}
 
-            if ( ! class_exists( 'Plugin_Upgrader' ) ) {
-                return;
-            }
-
-            $api = plugins_api( 'plugin_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
-
-            if ( ! is_wp_error( $api ) ) {
-                $skin = new \WP_Ajax_Upgrader_Skin();
-                $upgrader = new \Plugin_Upgrader( $skin );
-                $upgrader->install( $api->download_link );
-                
-                // Clear plugin cache to ensure the new plugin is recognized
-                wp_cache_delete( 'plugins', 'plugins' );
-            }
-        }
-        
-        // Ensure the plugin is active if installed
-        if ( $is_installed || file_exists( WP_PLUGIN_DIR . '/' . $plugin_file ) ) {
-            if ( ! is_plugin_active( $plugin_file ) ) {
-                activate_plugin( $plugin_file );
-            }
-        }
-    }
+		return array(
+			'installed'   => $installed,
+			'active'      => $installed ? is_plugin_active( $plugin_file ) : false,
+			'plugin_file' => $plugin_file,
+		);
+	}
 
 	/**
 	 * Rendered in place of the Starter Templates library when the Elementor
@@ -599,13 +574,22 @@ class Easyel_Starter_Template {
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
 					</button>
 
-					<div class="easyel-select-wrap">
-						<select id="easyel-type-filter" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
-							<option value="all"><?php /* translators: %d: total number of templates */ echo esc_html( sprintf( __( 'All (%d)', 'easy-elements' ), $total_count ) ); ?></option>
-							<option value="free"><?php /* translators: %d: number of free templates */ echo esc_html( sprintf( __( 'Free (%d)', 'easy-elements' ), $free_count ) ); ?></option>
-							<option value="pro"><?php /* translators: %d: number of pro templates */ echo esc_html( sprintf( __( 'Pro (%d)', 'easy-elements' ), $pro_count ) ); ?></option>
-						</select>
-						<span class="dashicons dashicons-arrow-down-alt2" aria-hidden="true"></span>
+					<div class="easyel-type-segmented" id="easyel-type-filter" role="radiogroup" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
+						<label class="easyel-type-pill is-active" data-type="all">
+							<input type="radio" name="easyel-type-filter" value="all" checked>
+							<span class="easyel-type-pill-label"><?php echo esc_html__( 'All', 'easy-elements' ); ?></span>
+							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $total_count ) ); ?></span>
+						</label>
+						<label class="easyel-type-pill" data-type="free">
+							<input type="radio" name="easyel-type-filter" value="free">
+							<span class="easyel-type-pill-label"><?php echo esc_html__( 'Free', 'easy-elements' ); ?></span>
+							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $free_count ) ); ?></span>
+						</label>
+						<label class="easyel-type-pill" data-type="pro">
+							<input type="radio" name="easyel-type-filter" value="pro">
+							<span class="easyel-type-pill-label"><?php echo esc_html__( 'Pro', 'easy-elements' ); ?></span>
+							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $pro_count ) ); ?></span>
+						</label>
 					</div>
 				</div>
 			</header>
@@ -817,13 +801,16 @@ class Easyel_Starter_Template {
 														$is_activated_plugins = false;
 													 }
 													?>
-													<li class="easyel-plugin-item" data-slug="<?php echo esc_attr($plugin['slug']); ?>" data-source="<?php echo esc_attr(isset($plugin['source']) ? $plugin['source'] : ''); ?>" data-installed="<?php echo !empty($plugin_file) ? 'true' : 'false'; ?>" data-active="<?php echo $is_active ? 'true' : 'false'; ?>">
+													<li class="easyel-plugin-item" data-slug="<?php echo esc_attr($plugin['slug']); ?>" data-installed="<?php echo !empty($plugin_file) ? 'true' : 'false'; ?>" data-active="<?php echo $is_active ? 'true' : 'false'; ?>">
 														<span class="easyel-importer-step-dot"></span>
 
 														<?php echo esc_html( $plugin['name'] ); ?>
 
 														<?php if ( $is_active ) : ?>
 															<span class="easyel-importer-step-status active"><?php echo esc_html__( 'Active', 'easy-elements' ); ?></span>
+														<?php elseif ( empty( $plugin_file ) ) : ?>
+															<span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Not Installed', 'easy-elements' ); ?></span>
+															<button type="button" class="easyel-plugin-activate-btn"><?php echo esc_html__( 'Install', 'easy-elements' ); ?></button>
 														<?php else : ?>
 															<span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Inactive', 'easy-elements' ); ?></span>
 															<button type="button" class="easyel-plugin-activate-btn"><?php echo esc_html__( 'Activate', 'easy-elements' ); ?></button>
@@ -851,11 +838,14 @@ class Easyel_Starter_Template {
                                         $is_theme_installed = $theme_obj->exists();
 										?>
 										<ul class="easyel-importer-step-item-list">
-											<li class="easyel-theme-item" data-slug="<?php echo esc_attr( $this->recommeneded_theme['slug'] ); ?>" data-source="<?php echo esc_attr( $this->recommeneded_theme['source'] ); ?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" data-active="<?php echo $is_theme_active ? 'true' : 'false'; ?>">
-												<input type="checkbox" name="recommened-theme" value="<?php echo esc_attr( $this->recommeneded_theme['slug'] )?>" data-source="<?php echo esc_attr($this->recommeneded_theme['source']); ?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" <?php checked( $is_theme_active ); ?>>
+											<li class="easyel-theme-item" data-slug="<?php echo esc_attr( $this->recommeneded_theme['slug'] ); ?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" data-active="<?php echo $is_theme_active ? 'true' : 'false'; ?>">
+												<input type="checkbox" name="recommened-theme" value="<?php echo esc_attr( $this->recommeneded_theme['slug'] )?>" data-installed="<?php echo $is_theme_installed ? 'true' : 'false'; ?>" <?php checked( $is_theme_active ); ?>>
 												<?php echo esc_html( $this->recommeneded_theme['name'] ); ?>
                                                 <?php if ( $is_theme_active ) : ?>
 												    <span class="easyel-importer-step-status active"><?php echo esc_html__( 'Active', 'easy-elements' ); ?></span>
+                                                <?php elseif ( ! $is_theme_installed ) : ?>
+                                                    <span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Not Installed', 'easy-elements' ); ?></span>
+                                                    <button type="button" class="easyel-theme-activate-btn"><?php echo esc_html__( 'Install', 'easy-elements' ); ?></button>
                                                 <?php else : ?>
                                                     <span class="easyel-importer-step-status inactive"><?php echo esc_html__( 'Inactive', 'easy-elements' ); ?></span>
                                                     <button type="button" class="easyel-theme-activate-btn"><?php echo esc_html__( 'Activate', 'easy-elements' ); ?></button>
@@ -1003,16 +993,22 @@ class Easyel_Starter_Template {
 
 	public function install_plugin() {
         check_ajax_referer( 'easyel_starter_templates_nonce', 'security' );
-        
+
         if ( ! current_user_can( 'install_plugins' ) ) {
             wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'easy-elements' ) ) );
         }
 
         $slug = isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '';
-        $source = isset( $_POST['source'] ) ? esc_url_raw( wp_unslash( $_POST['source'] ) ) : '';
 
         if ( empty( $slug ) ) {
             wp_send_json_error( array( 'message' => __( 'Plugin slug is missing.', 'easy-elements' ) ) );
+        }
+
+        // Only allow installing required plugins from the official WordPress.org
+        // directory. We never accept an arbitrary ZIP URL from the client.
+        $allowed_slugs = wp_list_pluck( $this->required_plugins, 'slug' );
+        if ( ! in_array( $slug, $allowed_slugs, true ) ) {
+            wp_send_json_error( array( 'message' => __( 'Plugin is not in the allowed list.', 'easy-elements' ) ) );
         }
 
         include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -1021,16 +1017,11 @@ class Easyel_Starter_Template {
         $skin = new \WP_Ajax_Upgrader_Skin();
         $upgrader = new \Plugin_Upgrader( $skin );
 
-        if ( ! empty( $source ) ) {
-             $result = $upgrader->install( $source );
-        } else {
-            // If source is empty, use WordPress.org directory
-            $api = plugins_api( 'plugin_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
-            if ( is_wp_error( $api ) ) {
-                wp_send_json_error( array( 'message' => $api->get_error_message() ) );
-            }
-            $result = $upgrader->install( $api->download_link );
+        $api = plugins_api( 'plugin_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
+        if ( is_wp_error( $api ) ) {
+            wp_send_json_error( array( 'message' => $api->get_error_message() ) );
         }
+        $result = $upgrader->install( $api->download_link );
 
         if ( is_wp_error( $result ) ) {
             wp_send_json_error( array( 'message' => $result->get_error_message() ) );
@@ -1091,10 +1082,15 @@ class Easyel_Starter_Template {
         }
 
         $slug = isset( $_POST['slug'] ) ? sanitize_text_field( wp_unslash( $_POST['slug'] ) ) : '';
-        $source = isset( $_POST['source'] ) ? esc_url_raw( wp_unslash( $_POST['source'] ) ) : '';
 
         if ( empty( $slug ) ) {
             wp_send_json_error( array( 'message' => __( 'Theme slug is missing.', 'easy-elements' ) ) );
+        }
+
+        // Only allow installing the recommended theme from the WordPress.org
+        // directory. We never accept an arbitrary ZIP URL from the client.
+        if ( empty( $this->recommeneded_theme['slug'] ) || $slug !== $this->recommeneded_theme['slug'] ) {
+            wp_send_json_error( array( 'message' => __( 'Theme is not in the allowed list.', 'easy-elements' ) ) );
         }
 
         include_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
@@ -1103,15 +1099,11 @@ class Easyel_Starter_Template {
         $skin = new \WP_Ajax_Upgrader_Skin();
         $upgrader = new \Theme_Upgrader( $skin );
 
-        if ( ! empty( $source ) ) {
-            $result = $upgrader->install( $source );
-        } else {
-            $api = themes_api( 'theme_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
-            if ( is_wp_error( $api ) ) {
-                wp_send_json_error( array( 'message' => $api->get_error_message() ) );
-            }
-            $result = $upgrader->install( $api->download_link );
+        $api = themes_api( 'theme_information', array( 'slug' => $slug, 'fields' => array( 'sections' => false ) ) );
+        if ( is_wp_error( $api ) ) {
+            wp_send_json_error( array( 'message' => $api->get_error_message() ) );
         }
+        $result = $upgrader->install( $api->download_link );
 
         if ( is_wp_error( $result ) ) {
             wp_send_json_error( array( 'message' => $result->get_error_message() ) );
@@ -1137,6 +1129,18 @@ class Easyel_Starter_Template {
 
         if ( empty( $slug ) ) {
             wp_send_json_error( array( 'message' => __( 'Theme slug is missing.', 'easy-elements' ) ) );
+        }
+
+        // Only allow activating the explicitly recommended theme. We never
+        // accept an arbitrary slug from the client — that would let an
+        // authenticated request switch the site theme to any installed theme.
+        if ( empty( $this->recommeneded_theme['slug'] ) || $slug !== $this->recommeneded_theme['slug'] ) {
+            wp_send_json_error( array( 'message' => __( 'Theme is not in the allowed list.', 'easy-elements' ) ) );
+        }
+
+        $theme = wp_get_theme( $slug );
+        if ( ! $theme->exists() ) {
+            wp_send_json_error( array( 'message' => __( 'Theme is not installed.', 'easy-elements' ) ) );
         }
 
         switch_theme( $slug );
@@ -1179,7 +1183,7 @@ class Easyel_Starter_Template {
 		$import_file_easyel_settings_url = isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_easyel_settings_url'] ) ) : '';
 		$import_file_form_url = isset( $_POST['import_file_form_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_form_url'] ) ) : '';
 		$default_homepage = isset( $_POST['default_homepage'] ) ? sanitize_text_field( wp_unslash( $_POST['default_homepage'] ) ) : '';
-		$is_pro_template = isset( $_POST['is_pro'] ) && '1' === wp_unslash( $_POST['is_pro'] );
+		$is_pro_template = isset( $_POST['is_pro'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['is_pro'] ) );
 
 		// Free plugin only imports free templates. Extensions (e.g. the Pro
 		// plugin) filter this to allow their own imports.
@@ -1207,8 +1211,19 @@ class Easyel_Starter_Template {
             wp_send_json_error( array( 'message' => __( 'Import form file URL is missing.', 'easy-elements' ) ) );
         }
 
-        // Ensure wordpress-importer is installed and active before proceeding
-        self::install_wordpress_importer();
+        // The WordPress Importer plugin must already be installed and active.
+        // We never install or activate it ourselves — the user does that
+        // explicitly via the Required Plugins step in the modal.
+        $wp_importer_status = self::get_wordpress_importer_status();
+        if ( ! $wp_importer_status['active'] ) {
+            if ( ob_get_level() > 0 ) {
+                ob_end_clean();
+            }
+            wp_send_json_error( array(
+                'message' => __( 'The WordPress Importer plugin must be installed and activated before importing. Please activate it from the Required Plugins list and try again.', 'easy-elements' ),
+                'context' => 'wordpress_importer_inactive',
+            ) );
+        }
 
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
@@ -1222,15 +1237,11 @@ class Easyel_Starter_Template {
 		$form_imported = $this->process_form_import( $import_file_form_url );
 		if ( $kit_imported && $xml_imported && $easyel_settings_imported && $form_imported ) {
 			$this->assign_menu();
-			
-			$activated_theme = isset( $_POST['activated_theme'] ) ? sanitize_text_field( wp_unslash( $_POST['activated_theme'] ) ) : '';
-			if(!empty($activated_theme)) {
-				$theme = wp_get_theme( $activated_theme );
-				if ( $theme->exists() ) {
-					switch_theme( $theme->get_stylesheet() );
-				}
-			}
-			
+
+			// Theme activation is handled by the user clicking the "Activate"
+			// button on the recommended-theme row before starting the import.
+			// We never switch the theme from inside this import flow.
+
 			$this->assign_default_homepage($default_homepage);
 			$this->clear_elementor_cache();
 
@@ -1290,23 +1301,16 @@ class Easyel_Starter_Template {
             }
         }
 
-        // Ensure wordpress-importer is installed
-        self::install_wordpress_importer();
-
-        $wp_importer_dir = WP_PLUGIN_DIR . '/wordpress-importer';
-        if ( ! is_dir( $wp_importer_dir ) ) {
-            // Fallback: scan plugin dirs for it
-            if ( ! function_exists( 'get_plugins' ) ) {
-                require_once ABSPATH . 'wp-admin/includes/plugin.php';
-            }
-            foreach ( array_keys( get_plugins() ) as $plugin_file ) {
-                if ( basename( $plugin_file ) === 'wordpress-importer.php' ) {
-                    $wp_importer_dir = WP_PLUGIN_DIR . '/' . dirname( $plugin_file );
-                    break;
-                }
-            }
+        // The wordpress-importer plugin must already be active. The caller
+        // (import_content) bails out earlier when it isn't — this is a
+        // defensive second check, never an install/activate.
+        $wp_importer_status = self::get_wordpress_importer_status();
+        if ( ! $wp_importer_status['active'] ) {
+            wp_delete_file( $tmp_file );
+            return false;
         }
 
+        $wp_importer_dir = WP_PLUGIN_DIR . '/' . dirname( $wp_importer_status['plugin_file'] );
         if ( ! is_dir( $wp_importer_dir ) ) {
             wp_delete_file( $tmp_file );
             return false;
@@ -1497,20 +1501,37 @@ class Easyel_Starter_Template {
 	// Import settings
     public function process_easyel_settings_import($file) {
 
-		if($file === false) {
+		if ( empty( $file ) || $file === false ) {
 			return;
 		}
-        $content = file_get_contents($file);
-        $settings = json_decode($content, true);
 
-        // Save all imported settings
-		if ( ! is_array($settings) ) {
-            return;
-        }
+		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-        foreach ($settings as $option_name => $option_value) {
-            update_option($option_name, $option_value);
-        }
+		// $file is a remote URL — download to a local temp file via the
+		// WordPress HTTP API and then read the local copy. We never call
+		// file_get_contents() on a remote URL directly (many hosts block
+		// that, and the WP plugin review forbids it in plugin code).
+		$tmp_file = download_url( $file );
+		if ( is_wp_error( $tmp_file ) ) {
+			return;
+		}
+
+		$content = file_get_contents( $tmp_file );
+		wp_delete_file( $tmp_file );
+
+		if ( empty( $content ) ) {
+			return;
+		}
+
+		$settings = json_decode( $content, true );
+
+		if ( ! is_array( $settings ) ) {
+			return;
+		}
+
+		foreach ( $settings as $option_name => $option_value ) {
+			update_option( $option_name, $option_value );
+		}
 
 		return true;
     }
@@ -1522,7 +1543,16 @@ class Easyel_Starter_Template {
 			return false;
 		}
 
-		if ( ! class_exists( 'BoldForm_Lite_Activator' ) ) {
+		if ( ! function_exists( 'is_plugin_active' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/plugin.php';
+		}
+
+		// BoldForm Lite must already be installed and activated by the user
+		// (via the Required Plugins step). We never activate it here.
+		if ( ! is_plugin_active( 'boldform-lite/boldform-lite.php' )
+			|| ! class_exists( 'BoldForm_Lite' )
+			|| ! class_exists( 'BoldForm_Lite_Export_Import' )
+		) {
 			return false;
 		}
 
@@ -1543,12 +1573,6 @@ class Easyel_Starter_Template {
 		$data = json_decode( $content, true );
 
 		if ( ! is_array( $data ) || empty( $data['plugin'] ) || 'boldform-lite' !== $data['plugin'] ) {
-			return false;
-		}
-
-		\BoldForm_Lite_Activator::activate();
-
-		if ( ! class_exists( 'BoldForm_Lite' ) || ! class_exists( 'BoldForm_Lite_Export_Import' ) ) {
 			return false;
 		}
 

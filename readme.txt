@@ -230,6 +230,8 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 = 1.4.6 – 05/19/26 =
 * Tested: WordPress 7.0 compatable.
 * Improved: Admin feature improvements.
+* Fixed: Sticky issue fixes
+* Fixed: CSS issue fixes
 
 
 = 1.4.5 – 05/17/26 =

@@ -490,6 +490,83 @@ if ( ! function_exists( 'easyel_allowed_html' ) ) {
 add_filter( 'elementor/files/allow_unfiltered_files', '__return_false' );
 
 
+if ( ! function_exists( 'easyel_premium_addon_active' ) ) {
+    /**
+     * Detect whether the companion premium add-on is loaded.
+     *
+     * Returns a single boolean used across the plugin to gate add-on-only
+     * runtime hooks and to render the "premium" marketing badge in admin
+     * UI. Detection is filterable so the companion plugin can declare its
+     * presence explicitly via add_filter( 'easyel_premium_addon_active',
+     * '__return_true' ) without us having to reference its internals by
+     * name. As a fallback we check the companion plugin's bootstrap
+     * constants so older add-on versions that pre-date the filter are
+     * still detected.
+     *
+     * The result is memoised per request — the add-on cannot appear or
+     * disappear mid-request.
+     */
+    function easyel_premium_addon_active() {
+        static $is_active = null;
+        if ( null === $is_active ) {
+            $detected  = defined( 'EASYELEMENTS_PRO_VER' ) || defined( 'EASYELEMENTS_PRO_FILE' );
+            $is_active = (bool) apply_filters( 'easyel_premium_addon_active', $detected );
+        }
+        return $is_active;
+    }
+}
+
+if ( ! function_exists( 'easyel_force_pro_options_off_when_inactive' ) ) {
+    /**
+     * Zero out saved Pro option values at read time when the add-on isn't loaded.
+     *
+     * If the user previously enabled a Pro extension or widget while the
+     * companion add-on was installed, the option row stays as `1` in the
+     * database. Without this filter that legacy `1` would still flow into
+     * code that checks `get_option(...)` even though the add-on (and its
+     * code) is no longer present, which makes the admin checkbox look
+     * "on" while nothing actually happens. We rewrite the value to `0` at
+     * read time, so the UI matches reality. The DB row is left untouched
+     * so the user's old preference is restored automatically the moment
+     * the add-on is re-installed.
+     */
+    function easyel_force_pro_options_off_when_inactive() {
+        if ( easyel_premium_addon_active() ) {
+            return;
+        }
+
+        // Extensions live inside a single array option keyed by slug.
+        add_filter( 'option_easy_element_extensions', static function ( $value ) {
+            if ( ! is_array( $value ) || ! function_exists( 'easyel_get_extension_fields' ) ) {
+                return $value;
+            }
+            $fields = easyel_get_extension_fields();
+            foreach ( $fields as $key => $field ) {
+                if ( ! empty( $field['is_pro'] ) && isset( $value[ $key ] ) ) {
+                    $value[ $key ] = 0;
+                }
+            }
+            return $value;
+        } );
+
+        // Per-widget options are saved one per slug. Walk the widget
+        // catalog once and register an `option_easy_element_widget_<key>`
+        // filter for each Pro-only entry so every later read returns 0.
+        if ( class_exists( '\\Easyel\\EasyElements\\Admin\\Admin_Settings' ) ) {
+            $instance = \Easyel\EasyElements\Admin\Admin_Settings::get_instance();
+            if ( method_exists( $instance, 'easyel_elements_get_available_widgets' ) ) {
+                foreach ( (array) $instance->easyel_elements_get_available_widgets() as $widget_key => $widget ) {
+                    if ( ! empty( $widget['is_pro'] ) ) {
+                        add_filter( 'option_easy_element_widget_' . $widget_key, '__return_zero' );
+                    }
+                }
+            }
+        }
+    }
+    // Run before init_widgets (which fires on plugins_loaded default 10).
+    add_action( 'plugins_loaded', 'easyel_force_pro_options_off_when_inactive', 5 );
+}
+
 if ( ! function_exists( 'easyel_get_pro_clean_version' ) ) {
     function easyel_get_pro_clean_version() {
 
@@ -1090,6 +1167,11 @@ if ( ! function_exists( 'easyel_get_prepared_post_id' ) ) {
 }
 
 // Sticky Header On
+// Buffers the page output so we can add the sticky-header class to any
+// `easy-site-header` element when a widget on the page has opted in via
+// $GLOBALS['eel_force_sticky_header']. The buffer is paired with an
+// explicit ob_end_flush() in the shutdown handler below so the buffer
+// stack stays aligned and never leaks across requests.
 add_action('template_redirect', function() {
     ob_start(function ($html) {
         if ( isset($GLOBALS['eel_force_sticky_header']) && $GLOBALS['eel_force_sticky_header'] === true ) {
@@ -1101,4 +1183,24 @@ add_action('template_redirect', function() {
         }
         return $html;
     });
+
+    // Remember our buffer level so the shutdown handler closes only the
+    // buffer we opened, not any other plugin/theme buffer stacked on top.
+    $GLOBALS['easyel_sticky_buffer_level'] = ob_get_level();
 });
+
+add_action('shutdown', function() {
+    if ( ! isset( $GLOBALS['easyel_sticky_buffer_level'] ) ) {
+        return;
+    }
+
+    $target = (int) $GLOBALS['easyel_sticky_buffer_level'];
+    // Flush any buffers stacked above ours, then flush ours, so the
+    // ob_start() above always has a matching close in the same request.
+    while ( ob_get_level() >= $target ) {
+        if ( ! @ob_end_flush() ) {
+            break;
+        }
+    }
+    unset( $GLOBALS['easyel_sticky_buffer_level'] );
+}, 0);
