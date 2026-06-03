@@ -65,7 +65,7 @@ class ExtensionModule {
 			$element->start_controls_section(
 				"id_{$id}_section",
 				[
-					'label' => EASY_EXTENSION_BADGE . $section['label'],
+					'label' => EASYEL_EXTENSION_BADGE . $section['label'],
 					'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
 				]
 			);

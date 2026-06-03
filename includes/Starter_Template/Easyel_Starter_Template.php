@@ -7,8 +7,8 @@ class Easyel_Starter_Template {
 	private $recommeneded_theme;
 	protected static $instance = null;
 
-	const API_ENDPOINT   = 'https://wpeasyelements.com/demotemplate/wp-json/rtTemplates/v1/starter-templates';
-	const TRANSIENT_KEY  = 'easyel_starter_templates_cache_v2';
+	const API_ENDPOINT   = 'https://wpeasyelements.com/demotemplate/wp-json/rtTemplates/v1/starter-templates?package=free';
+	const TRANSIENT_KEY  = 'easyel_starter_templates_cache_v3';
 
     public function __construct() {
         add_action( 'admin_menu', array( $this, 'admin_menus' ) );
@@ -140,23 +140,51 @@ class Easyel_Starter_Template {
 			'previewBaseUrl' => 'https://wpeasyelements.com/demotemplate/',
 			'ajaxUrl'        => admin_url( 'admin-ajax.php' ),
 			'nonce'          => wp_create_nonce( 'easyel_starter_templates_nonce' ),
-			'canImportPro'   => false,
-			'proCta'         => [
-				'title'    => __( 'Premium Template', 'easy-elements' ),
-				'message'  => __( 'This template is part of the Easy Elements Pro plugin. Get Pro to import and use all premium templates.', 'easy-elements' ),
-				'btnText'  => __( 'Get Easy Elements Pro', 'easy-elements' ),
-				'btnUrl'   => 'https://wpeasyelements.com/pricing/',
-				'btnBlank' => true,
-			],
+			'proUrl'         => $this->get_pro_upgrade_url(),
 		];
-
-		$js_config = (array) apply_filters( 'easyel_starter_templates_js_config', $js_config );
 
 		wp_localize_script( 'easy-elements-starter-templates-js', 'easyElementsStarterTemplatesajax', $js_config );
 	}
 
 	public function import_files() {
 		return $this->get_all();
+	}
+
+	/**
+	 * Marketing URL shown for premium templates. The free plugin cannot import
+	 * premium templates (it never receives their import data) — this link only
+	 * tells users where the premium add-on is available. Filterable so the Pro
+	 * add-on or site owners can point it elsewhere.
+	 */
+	public function get_pro_upgrade_url() {
+		return apply_filters( 'easyel_starter_templates_pro_url', 'https://wpeasyelements.com/pricing/' );
+	}
+
+	/**
+	 * External URL for the "More Premium Templates" button. The free plugin
+	 * only ships free templates; this link points users to the full premium
+	 * collection on the product website. Filterable.
+	 */
+	public function get_premium_templates_url() {
+		return apply_filters( 'easyel_premium_templates_url', 'https://wpeasyelements.com/demotemplate/templates/' );
+	}
+
+	/**
+	 * Public normalization helper for add-ons.
+	 *
+	 * The Easy Elements Pro add-on uses this to shape its own (premium)
+	 * template data into the exact structure the library expects, so premium
+	 * templates it injects via the `easyel_starter_templates` filter render
+	 * and filter just like the bundled free ones. This is pure data
+	 * transformation — it does no fetching, importing, or access control.
+	 *
+	 * @param array $raw_items Raw template items (API shape: title, xml, kit, …).
+	 * @param array $api_tree  Raw categories tree, used for category aliasing.
+	 * @return array Normalized template entries.
+	 */
+	public function build_template_entries( array $raw_items, array $api_tree = array() ) {
+		$alias_map = $this->build_child_alias_map( $api_tree );
+		return $this->normalize_api_data( $raw_items, $alias_map );
 	}
 
 	public function get_all() {
@@ -227,6 +255,12 @@ class Easyel_Starter_Template {
 			: array();
 		$alias_map = $this->build_child_alias_map( $tree_raw );
 
+		// The free plugin fetches and shows ONLY free templates (the endpoint is
+		// already scoped with ?package=free). It has no awareness of premium
+		// templates at all. The Easy Elements Pro add-on (distributed separately)
+		// extends this page — it injects its own premium templates into the
+		// library via the `easyel_starter_templates` filter and owns everything
+		// premium-related (the type filter, badges, import).
 		return array(
 			'templates'       => $this->normalize_api_data( $body['starter_templates'], $alias_map ),
 			'categories_tree' => $tree_raw,
@@ -301,6 +335,7 @@ class Easyel_Starter_Template {
 			}
 
 			$normalized[] = array(
+				'id'                              => isset( $item['id'] ) ? (string) $item['id'] : '',
 				'import_file_name'                => $item['title'] ?? '',
 				'categories'                      => array_values( array_unique( $categories ) ),
 				'category_labels'                 => array_values( array_unique( $category_labels ) ),
@@ -312,7 +347,6 @@ class Easyel_Starter_Template {
 				'import_preview_image_url'        => $item['thumbnail_url'] ?? '',
 				'import_notice'                   => $notice,
 				'preview_url'                     => $item['live_demo_url'] ?? '',
-				'is_pro'                          => (bool) ( $item['is_pro'] ?? false ),
 			);
 		}
 
@@ -383,6 +417,157 @@ class Easyel_Starter_Template {
 			);
 		}
 		return $out;
+	}
+
+	/**
+	 * Drop categories the current library has no templates for.
+	 *
+	 * The API returns the full category tree (every category that exists across
+	 * the whole template collection), but a given install only has a subset of
+	 * templates — the free bundle alone, or free + whatever the Easy Elements
+	 * Pro add-on injects via the `easyel_starter_templates` filter. We collect
+	 * every category slug present on the available templates and keep only the
+	 * tree entries that match: leaf categories whose slug is available, and
+	 * parent categories that still have at least one available child. This is
+	 * why the filter "grows" automatically when Pro is active — Pro's templates
+	 * carry the previously-empty category slugs, so they stop being filtered out.
+	 *
+	 * Some templates are tagged with a broad top-level category that has no
+	 * sub-category of its own with templates (e.g. "Construction"). Rather than
+	 * surface it as a separate top-level chip, we relocate it as a sub-item under
+	 * a more appropriate parent group (Construction → Business). The mapping is
+	 * filterable via `easyel_starter_templates_category_reparent`.
+	 *
+	 * @param array $tree      Normalized category tree (see normalize_api_tree()).
+	 * @param array $templates Normalized templates currently in the library.
+	 * @return array Tree containing only categories that have templates.
+	 */
+	private function filter_tree_to_available( array $tree, array $templates ) {
+		if ( empty( $tree ) || empty( $templates ) ) {
+			return array();
+		}
+
+		$available = array();
+		foreach ( $templates as $template ) {
+			foreach ( (array) ( $template['categories'] ?? array() ) as $slug ) {
+				if ( '' !== $slug ) {
+					$available[ $slug ] = true;
+				}
+			}
+		}
+
+		// orphan top-level category slug => target parent group slug it should
+		// be nested under as a sub-item.
+		$reparent = apply_filters(
+			'easyel_starter_templates_category_reparent',
+			array( 'construction' => 'business' )
+		);
+
+		$out           = array();
+		$index_by_slug = array();   // slug => position in $out (for child injection)
+		$orphans       = array();   // target parent slug => [ child entry, ... ]
+
+		foreach ( $tree as $cat ) {
+			$slug = $cat['slug'];
+
+			if ( ! empty( $cat['children'] ) ) {
+				$children = array();
+				foreach ( $cat['children'] as $child ) {
+					if ( isset( $available[ $child['slug'] ] ) ) {
+						$children[] = $child;
+					}
+				}
+				if ( ! empty( $children ) ) {
+					// At least one sub-category has templates: keep the group.
+					// When templates are tagged directly on the broad parent
+					// (e.g. just "business"), prepend the parent itself as the
+					// FIRST selectable sub-item so users can filter by it on its
+					// own — not only via the group header's "select all".
+					if ( isset( $available[ $slug ] ) ) {
+						array_unshift( $children, array(
+							'slug'  => $slug,
+							'label' => $cat['label'],
+							'count' => isset( $cat['count'] ) ? (int) $cat['count'] : 0,
+						) );
+					}
+					$cat['children']        = $children;
+					$index_by_slug[ $slug ] = count( $out );
+					$out[]                  = $cat;
+				} elseif ( isset( $available[ $cat['slug'] ] ) ) {
+					// No sub-category has templates, but templates ARE tagged with
+					// the broad parent itself (e.g. "Construction"). Relocate it as
+					// a sub-item under its mapped parent group instead of showing a
+					// standalone chip or an empty dropdown.
+					$this->collect_or_keep_orphan( $cat, $reparent, $orphans, $out, $index_by_slug );
+				}
+			} elseif ( isset( $available[ $cat['slug'] ] ) ) {
+				// Standalone leaf category. Honour the reparent map too, so a
+				// configured leaf can also be nested under a group.
+				if ( isset( $reparent[ $slug ] ) ) {
+					$this->collect_or_keep_orphan( $cat, $reparent, $orphans, $out, $index_by_slug );
+				} else {
+					$index_by_slug[ $slug ] = count( $out );
+					$out[]                  = $cat;
+				}
+			}
+		}
+
+		// Inject relocated orphans into their target groups (or fall back to a
+		// standalone chip when the target group isn't present in this library).
+		foreach ( $orphans as $target => $kids ) {
+			if ( isset( $index_by_slug[ $target ] ) ) {
+				$pos = $index_by_slug[ $target ];
+				foreach ( $kids as $kid ) {
+					$out[ $pos ]['children'][] = $kid;
+				}
+			} else {
+				foreach ( $kids as $kid ) {
+					$out[] = array(
+						'slug'     => $kid['slug'],
+						'label'    => $kid['label'],
+						'count'    => $kid['count'],
+						'children' => array(),
+					);
+				}
+			}
+		}
+
+		return $out;
+	}
+
+	/**
+	 * Queue an orphan category for relocation under its mapped parent group, or
+	 * keep it as a standalone chip when it has no mapping. Used by
+	 * filter_tree_to_available() for both broad parents with no available
+	 * sub-category and configured leaf categories.
+	 *
+	 * @param array $cat           The category entry (slug, label, count).
+	 * @param array $reparent      orphan slug => target parent slug map.
+	 * @param array $orphans       Accumulator: target slug => [ child entries ].
+	 * @param array $out           Output tree (modified when kept standalone).
+	 * @param array $index_by_slug slug => position in $out (kept in sync).
+	 */
+	private function collect_or_keep_orphan( array $cat, array $reparent, array &$orphans, array &$out, array &$index_by_slug ) {
+		$slug  = $cat['slug'];
+		$child = array(
+			'slug'  => $slug,
+			'label' => $cat['label'],
+			'count' => isset( $cat['count'] ) ? (int) $cat['count'] : 0,
+		);
+
+		if ( isset( $reparent[ $slug ] ) ) {
+			$orphans[ $reparent[ $slug ] ][] = $child;
+			return;
+		}
+
+		// No mapping: keep it reachable as a single selectable chip.
+		$index_by_slug[ $slug ] = count( $out );
+		$out[]                  = array(
+			'slug'     => $slug,
+			'label'    => $cat['label'],
+			'count'    => $child['count'],
+			'children' => array(),
+		);
 	}
 
 	public function required_plugins() {
@@ -531,12 +716,17 @@ class Easyel_Starter_Template {
 
 		$templates = $this->import_files();
 
-		$total_count = count( $templates );
-		$free_count  = count( array_filter( $templates, function( $t ) { return empty( $t['is_pro'] ); } ) );
-		$pro_count   = count( array_filter( $templates, function( $t ) { return ! empty( $t['is_pro'] ); } ) );
+		$pro_upgrade_url       = $this->get_pro_upgrade_url();
+		$premium_templates_url = $this->get_premium_templates_url();
 
-		$category_tree = $this->get_category_tree();
-	
+		// Show only categories that actually have templates in the library.
+		// $templates already reflects what is available: the free plugin ships
+		// only free templates, while the Easy Elements Pro add-on injects its
+		// premium templates via the `easyel_starter_templates` filter. So when
+		// Pro is active its categories light up automatically; without it, empty
+		// categories (free templates we don't have) are hidden from the filter.
+		$category_tree = $this->filter_tree_to_available( $this->get_category_tree(), $templates );
+
 		$is_activated_plugins = true;
 
 		$dashboard_url = admin_url( 'admin.php?page=easy-elements-dashboard' );
@@ -574,23 +764,16 @@ class Easyel_Starter_Template {
 						<span class="dashicons dashicons-update" aria-hidden="true"></span>
 					</button>
 
-					<div class="easyel-type-segmented" id="easyel-type-filter" role="radiogroup" aria-label="<?php echo esc_attr__( 'Filter by type', 'easy-elements' ); ?>">
-						<label class="easyel-type-pill is-active" data-type="all">
-							<input type="radio" name="easyel-type-filter" value="all" checked>
-							<span class="easyel-type-pill-label"><?php echo esc_html__( 'All', 'easy-elements' ); ?></span>
-							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $total_count ) ); ?></span>
-						</label>
-						<label class="easyel-type-pill" data-type="free">
-							<input type="radio" name="easyel-type-filter" value="free">
-							<span class="easyel-type-pill-label"><?php echo esc_html__( 'Free', 'easy-elements' ); ?></span>
-							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $free_count ) ); ?></span>
-						</label>
-						<label class="easyel-type-pill" data-type="pro">
-							<input type="radio" name="easyel-type-filter" value="pro">
-							<span class="easyel-type-pill-label"><?php echo esc_html__( 'Pro', 'easy-elements' ); ?></span>
-							<span class="easyel-type-pill-count"><?php echo esc_html( number_format_i18n( $pro_count ) ); ?></span>
-						</label>
-					</div>
+					<?php
+					// Premium area. By default the free plugin only invites users to
+					// explore the premium collection on the product site. The Easy
+					// Elements Pro add-on replaces this with the All/Free/Pro type
+					// filter (and injects its premium templates into the grid).
+					$more_premium_btn = '<a href="' . esc_url( $premium_templates_url ) . '" target="_blank" rel="noopener noreferrer" class="easyel-more-premium-btn">'
+						. '<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>'
+						. '<span>' . esc_html__( 'More Premium Templates', 'easy-elements' ) . '</span></a>';
+					echo apply_filters( 'easyel_starter_templates_topbar_premium', $more_premium_btn ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted markup / add-on HTML.
+					?>
 				</div>
 			</header>
 
@@ -691,39 +874,69 @@ class Easyel_Starter_Template {
 						$import_file_form_url = $template['import_file_form_url'];
 						$template_cats = implode(' ', $template['categories']);
 						$default_homepage = $template['default_homepage'];
-						$is_pro = ! empty( $template['is_pro'] );
+						$template_id   = isset( $template['id'] ) ? (string) $template['id'] : '';
+						// Generic type tag used by the topbar filter (default "free").
+						// Add-ons that inject their own templates set this themselves.
+						$template_type = ! empty( $template['type'] ) ? sanitize_html_class( $template['type'] ) : 'free';
+						// Importable only when import data is actually present.
+						$importable = ! empty( $import_file_url );
+
+						// Preview-button data attributes. The Pro add-on can enrich these
+						// (e.g. make a licensed premium template importable straight from
+						// the preview modal) via the filter below. The free plugin never
+						// sets a premium import action/nonce — those live in Pro.
+						$preview_attrs = array(
+							'preview-url'                     => $preview_url,
+							'template-name'                   => $title,
+							'template-id'                     => $template_id,
+							'import-file-url'                 => $import_file_url,
+							'import-file-kit-url'             => $import_file_kit_url,
+							'import-file-easyel-settings-url' => $import_file_easyel_settings_url,
+							'import-file-form-url'            => $import_file_form_url,
+							'importable'                      => $importable ? 'true' : 'false',
+							'coming-soon'                     => 'false',
+							'pro-url'                         => $pro_upgrade_url,
+							'default-homepage'                => $default_homepage,
+							'import-action'                   => '',
+							'import-nonce'                    => '',
+							// Optional label for the non-importable preview CTA. Add-ons
+							// can override it (e.g. "Activate License") to match the URL.
+							'cta-label'                       => '',
+						);
+						$preview_attrs = apply_filters( 'easyel_starter_template_preview_attrs', $preview_attrs, $template );
 						?>
-						<div class="easyel-item" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo $is_pro ? 'pro' : 'free'; ?>">
+						<div class="easyel-item" data-category="<?php echo esc_attr( $template_cats ) ?>" data-title="<?php echo esc_attr( $title ) ?>" data-type="<?php echo esc_attr( $template_type ); ?>">
 							<div class="easyel-card">
 								<div class="easyel-thumb">
 									<img src="<?php echo esc_url($thumb_url) ?>" class="easyel-thumbnail"/>
-									<?php if ( $is_pro ) : ?>
-										<span class="easyel-badge easyel-badge-pro"><?php echo esc_html__( 'PRO', 'easy-elements' ); ?></span>
-									<?php endif; ?>
+									<?php
+									// Extension point: add-ons can place a ribbon/badge on a
+									// card (e.g. Easy Elements Pro tags its templates "PRO").
+									echo apply_filters( 'easyel_starter_template_badge_html', '', $template ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted add-on HTML.
+									?>
 									<button class="easyel-fav-btn" data-template-name="<?php echo esc_attr( $title ) ?>" title="<?php echo esc_attr__( 'Add to Favourites', 'easy-elements' ); ?>">
 										<span class="dashicons dashicons-heart"></span>
 									</button>
 									<div class="easyel-overlay">
 										<div class="easyel-action-btns">
-											<button class="easyel-preview-btn"
-												data-preview-url="<?php echo esc_url( $preview_url ) ?>"
-												data-template-name="<?php echo esc_attr( $title ) ?>"
-												data-import-file-url="<?php echo esc_url( $import_file_url ) ?>"
-												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url ) ?>"
-												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url ) ?>"
-												data-import-file-form-url="<?php echo esc_url( $import_file_form_url ) ?>"
-												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
-												data-default-homepage="<?php echo esc_attr( $default_homepage ) ?>">
+											<button class="easyel-preview-btn"<?php foreach ( $preview_attrs as $attr_key => $attr_val ) { echo ' data-' . esc_attr( $attr_key ) . '="' . esc_attr( $attr_val ) . '"'; } ?>>
 												<span class="dashicons dashicons-visibility"></span> <?php echo esc_html__( 'Preview', 'easy-elements' ); ?>
 											</button>
+											<?php if ( $importable ) : ?>
 											<a href="#"
 												data-import-file-url="<?php echo esc_url( $import_file_url )?>"
 												data-import-file-kit-url="<?php echo esc_url( $import_file_kit_url )?>"
 												data-import-file-easyel-settings-url="<?php echo esc_url( $import_file_easyel_settings_url )?>"
 												data-import-file-form-url="<?php echo esc_url( $import_file_form_url )?>"
-												data-import-file-is-pro="<?php echo esc_attr( $is_pro ? 'true' : 'false' ) ?>"
 												data-default-homepage="<?php echo esc_attr( $default_homepage )?>"
 												class="easyel-import-btn"><span class="dashicons dashicons-download"></span> <?php echo esc_html__( 'Import', 'easy-elements' ); ?></a>
+											<?php endif; ?>
+											<?php
+											// Extension point: add-ons (Easy Elements Pro) append their
+											// own CTA — e.g. a license-gated import button — for the
+											// templates they inject. Free templates need nothing here.
+											echo apply_filters( 'easyel_starter_template_extra_cta_html', '', $template ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- trusted add-on HTML.
+											?>
 										</div>
 									</div>
 								</div>
@@ -935,23 +1148,6 @@ class Easyel_Starter_Template {
 				</div>
 			</div>
 
-			<!-- Pro CTA Modal (marketing notice for premium templates) -->
-			<div id="easyel-pro-lock-modal" role="dialog" aria-modal="true" aria-labelledby="easyel-pro-lock-title" style="display:none;">
-				<div class="easyel-pro-lock-overlay"></div>
-				<div class="easyel-pro-lock-body">
-					<button type="button" class="easyel-pro-lock-closer" aria-label="<?php echo esc_attr__( 'Close', 'easy-elements' ); ?>"><span class="dashicons dashicons-no-alt"></span></button>
-					<div class="easyel-pro-lock-content">
-						<span class="easyel-pro-lock-icon dashicons dashicons-star-filled" aria-hidden="true"></span>
-						<h2 class="easyel-pro-lock-title" id="easyel-pro-lock-title"></h2>
-						<p class="easyel-pro-lock-text"></p>
-						<a href="#" class="easyel-pro-lock-cta">
-							<span class="dashicons dashicons-external" aria-hidden="true"></span>
-							<span class="easyel-pro-lock-cta-text"></span>
-						</a>
-					</div>
-				</div>
-			</div>
-
 			<!-- Preview Modal -->
 			<div id="easyel-preview-modal" style="display:none;">
 				<div class="easyel-preview-modal-header">
@@ -1155,60 +1351,87 @@ class Easyel_Starter_Template {
             wp_send_json_error( array( 'message' => __( 'Insufficient permissions.', 'easy-elements' ) ) );
         }
 
-		// Increase limits to prevent 500 Internal Server Errors (timeouts and memory limits) on Apache/FCGI
-		if ( function_exists( 'set_time_limit' ) ) {
-			@set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		}
-		@ini_set( 'max_execution_time', '0' ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		@ini_set( 'max_input_time', '0' ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
-		wp_raise_memory_limit( 'admin' );
-		ignore_user_abort( true );
+        $args = array(
+            'import_file_url'                 => isset( $_POST['import_file_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_url'] ) ) : '',
+            'import_file_kit_url'             => isset( $_POST['import_file_kit_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_kit_url'] ) ) : '',
+            'import_file_easyel_settings_url' => isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_easyel_settings_url'] ) ) : '',
+            'import_file_form_url'            => isset( $_POST['import_file_form_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_form_url'] ) ) : '',
+            'default_homepage'                => isset( $_POST['default_homepage'] ) ? sanitize_text_field( wp_unslash( $_POST['default_homepage'] ) ) : '',
+        );
 
-		// Buffer all output to prevent PHP notices/warnings from corrupting the JSON AJAX response.
-		ob_start();
+        $result = $this->run_import( $args );
 
-		// Optimize performance by preventing cache and term counting overhead during the heavy import
-		if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
-			wp_suspend_cache_invalidation( true );
-		}
-		if ( function_exists( 'wp_defer_term_counting' ) ) {
-			wp_defer_term_counting( true );
-		}
-		if ( function_exists( 'wp_defer_comment_counting' ) ) {
-			wp_defer_comment_counting( true );
-		}
+        if ( is_wp_error( $result ) ) {
+            wp_send_json_error( array(
+                'message' => $result->get_error_message(),
+                'context' => $result->get_error_code(),
+            ) );
+        }
 
-        $import_file_url = isset( $_POST['import_file_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_url'] ) ) : '';
-		$import_file_kit_url = isset( $_POST['import_file_kit_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_kit_url'] ) ) : '';
-		$import_file_easyel_settings_url = isset( $_POST['import_file_easyel_settings_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_easyel_settings_url'] ) ) : '';
-		$import_file_form_url = isset( $_POST['import_file_form_url'] ) ? esc_url_raw( wp_unslash( $_POST['import_file_form_url'] ) ) : '';
-		$default_homepage = isset( $_POST['default_homepage'] ) ? sanitize_text_field( wp_unslash( $_POST['default_homepage'] ) ) : '';
-		$is_pro_template = isset( $_POST['is_pro'] ) && '1' === sanitize_text_field( wp_unslash( $_POST['is_pro'] ) );
+        if ( true === $result ) {
+            wp_send_json_success( array( 'message' => __( 'Content imported successfully.', 'easy-elements' ) ) );
+        }
 
-		// Free plugin only imports free templates. Extensions (e.g. the Pro
-		// plugin) filter this to allow their own imports.
-		$can_import = (bool) apply_filters( 'easyel_can_import_starter_template', ! $is_pro_template, $is_pro_template );
-		if ( ! $can_import ) {
-			wp_send_json_error( array(
-				'message'  => __( 'This template is not available for import.', 'easy-elements' ),
-				'context'  => 'pro_template',
-			) );
-		}
+        wp_send_json_error( array( 'message' => __( 'Content import failed.', 'easy-elements' ) ) );
+    }
+
+    /**
+     * Neutral, reusable import engine. Downloads and processes the four demo
+     * files (XML content, Elementor kit, Easy Elements settings, BoldForm form)
+     * for ANY template, then assigns the menu/homepage and clears caches.
+     *
+     * This method contains NO access control, NO nonce check and NO license
+     * logic — callers (the free `import_content()` AJAX, and the Easy Elements
+     * Pro add-on's own license-gated AJAX endpoint) are responsible for those.
+     * It returns a bool result and sends no JSON, so it is safe to reuse.
+     *
+     * @param array $args import_file_url, import_file_kit_url,
+     *                     import_file_easyel_settings_url, import_file_form_url,
+     *                     default_homepage.
+     * @return bool|\WP_Error true on success, false on import failure, or a
+     *                        WP_Error for missing args / inactive WP Importer.
+     */
+    public function run_import( array $args ) {
+        $import_file_url                 = $args['import_file_url'] ?? '';
+        $import_file_kit_url             = $args['import_file_kit_url'] ?? '';
+        $import_file_easyel_settings_url = $args['import_file_easyel_settings_url'] ?? '';
+        $import_file_form_url            = $args['import_file_form_url'] ?? '';
+        $default_homepage                = $args['default_homepage'] ?? '';
 
         if ( empty( $import_file_url ) ) {
-            wp_send_json_error( array( 'message' => __( 'Import file URL is missing.', 'easy-elements' ) ) );
+            return new \WP_Error( 'missing_import_url', __( 'Import file URL is missing.', 'easy-elements' ) );
+        }
+        if ( empty( $import_file_kit_url ) ) {
+            return new \WP_Error( 'missing_kit_url', __( 'Import kit file URL is missing.', 'easy-elements' ) );
+        }
+        if ( empty( $import_file_easyel_settings_url ) ) {
+            return new \WP_Error( 'missing_settings_url', __( 'Import Easy Elements settings file URL is missing.', 'easy-elements' ) );
+        }
+        if ( empty( $import_file_form_url ) ) {
+            return new \WP_Error( 'missing_form_url', __( 'Import form file URL is missing.', 'easy-elements' ) );
         }
 
-		if ( empty( $import_file_kit_url ) ) {
-            wp_send_json_error( array( 'message' => __( 'Import kit file URL is missing.', 'easy-elements' ) ) );
+        // Increase limits to prevent 500 Internal Server Errors (timeouts and memory limits) on Apache/FCGI
+        if ( function_exists( 'set_time_limit' ) ) {
+            @set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
         }
+        @ini_set( 'max_execution_time', '0' ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+        @ini_set( 'max_input_time', '0' ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged
+        wp_raise_memory_limit( 'admin' );
+        ignore_user_abort( true );
 
-		if ( empty( $import_file_easyel_settings_url ) ) {
-            wp_send_json_error( array( 'message' => __( 'Import Easy Elements settings file URL is missing.', 'easy-elements' ) ) );
+        // Buffer all output to prevent PHP notices/warnings from corrupting the JSON AJAX response.
+        ob_start();
+
+        // Optimize performance by preventing cache and term counting overhead during the heavy import
+        if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
+            wp_suspend_cache_invalidation( true );
         }
-
-		if ( empty( $import_file_form_url ) ) {
-            wp_send_json_error( array( 'message' => __( 'Import form file URL is missing.', 'easy-elements' ) ) );
+        if ( function_exists( 'wp_defer_term_counting' ) ) {
+            wp_defer_term_counting( true );
+        }
+        if ( function_exists( 'wp_defer_comment_counting' ) ) {
+            wp_defer_comment_counting( true );
         }
 
         // The WordPress Importer plugin must already be installed and active.
@@ -1216,66 +1439,56 @@ class Easyel_Starter_Template {
         // explicitly via the Required Plugins step in the modal.
         $wp_importer_status = self::get_wordpress_importer_status();
         if ( ! $wp_importer_status['active'] ) {
+            $this->restore_import_counting();
             if ( ob_get_level() > 0 ) {
                 ob_end_clean();
             }
-            wp_send_json_error( array(
-                'message' => __( 'The WordPress Importer plugin must be installed and activated before importing. Please activate it from the Required Plugins list and try again.', 'easy-elements' ),
-                'context' => 'wordpress_importer_inactive',
-            ) );
+            return new \WP_Error(
+                'wordpress_importer_inactive',
+                __( 'The WordPress Importer plugin must be installed and activated before importing. Please activate it from the Required Plugins list and try again.', 'easy-elements' )
+            );
         }
 
         require_once ABSPATH . 'wp-admin/includes/file.php';
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-        $file_ext = strtolower( pathinfo( $import_file_url, PATHINFO_EXTENSION ) );
+        // import core plugin settings
+        $easyel_settings_imported = $this->process_easyel_settings_import( $import_file_easyel_settings_url );
+        $kit_imported  = $this->process_kit_import( $import_file_kit_url );
+        $xml_imported  = $this->process_xml_import( $import_file_url );
+        $form_imported = $this->process_form_import( $import_file_form_url );
 
-		// import core plugin settings
-		$easyel_settings_imported = $this->process_easyel_settings_import( $import_file_easyel_settings_url );
-		$kit_imported = $this->process_kit_import( $import_file_kit_url );
-		$xml_imported = $this->process_xml_import( $import_file_url );
-		$form_imported = $this->process_form_import( $import_file_form_url );
-		if ( $kit_imported && $xml_imported && $easyel_settings_imported && $form_imported ) {
-			$this->assign_menu();
+        $ok = ( $kit_imported && $xml_imported && $easyel_settings_imported && $form_imported );
 
-			// Theme activation is handled by the user clicking the "Activate"
-			// button on the recommended-theme row before starting the import.
-			// We never switch the theme from inside this import flow.
+        if ( $ok ) {
+            $this->assign_menu();
+            $this->assign_default_homepage( $default_homepage );
+            $this->clear_elementor_cache();
+        }
 
-			$this->assign_default_homepage($default_homepage);
-			$this->clear_elementor_cache();
+        $this->restore_import_counting();
 
-			if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
-				wp_suspend_cache_invalidation( false );
-			}
-			if ( function_exists( 'wp_defer_term_counting' ) ) {
-				wp_defer_term_counting( false );
-			}
-			if ( function_exists( 'wp_defer_comment_counting' ) ) {
-				wp_defer_comment_counting( false );
-			}
+        // Discard any buffered output (warnings, notices) to keep JSON response clean.
+        if ( ob_get_level() > 0 ) {
+            ob_end_clean();
+        }
 
-			// Discard any buffered output (warnings, notices) to keep JSON response clean.
-			if ( ob_get_level() > 0 ) {
-				ob_end_clean();
-			}
-			wp_send_json_success( array( 'message' => __( 'Content imported successfully.', 'easy-elements' ) ) );
-		} else {
-			if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
-				wp_suspend_cache_invalidation( false );
-			}
-			if ( function_exists( 'wp_defer_term_counting' ) ) {
-				wp_defer_term_counting( false );
-			}
-			if ( function_exists( 'wp_defer_comment_counting' ) ) {
-				wp_defer_comment_counting( false );
-			}
-			// Discard any buffered output (warnings, notices) to keep JSON response clean.
-			if ( ob_get_level() > 0 ) {
-				ob_end_clean();
-			}
-			wp_send_json_error( array( 'message' => __( 'Content import failed.', 'easy-elements' ) ) );
-		}
+        return $ok;
+    }
+
+    /**
+     * Re-enable cache invalidation and term/comment counting after an import.
+     */
+    private function restore_import_counting() {
+        if ( function_exists( 'wp_suspend_cache_invalidation' ) ) {
+            wp_suspend_cache_invalidation( false );
+        }
+        if ( function_exists( 'wp_defer_term_counting' ) ) {
+            wp_defer_term_counting( false );
+        }
+        if ( function_exists( 'wp_defer_comment_counting' ) ) {
+            wp_defer_comment_counting( false );
+        }
     }
 
     private function process_xml_import( $url ) {
@@ -1301,9 +1514,6 @@ class Easyel_Starter_Template {
             }
         }
 
-        // The wordpress-importer plugin must already be active. The caller
-        // (import_content) bails out earlier when it isn't — this is a
-        // defensive second check, never an install/activate.
         $wp_importer_status = self::get_wordpress_importer_status();
         if ( ! $wp_importer_status['active'] ) {
             wp_delete_file( $tmp_file );
@@ -1420,14 +1630,16 @@ class Easyel_Starter_Template {
     }
 
     private function process_kit_import( $url ) {
+        // Return false (rather than emitting JSON) so the neutral run_import()
+        // engine can decide how to report failure to its caller.
         if ( ! did_action( 'elementor/loaded' ) ) {
-             wp_send_json_error( array( 'message' => __( 'Elementor is not loaded.', 'easy-elements' ) ) );
+             return false;
         }
 
         $tmp_file = download_url( $url );
 
         if ( is_wp_error( $tmp_file ) ) {
-            wp_send_json_error( array( 'message' => $tmp_file->get_error_message() ) );
+            return false;
         }
 
         try {
@@ -1507,10 +1719,6 @@ class Easyel_Starter_Template {
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 
-		// $file is a remote URL — download to a local temp file via the
-		// WordPress HTTP API and then read the local copy. We never call
-		// file_get_contents() on a remote URL directly (many hosts block
-		// that, and the WP plugin review forbids it in plugin code).
 		$tmp_file = download_url( $file );
 		if ( is_wp_error( $tmp_file ) ) {
 			return;
@@ -1529,7 +1737,25 @@ class Easyel_Starter_Template {
 			return;
 		}
 
+		$easyel_allowed_prefixes = [ 'easy_element_', 'easyel_' ];
+
 		foreach ( $settings as $option_name => $option_value ) {
+			if ( ! is_string( $option_name ) || '' === $option_name ) {
+				continue;
+			}
+
+			$easyel_is_allowed = false;
+			foreach ( $easyel_allowed_prefixes as $easyel_prefix ) {
+				if ( 0 === strpos( $option_name, $easyel_prefix ) ) {
+					$easyel_is_allowed = true;
+					break;
+				}
+			}
+
+			if ( ! $easyel_is_allowed ) {
+				continue;
+			}
+
 			update_option( $option_name, $option_value );
 		}
 

@@ -1,5 +1,6 @@
 <?php
-namespace Easyel\Vendor\Appsero;
+
+namespace Appsero;
 
 /**
  * Appsero Client
@@ -84,6 +85,12 @@ class Client {
      */
     private $insights;
 
+    /**
+     * The Object of License Class
+     *
+     * @var object
+     */
+    private $license;
 
     /**
      * Initialize the class
@@ -103,7 +110,7 @@ class Client {
     /**
      * Initialize insights class
      *
-     * @return \Easyel\Vendor\Appsero\Insights
+     * @return Appsero\Insights
      */
     public function insights() {
         if ( ! class_exists( __NAMESPACE__ . '\Insights' ) ) {
@@ -135,9 +142,29 @@ class Client {
         _deprecated_function( __CLASS__ . '::updater', '2.0', '\Appsero\Updater::init($client);, for more details please visit: https://appsero.com/docs/appsero-developers-guide/appsero-client/appsero-sdk-updater-changes/' );
 
         // initialize the new updater
-        if ( method_exists( '\Easyel\Vendor\Appsero\Updater', 'init' ) ) {
-            \Easyel\Vendor\Appsero\Updater::init( $this );
+        if ( method_exists( '\Appsero\Updater', 'init' ) ) {
+            \Appsero\Updater::init( $this );
         }
+    }
+
+    /**
+     * Initialize license checker
+     *
+     * @return Appsero\License
+     */
+    public function license() {
+        if ( ! class_exists( __NAMESPACE__ . '\License' ) ) {
+            require_once __DIR__ . '/License.php';
+        }
+
+        // if already instantiated, return the cached one
+        if ( $this->license ) {
+            return $this->license;
+        }
+
+        $this->license = new License( $this );
+
+        return $this->license;
     }
 
     /**
@@ -157,31 +184,7 @@ class Client {
      * @return void
      */
     protected function set_basename_and_slug() {
-        $is_theme = false;
-
-        // Walk every registered theme root (supports custom theme roots
-        // registered via register_theme_directory(), not just WP_CONTENT_DIR/themes).
-        $theme_roots = function_exists( 'get_theme_roots' ) ? (array) get_theme_roots() : array();
-        $roots       = array();
-        if ( function_exists( 'get_theme_root' ) ) {
-            $roots[] = trailingslashit( wp_normalize_path( get_theme_root() ) );
-            foreach ( array_unique( array_values( $theme_roots ) ) as $relative_root ) {
-                $roots[] = trailingslashit( wp_normalize_path( get_theme_root( $relative_root ) ) );
-            }
-        }
-        $roots         = array_unique( $roots );
-        $file_normalized = wp_normalize_path( $this->file );
-
-        $matched_root = '';
-        foreach ( $roots as $root ) {
-            if ( '' !== $root && 0 === strpos( $file_normalized, $root ) ) {
-                $matched_root = $root;
-                $is_theme     = true;
-                break;
-            }
-        }
-
-        if ( ! $is_theme ) {
+        if ( strpos( $this->file, WP_CONTENT_DIR . '/themes/' ) === false ) {
             $this->basename = plugin_basename( $this->file );
 
             list( $this->slug, $mainfile ) = explode( '/', $this->basename );
@@ -193,7 +196,7 @@ class Client {
             $this->project_version = $plugin_data['Version'];
             $this->type            = 'plugin';
         } else {
-            $this->basename = ltrim( substr( $file_normalized, strlen( $matched_root ) ), '/' );
+            $this->basename = str_replace( WP_CONTENT_DIR . '/themes/', '', $this->file );
 
             list( $this->slug, $mainfile ) = explode( '/', $this->basename );
 

@@ -45,6 +45,9 @@ foreach ( $available_elements as $easyel_key => $easyel_widget ) {
                 $easyel_pro_class  = $easyel_pro_locked ? ' easyel-pro-enable' : '';
                 $easyel_is_upcoming_enable = isset( $easyel_widget['upcoming'] ) ? $easyel_widget['upcoming'] : '';
 
+                // Pro-locked widgets must never appear enabled when the Pro plugin is inactive.
+                $easyel_is_checked = ! $easyel_pro_locked && '1' === (string) $easyel_enabled;
+
             ?>
                 <div class="easy-widget-item easyel-widget-card easyel-dflex easyel-justify-between easyel-align-center <?php echo esc_attr( $easyel_pro_class . ' ' . $easyel_pro_widget ); ?>" data-widget-key="<?php echo esc_attr($easyel_key); ?>">
                     <div class="easyel-widget-card-content easyel-dflex easyel-align-center">
@@ -93,7 +96,8 @@ foreach ( $available_elements as $easyel_key => $easyel_widget ) {
                                 data-tab="<?php echo esc_attr( $easyel_tab_slug ); ?>"
                                 value="1"
                                 name="easy-toggle-switch"
-                                <?php checked( $easyel_enabled, '1' ); ?> />
+                                <?php checked( $easyel_is_checked ); ?>
+                                <?php disabled( $easyel_pro_locked ); ?> />
                             <span class="slider"></span>
                         </label>
                     </div>

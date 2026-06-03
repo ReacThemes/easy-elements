@@ -237,8 +237,6 @@ final class Easyel_Elements_Elementor_Extension {
 
 		if( is_admin() ) {
 			\Easyel\EasyElements\Admin\Admin_Settings::get_instance();	
-			\Easyel\EasyElements\NoticeDashboard\NoticeDashboard::get_instance();
-			
 		}
 
 		if ( did_action( 'elementor/loaded' ) ) {
@@ -266,7 +264,7 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
 
-		if ( function_exists( 'easy_element_is_enabled' ) && easy_element_is_enabled( 'enable_preloader' ) ) {
+		if ( function_exists( 'easyel_element_is_enabled' ) && easyel_element_is_enabled( 'enable_preloader' ) ) {
 			require_once EASYELEMENTS_DIR_PATH . 'includes/Extensions/Preloader/preloader.php';
 			\Easyel\EasyElements\Extensions\Preloader\EasyelPreloader::get_instance();
 		}

@@ -32,51 +32,10 @@ class StarterTemplates {
         this.initSync();
         this.initPluginActivateBtns();
         this.initThemeActivateBtns();
-        this.initProCtaModal();
 
         this.cacheItems();
         this.applyFilters();
         this.initInfiniteScroll();
-    }
-
-    canImportPro() {
-        return Boolean((easyElementsStarterTemplatesajax || {}).canImportPro);
-    }
-
-    initProCtaModal() {
-        const modal = document.getElementById('easyel-pro-lock-modal');
-        if (!modal) return;
-        const close = () => { modal.style.display = 'none'; };
-        const closer = modal.querySelector('.easyel-pro-lock-closer');
-        const overlay = modal.querySelector('.easyel-pro-lock-overlay');
-        if (closer) closer.addEventListener('click', close);
-        if (overlay) overlay.addEventListener('click', close);
-    }
-
-    showProCtaModal() {
-        const modal = document.getElementById('easyel-pro-lock-modal');
-        if (!modal) return;
-        const cta = (easyElementsStarterTemplatesajax || {}).proCta || {};
-        const titleEl = modal.querySelector('.easyel-pro-lock-title');
-        const textEl  = modal.querySelector('.easyel-pro-lock-text');
-        const btnEl   = modal.querySelector('.easyel-pro-lock-cta');
-        const btnText = modal.querySelector('.easyel-pro-lock-cta-text');
-
-        if (titleEl) titleEl.textContent = cta.title || 'Premium Template';
-        if (textEl)  textEl.textContent  = cta.message || 'This template requires the Pro plugin.';
-        if (btnEl) {
-            btnEl.href = cta.btnUrl || '#';
-            if (cta.btnBlank) {
-                btnEl.target = '_blank';
-                btnEl.rel = 'noopener noreferrer';
-            } else {
-                btnEl.target = '_self';
-                btnEl.removeAttribute('rel');
-            }
-        }
-        if (btnText) btnText.textContent = cta.btnText || 'Get Pro';
-
-        modal.style.display = 'flex';
     }
 
     initPluginActivateBtns() {
@@ -560,8 +519,21 @@ class StarterTemplates {
                     importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
                     importFileFormUrl:          btn.getAttribute('data-import-file-form-url'),
                     defaultHomepage:            btn.getAttribute('data-default-homepage'),
-                    isPro:                      btn.getAttribute('data-import-file-is-pro') === 'true'
+                    importable:                 btn.getAttribute('data-importable') !== 'false',
+                    comingSoon:                 btn.getAttribute('data-coming-soon') === 'true',
+                    proUrl:                     btn.getAttribute('data-pro-url') || '',
+                    ctaLabel:                   btn.getAttribute('data-cta-label') || '',
+                    // Action + nonce are per-button so the Pro add-on can route a
+                    // licensed premium import to its own license-gated endpoint.
+                    importAction:               btn.getAttribute('data-import-action') || 'easyel_import_content',
+                    importNonce:                btn.getAttribute('data-import-nonce') || easyElementsStarterTemplatesajax.nonce
                 };
+
+                // The footer CTA imports free templates, becomes a marketing /
+                // "Activate License" link for premium (preview-only) templates, and
+                // shows a disabled "Coming Soon" state for licensed premium
+                // templates whose demo data isn't published yet.
+                this.updatePreviewCta(importCta, this.previewTemplate.importable, this.previewTemplate.comingSoon, this.previewTemplate.ctaLabel);
 
                 titleEl.textContent = btn.getAttribute('data-template-name');
                 showLoader();
@@ -589,11 +561,16 @@ class StarterTemplates {
 
         if (importCta) {
             importCta.addEventListener('click', () => {
-                if (this.previewTemplate && this.previewTemplate.isPro && !this.canImportPro()) {
-                    modal.style.display = 'none';
-                    hideLoader();
-                    iframe.src = 'about:blank';
-                    this.showProCtaModal();
+                // Licensed premium template without published demo data: nothing
+                // to import yet, so the CTA is inert.
+                if (this.previewTemplate && this.previewTemplate.comingSoon) {
+                    return;
+                }
+                // Premium / preview-only template: there is no import data, so
+                // send the user to the add-on instead of starting an import.
+                if (this.previewTemplate && this.previewTemplate.importable === false) {
+                    const url = this.previewTemplate.proUrl || (easyElementsStarterTemplatesajax || {}).proUrl;
+                    if (url) window.open(url, '_blank', 'noopener');
                     return;
                 }
                 modal.style.display = 'none';
@@ -604,6 +581,26 @@ class StarterTemplates {
                 this.showModal();
             });
         }
+    }
+
+    updatePreviewCta(cta, importable, comingSoon, ctaLabel) {
+        if (!cta) return;
+        let icon, label;
+        if (importable) {
+            icon  = 'dashicons-download';
+            label = 'Import';
+        } else if (comingSoon) {
+            icon  = 'dashicons-clock';
+            label = 'Coming Soon';
+        } else {
+            // Label is overridable so add-ons can match it to the URL
+            // (e.g. "Activate License" when a Pro licence is inactive).
+            icon  = 'dashicons-star-filled';
+            label = ctaLabel || 'Get Pro';
+        }
+        cta.innerHTML = '<span class="dashicons ' + icon + '"></span> ' + label;
+        cta.classList.toggle('is-pro-cta', !importable && !comingSoon);
+        cta.classList.toggle('is-coming-soon', !!comingSoon);
     }
 
     initSync() {
@@ -642,18 +639,17 @@ class StarterTemplates {
         document.querySelectorAll('.easyel-import-btn').forEach(btn => {
             btn.addEventListener('click', e => {
                 e.preventDefault();
-                const isPro = btn.getAttribute('data-import-file-is-pro') === 'true';
-                if (isPro && !this.canImportPro()) {
-                    this.showProCtaModal();
-                    return;
-                }
                 this.currentTemplate = {
                     importFileUrl:              btn.getAttribute('data-import-file-url'),
                     importFileKitUrl:           btn.getAttribute('data-import-file-kit-url'),
                     importFileEasyelSettingsUrl: btn.getAttribute('data-import-file-easyel-settings-url'),
                     importFileFormUrl:          btn.getAttribute('data-import-file-form-url'),
                     defaultHomepage:            btn.getAttribute('data-default-homepage'),
-                    isPro:                      isPro
+                    templateId:                 btn.getAttribute('data-template-id') || '',
+                    // Action + nonce are per-button so the Pro add-on can route a
+                    // licensed premium import to its own license-gated endpoint.
+                    importAction:               btn.getAttribute('data-import-action') || 'easyel_import_content',
+                    importNonce:                btn.getAttribute('data-import-nonce') || easyElementsStarterTemplatesajax.nonce
                 };
                 this.showModal();
             });
@@ -774,24 +770,32 @@ class StarterTemplates {
 
         updateProgress(70, 'Importing Content...');
 
-        await this.ajaxRequest('easyel_import_content', {
-            import_file_url:                    this.currentTemplate.importFileUrl,
-            import_file_kit_url:                this.currentTemplate.importFileKitUrl,
-            import_file_easyel_settings_url:    this.currentTemplate.importFileEasyelSettingsUrl,
-            import_file_form_url:               this.currentTemplate.importFileFormUrl,
-            default_homepage:                   this.currentTemplate.defaultHomepage,
-            is_pro:                             this.currentTemplate.isPro ? '1' : '0'
-        });
+        // Action + nonce default to the free endpoint but can be overridden
+        // per-button (the Pro add-on points premium imports at its own
+        // license-gated endpoint). template_id lets a license-gated endpoint
+        // re-derive the trusted import URLs server-side.
+        await this.ajaxRequest(
+            this.currentTemplate.importAction || 'easyel_import_content',
+            {
+                template_id:                        this.currentTemplate.templateId || '',
+                import_file_url:                    this.currentTemplate.importFileUrl,
+                import_file_kit_url:                this.currentTemplate.importFileKitUrl,
+                import_file_easyel_settings_url:    this.currentTemplate.importFileEasyelSettingsUrl,
+                import_file_form_url:               this.currentTemplate.importFileFormUrl,
+                default_homepage:                   this.currentTemplate.defaultHomepage
+            },
+            this.currentTemplate.importNonce || easyElementsStarterTemplatesajax.nonce
+        );
     }
 
-    ajaxRequest(action, data) {
+    ajaxRequest(action, data, nonce = easyElementsStarterTemplatesajax.nonce) {
         return new Promise((resolve, reject) => {
             jQuery.ajax({
                 url:  easyElementsStarterTemplatesajax.ajaxUrl,
                 type: 'POST',
                 data: {
                     action,
-                    security: easyElementsStarterTemplatesajax.nonce,
+                    security: nonce,
                     ...data
                 },
                 success: (response) => {

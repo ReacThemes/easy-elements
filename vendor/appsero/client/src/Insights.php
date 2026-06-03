@@ -1,5 +1,6 @@
 <?php
-namespace Easyel\Vendor\Appsero;
+
+namespace Appsero;
 
 /**
  * Appsero Insights
@@ -57,7 +58,7 @@ class Insights {
             $client = new Client( $client, $name, $file );
         }
 
-        if ( is_object( $client ) && is_a( $client, 'Easyel\Vendor\Appsero\Client' ) ) {
+        if ( is_object( $client ) && is_a( $client, 'Appsero\Client' ) ) {
             $this->client = $client;
         }
     }

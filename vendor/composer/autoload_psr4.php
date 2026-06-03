@@ -6,7 +6,7 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    'Easyel\\Vendor\\Appsero\\' => array($vendorDir . '/appsero/client/src'),
     'Easyel\\EasyElements\\Widgets\\' => array($baseDir . '/widgets'),
     'Easyel\\EasyElements\\' => array($baseDir . '/includes'),
+    'Appsero\\' => array($vendorDir . '/appsero/client/src'),
 );

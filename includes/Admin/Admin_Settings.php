@@ -197,23 +197,16 @@ class Admin_Settings {
         // Main slug
         $slug = 'easy-elements-dashboard';
 
-        if ( 'valid' !== easyel_get_license_status() ) {
-
-            $submenu[ $slug ][] = [
-                __( 'Upgrade to Pro', 'easy-elements' ),
-                'manage_options',
-                'https://wpeasyelements.com/pricing/',
-                '',
-                '',
-            ];
-        }
+        $submenu[ $slug ][] = [
+            __( 'Upgrade to Pro', 'easy-elements' ),
+            'manage_options',
+            'https://wpeasyelements.com/pricing/',
+            '',
+            '',
+        ];
     }
 
     public function easyel_enqueue_upgrade_menu_assets() {
-
-        if ( 'valid' === easyel_get_license_status() ) {
-            return;
-        }
 
         wp_enqueue_style(
             'easy-elements-upgrade-menu',
@@ -1592,9 +1585,9 @@ class Admin_Settings {
         ];
 
         //  Condition apply
-        if ( function_exists( 'easy_element_is_enabled' ) ) {
+        if ( function_exists( 'easyel_element_is_enabled' ) ) {
             foreach ( $feature_widget_map as $feature => $widget_key ) {
-                if ( ! easy_element_is_enabled( $feature ) ) {
+                if ( ! easyel_element_is_enabled( $feature ) ) {
                     unset( $widgets[ $widget_key ] );
                 }
             }

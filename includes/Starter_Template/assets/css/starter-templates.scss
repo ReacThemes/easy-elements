@@ -589,7 +589,7 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 }
 .easyel-grid-wrapper .easyel-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .easyel-grid-wrapper .easyel-grid.loading:after {
@@ -718,7 +718,11 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
   padding: 2px 8px;
   border-radius: 20px;
   white-space: nowrap;
-  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 55%;
+  flex-shrink: 1;
 }
 .easyel-grid-wrapper .easyel-item:hover {
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
@@ -802,17 +806,17 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 }
 @media (max-width: 1200px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 768px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 480px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
 
@@ -1308,6 +1312,43 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 }
 .easyel-type-pill.is-active:hover { background: linear-gradient(135deg, #8467ff 0%, #7152ff 100%); color: #ffffff; }
 .easyel-type-pill.is-active .easyel-type-pill-count { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+/* ── "Get Pro" marketing button on premium template cards ── */
+.easyel-action-btns .easyel-pro-cta,
+.easyel-preview-import-cta.is-pro-cta {
+  background: linear-gradient(135deg, #ffb645 0%, #ff8a3d 100%) !important;
+  color: #3a2400 !important;
+  border-color: transparent !important;
+}
+.easyel-action-btns .easyel-pro-cta:hover,
+.easyel-preview-import-cta.is-pro-cta:hover {
+  background: linear-gradient(135deg, #ffc15e 0%, #ff9a52 100%) !important;
+  color: #3a2400 !important;
+}
+
+/* ── "More Premium Templates" button (shown when no premium templates are listed) ── */
+.easyel-more-premium-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffb645 0%, #ff8a3d 100%);
+  color: #3a2400;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 0;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.easyel-more-premium-btn:hover {
+  background: linear-gradient(135deg, #ffc15e 0%, #ff9a52 100%);
+  color: #3a2400;
+  box-shadow: 0 6px 16px -6px rgba(255, 138, 61, .6);
+}
+.easyel-more-premium-btn .dashicons { font-size: 16px; width: 16px; height: 16px; }
 
 /* spin animation */
 @keyframes easyel-rotate {
