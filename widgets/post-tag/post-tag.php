@@ -317,6 +317,39 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 		setup_postdata( $post );
 
 		$tags = get_the_tags();
+
+		// Editor / preview fallback: the resolved post may have no tags (e.g.
+		// while editing an Elementor template, easyel_get_prepared_post_id()
+		// returns the latest post, which often has none). Find any published
+		// post that DOES have tags so the editor shows a usable preview.
+		if ( ( ! $tags || is_wp_error( $tags ) )
+			&& class_exists( '\Elementor\Plugin' )
+			&& \Elementor\Plugin::$instance
+			&& isset( \Elementor\Plugin::$instance->editor, \Elementor\Plugin::$instance->preview )
+			&& ( \Elementor\Plugin::$instance->editor->is_edit_mode() || \Elementor\Plugin::$instance->preview->is_preview_mode() )
+		) {
+			$sample_ids = get_posts( array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'tax_query'      => array(
+					array(
+						'taxonomy' => 'post_tag',
+						'operator' => 'EXISTS',
+					),
+				),
+			) );
+			if ( ! empty( $sample_ids ) ) {
+				$sample_post = get_post( $sample_ids[0] );
+				if ( $sample_post instanceof \WP_Post ) {
+					$post = $sample_post;
+					setup_postdata( $post );
+					$tags = get_the_tags();
+				}
+			}
+		}
+
 		if ( ! $tags || is_wp_error( $tags ) ) {
 			wp_reset_postdata();
 			$post = $original_post;

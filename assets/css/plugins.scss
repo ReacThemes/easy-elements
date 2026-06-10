@@ -2096,7 +2096,9 @@ body{
 .hover-scale:hover .elementor-widget-image img {
     transform: scale(1.1);
 }
-
+.eel-menu-text-inner>img{
+    margin-right: 6px;
+}
 .eel-cursor-hover {
     position: fixed;
     top: 0; 
@@ -2200,4 +2202,11 @@ body::-webkit-scrollbar-thumb,
 .easyel-wrapper-link {
     touch-action: pan-y;
     -webkit-tap-highlight-color: transparent;
+}
+
+/* Menu item text wrapper when a custom image/SVG icon is used —
+   align the icon and label on one line. */
+.eel-menu-text-inner.eel-has-icon-image {
+    display: inline-flex;
+    align-items: center;
 }
