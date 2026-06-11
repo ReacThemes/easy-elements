@@ -15,8 +15,6 @@
 			return;
 		}
 
-		header.addClass("eel-sticky-header-on");
-
 		function updatePaddingAndMargin(scrollDirection, scroll) {
 			var headerHeight = header.outerHeight();
 			var topbarHeight = topbar.length ? topbar.outerHeight() : 0;
