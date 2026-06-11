@@ -3,9 +3,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$eel_email        = $settings['team_email'] ?? '';
-$eel_phone        = $settings['team_phone'] ?? '';
-$eel_show_contact = ! empty( $settings['show_contact_info'] ) && 'yes' === $settings['show_contact_info'] && ( $eel_email || $eel_phone );
+$easyel_email        = $settings['team_email'] ?? '';
+$easyel_phone        = $settings['team_phone'] ?? '';
+$easyel_show_contact = ! empty( $settings['show_contact_info'] ) && 'yes' === $settings['show_contact_info'] && ( $easyel_email || $easyel_phone );
 ?>
 <div class="grid-item">
 	<div class="ee--team-img skin5">
@@ -48,10 +48,10 @@ $eel_show_contact = ! empty( $settings['show_contact_info'] ) && 'yes' === $sett
 							<div class="eel-designation"><?php echo esc_html( $designation ); ?></div>
 						<?php endif; ?>
 					</div>
-					<?php if ( $eel_show_contact ) : ?>
+					<?php if ( $easyel_show_contact ) : ?>
 						<div class="eel-author-contact">
 							<div class="eel-contact-inner">
-								<?php if ( $eel_email ) : ?>
+								<?php if ( $easyel_email ) : ?>
 									<div class="eel-team-email eel-contact-item">
 										<div class="eel-contact-icon">
 											<?php
@@ -63,11 +63,11 @@ $eel_show_contact = ! empty( $settings['show_contact_info'] ) && 'yes' === $sett
 											}
 											?>
 										</div>
-										<?php echo esc_html( $eel_email ); ?>
+										<?php echo esc_html( $easyel_email ); ?>
 									</div>
 								<?php endif; ?>
 
-								<?php if ( $eel_phone ) : ?>
+								<?php if ( $easyel_phone ) : ?>
 									<div class="eel-team-phone eel-contact-item">
 										<div class="eel-contact-icon">
 											<?php
@@ -79,7 +79,7 @@ $eel_show_contact = ! empty( $settings['show_contact_info'] ) && 'yes' === $sett
 											}
 											?>
 										</div>
-										<?php echo esc_html( $eel_phone ); ?>
+										<?php echo esc_html( $easyel_phone ); ?>
 									</div>
 								<?php endif; ?>
 							</div>
