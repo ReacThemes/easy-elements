@@ -17,8 +17,6 @@ class Easyel_Templates_Library {
 
 		$this->rest_url = self::SITE_URL . '/wp-json/rtTemplates/v1/templates';
 		
-		add_action( 'elementor/editor/footer', array( $this, 'easy_editor_footer_script' ) );
-
 		add_action( 'elementor/editor/before_enqueue_scripts', array( $this, 'easy_editor_scripts' ), 1 );
 
 		add_action( 'elementor/editor/after_enqueue_styles', array( $this, 'easy_editor_styles' ) );
@@ -46,17 +44,6 @@ class Easyel_Templates_Library {
 		]);
 
 		wp_enqueue_script( 'easy-elements-template-library-isotope-script', $this->assets_url . 'js/isotope.pkgd.min.js', array( 'jquery', 'wp-element' ), EASYELEMENTS_VER, true );
-    }
-
-	public function easy_editor_styles() {
-		wp_enqueue_style( 'easy-elements-template-library-style', $this->assets_url . 'css/easy-elements-template-library.min.css', array(), EASYELEMENTS_VER );
-	}
-
-	public function easy_preview_styles() {
-		wp_enqueue_style( 'easy-elements-template-library-preview-style', $this->assets_url . 'css/preview.css', array(), EASYELEMENTS_VER );
-	}
-
-	public function easy_editor_footer_script() {
 
 		$config = array(
 			'activeTab'               => 'sections',
@@ -77,11 +64,19 @@ class Easyel_Templates_Library {
 
 		$config = (array) apply_filters( 'easyel_template_library_config', $config );
 
-		?>
-		<script type="text/javascript">
-			var rtElementsTemplatesManager = <?php echo wp_json_encode( $config ); ?>;
-			rtElementsTemplatesManager.templatesContainer = document.querySelector( '#rtElementsTemplatesLibrary #elementor-template-library-templates-container' );
-		</script>
-		<?php
+		wp_add_inline_script(
+			'easy-elements-template-library-script',
+			'var rtElementsTemplatesManager = ' . wp_json_encode( $config ) . ';',
+			'before'
+		);
+    }
+
+	public function easy_editor_styles() {
+		wp_enqueue_style( 'easy-elements-template-library-style', $this->assets_url . 'css/easy-elements-template-library.min.css', array(), EASYELEMENTS_VER );
 	}
+
+	public function easy_preview_styles() {
+		wp_enqueue_style( 'easy-elements-template-library-preview-style', $this->assets_url . 'css/preview.css', array(), EASYELEMENTS_VER );
+	}
+
 }

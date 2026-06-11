@@ -589,7 +589,7 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 }
 .easyel-grid-wrapper .easyel-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
 }
 .easyel-grid-wrapper .easyel-grid.loading:after {
@@ -718,7 +718,11 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
   padding: 2px 8px;
   border-radius: 20px;
   white-space: nowrap;
-  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  max-width: 55%;
+  flex-shrink: 1;
 }
 .easyel-grid-wrapper .easyel-item:hover {
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.1);
@@ -802,17 +806,17 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 }
 @media (max-width: 1200px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (max-width: 768px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 480px) {
   .easyel-grid-wrapper .easyel-grid {
-    grid-template-columns: repeat(1, 1fr);
+    grid-template-columns: repeat(1, minmax(0, 1fr));
   }
 }
 
@@ -1246,45 +1250,105 @@ $easyel-shadow-lg:      0 18px 48px rgba(16, 24, 40, .14);
 #easyel-sync-btn .dashicons.easyel-spin,
 .easyel-icon-btn .dashicons.easyel-spin { animation: easyel-rotate .9s linear infinite; }
 
-/* ── All / Free / Pro select ── */
-.easyel-select-wrap {
+/* ── All / Free / Pro pill segmented control ── */
+.easyel-type-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+.easyel-type-pill {
   position: relative;
   display: inline-flex;
   align-items: center;
-}
-.easyel-select-wrap select {
+  gap: 8px;
   height: 38px;
-  padding: 0 34px 0 14px;
-  background: #f6f7fb;
+  padding: 0 6px 0 16px;
+  background: #ffffff;
   border: 1px solid #e6e8ef;
-  border-radius: 8px;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
+  line-height: 1;
   color: #1f2233;
   cursor: pointer;
-  outline: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
-  min-width: 120px;
+  user-select: none;
+  transition: background .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
-.easyel-select-wrap select:hover { background: #eee9ff; border-color: #7455ff; color: #7455ff; }
-.easyel-select-wrap select:focus {
-  border-color: #7455ff;
-  box-shadow: 0 0 0 3px rgba(116, 85, 255, .14);
-}
-.easyel-select-wrap .dashicons {
+.easyel-type-pill input[type="radio"] {
   position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-  color: #6b7085;
+  opacity: 0;
   pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
 }
+.easyel-type-pill-label { letter-spacing: .1px; }
+.easyel-type-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 9px;
+  background: #f1f2f7;
+  color: #6b7085;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background .18s ease, color .18s ease;
+}
+.easyel-type-pill:hover { border-color: #c8bdff; color: #7455ff; background: #faf8ff; }
+.easyel-type-pill:hover .easyel-type-pill-count { background: #ece6ff; color: #7455ff; }
+.easyel-type-pill:focus-within { outline: none; box-shadow: 0 0 0 3px rgba(116, 85, 255, .18); border-color: #7455ff; }
+.easyel-type-pill.is-active {
+  background: linear-gradient(135deg, #7c5cff 0%, #6a47ff 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -6px rgba(106, 71, 255, .55);
+}
+.easyel-type-pill.is-active:hover { background: linear-gradient(135deg, #8467ff 0%, #7152ff 100%); color: #ffffff; }
+.easyel-type-pill.is-active .easyel-type-pill-count { background: rgba(0, 0, 0, .22); color: #ffffff; }
+
+/* ── "Get Pro" marketing button on premium template cards ── */
+.easyel-action-btns .easyel-pro-cta,
+.easyel-preview-import-cta.is-pro-cta {
+  background: linear-gradient(135deg, #ffb645 0%, #ff8a3d 100%) !important;
+  color: #3a2400 !important;
+  border-color: transparent !important;
+}
+.easyel-action-btns .easyel-pro-cta:hover,
+.easyel-preview-import-cta.is-pro-cta:hover {
+  background: linear-gradient(135deg, #ffc15e 0%, #ff9a52 100%) !important;
+  color: #3a2400 !important;
+}
+
+/* ── "More Premium Templates" button (shown when no premium templates are listed) ── */
+.easyel-more-premium-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffb645 0%, #ff8a3d 100%);
+  color: #3a2400;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 0;
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.easyel-more-premium-btn:hover {
+  background: linear-gradient(135deg, #ffc15e 0%, #ff9a52 100%);
+  color: #3a2400;
+  box-shadow: 0 6px 16px -6px rgba(255, 138, 61, .6);
+}
+.easyel-more-premium-btn .dashicons { font-size: 16px; width: 16px; height: 16px; }
 
 /* spin animation */
 @keyframes easyel-rotate {
