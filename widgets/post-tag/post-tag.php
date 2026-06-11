@@ -318,10 +318,7 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 
 		$tags = get_the_tags();
 
-		// Editor / preview fallback: the resolved post may have no tags (e.g.
-		// while editing an Elementor template, easyel_get_prepared_post_id()
-		// returns the latest post, which often has none). Find any published
-		// post that DOES have tags so the editor shows a usable preview.
+		
 		if ( ( ! $tags || is_wp_error( $tags ) )
 			&& class_exists( '\Elementor\Plugin' )
 			&& \Elementor\Plugin::$instance
@@ -333,6 +330,7 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 				'post_status'    => 'publish',
 				'posts_per_page' => 1,
 				'fields'         => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Used only to retrieve a single tagged post ID for generating sample data.
 				'tax_query'      => array(
 					array(
 						'taxonomy' => 'post_tag',
