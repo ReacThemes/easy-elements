@@ -995,6 +995,22 @@ function easyel_element_is_enabled( $setting_key ) {
     return ( $value === 1 );
 }
 
+/**
+ * Backward compatibility alias.
+ *
+ * The non-prefixed function name is retained only for compatibility with
+ * previously released Easy Elements Pro versions. Removing this function
+ * would break existing installations that still reference
+ * `easy_element_is_enabled()` and could result in fatal errors.
+ *
+ * New code should use `easyel_element_is_enabled()` instead.
+ */
+if ( ! function_exists( 'easy_element_is_enabled' ) ) {
+    function easy_element_is_enabled( $setting_key ) {
+        return easyel_element_is_enabled( $setting_key );
+    }
+}
+
 
 function easyel_translate_hfe_template( $template_id ) {
     if ( function_exists( 'pll_get_post' ) ) {

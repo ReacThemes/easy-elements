@@ -10,7 +10,7 @@
 			return;
 		}
 
-		//header.addClass("eel-sticky-header-on");
+		header.addClass("eel-sticky-header-on");
 
 		function updatePaddingAndMargin(scrollDirection, scroll) {
 			var headerHeight = header.outerHeight();
