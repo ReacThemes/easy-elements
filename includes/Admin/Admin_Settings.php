@@ -1425,7 +1425,16 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/post-grid/',
                 'is_pro'      => false,
                 'tab' => 'widget',
-             ],   
+             ],
+            'category_list' => [
+                'icon'        => 'easyelIcon-post-grid',
+                'title'       => 'Category List',
+                'description' => 'Show categories or any taxonomy in a list or grid layout.',
+                'demo_url'    => 'https://wpeasyelements.com/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/',
+                'is_pro'      => false,
+                'tab' => 'widget',
+             ],
             'counter' => [
                 'icon'        => 'easyelIcon-counter',
                 'title'       => 'Counter',
