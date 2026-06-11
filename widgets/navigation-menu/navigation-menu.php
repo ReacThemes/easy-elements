@@ -889,6 +889,74 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 		);
 
 		$this->add_responsive_control(
+			'item_menu_padding_top',
+			[
+				'label'      => esc_html__( 'Padding Top', 'easy-elements' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 200 ],
+					'em' => [ 'min' => 0, 'max' => 20 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' => 'padding-top: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'item_menu_padding_right',
+			[
+				'label'      => esc_html__( 'Padding Right', 'easy-elements' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 200 ],
+					'em' => [ 'min' => 0, 'max' => 20 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' => 'padding-right: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'item_menu_padding_bottom',
+			[
+				'label'      => esc_html__( 'Padding Bottom', 'easy-elements' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 200 ],
+					'em' => [ 'min' => 0, 'max' => 20 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'item_menu_padding_left',
+			[
+				'label'      => esc_html__( 'Padding Left', 'easy-elements' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em', '%' ],
+				'range'      => [
+					'px' => [ 'min' => 0, 'max' => 200 ],
+					'em' => [ 'min' => 0, 'max' => 20 ],
+					'%'  => [ 'min' => 0, 'max' => 100 ],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .eel-nav-menu > .menu-item > a.eel-menu-item' => 'padding-left: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
 			'item_menu_margin',
 			[
 				'label' => esc_html__( 'Margin', 'easy-elements' ),
@@ -1193,6 +1261,86 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			);
 
 			$this->add_responsive_control(
+				'item__full_padding_top',
+				[
+					'label'      => esc_html__( 'Padding Top', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item > a' => 'padding-top: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'item__full_padding_right',
+				[
+					'label'      => esc_html__( 'Padding Right', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item > a' => 'padding-right: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'item__full_padding_bottom',
+				[
+					'label'      => esc_html__( 'Padding Bottom', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item > a' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'item__full_padding_left',
+				[
+					'label'      => esc_html__( 'Padding Left', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu) .menu-item > a' => 'padding-left: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
 				'width_dropdown_item',
 				[
 					'label'              => __( 'Dropdown Width (px)', 'easy-elements' ),
@@ -1325,6 +1473,86 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 					'size_units' => [ 'px', 'em', '%' ],
 					'selectors'  => [
 						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding_top',
+				[
+					'label'      => esc_html__( 'Padding Top', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding-top: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding_right',
+				[
+					'label'      => esc_html__( 'Padding Right', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding-right: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding_bottom',
+				[
+					'label'      => esc_html__( 'Padding Bottom', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+					],
+					'condition' => [
+						'layout' => 'horizontal',
+					],
+				]
+			);
+
+			$this->add_responsive_control(
+				'ul__full_padding_left',
+				[
+					'label'      => esc_html__( 'Padding Left', 'easy-elements' ),
+					'type'       => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%' ],
+					'range'      => [
+						'px' => [ 'min' => 0, 'max' => 200 ],
+						'em' => [ 'min' => 0, 'max' => 20 ],
+						'%'  => [ 'min' => 0, 'max' => 100 ],
+					],
+					'selectors'  => [
+						'{{WRAPPER}} .eel-nav-menu ul.sub-menu:not(.easyel--elementor-template-mega-menu)' => 'padding-left: {{SIZE}}{{UNIT}};',
 					],
 					'condition' => [
 						'layout' => 'horizontal',
