@@ -1391,6 +1391,43 @@ class Easyel_Starter_Template {
      * @return bool|\WP_Error true on success, false on import failure, or a
      *                        WP_Error for missing args / inactive WP Importer.
      */
+    /**
+     * Whether an import URL is allowed to be downloaded.
+     *
+     * Only HTTPS URLs on the official template host (wpeasyelements.com, or a
+     * subdomain of it) are accepted. Everything else — internal IPs, other
+     * hosts, non-HTTPS schemes — is rejected, which closes the SSRF and
+     * untrusted-content-import surface.
+     *
+     * @param string $url
+     * @return bool
+     */
+    private function easyel_is_allowed_import_url( $url ) {
+        if ( ! is_string( $url ) || $url === '' ) {
+            return false;
+        }
+
+        $parts  = wp_parse_url( $url );
+        $scheme = isset( $parts['scheme'] ) ? strtolower( $parts['scheme'] ) : '';
+        $host   = isset( $parts['host'] ) ? strtolower( $parts['host'] ) : '';
+
+        if ( 'https' !== $scheme || '' === $host ) {
+            return false;
+        }
+
+        $allowed_host = 'wpeasyelements.com';
+
+        // Exact host or any subdomain of the allowed host.
+        if ( $host === $allowed_host ) {
+            return true;
+        }
+        if ( substr( $host, - ( strlen( $allowed_host ) + 1 ) ) === '.' . $allowed_host ) {
+            return true;
+        }
+
+        return false;
+    }
+
     public function run_import( array $args ) {
         $import_file_url                 = $args['import_file_url'] ?? '';
         $import_file_kit_url             = $args['import_file_kit_url'] ?? '';
@@ -1409,6 +1446,24 @@ class Easyel_Starter_Template {
         }
         if ( empty( $import_file_form_url ) ) {
             return new \WP_Error( 'missing_form_url', __( 'Import form file URL is missing.', 'easy-elements' ) );
+        }
+
+        // Security: only allow imports from the official Easy Elements template
+        // host. This prevents SSRF (e.g. http://169.254.169.254/, internal
+        // services) and the import of attacker-controlled kits/content from an
+        // arbitrary URL supplied in the request.
+        foreach ( array(
+            $import_file_url,
+            $import_file_kit_url,
+            $import_file_easyel_settings_url,
+            $import_file_form_url,
+        ) as $maybe_url ) {
+            if ( ! $this->easyel_is_allowed_import_url( $maybe_url ) ) {
+                return new \WP_Error(
+                    'bad_import_host',
+                    __( 'Import source is not allowed. Templates can only be imported from wpeasyelements.com.', 'easy-elements' )
+                );
+            }
         }
 
         // Increase limits to prevent 500 Internal Server Errors (timeouts and memory limits) on Apache/FCGI

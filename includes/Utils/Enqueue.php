@@ -73,6 +73,35 @@ class Enqueue {
 		if ( ( 'ee-elementor-hf' == $screen->id && ( 'post.php' == $pagenow || 'post-new.php' == $pagenow ) ) || ( 'edit.php' == $pagenow && 'edit-ee-elementor-hf' == $screen->id ) ) {
 			wp_enqueue_script( 'easy-ehf-admin-script',  $dir . 'assets/header-footer/js/ee-ehf-admin.js', [ 'jquery', 'updates' ], self::VERSION, true );
 
+			// The ee-ehf-admin.js script relies on the global easyel_hfe_admin_data
+			// object (ajax_url, nonce, UI strings). Without this localize the
+			// object is undefined and every nonce / AJAX call in the script breaks.
+			wp_localize_script(
+				'easy-ehf-admin-script',
+				'easyel_hfe_admin_data',
+				[
+					'ajax_url'         => admin_url( 'admin-ajax.php' ),
+					'nonce'            => wp_create_nonce( 'easy_ehf_admin_nonce' ),
+					'installer_nonce'  => wp_create_nonce( 'updates' ),
+					'data_source'      => 'EE',
+					'popup_dismiss'    => [ '' ],
+					'addon_activate'   => esc_html__( 'Activate', 'easy-elements' ),
+					'addon_activated'  => esc_html__( 'Activated', 'easy-elements' ),
+					'addon_active'     => esc_html__( 'Active', 'easy-elements' ),
+					'addon_deactivate' => esc_html__( 'Deactivate', 'easy-elements' ),
+					'addon_inactive'   => esc_html__( 'Inactive', 'easy-elements' ),
+					'addon_install'    => esc_html__( 'Install', 'easy-elements' ),
+					'addon_download'   => esc_html__( 'Download', 'easy-elements' ),
+					'addon_exists'     => esc_html__( 'Already Exists.', 'easy-elements' ),
+					'theme_installed'  => esc_html__( 'Theme Installed', 'easy-elements' ),
+					'plugin_installed' => esc_html__( 'Plugin Installed', 'easy-elements' ),
+					'plugin_error'     => esc_html__( 'Could not install. Please download from WordPress.org and install manually.', 'easy-elements' ),
+					'visit_site'       => esc_html__( 'Visit Website', 'easy-elements' ),
+					'subscribe_success' => esc_html__( 'Your details are submitted successfully.', 'easy-elements' ),
+					'subscribe_error'  => esc_html__( 'Encountered an error while performing your request.', 'easy-elements' ),
+				]
+			);
+
 		}
 	}
 

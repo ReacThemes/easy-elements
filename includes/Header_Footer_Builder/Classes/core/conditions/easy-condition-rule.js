@@ -2,7 +2,7 @@
 
 	var init_target_rule_select2  = function( selector ) {
 		
-		$(selector).astselect2({
+		$(selector).select2({
 
 			placeholder: easyRule.search,
 

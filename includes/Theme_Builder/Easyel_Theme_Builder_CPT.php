@@ -907,6 +907,14 @@ class Easyel_Theme_Builder_CPT {
             wp_send_json_error(['message' => 'Invalid post ID']);
         }
 
+        // Make sure the target is actually a theme-builder template, so this
+        // handler can never be used to rename/overwrite an unrelated post
+        // (e.g. a page or another plugin's CPT) via a forged post_id.
+        $target_post = get_post( $post_id );
+        if ( ! $target_post || 'easy_theme_builder' !== $target_post->post_type ) {
+            wp_send_json_error( [ 'message' => 'Invalid template.' ] );
+        }
+
         if ( empty( $template_type ) ) {
             wp_send_json_error( [
                 'message' => __( 'Please select a template type.', 'easy-elements' )

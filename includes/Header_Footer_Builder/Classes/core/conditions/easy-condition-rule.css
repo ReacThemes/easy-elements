@@ -1,11 +1,13 @@
 /* Select2 */
 .post-type-astra_adv_header span.select2.select2-container.select2-container--default,
-.post-type-astra-advanced-hook span.select2.select2-container.select2-container--default {
+.post-type-astra-advanced-hook span.select2.select2-container.select2-container--default,
+.post-type-ee-elementor-hf span.select2.select2-container.select2-container--default {
     margin-top: 0;
 }
 
 .post-type-astra_adv_header li.select2-results__option.select2-results__message,
-.post-type-astra-advanced-hook li.select2-results__option.select2-results__message {
+.post-type-astra-advanced-hook li.select2-results__option.select2-results__message,
+.post-type-ee-elementor-hf li.select2-results__option.select2-results__message {
     background: #ecebeb;
     margin-bottom: 0;
 }
@@ -18,13 +20,47 @@
 
 .easyel-target-rule-wrapper .select2-container--default.select2-container--focus .select2-selection--multiple,
 .easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple {
-    border: 1px solid #ddd;
+    border: 1px solid #8c8f94;
     margin-top: 10px;
+    min-height: 36px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: #fff;
+    box-sizing: border-box;
 }
 
-.easyel-target-rule-wrapper .select2-container .select2-search--inline,
+.easyel-target-rule-wrapper .select2-container--default.select2-container--focus .select2-selection--multiple {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Keep choices and the inline search field on the same row, vertically centered,
+   so the search textarea no longer drops below the box. */
+.easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+}
+
+.easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    margin: 3px 5px 3px 0;
+}
+
+.easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-search--inline {
+    flex: 1 1 60px;
+    display: flex;
+    margin: 0;
+}
+
 .easyel-target-rule-wrapper .select2-container--default .select2-search--inline .select2-search__field {
     width: 100% !important;
+    margin: 0;
+    height: 28px;
+    line-height: 28px;
+    box-sizing: border-box;
 }
 
 /* Target Rule field */

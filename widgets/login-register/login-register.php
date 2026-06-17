@@ -88,6 +88,14 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	protected function register_controls() {
 		global $wp_roles;
 		$role_options = $wp_roles->get_names();
+
+		$blocked_roles = [
+			'administrator',
+		];
+
+		foreach ( $blocked_roles as $role ) {
+			unset( $role_options[ $role ] );
+		}
 		// ========================================
 		// CONTENT SECTION - Form Settings
 		// ========================================
@@ -113,6 +121,22 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			]
 		);
 		$this->add_control(
+			'default_form',
+			[
+				'label' => esc_html__( 'Show First', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SELECT,
+				'default' => 'login',
+				'options' => [
+					'login' => esc_html__( 'Login', 'easy-elements' ),
+					'register' => esc_html__( 'Register', 'easy-elements' ),
+				],
+				'description' => esc_html__( 'Which form is shown first. The footer link toggles to the other form in place (no page redirect).', 'easy-elements' ),
+				'condition' => [
+					'form_type' => 'both',
+				],
+			]
+		);
+		$this->add_control(
 			'redirect_link_after_login',
 			[
 				'label' => esc_html__( 'Redirect Link After Login', 'easy-elements' ),
@@ -134,11 +158,15 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'role',
 			[
-				'label' => 'Role',
+				'label' => esc_html__( 'New User Role', 'easy-elements' ),
 				'type'  => \Elementor\Controls_Manager::SELECT,
 				'options' => $role_options,
 				'multiple' => false,
-				'default' => 'subscriber'
+				'default' => 'subscriber',
+				'description' => esc_html__( 'Role assigned to newly registered users. Privileged roles are ignored for security.', 'easy-elements' ),
+				'condition' => [
+					'form_type' => ['register', 'both'],
+				],
 			]
 		);
 		
@@ -563,18 +591,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				],
 			]
 		);
-		$this->add_control(
-			'cta_text',
-			[
-				'label' => esc_html__('Text', 'easy-elements'),
-				'type' => Controls_Manager::WYSIWYG,
-				'label_block' => true,
-				'default' => esc_html__("Don't have account? Sign Up", "easy-elements"),
-				'dynamic'     => [
-					'active' => true,
-				],
-			]
-		);
 		$this->end_controls_section();
 
 
@@ -591,13 +607,33 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$this->add_control(
 			'submit_button_text',
 			[
-				'label' => esc_html__('Text', 'easy-elements'),
+				'label' => esc_html__('Login Button Text', 'easy-elements'),
 				'type' => Controls_Manager::TEXT,
 				'label_block' => true,
 				'default' => esc_html__('Log In', 'easy-elements'),
 				'placeholder' => esc_html__('Enter text here', 'easy-elements'),
 				'dynamic'     => [
 					'active' => true,
+				],
+				'condition' => [
+					'form_type' => ['login', 'both'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'register_button_text',
+			[
+				'label' => esc_html__('Register Button Text', 'easy-elements'),
+				'type' => Controls_Manager::TEXT,
+				'label_block' => true,
+				'default' => esc_html__('Register', 'easy-elements'),
+				'placeholder' => esc_html__('Enter text here', 'easy-elements'),
+				'dynamic'     => [
+					'active' => true,
+				],
+				'condition' => [
+					'form_type' => ['register', 'both'],
 				],
 			]
 		);
@@ -1381,8 +1417,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$redirect_link_after_login = !empty($settings['redirect_link_after_login']['url']) ? $settings['redirect_link_after_login']['url'] : home_url();
 
 
-		$cta_text = !empty($settings['cta_text']) ? $settings['cta_text'] : '';
-
 		$login_fields = !empty($settings['login_fields']) ? $settings['login_fields'] : '';
 	
 		?>
@@ -1497,11 +1531,12 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			</div>
 							
 			<?php
-				if(!empty($cta_text)) { ?>
+				if($is_toggle) { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-cta-field">
 					<div class="eel-authentication-form-field-inner">
-						<div class="eel-form-control-wrap <?php echo $is_toggle ? 'eel-form-switcher' : ''; ?>" <?php echo $is_toggle ? 'data-switch-to="register"' : ''; ?>>
-							<?php echo wp_kses_post( $cta_text ); ?>
+						<div class="eel-form-control-wrap eel-form-switcher" data-switch-to="register">
+							<?php echo esc_html__( "Don't have an account?", 'easy-elements' ); ?>
+							<span class="eel-switch-link"><?php echo esc_html__( 'Sign Up', 'easy-elements' ); ?></span>
 						</div>
 					</div>
 				</div>
@@ -1542,14 +1577,12 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$min_length_error_message = !empty($settings['min_length_error_message']) ? $settings['min_length_error_message'] : 'Minimum {count} characters required.';
 		$max_length_error_message = !empty($settings['max_length_error_message']) ? $settings['max_length_error_message'] : 'Maximum {count} characters required.';
 		
-		$submit_button_text = !empty($settings['submit_button_text']) ? $settings['submit_button_text'] : 'Register';
+		$submit_button_text = !empty($settings['register_button_text']) ? $settings['register_button_text'] : 'Register';
 		$submit_button_icon = !empty($settings['submit_button_icon']) ? $settings['submit_button_icon'] : '';
 		$submit_button_icon_position = !empty($settings['submit_button_icon_position']) ? $settings['submit_button_icon_position'] : '';
 
 		$redirect_after_register = !empty($settings['redirect_after_registration']) ? $settings['redirect_after_registration'] : 'yes';
 		$redirect_link_after_register = !empty($settings['redirect_link_after_registration']['url']) ? $settings['redirect_link_after_registration']['url'] : home_url();
-
-		$cta_text = !empty($settings['cta_text']) ? $settings['cta_text'] : '';
 
 		$register_fields = !empty($settings['register_fields']) ? $settings['register_fields'] : '';
 		$auto_login_after_registration = !empty($settings['auto_login_after_registration']) ? $settings['auto_login_after_registration'] : 'yes';
@@ -1564,6 +1597,8 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			?>
 			<input type="hidden" name="register_redirect_link" value="<?php echo esc_url( $redirect_link_after_register )?>">
 			<input type="hidden" name="auto_login_after_registration" value="<?php echo esc_attr( $auto_login_value )?>">
+			<input type="hidden" name="eel_page_id" value="<?php echo esc_attr( get_the_ID() ); ?>">
+			<input type="hidden" name="eel_widget_id" value="<?php echo esc_attr( $this->get_id() ); ?>">
 			<input type="hidden" name="empty_error_msg" value="<?php echo esc_attr( $empty_error_message )?>">
 			<input type="hidden" name="min_length_error_msg" value="<?php echo esc_attr( $min_length_error_message )?>">
 			<input type="hidden" name="max_length_error_msg" value="<?php echo esc_attr( $max_length_error_message )?>">
@@ -1677,12 +1712,12 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				</div>
 			</div>
 			<?php
-				$register_cta_text = $is_toggle ? esc_html__( 'Already have an account? Login', 'easy-elements' ) : $cta_text;
-				if(!empty($register_cta_text)) { ?>
+				if($is_toggle) { ?>
 				<div class="eel-authentication-form-field eel-authentication-form-cta-field">
 					<div class="eel-authentication-form-field-inner">
-						<div class="eel-form-control-wrap <?php echo $is_toggle ? 'eel-form-switcher' : ''; ?>" <?php echo $is_toggle ? 'data-switch-to="login"' : ''; ?>>
-							<?php echo wp_kses_post( $register_cta_text ); ?>
+						<div class="eel-form-control-wrap eel-form-switcher" data-switch-to="login">
+							<?php echo esc_html__( 'Already have an account?', 'easy-elements' ); ?>
+							<span class="eel-switch-link"><?php echo esc_html__( 'Login', 'easy-elements' ); ?></span>
 						</div>
 					</div>
 				</div>
@@ -1724,8 +1759,9 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		}elseif($form_type == 'register') {
 			$this->render_register_form($settings);
 		}else{
+			$default_form = ( ! empty( $settings['default_form'] ) && $settings['default_form'] === 'register' ) ? 'register' : 'login';
 			?>
-			<div class="eel-authentication-toggle-wrap" data-active-form="login">
+			<div class="eel-authentication-toggle-wrap" data-active-form="<?php echo esc_attr( $default_form ); ?>">
 				<?php
 				$this->render_login_form($settings, true);
 				$this->render_register_form($settings, true);

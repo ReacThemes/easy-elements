@@ -47,14 +47,14 @@ class Admin_Settings {
 
         add_action('wp_ajax_easyel_save_user_data', array( $this, 'easyel_save_user_data_callback') );
 
+        // These are admin-only settings savers. They are guarded internally by
+        // current_user_can('manage_options'), and must NOT be exposed to
+        // unauthenticated users, so no nopriv hooks are registered.
         add_action('wp_ajax_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings'));
-        add_action('wp_ajax_nopriv_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings') );
 
         add_action('wp_ajax_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings'));
-        add_action('wp_ajax_nopriv_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings') );
 
         add_action('wp_ajax_save_scroll_top_settings', array( $this, 'save_scroll_top_settings'));
-        add_action('wp_ajax_nopriv_save_scroll_top_settings', array( $this, 'save_scroll_top_settings') );
 
         add_action('wp_ajax_easyel_save_preloader_settings', array( $this, 'easyel_save_preloader_settings' ) );
 
