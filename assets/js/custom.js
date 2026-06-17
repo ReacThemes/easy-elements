@@ -5,6 +5,17 @@
   	    if (!$slider.length) {
   	        return;
   	    }
+  	    // The 'global' hook also fires for the section/container that wraps the
+  	    // widgets, so when two slider widgets sit together $scope can match more
+  	    // than one .eel-all-slider. Handle each one in its own widget scope to
+  	    // avoid mixing slides/navigation between the two sliders.
+  	    if ($slider.length > 1) {
+  	        $slider.each(function () {
+  	            var $own = $(this).closest('.elementor-widget');
+  	            initBackPostSlider($own.length ? $own : $(this).parent());
+  	        });
+  	        return;
+  	    }
   	    var loop = $slider.data('loop') === true || $slider.data('loop') === 'true';
   	    var autoplay = $slider.data('autoplay') === true || $slider.data('autoplay') === 'true';
   	    var autoplayDelay = parseInt($slider.data('autoplay-delay'), 10) || 3000;

@@ -73,6 +73,29 @@ class Enqueue {
 		if ( ( 'ee-elementor-hf' == $screen->id && ( 'post.php' == $pagenow || 'post-new.php' == $pagenow ) ) || ( 'edit.php' == $pagenow && 'edit-ee-elementor-hf' == $screen->id ) ) {
 			wp_enqueue_script( 'easy-ehf-admin-script',  $dir . 'assets/header-footer/js/ee-ehf-admin.js', [ 'jquery', 'updates' ], self::VERSION, true );
 
+			wp_localize_script(
+				'easy-ehf-admin-script',
+				'EE_HFE_Admin_data',
+				[
+					'ajax_url'          => admin_url( 'admin-ajax.php' ),
+					'nonce'             => wp_create_nonce( 'easy_elements_nonce' ),
+					'data_source'       => 'EasyElements',
+					'popup_dismiss'     => [ 'dismissed' ],
+					'subscribe_success' => esc_html__( 'Thank you for subscribing!', 'easy-elements' ),
+					'subscribe_error'   => esc_html__( 'Something went wrong. Please try again.', 'easy-elements' ),
+					'addon_activate'    => esc_html__( 'Activate', 'easy-elements' ),
+					'addon_activated'   => esc_html__( 'Activated', 'easy-elements' ),
+					'addon_active'      => esc_html__( 'Active', 'easy-elements' ),
+					'addon_deactivate'  => esc_html__( 'Deactivate', 'easy-elements' ),
+					'addon_inactive'    => esc_html__( 'Inactive', 'easy-elements' ),
+					'addon_exists'      => esc_html__( 'Already exists.', 'easy-elements' ),
+					'addon_download'    => esc_html__( 'Install', 'easy-elements' ),
+					'plugin_error'      => esc_html__( 'Could not install. Please install it manually.', 'easy-elements' ),
+					'plugin_installed'  => esc_html__( 'Plugin installed successfully.', 'easy-elements' ),
+					'theme_installed'   => esc_html__( 'Theme installed successfully.', 'easy-elements' ),
+					'visit_site'        => esc_html__( 'Visit Website', 'easy-elements' ),
+				]
+			);
 		}
 	}
 

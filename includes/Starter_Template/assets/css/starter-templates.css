@@ -1614,45 +1614,6 @@
   color: #3a2400 !important;
 }
 
-/* ── "Coming Soon" badge: licensed user, premium template whose demo data
-   isn't published yet (disabled, non-interactive) ── */
-.easyel-action-btns .easyel-coming-soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 20px;
-  border-radius: 4px;
-  background: #eef0f4;
-  color: #6b7280;
-  border: 1px solid #e2e5ec;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-  cursor: not-allowed;
-  user-select: none;
-}
-
-.easyel-action-btns .easyel-coming-soon .dashicons {
-  font-size: 16px;
-  width: 16px;
-  height: 16px;
-}
-
-.easyel-preview-import-cta.is-coming-soon {
-  background: #eef0f4 !important;
-  color: #6b7280 !important;
-  border-color: #e2e5ec !important;
-  cursor: not-allowed !important;
-}
-
-
-.easyel-action-btns .easyel-activate-license-cta,
-.easyel-action-btns .easyel-activate-license-cta:hover {
-  background: linear-gradient(135deg, #7455ff 0%, #9d84ff 100%) !important;
-  color: #fff !important;
-  border-color: transparent !important;
-}
-
 /* ── "More Premium Templates" button (shown when no premium templates are listed) ── */
 .easyel-more-premium-btn {
   display: inline-flex;
