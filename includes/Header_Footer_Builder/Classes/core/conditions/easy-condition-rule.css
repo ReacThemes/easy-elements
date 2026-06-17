@@ -20,12 +20,16 @@
 
 .easyel-target-rule-wrapper .select2-container--default.select2-container--focus .select2-selection--multiple,
 .easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple {
-    border: 1px solid #8c8f94;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 95%;
+    height: 45px;
     margin-top: 10px;
-    min-height: 36px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background-color: #fff;
+    padding: 3px 8px;
+    border: 2px solid #efecec;
+    border-radius: 6px;
+    background: #ffffff;
     box-sizing: border-box;
 }
 
@@ -42,11 +46,39 @@
     align-items: center;
     padding: 0;
     margin: 0;
-    width: 100%;
+    width: auto;
+    flex: 0 1 auto;
+    list-style: none;
 }
 
 .easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-selection__choice {
-    margin: 3px 5px 3px 0;
+    display: inline-flex;
+    align-items: center;
+    margin: 2px 5px 2px 0;
+    padding: 6px 27px;
+    background-color: #f0f0f1;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    color: #2c3338;
+    font-size: 13px;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+.easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 6px 0 0;
+    padding: 5px;
+    color: #787c82;
+    font-size: 16px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+    color: #d63638;
 }
 
 .easyel-target-rule-wrapper .select2-container--default .select2-selection--multiple .select2-search--inline {
@@ -58,8 +90,8 @@
 .easyel-target-rule-wrapper .select2-container--default .select2-search--inline .select2-search__field {
     width: 100% !important;
     margin: 0;
-    height: 28px;
-    line-height: 28px;
+    height: 26px;
+    line-height: 26px;
     box-sizing: border-box;
 }
 
