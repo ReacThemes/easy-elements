@@ -448,7 +448,11 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		} elseif ( is_category() ) {
 			return single_cat_title( '', false );
 		} elseif ( is_archive() ) {
-			return get_the_archive_title();
+			// Strip the "Archives:" / "Category:" / "Tag:" etc. prefix so only the clean name shows.
+			add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+			$archive_title = get_the_archive_title();
+			remove_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+			return $archive_title;
 		} elseif ( is_search() ) {
 			// translators: %s is the search query entered by the user.
 			return sprintf( __( 'Search Results for "%s"', 'easy-elements' ), get_search_query() );

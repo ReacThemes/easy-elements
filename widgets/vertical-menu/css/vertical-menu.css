@@ -514,7 +514,6 @@ body.logged-in .sidebar-on-mobile-vertical-nav .eel-vertical-menu-icon-close {
     width: 100% !important;
   }
 }
-
 @media (max-width: 576px) {
   .eel-mobile-bp-576 .eel-vertical-menu-wrap > ul {
     display: none !important;
@@ -526,7 +525,6 @@ body.logged-in .sidebar-on-mobile-vertical-nav .eel-vertical-menu-icon-close {
     width: 100% !important;
   }
 }
-
 @media (max-width: 768px) {
   .eel-mobile-bp-768 .eel-vertical-menu-wrap > ul {
     display: none !important;
@@ -538,7 +536,6 @@ body.logged-in .sidebar-on-mobile-vertical-nav .eel-vertical-menu-icon-close {
     width: 100% !important;
   }
 }
-
 @media (max-width: 992px) {
   .eel-mobile-bp-992 .eel-vertical-menu-wrap > ul {
     display: none !important;

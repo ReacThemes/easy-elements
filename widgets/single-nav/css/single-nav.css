@@ -181,16 +181,10 @@ body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
 }
 
 /* Mobile menu breakpoint toggle (class set in render: .eel-mobile-bp-XXX) */
-.eel-mobile-bp-480 .eel-single-nav-list,
-.eel-mobile-bp-576 .eel-single-nav-list,
-.eel-mobile-bp-768 .eel-single-nav-list,
-.eel-mobile-bp-992 .eel-single-nav-list {
+.eel-mobile-bp-480 .eel-single-nav-list {
   display: flex;
 }
-.eel-mobile-bp-480 .eel-nav-menu-icon,
-.eel-mobile-bp-576 .eel-nav-menu-icon,
-.eel-mobile-bp-768 .eel-nav-menu-icon,
-.eel-mobile-bp-992 .eel-nav-menu-icon {
+.eel-mobile-bp-480 .eel-nav-menu-icon {
   display: none;
 }
 
@@ -202,6 +196,12 @@ body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
     display: block;
   }
 }
+.eel-mobile-bp-576 .eel-single-nav-list {
+  display: flex;
+}
+.eel-mobile-bp-576 .eel-nav-menu-icon {
+  display: none;
+}
 
 @media (max-width: 576px) {
   .eel-mobile-bp-576 .eel-single-nav-list {
@@ -211,6 +211,12 @@ body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
     display: block;
   }
 }
+.eel-mobile-bp-768 .eel-single-nav-list {
+  display: flex;
+}
+.eel-mobile-bp-768 .eel-nav-menu-icon {
+  display: none;
+}
 
 @media (max-width: 768px) {
   .eel-mobile-bp-768 .eel-single-nav-list {
@@ -219,6 +225,12 @@ body.logged-in .sidebar-on-mobile-single-nav .eel-nav-menu-icon {
   .eel-mobile-bp-768 .eel-nav-menu-icon {
     display: block;
   }
+}
+.eel-mobile-bp-992 .eel-single-nav-list {
+  display: flex;
+}
+.eel-mobile-bp-992 .eel-nav-menu-icon {
+  display: none;
 }
 
 @media (max-width: 992px) {
