@@ -18,13 +18,13 @@ class QueryHelper {
     }
 
     private function __construct() {
+        // These query/autocomplete helpers are used inside the editor (admin)
+        // context only. They must not be reachable by unauthenticated users,
+        // so no nopriv hooks are registered.
         add_action('wp_ajax_easyel_get_posts_by_query', [$this, 'get_posts_by_query']);
         add_action('wp_ajax_easyel_get_posts_title_by_id', [$this, 'get_posts_title_by_id']);
-        add_action('wp_ajax_nopriv_easyel_get_posts_title_by_id', [$this, 'get_posts_title_by_id']);
         add_action('wp_ajax_easyel_get_taxonomies_by_query', [$this, 'get_taxonomies_by_query']);
-        add_action('wp_ajax_nopriv_easyel_get_taxonomies_by_query', [$this, 'get_taxonomies_by_query']);
         add_action('wp_ajax_easyel_get_taxonomies_title_by_id', [$this, 'get_taxonomies_title_by_id']);
-        add_action('wp_ajax_nopriv_easyel_get_taxonomies_title_by_id', [$this, 'get_taxonomies_title_by_id']);
     }
 
     public function get_posts_by_query() {

@@ -175,15 +175,15 @@
 				WP_USER_TYPE: subscription_user_type,
 				BUILD_WEBSITE_FOR: subscription_build_for,
 				OPT_IN: subscription_accept,
-				SOURCE: EE_HFE_Admin_data.data_source
+				SOURCE: easyel_hfe_admin_data.data_source
 			};
 
 			$.ajax({
-				url  : EE_HFE_Admin_data.ajax_url,
+				url  : easyel_hfe_admin_data.ajax_url,
 				type : 'POST',
 				data : {
 					action : 'hfe-update-subscription',
-					nonce : EE_HFE_Admin_data.nonce,
+					nonce : easyel_hfe_admin_data.nonce,
 					data: JSON.stringify( subscription_fields ),
 				},
 				beforeSend: function() {
@@ -203,9 +203,9 @@
 					$('.hfe-admin-about-section form').trigger( "reset" );
 					$( '.easy-input-container' ).removeClass( 'subscription-success subscription-anim' );
 
-					submit_button.after( '<span class="easy-subscribe-message success">' + EE_HFE_Admin_data.subscribe_success + '</span>' );
+					submit_button.after( '<span class="easy-subscribe-message success">' + easyel_hfe_admin_data.subscribe_success + '</span>' );
 				} else {
-					submit_button.after( '<span class="easy-subscribe-message error">' + EE_HFE_Admin_data.subscribe_error + '</span>' );
+					submit_button.after( '<span class="easy-subscribe-message error">' + easyel_hfe_admin_data.subscribe_error + '</span>' );
 				}
 				
 				if( is_modal.length ) {
@@ -238,7 +238,7 @@
 			var hf_new_post = $( '.post-type-ee-elementor-hf' ).find( '.page-title-action' );
 
 			var modal_wrapper = $( '.hfe-guide-modal-popup' );
-			var display_allow = EE_HFE_Admin_data.popup_dismiss;
+			var display_allow = easyel_hfe_admin_data.popup_dismiss;
 
 			if( 'dismissed' !== display_allow[0] ) {
 				// Display Modal Popup on click of Add new button.
@@ -261,11 +261,11 @@
 			var new_page_link = modal_wrapper.data( 'new-page' );
 				
 			$.ajax({
-				url: EE_HFE_Admin_data.ajax_url,
+				url: easyel_hfe_admin_data.ajax_url,
 				type: 'POST',
 				data: {
 					action  : 'EE_HFE_Admin_modal',
-					nonce   : EE_HFE_Admin_data.nonce,
+					nonce   : easyel_hfe_admin_data.nonce,
 				},
 			});
 		
@@ -309,9 +309,9 @@
 				state = 'deactivate';
 				cssClass = 'status-inactive';
 				cssClass += ' button button-secondary';
-				stateText = EE_HFE_Admin_data.addon_inactive;
-				buttonText = EE_HFE_Admin_data.addon_activate;
-				errorText  = EE_HFE_Admin_data.addon_deactivate;
+				stateText = easyel_hfe_admin_data.addon_inactive;
+				buttonText = easyel_hfe_admin_data.addon_activate;
+				errorText  = easyel_hfe_admin_data.addon_deactivate;
 	
 			} else if ( $button.hasClass( 'status-inactive' ) ) {
 	
@@ -319,10 +319,10 @@
 				state = 'activate';
 				cssClass = 'status-active';
 				cssClass += ' button button-secondary disabled';
-				stateText = EE_HFE_Admin_data.addon_active;
-				buttonText = EE_HFE_Admin_data.addon_deactivate;
-				buttonText = EE_HFE_Admin_data.addon_activated;
-				errorText  = EE_HFE_Admin_data.addon_activate;
+				stateText = easyel_hfe_admin_data.addon_active;
+				buttonText = easyel_hfe_admin_data.addon_deactivate;
+				buttonText = easyel_hfe_admin_data.addon_activated;
+				errorText  = easyel_hfe_admin_data.addon_activate;
 	
 			} else if ( $button.hasClass( 'status-download' ) ) {
 	
@@ -330,8 +330,8 @@
 				state = 'install';
 				cssClass = 'status-active';
 				cssClass += ' button disabled';
-				stateText = EE_HFE_Admin_data.addon_active;
-				buttonText = EE_HFE_Admin_data.addon_activated;
+				stateText = easyel_hfe_admin_data.addon_active;
+				buttonText = easyel_hfe_admin_data.addon_activated;
 				errorText  = settings.iconInstall;
 	
 			} else {
@@ -345,8 +345,8 @@
 						successText = res.msg;
 						$button.attr( 'data-plugin', addonFile );
 						
-						stateText  = EE_HFE_Admin_data.addon_inactive;
-						buttonText = ( addonType === 'theme' || addonType === 'plugin' ) ? EE_HFE_Admin_data.addon_activate : settings.iconActivate + EE_HFE_Admin_data.addon_activate;
+						stateText  = easyel_hfe_admin_data.addon_inactive;
+						buttonText = ( addonType === 'theme' || addonType === 'plugin' ) ? easyel_hfe_admin_data.addon_activate : settings.iconActivate + easyel_hfe_admin_data.addon_activate;
 						cssClass   = ( addonType === 'theme' || addonType === 'plugin' ) ? 'status-inactive button button-secondary' : 'status-inactive';
 					} else {
 						successText = res.data;
@@ -367,15 +367,15 @@
 						$addon.find( '.actions' ).append( '<div class="msg error">' + res.msg + '</div>' );
 						$button.addClass( 'status-go-to-url' ).removeClass( 'status-download' );
 					} else {
-						var error_msg = ( 'object' === typeof res.data ) ? EE_HFE_Admin_data.plugin_error : res.data;
+						var error_msg = ( 'object' === typeof res.data ) ? easyel_hfe_admin_data.plugin_error : res.data;
 						$addon.find( '.actions' ).append( '<div class="msg error">' + error_msg + '</div>' );
 					}
 
 					if( 'ultimate-elementor' === addonSlug ) {
 						$button.addClass( 'status-go-to-url' );
-						$button.html( EE_HFE_Admin_data.visit_site );
+						$button.html( easyel_hfe_admin_data.visit_site );
 					} else {
-						$button.html( EE_HFE_Admin_data.addon_download );
+						$button.html( easyel_hfe_admin_data.addon_download );
 					}
 				}
 	
@@ -414,7 +414,7 @@
 
 			var data_result = {
 				success : false,
-				msg : EE_HFE_Admin_data.subscribe_error,
+				msg : easyel_hfe_admin_data.subscribe_error,
 			};
 
 			if( 'install' === state ) {
@@ -429,17 +429,17 @@
 						slug: addonSlug,
 						success: function() {
 							data_result.success = true;
-							data_result.msg = EE_HFE_Admin_data.theme_installed;
+							data_result.msg = easyel_hfe_admin_data.theme_installed;
 							
 						},
 						error: function( xhr ) {
 							console.log( xhr.errorCode );							
 							if ( 'folder_exists' === xhr.errorCode ) {
 								data_result.success = true;
-								data_result.msg = EE_HFE_Admin_data.addon_exists;
+								data_result.msg = easyel_hfe_admin_data.addon_exists;
 							} else {
 								data_result.success = false;
-								data_result.msg = EE_HFE_Admin_data.plugin_error;
+								data_result.msg = easyel_hfe_admin_data.plugin_error;
 							}
 						},
 					}).always( function () {
@@ -452,16 +452,16 @@
 						slug: addonSlug,
 						success: function() {
 							data_result.success = true;
-							data_result.msg = EE_HFE_Admin_data.plugin_installed;
+							data_result.msg = easyel_hfe_admin_data.plugin_installed;
 						},
 						error: function( xhr ) {
 							console.log( xhr.errorCode );							
 							if ( 'folder_exists' === xhr.errorCode ) {
 								data_result.success = true;
-								data_result.msg = EE_HFE_Admin_data.addon_exists;
+								data_result.msg = easyel_hfe_admin_data.addon_exists;
 							} else {
 								data_result.success = false;
-								data_result.msg = EE_HFE_Admin_data.plugin_error;
+								data_result.msg = easyel_hfe_admin_data.plugin_error;
 							}
 						},
 					}).always( function () {
@@ -473,13 +473,13 @@
 
 				var data = {
 					action: action,
-					nonce: EE_HFE_Admin_data.nonce,
+					nonce: easyel_hfe_admin_data.nonce,
 					plugin: plugin,
 					type: addonType,
 					slug: addonSlug
 				};
 		
-				$.post( EE_HFE_Admin_data.ajax_url, data, function( res ) {
+				$.post( easyel_hfe_admin_data.ajax_url, data, function( res ) {
 					callback( res );
 				} ).fail( function( xhr ) {
 					console.log( xhr.responseText );
