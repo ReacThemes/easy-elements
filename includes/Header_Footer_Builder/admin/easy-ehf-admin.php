@@ -157,6 +157,15 @@ class Easy_EHF_Admin {
 	 */
 	public function easy_display_location_rules( $locations ) {
 
+		// The stored meta can come back as a (double) serialized string for
+		// legacy or malformed data. Normalize to an array and bail safely if it
+		// is not a usable rules array, to avoid a fatal "offset on string" error.
+		$locations = maybe_unserialize( $locations );
+
+		if ( ! is_array( $locations ) || empty( $locations['rule'] ) || ! is_array( $locations['rule'] ) ) {
+			return;
+		}
+
 		$location_label = [];
 		$index          = array_search( 'specifics', $locations['rule'] );
 		if ( false !== $index && ! empty( $index ) ) {
