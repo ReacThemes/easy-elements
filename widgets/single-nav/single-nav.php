@@ -679,7 +679,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'color: {{VALUE}};',
+                    '.sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -700,7 +700,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li:hover a' => 'color: {{VALUE}};',
+                    '.sidebar-on-mobile-single-nav .eel-single-nav-list li:hover a' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -721,7 +721,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a.eel-active' => 'color: {{VALUE}};',
+                    '.sidebar-on-mobile-single-nav .eel-single-nav-list li a.eel-active' => 'color: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -737,7 +737,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Background Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav' => 'background-color: {{VALUE}};',
+                    '.sidebar-on-mobile-single-nav' => 'background-color: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
@@ -750,7 +750,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             \Elementor\Group_Control_Typography::get_type(),
             [
                 'name'     => 'mobile_typography',
-                'selector' => '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a',
+                'selector' => '.sidebar-on-mobile-single-nav .eel-single-nav-list li a !important',
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
                 ],
@@ -765,7 +765,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em', 'rem' ],
                 'selectors'  => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '.sidebar-on-mobile-single-nav .eel-single-nav-list li a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
@@ -843,7 +843,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'label'     => esc_html__( 'Color', 'easy-elements' ),
                 'type'      => \Elementor\Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon, {{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}};',
+                    '.sidebar-on-mobile-single-nav .eel-nav-menu-icon, {{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'color: {{VALUE}}; fill: {{VALUE}} !important;',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
@@ -864,8 +864,8 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                     ],
                 ],
                 'selectors'  => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon i'   => 'font-size: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '.sidebar-on-mobile-single-nav .eel-nav-menu-icon i'   => 'font-size: {{SIZE}}{{UNIT}} !important;',
+                    '.sidebar-on-mobile-single-nav .eel-nav-menu-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
@@ -879,7 +879,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
             [
                 'name'     => 'mobile_close_icon_border',
                 'label'    => esc_html__( 'Border', 'easy-elements' ),
-                'selector' => '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon',
+                'selector' => '.sidebar-on-mobile-single-nav .eel-nav-menu-icon !important',
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],
                 ],
@@ -894,7 +894,7 @@ class Easyel_Single_Nav_Widget extends \Elementor\Widget_Base {
                 'type'       => \Elementor\Controls_Manager::DIMENSIONS,
                 'size_units' => [ 'px', '%', 'em' ],
                 'selectors'  => [
-                    '{{WRAPPER}} .sidebar-on-mobile-single-nav .eel-nav-menu-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '.sidebar-on-mobile-single-nav .eel-nav-menu-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
                 ],
                 'condition' => [
                     'mobile_menu_breakpoint' => [ '480', '576', '768', '992' ],

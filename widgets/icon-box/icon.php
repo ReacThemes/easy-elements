@@ -1108,6 +1108,59 @@ $this->add_control(
             ]
         );
 
+        $this->add_control(
+            'number_position_heading',
+            [
+                'label' => esc_html__( 'Position', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_offset_x',
+            [
+                'label' => esc_html__( 'Horizontal Offset', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => -300,
+                        'max' => 300,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'position: relative; left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'number_offset_y',
+            [
+                'label' => esc_html__( 'Vertical Offset', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => -300,
+                        'max' => 300,
+                    ],
+                    '%' => [
+                        'min' => -100,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-pro-number' => 'position: relative; top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
             [
@@ -1115,7 +1168,7 @@ $this->add_control(
                 'label' => esc_html__( 'Typography', 'easy-elements' ),
                 'selector' => '{{WRAPPER}} .eel-pro-number',
             ]
-        );   
+        );
 
         $this->add_group_control(
 			\Elementor\Group_Control_Text_Stroke::get_type(),

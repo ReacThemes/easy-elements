@@ -629,17 +629,35 @@
 			return Math.max(0, Math.min(1, pos / size));
 			};
 
+			// Get pointer coordinates from either a mouse or a touch event.
+			// jQuery does not copy pageX/pageY from the touches list, and some
+			// browsers (notably Android) do not expose them on the touch event
+			// itself, so read them from originalEvent.touches when present.
+			var getEventCoords = function (event) {
+			var oe = event.originalEvent;
+			var touch = oe && (oe.touches && oe.touches[0] || oe.changedTouches && oe.changedTouches[0]);
+			if (touch) {
+				return { x: touch.pageX, y: touch.pageY };
+			}
+			return { x: event.pageX, y: event.pageY };
+			};
+
 			$(window).on("resize.eel_comparison", function () {
 			adjustSlider(sliderPct);
 			});
 
 			slider.on("mousedown touchstart", function (e) {
 			e.preventDefault();
-			$(document).on("mousemove touchmove", function (event) {
-				sliderPct = getSliderPercentage(event.pageX, event.pageY);
+			$(document).on("mousemove.eel_comparison touchmove.eel_comparison", function (event) {
+				// Prevent the page from scrolling while dragging the handle.
+				if (event.cancelable) {
+					event.preventDefault();
+				}
+				var coords = getEventCoords(event);
+				sliderPct = getSliderPercentage(coords.x, coords.y);
 				adjustSlider(sliderPct);
-			}).on("mouseup touchend", function () {
-				$(document).off("mousemove touchmove mouseup touchend");
+			}).on("mouseup.eel_comparison touchend.eel_comparison", function () {
+				$(document).off("mousemove.eel_comparison touchmove.eel_comparison mouseup.eel_comparison touchend.eel_comparison");
 			});
 			});
 

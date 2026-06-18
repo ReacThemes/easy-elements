@@ -75,6 +75,9 @@
   .eel-single-nav-list.eel-single-nav-list-mobile {
     display: none;
   }
+  .sidebar-on-mobile-single-nav .eel-single-nav-list.eel-single-nav-list-mobile {
+    display: block;
+  }
 }
 header.eel-sticky-header-on {
   position: fixed !important;
