@@ -139,8 +139,3 @@ form:not(.eel-input-has-icon) .eel-authentication-form-field:not(.eel-authentica
      -moz-user-select: none;
           user-select: none;
 }
-.eel-authentication-toggle-wrap .eel-form-switcher .eel-switch-link {
-  cursor: pointer;
-  text-decoration: underline;
-  font-weight: 600;
-}
