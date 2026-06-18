@@ -74,16 +74,18 @@ class Easyel_Login_Register {
             return wp_send_json_error( ['msg' => 'User registration is currently disabled.'] );
         }
 
+        /**
+         * Fires before the registration request is processed.
+         */
+        do_action( 'easyel/login-register/before-register' );
+
         $custom_meta = !empty($_POST['custom_meta'])
         ? map_deep( wp_unslash( $_POST['custom_meta'] ), 'sanitize_text_field' )
         : [];
 
         $easyel_consent     = !empty($_POST['easyel_consent']) ? 'yes' : 'no';
 
-        $page_id   = ! empty( $_POST['eel_page_id'] ) ? absint( $_POST['eel_page_id'] ) : 0;
-        $widget_id = ! empty( $_POST['eel_widget_id'] ) ? sanitize_text_field( wp_unslash( $_POST['eel_widget_id'] ) ) : '';
-
-        $safe_role = $this->easyel_get_safe_registration_role( $page_id, $widget_id );
+        $default_role = get_option( 'default_role', 'subscriber' );
 
         $user_data = [
            'user_login' => ! empty( $_POST['user_login'] )
@@ -92,7 +94,7 @@ class Easyel_Login_Register {
             'user_email'    => !empty($_POST['user_email']) ? sanitize_email( wp_unslash($_POST['user_email']) ) : '',
             // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
             'user_pass'     => !empty($_POST['user_pass']) ? wp_unslash($_POST['user_pass']) : '',
-            'role'          => $safe_role,
+            'role'          => $default_role,
             'first_name'    => !empty($_POST['first_name']) ? sanitize_text_field( wp_unslash($_POST['first_name']) ) : '',
             'last_name'     => !empty($_POST['last_name']) ? sanitize_text_field( wp_unslash($_POST['last_name']) ) : '',
             'display_name'  => !empty($_POST['display_name']) ? sanitize_text_field( wp_unslash($_POST['display_name']) ) : '',
@@ -109,6 +111,10 @@ class Easyel_Login_Register {
         }
 
         $auto_login = $auto_login_raw;
+
+        $send_new_user_email = ( isset( $_POST['send_new_user_email'] ) && 'yes' === $_POST['send_new_user_email'] ) ? 'yes' : 'no';
+
+        $notify_admin_email = ( isset( $_POST['notify_admin_email'] ) && 'yes' === $_POST['notify_admin_email'] ) ? 'yes' : 'no';
 
         if ( empty( $user_data['user_login'] ) ) {
             return wp_send_json_error( ['msg' => 'Username is required.'] );
@@ -142,6 +148,33 @@ class Easyel_Login_Register {
             }
         }
 
+        if ( isset( $_POST['eel_math_captcha_hash'] ) ) {
+            $captcha_answer = isset( $_POST['eel_math_captcha'] )
+                ? trim( sanitize_text_field( wp_unslash( $_POST['eel_math_captcha'] ) ) )
+                : '';
+            $captcha_hash = sanitize_text_field( wp_unslash( $_POST['eel_math_captcha_hash'] ) );
+
+            if ( '' === $captcha_answer || ! hash_equals( wp_hash( $captcha_answer ), $captcha_hash ) ) {
+                $captcha_error = ! empty( $_POST['math_captcha_error_msg'] )
+                    ? sanitize_text_field( wp_unslash( $_POST['math_captcha_error_msg'] ) )
+                    : 'Incorrect answer to the math question.';
+                return wp_send_json_error( ['msg' => $captcha_error] );
+            }
+        }
+
+        /**
+         * Filter the user data array right before it is inserted, so
+         * integrations can add/override fields
+         */
+        $user_data = apply_filters( 'easyel/login-register/new-user-data', $user_data );
+
+        $user_data['role'] = $default_role;
+
+        /**
+         * Fires immediately before the new user is created.
+         */
+        do_action( 'easyel/login-register/before-insert-user', $user_data );
+
         $user_id = wp_insert_user( $user_data );
 
         if ( is_wp_error( $user_id ) ) {
@@ -157,6 +190,37 @@ class Easyel_Login_Register {
         }
 
         update_user_meta( $user_id, 'easyel_consent', $easyel_consent );
+
+        /**
+         * Fires after the new user and all of its meta have been stored
+         */
+        do_action( 'easyel/login-register/after-insert-user', $user_id, $user_data );
+
+        /**
+         * Fire WordPress core's `register_new_user` action so third-party and
+         * security plugins that hook the standard registration flow also run
+         * for this form.
+         *
+         * The core default notifier (`wp_send_new_user_notifications`) is
+         * detached first so it does not send a duplicate email — this handler
+         * sends its own notification below using the scope chosen in the widget.
+         */
+        remove_action( 'register_new_user', 'wp_send_new_user_notifications' );
+        // This is a WordPress core hook, fired intentionally with its core name so listeners run; it cannot be prefixed.
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+        do_action( 'register_new_user', $user_id );
+
+        $notify_scope = [];
+        if ( 'yes' === $send_new_user_email ) {
+            $notify_scope[] = 'user';
+        }
+        if ( 'yes' === $notify_admin_email ) {
+            $notify_scope[] = 'admin';
+        }
+        if ( ! empty( $notify_scope ) ) {
+            $scope = ( count( $notify_scope ) === 2 ) ? 'both' : $notify_scope[0];
+            wp_new_user_notification( $user_id, null, $scope );
+        }
 
         $msg = 'User created successfully';
 
@@ -214,140 +278,6 @@ class Easyel_Login_Register {
         }
 
         return true;
-    }
-
-    /**
-     * Resolve a safe role for front-end registration.
-     *
-     * The role is NEVER read from $_POST. The form-builder's selected role is
-     * read from the saved Elementor widget settings (looked up via the page id
-     * and widget id), and only trusted when:
-     *   - the page was last saved by an administrator, and
-     *   - the requested role carries no privileged capability.
-     * Otherwise we fall back to the site's configured default registration
-     * role, which is itself validated the same way.
-     *
-     * @param int    $page_id   The Elementor document (post) id the form lives on.
-     * @param string $widget_id The Elementor widget id of the form.
-     * @return string A safe role slug.
-     */
-    private function easyel_get_safe_registration_role( $page_id = 0, $widget_id = '' ) {
-
-        $requested_role = '';
-
-        if ( $page_id && $widget_id ) {
-            $settings = $this->easyel_get_widget_settings( $page_id, $widget_id );
-
-            if ( ! empty( $settings['role'] ) && is_string( $settings['role'] ) ) {
-               
-                $last_editor_id = (int) get_post_meta( $page_id, '_edit_last', true );
-                if ( ! $last_editor_id ) {
-                    $last_editor_id = (int) get_post_field( 'post_author', $page_id );
-                }
-                $last_editor    = $last_editor_id ? get_userdata( $last_editor_id ) : false;
-                $saved_by_admin = $last_editor && in_array( 'administrator', (array) $last_editor->roles, true );
-
-                if ( $saved_by_admin ) {
-                    $requested_role = sanitize_text_field( $settings['role'] );
-                }
-            }
-        }
-
-        if ( $requested_role !== '' && $this->easyel_is_role_safe( $requested_role ) ) {
-            return $requested_role;
-        }
-
-        $role = get_option( 'default_role', 'subscriber' );
-        if ( is_string( $role ) && $role !== '' && $this->easyel_is_role_safe( $role ) ) {
-            return $role;
-        }
-
-        return 'subscriber';
-    }
-
-    /**
-     * Whether a role is safe to assign on public registration, i.e. it exists
-     * and holds none of the privileged capabilities below.
-     *
-     * @param string $role Role slug.
-     * @return bool
-     */
-    private function easyel_is_role_safe( $role ) {
-        $role_obj = get_role( $role );
-        if ( ! $role_obj ) {
-            return false;
-        }
-
-        $blocked_caps = [
-            'manage_options',
-            'edit_users',
-            'delete_users',
-            'promote_users',
-        ];
-
-        foreach ( $blocked_caps as $cap ) {
-            if ( ! empty( $role_obj->capabilities[ $cap ] ) ) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /**
-     * Load the saved settings of a specific Elementor widget from its document.
-     *
-     * @param int    $page_id   Elementor document (post) id.
-     * @param string $widget_id Elementor widget id.
-     * @return array Widget settings, or empty array on failure.
-     */
-    private function easyel_get_widget_settings( $page_id, $widget_id ) {
-        if ( ! class_exists( '\Elementor\Plugin' ) ) {
-            return [];
-        }
-
-        $document = \Elementor\Plugin::$instance->documents->get( $page_id );
-        if ( ! $document ) {
-            return [];
-        }
-
-        $elements    = $document->get_elements_data();
-        $widget_data = $this->easyel_find_element_recursive( $elements, $widget_id );
-
-        if ( empty( $widget_data ) ) {
-            return [];
-        }
-
-        $widget = \Elementor\Plugin::$instance->elements_manager->create_element_instance( $widget_data );
-        if ( ! $widget ) {
-            return [];
-        }
-
-        return $widget->get_settings_for_display();
-    }
-
-    /**
-     * Recursively find an element by id within Elementor elements data.
-     *
-     * @param array  $elements Elements data tree.
-     * @param string $widget_id Target widget id.
-     * @return array|false
-     */
-    private function easyel_find_element_recursive( $elements, $widget_id ) {
-        foreach ( $elements as $element ) {
-            if ( isset( $element['id'] ) && $widget_id === $element['id'] ) {
-                return $element;
-            }
-
-            if ( ! empty( $element['elements'] ) ) {
-                $found = $this->easyel_find_element_recursive( $element['elements'], $widget_id );
-                if ( $found ) {
-                    return $found;
-                }
-            }
-        }
-
-        return false;
     }
 
 }
