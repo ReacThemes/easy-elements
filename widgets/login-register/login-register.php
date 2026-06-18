@@ -86,16 +86,6 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	 * Defines all the controls for the widget
 	 */
 	protected function register_controls() {
-		global $wp_roles;
-		$role_options = $wp_roles->get_names();
-
-		$blocked_roles = [
-			'administrator',
-		];
-
-		foreach ( $blocked_roles as $role ) {
-			unset( $role_options[ $role ] );
-		}
 		// ========================================
 		// CONTENT SECTION - Form Settings
 		// ========================================
@@ -156,48 +146,25 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 
 		$this->add_control(
-			'role',
+			'register_options',
 			[
-				'label' => esc_html__( 'New User Role', 'easy-elements' ),
-				'type'  => \Elementor\Controls_Manager::SELECT,
-				'options' => $role_options,
-				'multiple' => false,
-				'default' => 'subscriber',
-				'description' => esc_html__( 'Role assigned to newly registered users. Privileged roles are ignored for security.', 'easy-elements' ),
-				'condition' => [
-					'form_type' => ['register', 'both'],
+				'label' => esc_html__( 'Register Actions', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SELECT2,
+				'multiple' => true,
+				'label_block' => true,
+				'options' => [
+					'notify_email' => esc_html__( 'Notify user by email', 'easy-elements' ),
+					'auto_login'   => esc_html__( 'Auto login', 'easy-elements' ),
+					'redirect'     => esc_html__( 'Redirect', 'easy-elements' ),
 				],
-			]
-		);
-		
-		$this->add_control(
-			'auto_login_after_registration',
-			[
-				'label' => esc_html__( 'Auto Login After Registration', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-				'label_off' => esc_html__( 'No', 'easy-elements' ),
-				'return_value' => 'yes',
-				'default' => 'yes',
+				'default' => [ 'auto_login', 'redirect' ],
+				'description' => esc_html__( 'Select which actions run after a successful registration. "Notify user by email" sends the standard WordPress new-user email.', 'easy-elements' ),
 				'condition' => [
 						'form_type' => ['register', 'both'],
 					],
 			]
 		);
-		$this->add_control(
-			'redirect_after_registration',
-			[
-				'label' => esc_html__( 'Redirect After Logout', 'easy-elements' ),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
-				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-				'label_off' => esc_html__( 'No', 'easy-elements' ),
-				'return_value' => 'yes',
-				'default' => 'yes',
-				'condition' => [
-						'form_type' => ['register', 'both'],
-					],
-			]
-		);
+
 		$this->add_control(
 			'redirect_link_after_registration',
 			[
@@ -213,6 +180,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'label_block' => true,
 				'condition' => [
 						'form_type' => ['register', 'both'],
+						'register_options' => 'redirect',
 					],
 			]
 		);
@@ -256,6 +224,80 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 				'default' => 'yes',
 			]
 		);
+		$this->end_controls_section();
+
+
+		// ========================================
+		// CONTENT SECTION - Register Admin Email Options
+		// ========================================
+		$this->start_controls_section(
+			'register_admin_email_section',
+			[
+				'label' => esc_html__( 'Admin Email', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+				'condition' => [
+					'form_type' => ['register', 'both'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'notify_admin_email',
+			[
+				'label' => esc_html__( 'Send Admin Notification', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+				'label_off' => esc_html__( 'No', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => 'yes',
+				'description' => esc_html__( 'Notify the site administrator by email when a new user registers (the standard WordPress admin notification).', 'easy-elements' ),
+			]
+		);
+
+		$this->end_controls_section();
+
+
+		// ========================================
+		// CONTENT SECTION - Math Captcha
+		// ========================================
+		$this->start_controls_section(
+			'math_captcha_section',
+			[
+				'label' => esc_html__( 'Math Captcha', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_CONTENT,
+				'condition' => [
+					'form_type' => ['register', 'both'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'enable_math_captcha',
+			[
+				'label' => esc_html__( 'Enable Math Captcha', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'label_on' => esc_html__( 'On', 'easy-elements' ),
+				'label_off' => esc_html__( 'Off', 'easy-elements' ),
+				'return_value' => 'yes',
+				'default' => '',
+				'description' => esc_html__( 'Show a simple math question (e.g. 3 + 5 = ?) on the registration form to block spam bots. No API key required.', 'easy-elements' ),
+			]
+		);
+
+		$this->add_control(
+			'math_captcha_error_message',
+			[
+				'label' => esc_html__( 'Error Message', 'easy-elements' ),
+				'type' => \Elementor\Controls_Manager::TEXTAREA,
+				'label_block' => true,
+				'default' => esc_html__( 'Incorrect answer to the math question.', 'easy-elements' ),
+				'placeholder' => esc_html__( 'Type your message here', 'easy-elements' ),
+				'condition' => [
+					'enable_math_captcha' => 'yes',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 
@@ -1581,11 +1623,14 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 		$submit_button_icon = !empty($settings['submit_button_icon']) ? $settings['submit_button_icon'] : '';
 		$submit_button_icon_position = !empty($settings['submit_button_icon_position']) ? $settings['submit_button_icon_position'] : '';
 
-		$redirect_after_register = !empty($settings['redirect_after_registration']) ? $settings['redirect_after_registration'] : 'yes';
+		$register_options = ( !empty($settings['register_options']) && is_array($settings['register_options']) ) ? $settings['register_options'] : [];
+		$auto_login_after_registration = in_array( 'auto_login', $register_options, true ) ? 'yes' : 'no';
+		$send_new_user_email = in_array( 'notify_email', $register_options, true ) ? 'yes' : 'no';
+		$redirect_after_register = in_array( 'redirect', $register_options, true ) ? 'yes' : 'no';
 		$redirect_link_after_register = !empty($settings['redirect_link_after_registration']['url']) ? $settings['redirect_link_after_registration']['url'] : home_url();
+		$notify_admin_email = !empty($settings['notify_admin_email']) ? $settings['notify_admin_email'] : 'no';
 
 		$register_fields = !empty($settings['register_fields']) ? $settings['register_fields'] : '';
-		$auto_login_after_registration = !empty($settings['auto_login_after_registration']) ? $settings['auto_login_after_registration'] : 'yes';
 
 		
 	
@@ -1594,11 +1639,15 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 			<?php
 			wp_nonce_field( 'easy_elements_nonce', 'eel_register_nonce' );
 			$auto_login_value = ( $auto_login_after_registration === 'yes' ) ? 'yes' : 'no';
+			$send_new_user_email_value = ( $send_new_user_email === 'yes' ) ? 'yes' : 'no';
+			$redirect_after_register_value = ( $redirect_after_register === 'yes' ) ? 'yes' : 'no';
+			$notify_admin_email_value = ( $notify_admin_email === 'yes' ) ? 'yes' : 'no';
 			?>
 			<input type="hidden" name="register_redirect_link" value="<?php echo esc_url( $redirect_link_after_register )?>">
+			<input type="hidden" name="redirect_after_registration" value="<?php echo esc_attr( $redirect_after_register_value )?>">
 			<input type="hidden" name="auto_login_after_registration" value="<?php echo esc_attr( $auto_login_value )?>">
-			<input type="hidden" name="eel_page_id" value="<?php echo esc_attr( get_the_ID() ); ?>">
-			<input type="hidden" name="eel_widget_id" value="<?php echo esc_attr( $this->get_id() ); ?>">
+			<input type="hidden" name="send_new_user_email" value="<?php echo esc_attr( $send_new_user_email_value )?>">
+			<input type="hidden" name="notify_admin_email" value="<?php echo esc_attr( $notify_admin_email_value )?>">
 			<input type="hidden" name="empty_error_msg" value="<?php echo esc_attr( $empty_error_message )?>">
 			<input type="hidden" name="min_length_error_msg" value="<?php echo esc_attr( $min_length_error_message )?>">
 			<input type="hidden" name="max_length_error_msg" value="<?php echo esc_attr( $max_length_error_message )?>">
@@ -1676,6 +1725,31 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 
 						
 					}
+				}
+			?>
+			<?php
+				$enable_math_captcha = !empty($settings['enable_math_captcha']) ? $settings['enable_math_captcha'] : '';
+				if($enable_math_captcha == 'yes') {
+					$math_captcha_error_message = !empty($settings['math_captcha_error_message']) ? $settings['math_captcha_error_message'] : esc_html__( 'Incorrect answer to the math question.', 'easy-elements' );
+					$eel_captcha_a = wp_rand( 1, 9 );
+					$eel_captcha_b = wp_rand( 1, 9 );
+					$eel_captcha_answer = $eel_captcha_a + $eel_captcha_b;
+					$eel_captcha_hash = wp_hash( (string) $eel_captcha_answer );
+					?>
+					<div class="eel-authentication-form-field eel-authentication-form-captcha-field">
+						<div class="eel-authentication-form-field-inner">
+							<div class="eel-form-control-wrap">
+								<div class="eel-math-captcha-question">
+									<span class="eel-math-captcha-equation"><?php echo esc_html( $eel_captcha_a . ' + ' . $eel_captcha_b . ' equals?' ); ?></span>
+								</div>
+								<input type="text" name="eel_math_captcha" class="eel-form-control" id="eel_math_captcha" inputmode="numeric" autocomplete="off" required />
+								<input type="hidden" name="eel_math_captcha_hash" value="<?php echo esc_attr( $eel_captcha_hash ); ?>">
+								<input type="hidden" name="math_captcha_error_msg" value="<?php echo esc_attr( $math_captcha_error_message ); ?>">
+							</div>
+						</div>
+						<div class="eel-error-msg" data-error-for="eel_math_captcha"></div>
+					</div>
+					<?php
 				}
 			?>
 			<div class="eel-authentication-form-field eel-authentication-form-submit-field">

@@ -80,6 +80,7 @@
                 const ajaxLoader = form.find('.eel-form-ajax-loader');
                 const errEl = form.find('.eel-form-status');
                 const registerRedirectUrl = form.find('input[name="register_redirect_link"]').val();
+                const redirectAfterRegister = form.find('input[name="redirect_after_registration"]').val();
                 const auto_login = form.find('input[name="auto_login_after_registration"]').val();
                 
                 const empty_error_msg = form.find('input[name="empty_error_msg"]').val(); // This field is required.
@@ -235,9 +236,11 @@
                         errMsgEl.css('display', 'block');
                     }else{
                         errEl.find('.eel-form-success-msg').css('display', 'block');
-                        setTimeout(() => {
-                           location.replace(registerRedirectUrl);
-                        }, 2000);
+                        if (redirectAfterRegister === 'yes' && registerRedirectUrl) {
+                            setTimeout(() => {
+                               location.replace(registerRedirectUrl);
+                            }, 2000);
+                        }
                     }
                 })
                 .fail(function() {
