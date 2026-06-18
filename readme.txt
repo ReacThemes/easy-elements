@@ -253,6 +253,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 = 1.5.1 – 06/18/26 =
 * Added: CAPTCHA protection for the registration form.
+* Improved: Image comparison new feature added.
 
 = 1.5.0 – 06/17/26 =
 * Fixed: Page title issue fixed
