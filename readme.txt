@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, elementor addons, page buil
 Requires at least: 6.3
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.4.9
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -250,6 +250,16 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.5.1 – 06/18/26 =
+* Added: CAPTCHA protection for the registration form.
+* Improved: Image comparison new feature added.
+
+= 1.5.0 – 06/17/26 =
+* Fixed: Page title issue fixed
+* Fixed: Single Nav widget issue fixes
+* Fixed: Vertical Menu Issue fixes 
+* Fixed: Header Footer builder select2  issue fixes
 
 = 1.4.9
 * Fixed: Bug fixes
