@@ -2521,15 +2521,17 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         $excerpt_trim = $settings['excerpt_trim'];
 
         $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
-        
-        $widget_id = $this->get_id();
-        $paged_key = 'paged_' . $widget_id;
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $current_paged = isset( $_GET[$paged_key] ) ? absint( $_GET[$paged_key] ) : ( isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 );
-        
-        
-        $paged = $is_editor ? 1 : max( 1, $current_paged );
+        // On archive/taxonomy templates the widget reuses the main query.
+        $use_main_query = ! $is_editor && ( is_category() || is_tag() || is_tax() );
+
+        // Read the current page from the standard "paged"/"page" query vars so the
+        // pagination uses clean pretty permalinks (e.g. /page/2/) for every context.
+        if ( $is_editor ) {
+            $paged = 1;
+        } else {
+            $paged = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
+        }
 
         $args = [
             'post_type'      => $post_type,
@@ -2560,7 +2562,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
         }
 
         
-        if ( ! $is_editor && ( is_category() || is_tag() || is_tax() ) ) {
+        if ( $use_main_query ) {
             global $wp_query;
             $query = $wp_query;
         } else {
@@ -2686,15 +2688,19 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
             echo '</div>'; 
                 
             if ( 'yes' === $settings['show_pagination'] && $query->max_num_pages > 1 ) {
-                
+
+                // Paginate using the site's standard pretty permalinks (e.g. /page/2/).
+                $big  = 999999999;
+                $base = str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) );
+
                 $pagination = paginate_links([
-                    'base'      => add_query_arg( $paged_key, '%#%' ),
+                    'base'      => $base,
                     'format'    => '?paged=%#%',
                     'current'   => $paged,
                     'total'     => $query->max_num_pages,
                     'prev_text' => '&laquo;',
                     'next_text' => '&raquo;',
-                    'type'      => 'list', 
+                    'type'      => 'list',
                 ]);
 
                 if ( $pagination ) {
