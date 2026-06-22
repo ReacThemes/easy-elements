@@ -3860,6 +3860,10 @@ body.sticky-enabled-overlap {
   display: block;
 }
 
+.eel-scale-img-from-to {
+  overflow: hidden;
+}
+
 .eel-nav-menu-icon svg {
   width: 18px;
   height: 20px;
