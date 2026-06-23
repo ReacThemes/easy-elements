@@ -471,6 +471,11 @@ final class Easyel_Elements_Elementor_Extension {
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/faq/faq.php',
 				'tab'   => 'widget'
 			],
+			'accordion' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Accordion_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/accordion/accordion.php',
+				'tab'   => 'widget'
+			],
 			'blog_grid' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_Blog_Grid__Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/blog-grid/blog-grid.php',

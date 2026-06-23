@@ -795,7 +795,16 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/faq',
                 'is_pro'      => false,
                 'tab' => 'widget',
-            ],       
+            ],
+            'accordion' => [
+                'icon'        => 'easyelIcon-faq-1',
+                'title'       => 'Accordion',
+                'description' => 'Accordion.',
+                'demo_url'    => 'https://wpeasyelements.com/accordion',
+                'docx_url'    => 'https://wpeasyelements.com/docs/accordion',
+                'is_pro'      => false,
+                'tab' => 'widget',
+            ],
             'blog_grid' => [
                 'icon'        => 'easyelIcon-post-grid',
                 'title'       => 'Post Grid',
