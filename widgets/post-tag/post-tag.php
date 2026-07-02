@@ -17,7 +17,7 @@ class Easyel_Free_Post_Tags_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Current Post Tags', 'easy-elements' );
+		return __( 'Post Tags', 'easy-elements' );
 	}
 
 	public function get_icon() {

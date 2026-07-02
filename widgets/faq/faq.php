@@ -176,15 +176,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
-		$this->add_control( 'enable_faq_schema', [
-			'label' => esc_html__( 'Enable FAQ Schema', 'easy-elements' ),
-			'type' => Controls_Manager::SWITCHER,
-			'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-			'label_off' => esc_html__( 'No', 'easy-elements' ),
-			'return_value' => 'yes',
-			'default' => 'no',
-		] );
-
 		$this->end_controls_section();
 
 		$this->start_controls_section(

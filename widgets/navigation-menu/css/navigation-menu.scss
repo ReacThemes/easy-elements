@@ -298,29 +298,31 @@ header{
     position: relative;
 }
 
-.eel-nav-menu .menu-item-has-children > a:before{
+.eel-nav-menu .menu-item-has-children > a:after{
     content: '\e93f';
     font-family: 'Unicons' !important;
-    position: absolute !important;
-    right: 2px;
-    top: 52%;
-    transform: translateY(-50%) rotate(0deg) !important;
+    position: relative;
+    top: 2px;
     font-size: 16px;
     opacity: 1 !important;
-    color: currentColor;    
+    color: currentColor;   
+    display: inline-block; 
+    transition: transform 0.3s ease;
 }
-ul.eel-nav-menu .menu-item-has-children a:hover::before{
-    transform: translateY(-50%) rotate(-180deg) !important;
+
+ul.eel-nav-menu .menu-item-has-children:hover a::after {
+    transform: rotate(180deg);
 }
-.eel-nav-menu ul.sub-menu .menu-item-has-children a:before{
+
+.eel-nav-menu ul.sub-menu .menu-item-has-children a:after{
     right: 10px;
 }
 
-.eel-nav-menu ul.sub-menu .menu-item:not(.menu-item-has-children) a:before{
+.eel-nav-menu ul.sub-menu .menu-item:not(.menu-item-has-children) a:after{
     display: none;
 }
 
-.eel-layout-vertical .menu-item-has-children a.eel-menu-item::before{
+.eel-layout-vertical .menu-item-has-children a.eel-menu-item::after{
     display: none !important;
 }
 

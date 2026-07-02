@@ -18,7 +18,7 @@ class Easyel_Free_Post_Pagination_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Post Pagination', 'easy-elements' );
+		return __( 'Pagination', 'easy-elements' );
 	}
 
 	public function get_icon() {

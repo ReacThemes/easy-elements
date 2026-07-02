@@ -14,7 +14,7 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Post Author Info', 'easy-elements' );
+		return __( 'Author Box', 'easy-elements' );
 	}
 
 	public function get_icon() {

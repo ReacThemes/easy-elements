@@ -15,7 +15,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Post Comments', 'easy-elements' );
+		return __( 'Comments Box', 'easy-elements' );
 	}
 
 	public function get_icon() {

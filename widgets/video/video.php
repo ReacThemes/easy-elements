@@ -16,7 +16,7 @@ class Easyel_Video_Popup_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Video', 'easy-elements' );
+		return __( 'Video Player', 'easy-elements' );
 	}
 
 	public function get_icon() {

@@ -14,7 +14,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Counter', 'easy-elements' );
+		return __( 'Counter Up', 'easy-elements' );
 	}
 
 	public function get_icon() {

@@ -55,6 +55,17 @@
   fill: #000;
 }
 
+.eel-accordion-item-icon {
+  font-size: 24px;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.eel-accordion-item-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
 .eel-accordion-icon-close {
   display: inline-block;
 }

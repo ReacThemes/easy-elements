@@ -12,7 +12,7 @@ class Easyel_Count_Down_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Countdown', 'easy-elements' );
+		return __( 'Countdown Timer', 'easy-elements' );
 	}
 
 	public function get_icon() {

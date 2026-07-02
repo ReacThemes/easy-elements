@@ -42,7 +42,7 @@ class Easyel_Login_Register_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title
 	 */
 	public function get_title() {
-		return __( 'Login / Register', 'easy-elements' );
+		return __( 'Login / Register Form', 'easy-elements' );
 	}
 
 	/**

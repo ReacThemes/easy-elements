@@ -65,6 +65,12 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			'default' => esc_html__( 'Easy Elements is a best plugin for Elementor.', 'easy-elements' ),
 		] );
 
+		$repeater->add_control( 'item_icon', [
+			'label' => esc_html__( 'Icon', 'easy-elements' ),
+			'type' => Controls_Manager::ICONS,
+			'default' => [ '' ],
+		] );
+
 		$repeater->add_control( 'active_toggle', [
 			'label' => esc_html__( 'Active by Default', 'easy-elements' ),
 			'type' => Controls_Manager::SWITCHER,
@@ -120,16 +126,31 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
+		$this->add_control( 'show_icon', [
+			'label' => esc_html__( 'Show Icon', 'easy-elements' ),
+			'type' => Controls_Manager::SWITCHER,
+			'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+			'label_off' => esc_html__( 'No', 'easy-elements' ),
+			'return_value' => 'yes',
+			'default' => 'yes',
+		] );
+
 		$this->add_control( 'icon_open', [
 			'label' => esc_html__( 'Open Icon', 'easy-elements' ),
 			'type' => Controls_Manager::ICONS,
 			'default' => [ '' ],
+			'condition' => [
+				'show_icon' => 'yes',
+			],
 		] );
 
 		$this->add_control( 'icon_close', [
 			'label' => esc_html__( 'Close Icon', 'easy-elements' ),
 			'type' => Controls_Manager::ICONS,
 			'default' => [ '' ],
+			'condition' => [
+				'show_icon' => 'yes',
+			],
 		] );
 
 		$this->add_control(
@@ -137,6 +158,9 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			[
 				'label' => esc_html__( 'Position', 'easy-elements' ),
 				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'condition' => [
+					'show_icon' => 'yes',
+				],
 				'options' => [
 					'row-reverse' => [
 						'title' => esc_html__( 'Left', 'easy-elements' ),
@@ -174,15 +198,6 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			'condition' => [
 				'open_all_toggle' => 'yes',
 			],
-		] );
-
-		$this->add_control( 'enable_faq_schema', [
-			'label' => esc_html__( 'Enable FAQ Schema', 'easy-elements' ),
-			'type' => Controls_Manager::SWITCHER,
-			'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-			'label_off' => esc_html__( 'No', 'easy-elements' ),
-			'return_value' => 'yes',
-			'default' => 'no',
 		] );
 
 		$this->end_controls_section();
@@ -362,6 +377,14 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
+		$this->add_control( 'title_icon_color', [
+			'label'     => esc_html__( 'Icon Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-accordion-item-icon, {{WRAPPER}} .eel-accordion-item-icon svg, {{WRAPPER}} .eel-accordion-item-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
+			],
+		] );
+
 		$this->add_control( 'title_bg_color', [
 			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -369,6 +392,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-accordion-question' => 'background-color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'title_bg_gradient',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-question',
+			]
+		);
 
 		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
@@ -403,6 +436,14 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
+		$this->add_control( 'title_icon_color_hover', [
+			'label'     => esc_html__( 'Icon Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-item-icon, {{WRAPPER}} .eel-accordion-item:hover .eel-accordion-item-icon svg, {{WRAPPER}} .eel-accordion-item:hover .eel-accordion-item-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
+			],
+		] );
+
 		$this->add_control( 'title_bg_color_hover', [
 			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -410,6 +451,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-question' => 'background-color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'title_bg_gradient_hover',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-question',
+			]
+		);
 
 		$this->add_control( 'title_border_color_hover', [
 			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
@@ -444,6 +495,14 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			],
 		] );
 
+		$this->add_control( 'title_icon_color_active', [
+			'label'     => esc_html__( 'Icon Color', 'easy-elements' ),
+			'type'      => Controls_Manager::COLOR,
+			'selectors' => [
+				'{{WRAPPER}} .eel-accordion-item.active .eel-accordion-item-icon, {{WRAPPER}} .eel-accordion-item.active .eel-accordion-item-icon svg, {{WRAPPER}} .eel-accordion-item.active .eel-accordion-item-icon svg path' => 'color: {{VALUE}}; fill: {{VALUE}};',
+			],
+		] );
+
 		$this->add_control( 'title_bg_color_active', [
 			'label'     => esc_html__( 'Background Color', 'easy-elements' ),
 			'type'      => Controls_Manager::COLOR,
@@ -451,6 +510,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-accordion-item.active .eel-accordion-question' => 'background-color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'title_bg_gradient_active',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item.active .eel-accordion-question',
+			]
+		);
 
 		$this->add_control( 'title_border_color_active', [
 			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
@@ -493,6 +562,35 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			'size_units' => [ 'px', 'em', '%' ],
 			'selectors'  => [
 				'{{WRAPPER}} .eel-accordion-question' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+			],
+		] );
+
+		$this->add_responsive_control( 'title_icon_size', [
+			'label'      => esc_html__( 'Icon Size', 'easy-elements' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', '%' ],
+			'range'      => [
+				'px' => [ 'min' => 0, 'max' => 100 ],
+				'em' => [ 'min' => 0, 'max' => 10 ],
+				'%'  => [ 'min' => 0, 'max' => 100 ],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-accordion-item-icon'     => 'font-size: {{SIZE}}{{UNIT}};',
+				'{{WRAPPER}} .eel-accordion-item-icon svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+			],
+		] );
+
+		$this->add_responsive_control( 'title_icon_gap', [
+			'label'      => esc_html__( 'Icon Spacing', 'easy-elements' ),
+			'type'       => Controls_Manager::SLIDER,
+			'size_units' => [ 'px', 'em', '%' ],
+			'range'      => [
+				'px' => [ 'min' => 0, 'max' => 100 ],
+				'em' => [ 'min' => 0, 'max' => 10 ],
+				'%'  => [ 'min' => 0, 'max' => 100 ],
+			],
+			'selectors'  => [
+				'{{WRAPPER}} .eel-accordion-item-icon' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
 			],
 		] );
 
@@ -539,6 +637,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 		] );
 
 		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'description_bg_gradient',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-answer',
+			]
+		);
+
+		$this->add_group_control(
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'description_border',
@@ -570,6 +678,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-answer' => 'background-color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'description_bg_gradient_hover',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-answer',
+			]
+		);
 
 		$this->add_control( 'description_border_color_hover', [
 			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
@@ -603,6 +721,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'{{WRAPPER}} .eel-accordion-item.active .eel-accordion-answer' => 'background-color: {{VALUE}};',
 			],
 		] );
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'description_bg_gradient_active',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item.active .eel-accordion-answer',
+			]
+		);
 
 		$this->add_control( 'description_border_color_active', [
 			'label'     => esc_html__( 'Border Color', 'easy-elements' ),
@@ -675,6 +803,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .eel-accordion-icon' => 'background: {{VALUE}};',
 				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'icon_bg_gradient',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-icon',
 			]
 		);
 
@@ -782,6 +920,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'icon_hover_bg_gradient',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item:hover .eel-accordion-icon',
+			]
+		);
+
 		$this->add_group_control( \Elementor\Group_Control_Border::get_type(), [
 			'name'     => 'icon_hover_border',
 			'label'    => esc_html__( 'Border', 'easy-elements' ),
@@ -812,6 +960,16 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .eel-accordion-item.active .eel-accordion-icon' => 'background: {{VALUE}};',
 				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'     => 'icon_active_bg_gradient',
+				'label'    => esc_html__( 'Background Gradient', 'easy-elements' ),
+				'types'    => [ 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-accordion-item.active .eel-accordion-icon',
 			]
 		);
 
@@ -872,12 +1030,19 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 				$description = isset( $item['description'] ) ? $item['description'] : '';
 				$icon_open = isset( $settings['icon_open'] ) ? $settings['icon_open'] : array();
 				$icon_close = isset( $settings['icon_close'] ) ? $settings['icon_close'] : array();
+				$item_icon = isset( $item['item_icon'] ) ? $item['item_icon'] : array();
 				?>
 				<div class="eel-accordion-item <?php echo esc_attr( $is_active ); ?>">
 					<div class="eel-accordion-question">
+						<?php if ( ! empty( $item_icon ) && ! empty( $item_icon['value'] ) ) : ?>
+							<span class="eel-accordion-item-icon">
+								<?php Icons_Manager::render_icon( $item_icon, [ 'aria-hidden' => 'true' ] ); ?>
+							</span>
+						<?php endif; ?>
 						<<?php echo esc_html( $title_tag ); ?> class="eel-accordion-title" tabindex="0">
 							<?php echo esc_html( $title ); ?>
 						</<?php echo esc_html( $title_tag ); ?>>
+						<?php if ( $settings['show_icon'] === 'yes' ) : ?>
 						<span class="eel-accordion-icon eel-accordion-icon-open">
 							<?php
 								if ( ! empty( $icon_open ) && ! empty( $icon_open['value'] ) ) {
@@ -896,6 +1061,7 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 							}
 							?>
 						</span>
+						<?php endif; ?>
 					</div>
 					<div class="eel-accordion-answer">
 						<?php echo wp_kses_post( $description ); ?>
