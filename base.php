@@ -181,18 +181,24 @@ final class Easyel_Elements_Elementor_Extension {
 	}
 
 	function easyel_plugin_row_meta( $meta, $plugin_file ) {
-        if ( basename( EASYELEMENTS_PATH) !== basename( $plugin_file ) ) {
+
+		if ( basename( EASYELEMENTS_PATH ) !== basename( $plugin_file ) ) {
 			return $meta;
 		}
-        
-        $meta[] = '<a href="https://wpeasyelements.com/docs/" target="_blank">' . esc_html__('Documentation', 'easy-elements' ) . '</a>';
-        $meta[] = '<a href="https://themewant.com/support/" target="_blank">' . esc_html__('Support', 'easy-elements') . '</a>';
-        if ( !file_exists( WP_PLUGIN_DIR . '/' . 'easy-elements-pro/easy-elements-pro.php' ) ) {
-            $meta[] = '<a href="https://wpeasyelements.com/" style="color:#ff7a00; font-weight: bold;" target="_blank">' . esc_html__('Upgrade to Pro', 'easy-elements') . '</a>';
-        }
-		$meta[] = '<a href="https://wordpress.org/support/plugin/easy-elements/reviews/#new-post" target="_blank">' . esc_html__(' Rate the plugin ★★★★★', 'easy-elements' ) . '</a>';
-        return $meta;
-    }
+
+		$meta[] = '<a href="https://wpeasyelements.com/docs/" target="_blank">' . esc_html__( 'Documentation', 'easy-elements' ) . '</a>';
+		$meta[] = '<a href="https://themewant.com/support/" target="_blank">' . esc_html__( 'Support', 'easy-elements' ) . '</a>';
+
+		$show_upgrade = apply_filters( 'easyel_show_upgrade_link', true );
+
+		if ( $show_upgrade ) {
+			$meta[] = '<a href="https://wpeasyelements.com/" style="color:#ff7a00;font-weight:bold;" target="_blank">' . esc_html__( 'Upgrade to Pro', 'easy-elements' ) . '</a>';
+		}
+
+		$meta[] = '<a href="https://wordpress.org/support/plugin/easy-elements/reviews/#new-post" target="_blank">' . esc_html__( 'Rate the plugin ★★★★★', 'easy-elements' ) . '</a>';
+
+		return $meta;
+	}
 
 	public function easyel_admin_promo_notice_dismiss_handler() {
 

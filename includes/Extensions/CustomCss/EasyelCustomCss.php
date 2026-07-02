@@ -54,10 +54,7 @@ class EasyelCustomCss {
 
                 $pro_version = easyel_get_pro_clean_version();
                 
-                if (
-                    $pro_version &&
-                    version_compare( $pro_version, '1.0.8', '>=' )
-                ) {
+                if ( ( $pro_version && version_compare( $pro_version, '1.0.8', '>=' ) ) || EASYELEMENTS_FOR_ELEMENTOR ) {
 
                     if(  class_exists( '\EasyElements_Elementor\Pro\Extension\CustomCss\CustomCssPro' ) ) {
                         \EasyElements_Elementor\Pro\Extension\CustomCss\CustomCssPro::get_instance()->easy_add_custom_css_section(  $element );

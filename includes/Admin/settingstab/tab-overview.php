@@ -24,10 +24,7 @@ if (!defined('ABSPATH')) {
                             <span><?php esc_html_e('502 reviews','easy-elements' )?></span>
                         </div>
                     </div>
-                    <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none" target="_blank">
-                        <i class="easyelIcon-crown"></i>
-                        <?php esc_html_e('Upgrade to pro','easy-elements' )?>
-                    </a>
+                    <?php do_action( 'easyel_overview_upgrade_button' ); ?>
                 </div>
             </div>
         </div>

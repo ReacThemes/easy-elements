@@ -15,7 +15,7 @@ class Admin_Settings {
         // Custom Font Load Free
 
         add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu' )  );
-        add_action( 'admin_menu', array( $this, 'easyel_elements_settings_menu2' ) ,999 );
+        add_action( 'admin_menu', __NAMESPACE__ . '\\easyel_render_upgrade_pro_menu', 999 );
         add_action( 'admin_enqueue_scripts', array( $this, 'easyel_enqueue_upgrade_menu_assets' ) );
         add_action( 'admin_init', array( $this, 'easyel_elements_register_settings' ) );
 
@@ -47,9 +47,6 @@ class Admin_Settings {
 
         add_action('wp_ajax_easyel_save_user_data', array( $this, 'easyel_save_user_data_callback') );
 
-        // These are admin-only settings savers. They are guarded internally by
-        // current_user_can('manage_options'), and must NOT be exposed to
-        // unauthenticated users, so no nopriv hooks are registered.
         add_action('wp_ajax_save_smooth_scroll_settings', array( $this, 'save_smooth_scroll_settings'));
 
         add_action('wp_ajax_save_reading_progressbar_settings', array( $this, 'save_reading_progressbar_settings'));
@@ -189,22 +186,6 @@ class Admin_Settings {
 
 
     <?php }
-
-    public function easyel_elements_settings_menu2() {
-
-        global $submenu;
-
-        // Main slug
-        $slug = 'easy-elements-dashboard';
-
-        $submenu[ $slug ][] = [
-            __( 'Upgrade to Pro', 'easy-elements' ),
-            'manage_options',
-            'https://wpeasyelements.com/pricing/',
-            '',
-            '',
-        ];
-    }
 
     public function easyel_enqueue_upgrade_menu_assets() {
 
@@ -481,12 +462,7 @@ class Admin_Settings {
                          */
                         do_action( 'easyel_render_settings_extra_tabs' );
                         ?>
-                        <div class="easyel-tab-pro-link">
-                            <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
-                                <i class="easyelIcon-crown"></i>
-                                <?php esc_html_e('Go Premium','easy-elements'); ?>
-                            </a>
-                        </div>
+                        <?php do_action( 'easyel_settings_go_premium' ); ?>
                     </div>
                 </div>
                 <!-- Status Messages -->
@@ -1639,25 +1615,22 @@ class Admin_Settings {
         return;
         }
 
-         $pro_version = easyel_get_pro_clean_version();
+        // Render the Pro custom fonts UI via the FontUploader class when
+        // available. Capability detection (not a hard-coded version number)
+        // keeps this working across Pro versions and avoids fatals.
+        if (
+            did_action( 'plugins_loaded' ) &&
+            class_exists( '\EasyElements_Elementor\Pro\CustomFont\FontUploader' )
+        ) {
+            $manager = \EasyElements_Elementor\Pro\CustomFont\FontUploader::get_instance();
 
-            if (
-                $pro_version &&
-                version_compare( $pro_version, '1.0.8', '>=' )
-            ) {
-            if (
-                did_action( 'plugins_loaded' ) &&
-                class_exists( '\EasyElements_Elementor\Pro\CustomFont\FontUploader' ) ) {
-                $manager = \EasyElements_Elementor\Pro\CustomFont\FontUploader::get_instance();
-
-                if ( method_exists( $manager, 'easyel_pro_custom_fonts_page' ) ) {
-                    $manager->easyel_pro_custom_fonts_page();
-                }
+            if ( method_exists( $manager, 'easyel_pro_custom_fonts_page' ) ) {
+                $manager->easyel_pro_custom_fonts_page();
+                return;
             }
-        } else {
-             easyel_pro_custom_fonts_page();
         }
 
+        echo '<div class="notice notice-warning"><p>' . esc_html__( 'Please update Easy Elements Pro to manage custom fonts.', 'easy-elements' ) . '</p></div>';
     }
 
     /**
@@ -1682,7 +1655,7 @@ class Admin_Settings {
 
                 /* But allow EasyEL notice */
                 .easyel-promo-notice {
-                    display: block !important;
+                    display: none !important;
                 }
             ';
 
@@ -2450,6 +2423,31 @@ class Admin_Settings {
         wp_send_json_success( array( 'message' => __( 'Saved successfully', 'easy-elements' ) ) );
     }
 
+}
+
+/**
+ * "Upgrade to Pro"
+ *
+ *  remove_action(
+ *    'admin_menu',
+ *       'Easyel\\EasyElements\\Admin\\easyel_render_upgrade_pro_menu',
+ *       999
+ *  );
+ */
+function easyel_render_upgrade_pro_menu() {
+
+    global $submenu;
+
+    // Main slug
+    $slug = 'easy-elements-dashboard';
+
+    $submenu[ $slug ][] = [
+        __( 'Upgrade to Pro', 'easy-elements' ),
+        'manage_options',
+        'https://wpeasyelements.com/pricing/',
+        '',
+        '',
+    ];
 }
 
 // Initialize the plugin

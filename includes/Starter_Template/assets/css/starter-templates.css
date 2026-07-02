@@ -11,6 +11,25 @@
   display: none;
 }
 
+/* ── Suppress admin notices on the Starter Templates screen ──
+   This stylesheet is only enqueued on the Starter Templates page, so hiding
+   the standard notice containers here is scoped to this screen. It backs up
+   suppress_admin_notices() (remove_all_actions) by also catching notices that
+   are registered too late for that hook or printed as custom markup — e.g.
+   Elementor's "Go Pro" promo box (#ehe-admin-cb). Our own UI uses easyel-*
+   classes, so it is unaffected. */
+.notice,
+.notice-info,
+.notice-success,
+.notice-warning,
+.notice-error,
+.updated,
+.update-nag,
+div.error,
+#ehe-admin-cb {
+  display: none !important;
+}
+
 /* ── Fullscreen mode (hides WP chrome on the starter templates screen) ── */
 .easyel-starter-fullscreen #adminmenuback,
 .easyel-starter-fullscreen #adminmenumain,
