@@ -1444,20 +1444,21 @@ class Easyel_Starter_Template {
         if ( empty( $import_file_easyel_settings_url ) ) {
             return new \WP_Error( 'missing_settings_url', __( 'Import Easy Elements settings file URL is missing.', 'easy-elements' ) );
         }
-        if ( empty( $import_file_form_url ) ) {
-            return new \WP_Error( 'missing_form_url', __( 'Import form file URL is missing.', 'easy-elements' ) );
-        }
+
+        // The form URL is optional: a template may not ship a BoldForm export.
+        // When it's empty we simply skip the form import step below.
 
         // Security: only allow imports from the official Easy Elements template
         // host. This prevents SSRF (e.g. http://169.254.169.254/, internal
         // services) and the import of attacker-controlled kits/content from an
-        // arbitrary URL supplied in the request.
-        foreach ( array(
+        // arbitrary URL supplied in the request. array_filter drops the form URL
+        // when it's empty so an absent form doesn't trip the host check.
+        foreach ( array_filter( array(
             $import_file_url,
             $import_file_kit_url,
             $import_file_easyel_settings_url,
             $import_file_form_url,
-        ) as $maybe_url ) {
+        ) ) as $maybe_url ) {
             if ( ! $this->easyel_is_allowed_import_url( $maybe_url ) ) {
                 return new \WP_Error(
                     'bad_import_host',
@@ -1511,7 +1512,9 @@ class Easyel_Starter_Template {
         $easyel_settings_imported = $this->process_easyel_settings_import( $import_file_easyel_settings_url );
         $kit_imported  = $this->process_kit_import( $import_file_kit_url );
         $xml_imported  = $this->process_xml_import( $import_file_url );
-        $form_imported = $this->process_form_import( $import_file_form_url );
+        // Form is optional — treat an absent form URL as a successful no-op so it
+        // doesn't fail the overall import.
+        $form_imported = empty( $import_file_form_url ) ? true : $this->process_form_import( $import_file_form_url );
 
         $ok = ( $kit_imported && $xml_imported && $easyel_settings_imported && $form_imported );
 

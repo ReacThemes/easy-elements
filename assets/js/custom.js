@@ -1149,6 +1149,35 @@
 		});
 	});
 
+	/* ========== Mega menu responsive breakpoint ========== */
+	/* Replaces the per-widget inline <style> media queries. Each widget passes
+	   its breakpoint via data-mega-breakpoint and we toggle view classes on the
+	   widget root, so the show/hide rules live in the stylesheet, not inline. */
+	jQuery(document).ready(function($){
+		var $wraps = $('.eel-mega-menu-wrap[data-mega-breakpoint]');
+		if (!$wraps.length) return;
+
+		function applyMegaBreakpoint(){
+			var width = window.innerWidth;
+			$wraps.each(function(){
+				var bp = parseInt($(this).attr('data-mega-breakpoint'), 10);
+				if (!bp) return;
+				var isMobile = width <= bp;
+				$(this).closest('.elementor-element')
+					.toggleClass('eel-mega-view-mobile', isMobile)
+					.toggleClass('eel-mega-view-desktop', !isMobile);
+			});
+		}
+
+		var resizeTimer;
+		$(window).on('resize.eelMegaBreakpoint orientationchange.eelMegaBreakpoint', function(){
+			clearTimeout(resizeTimer);
+			resizeTimer = setTimeout(applyMegaBreakpoint, 150);
+		});
+
+		applyMegaBreakpoint();
+	});
+
 	jQuery(window).on('elementor/frontend/init', function() {
 		elementorFrontend.hooks.addAction('frontend/element_ready/eel-vertical-navigation.default', function($scope) {
 			

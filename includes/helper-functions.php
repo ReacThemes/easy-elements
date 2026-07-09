@@ -560,10 +560,7 @@ if ( ! function_exists( 'easyel_force_pro_options_off_when_inactive' ) ) {
             if ( ! is_array( $value ) ) {
                 return $value;
             }
-            // Use the translation-free key list here: this filter runs on
-            // `plugins_loaded` (before `init`), so it must not call any
-            // translating helper such as easyel_get_extension_fields(), which
-            // would trigger the "_load_textdomain_just_in_time" notice.
+          
             foreach ( easyel_get_pro_extension_keys() as $key ) {
                 if ( isset( $value[ $key ] ) ) {
                     $value[ $key ] = 0;
@@ -652,6 +649,34 @@ if ( ! function_exists( 'easyel_handle_sideload_svg' ) ) {
     }
 
     add_filter( 'wp_handle_sideload_prefilter', 'easyel_handle_sideload_svg' );
+}
+
+if ( ! function_exists( 'easyel_render_upgrade_pro_button' ) ) {
+   
+    function easyel_render_upgrade_pro_button() {
+        ?>
+        <a href="https://wpeasyelements.com/pricing/" class="easyel-btn easyel-decoration-none" target="_blank">
+            <i class="easyelIcon-crown"></i>
+            <?php esc_html_e( 'Upgrade to pro', 'easy-elements' ); ?>
+        </a>
+        <?php
+    }
+    add_action( 'easyel_overview_upgrade_button', 'easyel_render_upgrade_pro_button' );
+}
+
+if ( ! function_exists( 'easyel_render_go_premium_tab' ) ) {
+   
+    function easyel_render_go_premium_tab() {
+        ?>
+        <div class="easyel-tab-pro-link">
+            <a href="https://wpeasyelements.com/pricing/" class="easyel-nav-tab-pro" target="_blank">
+                <i class="easyelIcon-crown"></i>
+                <?php esc_html_e( 'Go Premium', 'easy-elements' ); ?>
+            </a>
+        </div>
+        <?php
+    }
+    add_action( 'easyel_settings_go_premium', 'easyel_render_go_premium_tab' );
 }
 
 if ( ! function_exists( 'easyel_get_cf7_forms' ) ) {
