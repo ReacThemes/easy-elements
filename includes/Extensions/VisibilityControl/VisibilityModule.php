@@ -56,8 +56,8 @@ class VisibilityModule {
 			if ( did_action( 'plugins_loaded' ) &&  function_exists( 'easyel_element_is_enabled' ) &&  easyel_element_is_enabled( 'enable_visibility_control' ) ) {
 			$pro_version = easyel_get_pro_clean_version();
 			if (
-				$pro_version &&
-				version_compare( $pro_version, '1.0.8', '>=' )
+				( $pro_version &&
+				version_compare( $pro_version, '1.0.8', '>=' ) ) || EASYELEMENTS_FOR_ELEMENTOR
 			) {
 					if( class_exists( '\EasyElements_Elementor\Pro\Extension\VisibilityControl\VisibilityControlPro' ) ) {
 						\EasyElements_Elementor\Pro\Extension\VisibilityControl\VisibilityControlPro::get_instance()->easy_add_visibility_section_control( $element, $args );

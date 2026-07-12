@@ -73,9 +73,6 @@ class Enqueue {
 		if ( ( 'ee-elementor-hf' == $screen->id && ( 'post.php' == $pagenow || 'post-new.php' == $pagenow ) ) || ( 'edit.php' == $pagenow && 'edit-ee-elementor-hf' == $screen->id ) ) {
 			wp_enqueue_script( 'easy-ehf-admin-script',  $dir . 'assets/header-footer/js/ee-ehf-admin.js', [ 'jquery', 'updates' ], self::VERSION, true );
 
-			// The ee-ehf-admin.js script relies on the global easyel_hfe_admin_data
-			// object (ajax_url, nonce, UI strings). Without this localize the
-			// object is undefined and every nonce / AJAX call in the script breaks.
 			wp_localize_script(
 				'easy-ehf-admin-script',
 				'easyel_hfe_admin_data',
@@ -101,7 +98,6 @@ class Enqueue {
 					'subscribe_error'  => esc_html__( 'Encountered an error while performing your request.', 'easy-elements' ),
 				]
 			);
-
 		}
 	}
 
@@ -109,8 +105,6 @@ class Enqueue {
 		wp_enqueue_style( 'eel-elements-editor', EASYELEMENTS_DIR_URL . 'assets/css/editor.min.css', [], self::VERSION );
 		wp_enqueue_style( 'e-e-easy-custom-icons', EASYELEMENTS_DIR_URL . 'includes/Admin/icons/css/easy-icons.css', [], self::VERSION );
 	}
-    
-
     
     /**
      * ------------------------------------------------------------
@@ -235,9 +229,6 @@ class Enqueue {
                 }
             }
         }
-
-       
-
     }
 
     function easyel_enqueue_widget_assets() {

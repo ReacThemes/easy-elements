@@ -699,8 +699,8 @@ class Easyel_Theme_Builder_CPT {
                     $pro_version = easyel_get_pro_clean_version();
 
                     if (
-                            $pro_version &&
-                            version_compare( $pro_version, '1.0.8', '>=' )
+                            ( $pro_version &&
+                            version_compare( $pro_version, '1.0.8', '>=' ) ) || EASYELEMENTS_FOR_ELEMENTOR
                         ) {
                         if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro' ) ) {
 
