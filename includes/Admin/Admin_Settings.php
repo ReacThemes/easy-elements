@@ -1496,6 +1496,16 @@ class Admin_Settings {
                 'group'       => 'Creative Widgets',
                 'tab'         => 'widget',
             ],
+            'advanced_data_table' => [
+                'icon'        => 'easyelIcon-pricing-list',
+                'title'       => 'Advanced Data Table',
+                'description' => 'Responsive data & comparison table with search, pagination and 7 layouts.',
+                'demo_url'    => 'https://wpeasyelements.com/advanced-data-table/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/advanced-data-table/',
+                'is_pro'      => true,
+                'group'       => 'Creative Widgets',
+                'tab'         => 'widget',
+            ],
             'product_grid_lite' => [
                 'icon'        => 'easyelIcon-process-grid',
                 'title'       => 'Product Grid Lite',

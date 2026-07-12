@@ -332,6 +332,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'toggle' => true,
 				'selectors' => [
 					'{{WRAPPER}} .eel-cnt-wrap' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .eel-cnt-number-wrap' => 'justify-content: {{VALUE}};',
 				],
 				'condition' => [
 					'cnt-icon-enable!' => 'yes',
@@ -424,6 +425,7 @@ class Easyel_Counter_Widget extends \Elementor\Widget_Base {
 				'toggle' => true,
 				'selectors' => [
 					'{{WRAPPER}} .eel-cnt-wrap' => 'align-items: {{VALUE}};',
+					'{{WRAPPER}} .eel-cnt-number-wrap' => 'justify-content: {{VALUE}};',
 				],
 				'condition' => [
 					'icon_position' => [ 'top', 'bottom' ],
