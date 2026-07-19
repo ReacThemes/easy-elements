@@ -277,6 +277,10 @@ class Enqueue {
                 'css' => ['widgets/faq/css/faq.min.css'],
                 'js'  => ['widgets/faq/js/faq.js'],
             ],
+            'eel-accordion' => [
+                'css' => ['widgets/accordion/css/accordion.min.css'],
+                'js'  => ['widgets/accordion/js/accordion.js'],
+            ],
             'eel-feature-list' => [
                 'css' => ['widgets/feature-list/css/feature-list.min.css'],
             ],

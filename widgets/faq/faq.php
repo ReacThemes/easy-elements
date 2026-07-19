@@ -16,7 +16,7 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return esc_html__( 'Accordion', 'easy-elements' );
+		return esc_html__( 'FAQ', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -174,15 +174,6 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 			'condition' => [
 				'open_all_toggle' => 'yes',
 			],
-		] );
-
-		$this->add_control( 'enable_faq_schema', [
-			'label' => esc_html__( 'Enable FAQ Schema', 'easy-elements' ),
-			'type' => Controls_Manager::SWITCHER,
-			'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-			'label_off' => esc_html__( 'No', 'easy-elements' ),
-			'return_value' => 'yes',
-			'default' => 'no',
 		] );
 
 		$this->end_controls_section();

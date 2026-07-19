@@ -16,7 +16,7 @@ class Easyel_Offcanvas_Widget extends Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Offcanvas', 'easy-elements' );
+		return __( 'Offcanvas Menu', 'easy-elements' );
 	}
 
 	public function get_icon() {

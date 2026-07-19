@@ -12,7 +12,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Feature List', 'easy-elements' );
+        return esc_html__( 'Features List', 'easy-elements' );
     }
 
     public function get_icon() {

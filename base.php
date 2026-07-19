@@ -265,7 +265,6 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\SettingExport\EasyelExport::get_instance();
 		\Easyel\EasyElements\Extensions\LiveCopy\CopyPaste::get_instance();
 		\Easyel\EasyElements\Extensions\VisibilityControl\VisibilityModule::get_instance();
-		\Easyel\EasyElements\Extensions\Jarallax\JaralaxControl::get_instance()->init();
 		\Easyel\EasyElements\Extensions\Jarallax\GlobalJarallax::get_instance();
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
@@ -476,6 +475,11 @@ final class Easyel_Elements_Elementor_Extension {
 			'faq' => [
 				'class' => '\Easyel\EasyElements\Widgets\Easyel_FAQ_Accordion_Widget',
 				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/faq/faq.php',
+				'tab'   => 'widget'
+			],
+			'accordion' => [
+				'class' => '\Easyel\EasyElements\Widgets\Easyel_Accordion_Widget',
+				'file'  => EASYELEMENTS_DIR_PATH . '/widgets/accordion/accordion.php',
 				'tab'   => 'widget'
 			],
 			'blog_grid' => [

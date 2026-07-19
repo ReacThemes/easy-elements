@@ -32,7 +32,7 @@ class Easyel_Before_After_Widget extends \Elementor\Widget_Base {
     }
 
     public function get_keywords() {
-        return ['before', 'after', 'image', 'compare', 'slider', 'comparison', 'comparison slider', 'comparison image', 'comparison before', 'comparison after', 'comparison slider','image comparison'];
+        return ['before', 'after', 'Before After Image', 'image', 'compare', 'slider', 'comparison', 'comparison slider', 'comparison image', 'comparison before', 'comparison after', 'comparison slider','image comparison'];
     }
 
      protected function _register_controls() {

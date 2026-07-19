@@ -32,7 +32,7 @@ class Easyel_Table_Elementor_Widget extends \Elementor\Widget_Base {
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return esc_html__( 'Table', 'easy-elements' );
+		return esc_html__( 'Data Table', 'easy-elements' );
 	}
 
 	/**

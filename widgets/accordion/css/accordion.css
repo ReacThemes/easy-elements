@@ -1,0 +1,111 @@
+:root {
+  --e-global-color-primary: #FFD012;
+  --e-global-color-secondary: #0B3665;
+}
+
+.eel-accordion {
+  display: inline-grid;
+  gap: 16px;
+  width: 100%;
+}
+
+.eel-accordion-item {
+  background: #fbfbfb;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0px 4px 6px -6px rgba(0, 0, 0, 0.25);
+  padding: 32px;
+}
+
+.eel-accordion-sticky .eel-accordion-item {
+  position: sticky;
+  top: 70px;
+}
+
+.sticky-enabled-overlap-accordion {
+  overflow-x: visible !important;
+}
+
+.eel-accordion-item.active .eel-accordion-question {
+  padding-bottom: 15px;
+}
+
+.eel-accordion-open-all .eel-accordion-item .eel-accordion-question {
+  padding-bottom: 12px;
+}
+
+.eel-accordion-question {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  align-items: center;
+}
+
+.eel-accordion-icon {
+  font-size: 24px;
+  line-height: 0;
+  transform: translateY(3px);
+  text-align: center;
+}
+.eel-accordion-icon svg {
+  height: 0.7em;
+  fill: #000;
+}
+
+.eel-accordion-item-icon {
+  font-size: 24px;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+}
+.eel-accordion-item-icon svg {
+  width: 1em;
+  height: 1em;
+}
+
+.eel-accordion-icon-close {
+  display: inline-block;
+}
+
+.eel-accordion-icon-open {
+  display: none;
+}
+
+.eel-accordion-item.active .eel-accordion-icon-close {
+  display: none;
+}
+
+.eel-accordion-item.active .eel-accordion-icon-open {
+  display: inline-block;
+}
+
+.eel-accordion-answer {
+  overflow: hidden;
+  display: none;
+}
+
+.eel-accordion-title {
+  margin: 0;
+  width: 100%;
+}
+
+.eel-accordion-open-all .eel-accordion-answer {
+  display: block !important;
+}
+
+.eel-accordion-open-all .eel-accordion-icon {
+  display: none !important;
+}
+
+@media screen and (max-width: 1024px) {
+  body.sticky-enabled-overlap-accordion {
+    overflow-x: hidden !important;
+  }
+  .eel-accordion-sticky .eel-accordion-item {
+    position: unset;
+    top: 0px;
+  }
+}

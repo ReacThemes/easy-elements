@@ -15,7 +15,7 @@ class Easyel_Scroll_To_Top_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Scroll Top', 'easy-elements' );
+		return __( 'Back to Top', 'easy-elements' );
 	}
 
 	public function get_icon() {

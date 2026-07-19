@@ -42,7 +42,7 @@ class Easyel_Breadcrumb_Widget extends \Elementor\Widget_Base {
      * @return string Widget title.
      */
     public function get_title() {
-        return esc_html__( 'Breadcrumb', 'easy-elements' );
+        return esc_html__( 'Breadcrumbs', 'easy-elements' );
     }
 
     /**

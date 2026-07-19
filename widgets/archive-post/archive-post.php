@@ -2061,8 +2061,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
     protected function render() {
         $settings = $this->get_settings_for_display();
-        $node_id = $this->get_id(); 
-        $paged_var = 'paged_' . $node_id;
+        $node_id = $this->get_id();
 
         $post_type = !empty($settings['post_type']) ? $settings['post_type'] : 'post';
         $title_tag = $settings['title_tag'] ?? 'h3';
@@ -2074,8 +2073,15 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $excerpt_trim = $settings['excerpt_trim'] ?? 20;
         $exclude_categories = $settings['exclude_categories'] ?? [];
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $paged = isset($_GET[$paged_var]) ? max(1, intval($_GET[$paged_var])) : 1;
+        $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
+
+        // Read the current page from the standard "paged"/"page" query vars so the
+        // pagination uses clean pretty permalinks (e.g. /page/2/) for every context.
+        if ( $is_editor ) {
+            $paged = 1;
+        } else {
+            $paged = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
+        }
 
         $posts_per_page = !empty($settings['posts_per_page']) ? $settings['posts_per_page'] : get_option('posts_per_page'); 
 
@@ -2111,8 +2117,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         if (!empty($exclude_categories)) {
             $args['category__not_in'] = $exclude_categories;
         }
-
-        $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
         if ( (is_category() || is_tag() || is_tax()) && !$is_editor ) {
             global $wp_query;
@@ -2188,9 +2192,13 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         echo '</div>';
 
         if ('yes' === $settings['show_pagination'] && $query->max_num_pages > 1) {
+            // Paginate using the site's standard pretty permalinks (e.g. /page/2/).
+            $big  = 999999999;
+            $base = str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) );
+
             $pagination = paginate_links([
-                'base'      => add_query_arg($paged_var, '%#%'), 
-                'format'    => '',
+                'base'      => $base,
+                'format'    => '?paged=%#%',
                 'current'   => $paged,
                 'total'     => $query->max_num_pages,
                 'prev_text' => '&laquo;',

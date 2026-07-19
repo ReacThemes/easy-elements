@@ -12,7 +12,7 @@ Modern Elementor Addons: A lightweight, powerful addon with beautifully designed
 
 == Description ==
 
-**[Easy Elements](https://wpeasyelements.com/)** gives you a complete design ecosystem built for both beginners and advanced creators. With **70+ unique, high-quality widgets** and **20+ powerful extensions**, you can build interactive, animated, and visually stunning sections without touching a single line of code. From advanced sliders to scroll-based animations and creative hover effects, every tool is crafted to give you maximum design freedom with minimum effort.
+**[Easy Elements](https://wpeasyelements.com/)** gives you a complete design ecosystem built for both beginners and advanced creators. With **100+ unique, high-quality widgets** and **20+ powerful extensions**, you can build interactive, animated, and visually stunning sections without touching a single line of code. From advanced sliders to scroll-based animations and creative hover effects, every tool is crafted to give you maximum design freedom with minimum effort.
 
 Beyond widgets, Easy Elements includes **ready-made page templates**, a full **Header & Footer Builder**, and a flexible **Theme Builder** that lets you design your entire site—from single posts to archive pages—with ease. Whether you're crafting a landing page, a business website, or a creative portfolio, Easy Elements empowers you with fast, lightweight, and intuitive tools to build professional layouts that stand out.
 

@@ -601,7 +601,7 @@ class Admin_Settings {
             ],
             'clients_logo' => [
                 'icon'        => 'easyelIcon-clients-logo-grid',
-                'title'       => 'Clients Logo Grid',
+                'title'       => 'Client Logo Grid',
                 'description' => 'Showcase client logos in a neat grid layout.',
                 'demo_url'    => 'https://wpeasyelements.com/clients-logo-grid/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/clients-logo-grid',
@@ -610,7 +610,7 @@ class Admin_Settings {
             ],
             'clients_logo_slider' => [
                 'icon'        => 'easyelIcon-clients-logo-slider',
-                'title'       => 'Clients Logo Slider',
+                'title'       => 'Clients Logo Carousel',
                 'description' => 'Display client logos in a slider format.',
                 'demo_url'    => 'https://wpeasyelements.com/clients-logo-slider/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/clients-logo-slider/',
@@ -620,7 +620,7 @@ class Admin_Settings {
             ],
             'simple_tab' => [
                 'icon'        => 'easyelIcon-tab',
-                'title'       => 'Tab',
+                'title'       => 'Tabs',
                 'description' => 'Add simple tab content.',
                 'demo_url'    => 'https://wpeasyelements.com/tab',
                 'docx_url'    => 'https://wpeasyelements.com/docs/tab',
@@ -629,7 +629,7 @@ class Admin_Settings {
             ],
             'tab_advance' => [
                 'icon'        => 'easyelIcon-tab',
-                'title'       => 'Advanced Tab',
+                'title'       => 'Advanced Tabs',
                 'description' => 'Create advanced tab content.',
                 'demo_url'    => 'https://wpeasyelements.com/advanced-tab/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/advanced-tab/',
@@ -665,7 +665,7 @@ class Admin_Settings {
             ],            
             'image_reveal' => [
                 'icon'        => 'easyelIcon-marquee-logo',
-                'title'       => 'Reveal Image',
+                'title'       => 'Image Reveal',
                 'description' => 'reveal Image Here',
                 'demo_url'    => 'https://wpeasyelements.com/reveal-image/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/reveal-image/',
@@ -674,7 +674,7 @@ class Admin_Settings {
             ],
             'rotate_text' => [
                 'icon'        => 'easyelIcon-heading',
-                'title'       => 'Rotate Text',
+                'title'       => 'Rotating Text',
                 'description' => 'rotate text here',
                 'demo_url'    => 'https://wpeasyelements.com/rotate-text/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/rotate-text/',
@@ -701,7 +701,7 @@ class Admin_Settings {
             ],
             'process_slider' => [
                 'icon'        => 'easyelIcon-process-slider',
-                'title'       => 'Process Slider',
+                'title'       => 'Process Steps Slider',
                 'description' => 'Show process steps in a slider.',
                 'demo_url'    => 'https://wpeasyelements.com/process-slider/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/process-slider/',
@@ -737,7 +737,7 @@ class Admin_Settings {
             ],
             'contact_box' => [
                 'icon'        => 'easyelIcon-contact-box',
-                'title'       => 'Contact Box',
+                'title'       => 'Contact Info Box',
                 'description' => 'Contact Box.',
                 'demo_url'    => 'https://wpeasyelements.com/contact-box',
                 'docx_url'    => 'https://wpeasyelements.com/docs/contact-box',
@@ -746,7 +746,7 @@ class Admin_Settings {
             ],        
             'icon_box_slider' => [
                 'icon'        => 'easyelIcon-icon-box-slider',
-                'title'       => 'Info Box Slider',
+                'title'       => 'Info Box Carousel',
                 'description' => 'Info Box Slider.',
                 'demo_url'    => 'https://wpeasyelements.com/info-box-slider/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/info-box-slider/',
@@ -771,7 +771,16 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/faq',
                 'is_pro'      => false,
                 'tab' => 'widget',
-            ],       
+            ],
+            'accordion' => [
+                'icon'        => 'easyelIcon-faq-1',
+                'title'       => 'Accordion',
+                'description' => 'Accordion.',
+                'demo_url'    => 'https://wpeasyelements.com/accordion',
+                'docx_url'    => 'https://wpeasyelements.com/docs/accordion',
+                'is_pro'      => false,
+                'tab' => 'widget',
+            ],
             'blog_grid' => [
                 'icon'        => 'easyelIcon-post-grid',
                 'title'       => 'Post Grid',
@@ -811,7 +820,7 @@ class Admin_Settings {
             ],      
             'video' => [
                 'icon'        => 'easyelIcon-video',
-                'title'       => 'Video',
+                'title'       => 'Video Player',
                 'description' => 'Video.',
                 'demo_url'    => 'https://wpeasyelements.com/video',
                 'docx_url'    => 'https://wpeasyelements.com/docs/video',
@@ -850,7 +859,7 @@ class Admin_Settings {
             ],         
             'service_list' => [
                 'icon'        => 'easyelIcon-service-list',
-                'title'       => 'Service List',
+                'title'       => 'Services List',
                 'description' => 'Service List.',
                 'demo_url'    => 'https://wpeasyelements.com/service-list',
                 'docx_url'    => 'https://wpeasyelements.com/docs/service-list/',
@@ -859,7 +868,7 @@ class Admin_Settings {
             ],      
             'advance_service' => [
                 'icon'        => 'easyelIcon-service-list',
-                'title'       => 'Advance Service',
+                'title'       => 'Service Box',
                 'description' => 'Advance Service.',
                 'demo_url'    => 'https://wpeasyelements.com/advance-service',
                 'docx_url'    => 'https://wpeasyelements.com/docs/advance-service/',
@@ -877,7 +886,7 @@ class Admin_Settings {
             ],
             'feature_list' => [
                 'icon'        => 'easyelIcon-service-list',
-                'title'       => 'Feature List',
+                'title'       => 'Features List',
                 'description' => 'Feature List.',
                 'demo_url'    => 'https://wpeasyelements.com/features-list',
                 'docx_url'    => 'https://wpeasyelements.com/docs/features-list/',
@@ -895,7 +904,7 @@ class Admin_Settings {
             ],
             'marquee_logo' => [
                 'icon'        => 'easyelIcon-marquee-logo',
-                'title'       => 'Marquee',
+                'title'       => 'Marquee Logo',
                 'description' => 'Marquee.',
                 'demo_url'    => 'https://wpeasyelements.com/marquee/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/marquee/',
@@ -940,7 +949,7 @@ class Admin_Settings {
             ],
             'breadcrumb' => [
                 'icon'        => 'easyelIcon-breadcumb',
-                'title'       => 'Breadcrumb',
+                'title'       => 'Breadcrumbs',
                 'description' => 'Breadcrumb.',
                 'demo_url'    => 'https://wpeasyelements.com/breadcrumb',
                 'docx_url'    => 'https://wpeasyelements.com/docs/breadcrumb',
@@ -949,7 +958,7 @@ class Admin_Settings {
             ],
             'easy_slider' => [
                 'icon'        => 'easyelIcon-slider',
-                'title'       => 'Slider',
+                'title'       => 'Hero Slider',
                 'description' => 'Slider.',
                 'demo_url'    => 'https://wpeasyelements.com/slider',
                 'docx_url'    => 'https://wpeasyelements.com/docs/slider',
@@ -977,7 +986,7 @@ class Admin_Settings {
             ],
             'featured_project' => [
                 'icon'        => 'easyelIcon-custom-projects',    
-                'title'       => 'Custom Projects',
+                'title'       => 'Project',
                 'description' => 'Custom Projects.',
                 'demo_url'    => '#',
                 'docx_url'    => '#',
@@ -995,7 +1004,7 @@ class Admin_Settings {
             ],
             'hr_image_scroll' => [
                 'icon'        => 'easyelIcon-image-horizontal-scroll',    
-                'title'       => 'Horizontal Scroll',
+                'title'       => 'Horizontal ScrollTrigger',
                 'description' => 'Horizontal Scroll.',
                 'demo_url'    => 'https://wpeasyelements.com/horizontal-scroll/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/horizontal-scroll/',
@@ -1004,7 +1013,7 @@ class Admin_Settings {
             ],
             'scrolltrigger_title' => [
                 'icon'        => 'easyelIcon-title-scrolltrigger',    
-                'title'       => 'Content ScrollTrigger',
+                'title'       => 'Scroll Animation',
                 'description' => 'Content ScrollTrigger.',
                 'demo_url'    => 'https://wpeasyelements.com/horizontal-scroll/',
                 'docx_url'    => 'https://wpeasyelements.com/horizontal-scroll/',
@@ -1023,7 +1032,7 @@ class Admin_Settings {
             ],         
             'easy_offcanvas' => [
                 'icon'        => 'easyelIcon-canvas',    
-                'title'       => 'Offcanvas',
+                'title'       => 'Offcanvas Menu',
                 'description' => 'Offcanvas.',
                 'demo_url'    => 'https://wpeasyelements.com/offcanvas',
                 'docx_url'    => 'https://wpeasyelements.com/docs/offcanvas',
@@ -1043,7 +1052,7 @@ class Admin_Settings {
             ],
             'search' => [
                 'icon'        => 'easyelIcon-search',
-                'title'       => 'Simple Search',
+                'title'       => 'Search',
                 'description' => 'Search All Content.',
                 'demo_url'    => 'https://wpeasyelements.com/search',
                 'docx_url'    => 'https://wpeasyelements.com/docs/search',
@@ -1053,7 +1062,7 @@ class Admin_Settings {
             ],
             'navigation_menu' => [
                 'icon'        => 'easyelIcon-navigation',
-                'title'       => 'Navigation Menu',
+                'title'       => 'Nav Menu',
                 'description' => 'Navigation Menu.',
                 'demo_url'    => 'https://wpeasyelements.com/',
                 'docx_url'    => '#',
@@ -1063,7 +1072,7 @@ class Admin_Settings {
             ],
             'single_navigation_menu' => [
                 'icon'        => 'easyelIcon-navigation',
-                'title'       => 'Single Navigation Menu',
+                'title'       => 'Single Navigation',
                 'description' => 'SingleNavigation Menu.',
                 'demo_url'    => 'https://wpeasyelements.com/single-navigation/',
                 'docx_url'    => 'https://www.youtube.com/watch?v=d-lz-EfK9eA',
@@ -1103,7 +1112,7 @@ class Admin_Settings {
             ],
             'post_tags' => [
                 'icon'        => 'easyelIcon-post-tag',    
-                'title'       => 'Current Post Tags',
+                'title'       => 'Post Tags',
                 'description' => 'Current Post Tags.',
                 'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
                 'docx_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/',
@@ -1113,7 +1122,7 @@ class Admin_Settings {
             ],
             'post_author' => [
                 'icon'        => 'easyelIcon-author',    
-                'title'       => 'Post Author Info',
+                'title'       => 'Author Box',
                 'description' => 'Post Author Info.',
                 'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
                 'docx_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/',
@@ -1163,7 +1172,7 @@ class Admin_Settings {
             ], 
             'post_pagination' => [
                 'icon'        => 'easyelIcon-pagination',
-                'title'       => 'Post Pagination',
+                'title'       => 'Pagination',
                 'description' => 'Post Pagination.',
                 'demo_url'    => 'https://wpeasyelements.com/docs/post-pagination/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/post-pagination/',
@@ -1183,7 +1192,7 @@ class Admin_Settings {
             ],
             'post_comments' => [
                 'icon'        => 'easyelIcon-comments',
-                'title'       => 'Post Comments',
+                'title'       => 'Comments Box',
                 'description' => 'Post Comments.',
                 'demo_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
                 'docx_url'    => 'https://wpeasyelements.com/maximize-value-from-your-marketing-subscription/#single__link',
@@ -1203,7 +1212,7 @@ class Admin_Settings {
             ],
             'easy_scroll_to_top' => [
                 'icon'        => 'easyelIcon-scroll-top',
-                'title'       => 'Scroll Top',
+                'title'       => 'Back to Top',
                 'description' => 'Scroll Top.',
                 'demo_url'    => 'https://wpeasyelements.com/docs/scroll-to-top/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/scroll-to-top/',
@@ -1213,7 +1222,7 @@ class Admin_Settings {
             ], 
             'easy_table' => [
                 'icon'        => 'easyelIcon-clients-logo-grid',
-                'title'       => 'Table',
+                'title'       => 'Data Table',
                 'description' => 'Table.',
                 'demo_url'    => 'https://wpeasyelements.com/table',
                 'docx_url'    => 'https://wpeasyelements.com/docs/table',
@@ -1222,7 +1231,7 @@ class Admin_Settings {
             ],
             'advance_image' => [
                 'icon'        => 'easyelIcon-image-carousel',
-                'title'       => 'Advance Image',
+                'title'       => 'Image Box',
                 'description' => 'Advance Image Here.',
                 'demo_url'    => 'https://wpeasyelements.com/advance-image/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/advance-image/',
@@ -1252,7 +1261,7 @@ class Admin_Settings {
             ],
             'animated_title' => [
                 'icon'        => 'easyelIcon-animated-title',
-                'title'       => 'Animated Title',
+                'title'       => 'Animated Heading',
                 'description' => 'Animated title text effect.',
                 'demo_url'    => 'https://wpeasyelements.com/animated-title/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/',
@@ -1272,7 +1281,7 @@ class Admin_Settings {
             ],
             'easy_feature' => [
                 'icon'        => 'easyelIcon-marquee-logo',
-                'title'       => 'Hover Image Box',
+                'title'       => 'Image Hover Box',
                 'description' => 'Hover image box content.',
                 'demo_url'    => 'https://wpeasyelements.com/hover-image-box/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/hover-image-box/',
@@ -1347,7 +1356,7 @@ class Admin_Settings {
             ],
             'enable_image_hover_effect' => [
                 'icon'        => 'easyelIcon-marquee-logo',
-                'title'       => 'Image Hover Effect',
+                'title'       => 'Modern Info List',
                 'description' => 'This Widget is image hover effect',
                 'demo_url'    => 'https://wpeasyelements.com/image-hover-effect/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-hover-effect/',
@@ -1357,7 +1366,7 @@ class Admin_Settings {
             ],
             'image_hotspot' => [
                 'icon'        => 'easyelIcon-marquee-logo',
-                'title'       => 'image Hotspot',
+                'title'       => 'Image Hotspot',
                 'description' => 'This Widget is Image Hotspot',
                 'demo_url'    => 'https://wpeasyelements.com/image-hotspot/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-hotspot/',
@@ -1367,7 +1376,7 @@ class Admin_Settings {
             ],
             'hr_image_scroll' => [
                 'icon'        => 'easyelIcon-image-horizontal-scroll',
-                'title'       => 'ScrollTrigger',
+                'title'       => 'Horizontal ScrollTrigger',
                 'description' => 'This Widget is image hover effect',
                 'demo_url'    => 'https://wpeasyelements.com/horizontal-scroll/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/horizontal-scroll/',
@@ -1377,7 +1386,7 @@ class Admin_Settings {
             ],
             'archive_post' => [
                 'icon'        => 'easyelIcon-post-grid',
-                'title'       => 'Archive Post',
+                'title'       => 'Archive Posts',
                 'description' => 'This Widget is archive post widget',
                 'demo_url'    => 'https://wpeasyelements.com/post-grid/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/post-grid/',
@@ -1395,7 +1404,7 @@ class Admin_Settings {
              ],
             'counter' => [
                 'icon'        => 'easyelIcon-counter',
-                'title'       => 'Counter',
+                'title'       => 'Counter Up',
                 'description' => 'This is a widget that counts up.',
                 'demo_url'    => 'https://wpeasyelements.com/counter/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/counter/',
@@ -1405,7 +1414,7 @@ class Admin_Settings {
             ],    
             'countdown' => [
                 'icon'        => 'easyelIcon-countdown',
-                'title'       => 'Countdown',
+                'title'       => 'Countdown Timer',
                 'description' => 'This is a countdown widget.',
                 'demo_url'    => 'https://wpeasyelements.com/countdown/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/countdown/',
@@ -1445,7 +1454,7 @@ class Admin_Settings {
             ],
             'login_register' => [
                 'icon'        => 'easyelIcon-login',
-                'title'       => 'Login / Register',
+                'title'       => 'Login / Register Form',
                 'description' => 'This Widget is login and register form',
                 'demo_url'    => 'https://wpeasyelements.com/register/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/login-register/',
@@ -1455,10 +1464,20 @@ class Admin_Settings {
             ], 
             'table_of_content' => [
                 'icon'        => 'easyelIcon-pricing-list',
-                'title'       => 'Table Of Content',
+                'title'       => 'Table of Contents',
                 'description' => 'This is a widget that creates a table of content.',
                 'demo_url'    => 'https://wpeasyelements.com/table-of-content/',
                 'docx_url'    => 'https://wpeasyelements.com/docs/table-of-content/',
+                'is_pro'      => true,
+                'group'       => 'Creative Widgets',
+                'tab'         => 'widget',
+            ],
+            'advanced_data_table' => [
+                'icon'        => 'easyelIcon-pricing-list',
+                'title'       => 'Advanced Data Table',
+                'description' => 'Responsive data & comparison table with search, pagination and 7 layouts.',
+                'demo_url'    => 'https://wpeasyelements.com/advanced-data-table/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/advanced-data-table/',
                 'is_pro'      => true,
                 'group'       => 'Creative Widgets',
                 'tab'         => 'widget',

@@ -15,7 +15,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 	}
 
 	public function get_title() {
-		return __( 'Post Comments', 'easy-elements' );
+		return __( 'Comments Box', 'easy-elements' );
 	}
 
 	public function get_icon() {
@@ -252,19 +252,18 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Color', 'easy-elements' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .comment-respond .form-submit #submit' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit' => 'color: {{VALUE}};',
 				],
 			]
 		);
 
-		$this->add_control(
-			'button_bg_color',
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
 			[
-				'label' => esc_html__( 'Background Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-respond .form-submit #submit' => 'background-color: {{VALUE}};',
-				],
+				'name' => 'button_bg_color',
+				'label' => esc_html__( 'Background', 'easy-elements' ),
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit',
 			]
 		);
 
@@ -273,7 +272,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Typography::get_type(),
 			[
 				'name' => 'button_typography',
-				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit',
 			]
 		);
 
@@ -285,7 +284,7 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'type' => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors' => [
-					'{{WRAPPER}} .comment-respond .form-submit #submit' =>
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit' =>
 						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
@@ -295,7 +294,20 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border',
-				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit',
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit' =>
+						'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -315,19 +327,18 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 				'label' => esc_html__( 'Color', 'easy-elements' ),
 				'type' => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit:hover' => 'color: {{VALUE}};',
 				],
 			]
 		);
 
-		$this->add_control(
-			'button_bg_hover_color',
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
 			[
-				'label' => esc_html__( 'Background Color', 'easy-elements' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .comment-respond .form-submit #submit:hover' => 'background-color: {{VALUE}};',
-				],
+				'name' => 'button_bg_hover_color',
+				'label' => esc_html__( 'Background', 'easy-elements' ),
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit:hover',
 			]
 		);
 
@@ -335,7 +346,20 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 			\Elementor\Group_Control_Border::get_type(),
 			[
 				'name'     => 'button_border_hover',
-				'selector' => '{{WRAPPER}} .comment-respond .form-submit #submit:hover',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit:hover',
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_border_radius_hover',
+			[
+				'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget #comments .comment-respond .form-submit #submit:hover' =>
+						'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 		$this->end_controls_tab();

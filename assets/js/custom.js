@@ -42,6 +42,16 @@
   	    var spaceBetween = parseInt($slider.data('space-between'), 10) || 0;
   	    var slidesPerViewTablet = parseInt($slider.data('slides-per-view-tablet'), 10) || 2;
   	    var slidesPerViewMobile = parseInt($slider.data('slides-per-view-mobile'), 10) || 1;
+
+  	    // Image carousel Skin 05: one large image on top, thumbnail strip below.
+  	    var eelCarouselThumbs = $slider.hasClass('eel-carousel-thumbs-on');
+  	    if (eelCarouselThumbs) {
+  	        slidesPerView = 1;
+  	        finalSlidesPerView = 1;
+  	        slidesPerViewTablet = 1;
+  	        slidesPerViewMobile = 1;
+  	        centeredSlides = false;
+  	    }
   	    var paginationType = $slider.data('pagination') !== 'none' ? $slider.data('pagination') : false;
 	    var navigation = $slider.data('navigation') === true || $slider.data('navigation') === 'true';
 	    var effect = $slider.data('effect') || 'slide';
@@ -309,6 +319,85 @@
 	        };
 	        swiper.on('slideChange', eelSyncThumbs);
 	        eelSyncThumbs();
+	    }
+
+	    // Image carousel Skin 05: build a thumbnail strip synced to the main slider.
+	    if (eelCarouselThumbs) {
+	        var $eelOldCThumbs = $scope.find('.eel-carousel-thumbs-wrap');
+	        if ($eelOldCThumbs.length) {
+	            var $eelOldCThumbsInner = $eelOldCThumbs.find('.eel-carousel-thumbs');
+	            if ($eelOldCThumbsInner[0] && $eelOldCThumbsInner[0].swiper) {
+	                try { $eelOldCThumbsInner[0].swiper.destroy(true, true); } catch (e) {}
+	            }
+	            $eelOldCThumbs.remove();
+	        }
+	        var eelCThumbImgs = [];
+	        $slider.find('.swiper-slide').not('.swiper-slide-duplicate').each(function () {
+	            var src = $(this).find('img').attr('src');
+	            if (src) { eelCThumbImgs.push(src); }
+	        });
+	        if (eelCThumbImgs.length) {
+	            var eelCThumbsHtml = '<div class="eel-carousel-thumbs swiper"><div class="swiper-wrapper">';
+	            eelCThumbImgs.forEach(function (src, i) {
+	                eelCThumbsHtml += '<div class="swiper-slide" data-eel-thumb-index="' + i + '"><span class="eel-cthumb-img"><img src="' + src + '" alt="" /></span></div>';
+	            });
+	            eelCThumbsHtml += '</div></div>';
+
+	            var eelArrowPrev = '<div class="eel-cthumbs-arrow eel-cthumbs-prev" role="button" tabindex="0" aria-label="Previous"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+	            var eelArrowNext = '<div class="eel-cthumbs-arrow eel-cthumbs-next" role="button" tabindex="0" aria-label="Next"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 18l6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+
+	            var $eelCWrap = $('<div class="eel-carousel-thumbs-wrap"></div>');
+	            var $eelCPrev = $(eelArrowPrev);
+	            var $eelCThumbs = $(eelCThumbsHtml);
+	            var $eelCNext = $(eelArrowNext);
+	            $eelCWrap.append($eelCPrev).append($eelCThumbs).append($eelCNext);
+	            $slider.after($eelCWrap);
+
+	            var eelCThumbSpace = parseInt($slider.data('thumbs-space'), 10);
+	            if (isNaN(eelCThumbSpace)) { eelCThumbSpace = 12; }
+	            var eelCThumbsSwiper = null;
+	            try {
+	                eelCThumbsSwiper = new Swiper($eelCThumbs[0], {
+	                    spaceBetween: eelCThumbSpace,
+	                    slidesPerView: Math.min(4, eelCThumbImgs.length),
+	                    watchSlidesProgress: true,
+	                    slideToClickedSlide: true,
+	                    breakpoints: {
+	                        0:   { slidesPerView: Math.min(2, eelCThumbImgs.length) },
+	                        480: { slidesPerView: Math.min(3, eelCThumbImgs.length) },
+	                        768: { slidesPerView: Math.min(4, eelCThumbImgs.length) }
+	                    }
+	                });
+	            } catch (e) { eelCThumbsSwiper = null; }
+
+	            var eelCGoTo = function (idx) {
+	                if (isNaN(idx)) { return; }
+	                var main = $slider[0] && $slider[0].swiper;
+	                if (!main) { return; }
+	                if (loop && (canLoop || isFade)) { main.slideToLoop(idx); }
+	                else { main.slideTo(idx); }
+	            };
+	            $eelCThumbs.on('click.eelCThumb', '.swiper-slide', function () {
+	                eelCGoTo(parseInt($(this).attr('data-eel-thumb-index'), 10));
+	            });
+	            var eelCSync = function () {
+	                var active = swiper.realIndex || 0;
+	                $eelCThumbs.find('.swiper-slide').removeClass('swiper-slide-thumb-active')
+	                    .filter('[data-eel-thumb-index="' + active + '"]').addClass('swiper-slide-thumb-active');
+	                if (eelCThumbsSwiper) { try { eelCThumbsSwiper.slideTo(active); } catch (e) {} }
+	            };
+	            swiper.on('slideChange', eelCSync);
+	            eelCSync();
+
+	            $eelCPrev.on('click.eelCThumb', function () {
+	                var main = $slider[0] && $slider[0].swiper;
+	                if (main) { main.slidePrev(); }
+	            });
+	            $eelCNext.on('click.eelCThumb', function () {
+	                var main = $slider[0] && $slider[0].swiper;
+	                if (main) { main.slideNext(); }
+	            });
+	        }
 	    }
 
 	    // Fade: attach custom navigation so Next/Prev work

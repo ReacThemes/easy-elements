@@ -15,7 +15,7 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
     }
 
     public function get_title() {
-        return esc_html__( 'Contact Box', 'easy-elements' );
+        return esc_html__( 'Contact Info Box', 'easy-elements' );
     }
 
     public function get_icon() {
