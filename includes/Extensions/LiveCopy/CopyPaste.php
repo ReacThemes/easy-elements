@@ -80,7 +80,7 @@ class CopyPaste {
 
             if (
                 ( $pro_version &&
-                version_compare( $pro_version, '1.0.8', '>=' ) ) || EASYELEMENTS_FOR_ELEMENTOR
+                version_compare( $pro_version, '1.0.8', '>=' ) ) || defined( 'EASYELEMENTS_FOR_ELEMENTOR' )
             ) {
                 if ( did_action( 'plugins_loaded' ) && function_exists( 'easyel_element_is_enabled' ) &&  easyel_element_is_enabled( 'enable_live_copy_paste' ) && class_exists( '\EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro' ) ) {
                     $instance = \EasyElements_Elementor\Pro\Extension\CopyPaste\LiveCopyPro::get_instance();
