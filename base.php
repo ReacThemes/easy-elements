@@ -265,6 +265,7 @@ final class Easyel_Elements_Elementor_Extension {
 		\Easyel\EasyElements\Extensions\SettingExport\EasyelExport::get_instance();
 		\Easyel\EasyElements\Extensions\LiveCopy\CopyPaste::get_instance();
 		\Easyel\EasyElements\Extensions\VisibilityControl\VisibilityModule::get_instance();
+		\Easyel\EasyElements\Extensions\Jarallax\JaralaxControl::get_instance()->init();
 		\Easyel\EasyElements\Extensions\Jarallax\GlobalJarallax::get_instance();
 		\Easyel\EasyElements\Extensions\ProgressBar\ReadingProgressBar::get_instance();
 		\Easyel\EasyElements\Extensions\ScrollTop\ScrollTop::get_instance();
