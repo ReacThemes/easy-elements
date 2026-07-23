@@ -4,7 +4,7 @@ Tags: elementor, elementor widgets, custom elements, elementor addons, page buil
 Requires at least: 6.3
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.5.2
+Stable tag: 1.5.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -250,6 +250,15 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.5.3 – 19/07/26 =
+* Added: Admin Settings added.
+* Improved: Tab Widget improvements
+* Fixed: CSS issue fixes
+* Fixed: Navigation widget fixes
+* Fixed: Accordion widget fixes
+* Fixed: Icon widget fixes
+
 
 = 1.5.2 – 07/02/26 =
 * Improved: Dashboard Improved.

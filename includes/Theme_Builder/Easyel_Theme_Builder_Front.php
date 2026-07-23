@@ -144,7 +144,7 @@ class Easyel_Theme_Builder_Front {
 
         if (
             ( $pro_version &&
-            version_compare( $pro_version, '1.0.8', '>=' ) ) || EASYELEMENTS_FOR_ELEMENTOR
+            version_compare( $pro_version, '1.0.8', '>=' ) ) || defined( 'EASYELEMENTS_FOR_ELEMENTOR' )
         ) {
 
             if ( did_action( 'plugins_loaded' ) && class_exists( '\EasyElements_Elementor\Pro\ThemeBuilder\ThemeBuilderPro' ) ) {
