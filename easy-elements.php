@@ -39,6 +39,18 @@ define( 'EASYELEMENTS_DOMAIN', trailingslashit( 'https://wpeasyelements.com/' ) 
 define( 'EASYELEMENTS_URL_ADMIN', plugin_dir_url( __FILE__ ) );
 define( 'EASYELEMENTS_ASSETS_ADMIN', trailingslashit( EASYELEMENTS_URL_ADMIN ) );
 
+/*
+ * Marks the free "EasyElements for Elementor" build. Several feature checks read
+ * `... || EASYELEMENTS_FOR_ELEMENTOR` and relied on it always being truthy. While the
+ * Pro add-on is active the left-hand side short-circuits, which hid the fact that this
+ * constant was never actually defined; with Pro deactivated PHP 8 evaluates it and
+ * throws a fatal "Undefined constant" error. Define it explicitly so those checks
+ * behave exactly as before, whether or not Pro is active.
+ */
+if ( ! defined( 'EASYELEMENTS_FOR_ELEMENTOR' ) ) {
+	define( 'EASYELEMENTS_FOR_ELEMENTOR', true );
+}
+
 if ( ! defined( 'EASYEL_EXTENSION_BADGE' ) ) {
 	define( 'EASYEL_EXTENSION_BADGE', '<span class="easy-extension-badge"></span>' );
 }

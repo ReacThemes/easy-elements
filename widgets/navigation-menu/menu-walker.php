@@ -20,12 +20,15 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 
 		$classes = ! empty( $item->classes ) && is_array( $item->classes ) ? $item->classes : [];
 
-		// Mega menu (Elementor template) ke o has_children hisebe treat kori,
-		// jate dropdown icon, submenu class ar aria attributes thik moto add hoy.
+		// Treat a menu item that has a mega menu (Elementor template) assigned as if it has
+		// children, so the dropdown icon, submenu class and aria attributes are added. This
+		// depends only on the assigned template, so an already-built mega menu still renders
+		// on the front end when the Pro add-on (which supplies the builder UI and its own
+		// nav walker) is not active.
 		$has_megamenu_template = false;
-		if ( function_exists( 'easyel_element_is_enabled' ) && easyel_element_is_enabled( 'enable_megamenu_builder' ) ) {
-			$mm_template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
-			if ( ! empty( $mm_template_id ) ) $has_megamenu_template = true;
+		$mm_template_id        = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
+		if ( ! empty( $mm_template_id ) ) {
+			$has_megamenu_template = true;
 		}
 		$has_children_or_megamenu = $args->has_children || $has_megamenu_template;
 
@@ -86,19 +89,17 @@ class Easyel_Menu_Walker extends \Walker_Nav_Menu {
 		$item_output .= '</a>';
 		$item_output .= $args->after;
 
-		if ( function_exists( 'easyel_element_is_enabled' ) &&  easyel_element_is_enabled( 'enable_megamenu_builder' ) ) {
-			if ( class_exists( '\Elementor\Plugin' ) && ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
-				$template_id = get_post_meta( $item->ID, 'easyel__menu_item_elementor_template', true );
-				if ( ! empty( $template_id ) ) {
-					if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
-						$css_file = new \Elementor\Core\Files\CSS\Post( $template_id );
-						$css_file->enqueue();
-					}
-					$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id );
-					if ( $template_content ) {
-						$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
-					}
-				}
+		// Render the assigned mega menu template. Based on the assigned template only, so it
+		// still works with the Pro add-on inactive (when Pro is active its own nav walker
+		// handles this instead of the free walker).
+		if ( ! empty( $mm_template_id ) && class_exists( '\Elementor\Plugin' ) && ! \Elementor\Plugin::$instance->preview->is_preview_mode() ) {
+			if ( class_exists( '\Elementor\Core\Files\CSS\Post' ) ) {
+				$css_file = new \Elementor\Core\Files\CSS\Post( $mm_template_id );
+				$css_file->enqueue();
+			}
+			$template_content = \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $mm_template_id );
+			if ( $template_content ) {
+				$item_output .= '<ul class="easyel--elementor-template-mega-menu easyel-mega--current sub-menu">' . $template_content . '</ul>';
 			}
 		}
 
