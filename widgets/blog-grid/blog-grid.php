@@ -2609,7 +2609,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 $args['post__in'] = ! empty( $selected_posts ) ? $selected_posts : [ 0 ];
                 $args['orderby'] = 'post__in';
             } elseif ( ! empty( $exclude_posts ) ) {
-                $args['post__not_in'] = array_map( 'intval', (array) $exclude_posts );
+                $args['post__not_in'] = array_map( 'intval', (array) $exclude_posts ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- User-selected exclusion list, kept small by design.
             }
         }
 
@@ -2619,7 +2619,7 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
 
         // Exclude specific posts for every source other than "Specific Posts" (handled above).
         if ( ! empty( $exclude_posts ) && $settings['source_type'] !== 'post' ) {
-            $args['post__not_in'] = array_map( 'intval', (array) $exclude_posts );
+            $args['post__not_in'] = array_map( 'intval', (array) $exclude_posts ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- User-selected exclusion list, kept small by design.
         }
 
         

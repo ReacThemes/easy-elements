@@ -2165,7 +2165,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 $args['post__in'] = ! empty( $selected_posts ) ? $selected_posts : [ 0 ];
                 $args['orderby'] = 'post__in';
             } elseif ( ! empty( $exclude_posts ) ) {
-                $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts );
+                $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- User-selected exclusion list, kept small by design.
             }
         }
 
@@ -2176,7 +2176,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         // Exclude specific posts for every source other than "Specific Posts" (which
         // handles exclusion above by subtracting from post__in).
         if (!empty($exclude_posts) && $settings['source_type'] !== 'post') {
-            $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts );
+            $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts ); // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- User-selected exclusion list, kept small by design.
         }
 
         $use_main_query = ( is_category() || is_tag() || is_tax() ) && !$is_editor;
