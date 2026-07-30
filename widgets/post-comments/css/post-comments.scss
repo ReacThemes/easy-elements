@@ -69,3 +69,9 @@
 .eel-post-comments-widget.label--yes label{
     display: block;
 }
+
+.eel-post-comments-widget .comment-author img.avatar{
+    left: 0;
+    margin-inline-end: 10px;
+    position: absolute;
+}

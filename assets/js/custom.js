@@ -631,14 +631,34 @@
 		};
 
 		// Image widget parallax
-		var EasyJarallaxImage = function ($scope, $) {
-			if (typeof jarallax === 'undefined') return;
-			if (!$scope.hasClass('eele-has-jarallax-img-yes')) return;
+		var EasyJarallaxImage = function ($scope, $) {
+			if (typeof jarallax === 'undefined') { return; }
+			if (!$scope.hasClass('eele-has-jarallax-img-yes')) { return; }
 
+			// Elementor's "Optimized Markup" removes .elementor-widget-container, so fall back
+			// to any image inside the widget when the container is absent.
 			var $img = $scope.find('.elementor-widget-container img').first();
-			if (!$img.length || !$img.attr('src')) return;
+			if (!$img.length) {
+				$img = $scope.find('img').first();
+			}
+			if (!$img.length || !$img.attr('src')) { return; }
+
+			// jarallax uses the image as a background, so it must actually be loaded. Some widgets
+			// (e.g. the Image Box) output loading="lazy"; in the editor a lazy image below the fold
+			// never enters the viewport and so never loads, leaving the parallax blank. Force it to
+			// load eagerly and kick the request off so the effect shows in the editor.
+			if ($img.attr('loading') === 'lazy') {
+				$img.attr('loading', 'eager');
+				if (!($img[0].complete && $img[0].naturalWidth > 0)) {
+					var eagerSrc = $img.attr('src');
+					if (eagerSrc) { $img.attr('src', eagerSrc); }
+				}
+			}
 
 			var $container = $scope.find('.elementor-widget-container');
+			if (!$container.length) {
+				$container = $scope;
+			}
 
 			// If already wrapped from a previous run (editor re-render), unwrap to start clean
 			if ($img.parent('.eele-img-jarallax-wrap').length) {
@@ -660,39 +680,81 @@
 			$img.wrap('<div class="jarallax jarallax-container eele-img-jarallax-wrap"></div>');
 			var $div = $img.parent();
 
-			function initParallax() {
-				// Give the wrapper a size so it doesn't collapse once jarallax positions
-				// the img absolutely. User-set width/height (via panel) uses !important
-				// and will still override these fallbacks.
-				var nW = $img[0].naturalWidth;
-				var nH = $img[0].naturalHeight;
-				if (nW && nH) {
-					if (!$div[0].style.width)  $div.css('width', '100%');
-					if (!$div[0].style.height) $div.css('aspect-ratio', nW + ' / ' + nH);
+			// Size the wrapper immediately from the image's width/height attributes so it never
+			// collapses (works before the image loads / in the editor).
+			function sizeJarWrapper() {
+				var aW = parseInt($img.attr('width'), 10) || $img[0].naturalWidth || 0;
+				var aH = parseInt($img.attr('height'), 10) || $img[0].naturalHeight || 0;
+				if (aW && aH) {
+					if (!$div[0].style.width)  $div.css({ 'width': aW + 'px', 'max-width': '100%' });
+					if (!$div[0].style.height) $div.css('aspect-ratio', aW + ' / ' + aH);
 				} else if (!$div[0].style.height) {
-					var fallbackH = $div[0].getBoundingClientRect().height;
-					if (fallbackH > 0) $div.css('height', fallbackH + 'px');
+					var rect = $div[0].getBoundingClientRect();
+					if (rect.width > 0 && !$div[0].style.width) $div.css({ 'width': rect.width + 'px', 'max-width': '100%' });
+					if (rect.height > 0) $div.css('height', rect.height + 'px');
 				}
+			}
+			sizeJarWrapper();
 
-				jarallax($div[0], {
-					speed: 0.5,
-					imgPosition: '50% 50%',
-					imgRepeat: 'no-repeat',
-					imgSize: 'cover',
-					zIndex: 0
-				});
+			// jarallax only builds its container / background from a LOADED image, so wait for the
+			// image to load before initialising it. The eager-load above makes a lazy image load in
+			// the editor too, so this fires there as well.
+			function runJar() {
+				sizeJarWrapper();
+				// jarallax builds its own #jarallax-container-N; if it is already there we are done.
+				if ($div.find('[id^="jarallax-container"]').length) return;
+				try {
+					jarallax($div[0], { speed: 0.5, imgPosition: '50% 50%', imgRepeat: 'no-repeat', imgSize: 'cover', zIndex: 0 });
+				} catch (e) {}
 			}
 
+			// jarallax only builds its container from a LOADED image. In the editor the DOM image's
+			// own load event is flaky, so fire runJar from several sources — a detached preloader,
+			// the image's load event, and timeouts. Each call is a no-op once the container exists,
+			// and it keeps retrying until the image is ready and jarallax succeeds.
 			if ($img[0].complete && $img[0].naturalWidth > 0) {
-				initParallax();
+				runJar();
 			} else {
-				$img.one('load', initParallax);
+				$img.one('load', runJar);
+				var eelPre = new Image();
+				eelPre.onload = runJar;
+				eelPre.onerror = runJar;
+				eelPre.src = $img.attr('src');
+				if (eelPre.complete) runJar();
+				setTimeout(runJar, 400);
+				setTimeout(runJar, 1200);
 			}
 		};
 
 		elementorFrontend.hooks.addAction("frontend/element_ready/global", EasyJarallax);
 		elementorFrontend.hooks.addAction("frontend/element_ready/image.default", EasyJarallaxImage);
+		elementorFrontend.hooks.addAction("frontend/element_ready/image", EasyJarallaxImage);
+		// The editor can fire the ready trigger for custom widgets without the ".default" skin
+		// suffix, so register both names. EasyJarallaxImage is idempotent (it unwraps before it
+		// re-wraps), so running it more than once for the same widget is safe.
 		elementorFrontend.hooks.addAction("frontend/element_ready/eel-advance-image.default", EasyJarallaxImage);
+		elementorFrontend.hooks.addAction("frontend/element_ready/eel-advance-image", EasyJarallaxImage);
+
+		// Editor fallback: in the editor the per-widget "element_ready" trigger is unreliable for
+		// some custom widgets, so also scan the preview and apply the parallax to any jarallax
+		// image widget that is not wrapped yet. Debounced, and it skips already-wrapped widgets so
+		// it never loops on its own DOM changes. Edit mode only — the front end uses the hooks.
+		if (elementorFrontend.isEditMode && elementorFrontend.isEditMode() && typeof MutationObserver !== 'undefined') {
+			var eelJarScan = function () {
+				var $found = $('.eele-has-jarallax-img-yes');
+				$found.each(function () {
+					var $w = $(this);
+					if ($w.find('.eele-img-jarallax-wrap').length) return; // already done
+					EasyJarallaxImage($w, $);
+				});
+			};
+			var eelJarTimer = null;
+			new MutationObserver(function () {
+				clearTimeout(eelJarTimer);
+				eelJarTimer = setTimeout(eelJarScan, 250);
+			}).observe(document.body, { childList: true, subtree: true });
+			setTimeout(eelJarScan, 300);
+		}
 
 		// --- Lenis integration for Jarallax ---
 		function syncJarallaxWithLenis() {
@@ -705,6 +767,16 @@
 			}
 		}
 		syncJarallaxWithLenis();
+
+		// In the editor there is no Lenis and jarallax's own scroll handling can miss the
+		// preview's scroll, so drive it explicitly so the parallax actually moves while editing.
+		if (elementorFrontend.isEditMode && elementorFrontend.isEditMode()) {
+			var eelJarOnScroll = function () {
+				try { jarallax(document.querySelectorAll('.jarallax'), 'onScroll'); } catch (e) {}
+			};
+			$(window).on('scroll.eelJarEdit resize.eelJarEdit', eelJarOnScroll);
+			$(document).on('scroll.eelJarEdit', eelJarOnScroll);
+		}
 	});
 	
 	

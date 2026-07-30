@@ -359,9 +359,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 'multiple' => true,
                 'options' => $this->get_all_posts(),
                 'label_block' => true,
-                'condition' => [
-                    'source_type!' => 'post',
-                ],
             ]
         );
 
@@ -1836,6 +1833,16 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->start_controls_tabs( 'category_badge_color_tabs' );
+
+        // Normal State
+        $this->start_controls_tab(
+            'category_badge_normal_tab',
+            [
+                'label' => __( 'Normal', 'easy-elements' ),
+            ]
+        );
+
         $this->add_control(
             'category_badge_color',
             [
@@ -1856,6 +1863,41 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                 'selector' => '{{WRAPPER}} .eel--blog-category-badge',
             ]
         );
+
+        $this->end_controls_tab();
+
+        // Hover State
+        $this->start_controls_tab(
+            'category_badge_hover_tab',
+            [
+                'label' => __( 'Hover', 'easy-elements' ),
+            ]
+        );
+
+        $this->add_control(
+            'category_badge_color_hover',
+            [
+                'label'     => __( 'Color', 'easy-elements' ),
+                'type'      => \Elementor\Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eel--blog-category-badge:hover a' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            \Elementor\Group_Control_Background::get_type(),
+            [
+                'name' => 'category_badge_background_hover',
+                'label' => __( 'Background', 'easy-elements' ),
+                'types' => [ 'classic', 'gradient' ],
+                'selector' => '{{WRAPPER}} .eel--blog-category-badge:hover',
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
 
         $this->add_group_control(
             \Elementor\Group_Control_Typography::get_type(),
@@ -1901,7 +1943,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
                     '%' => [ 'min' => -100, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .eel--blog-category-badge' => 'left: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eel--blog-category-badge' => 'left: {{SIZE}}{{UNIT}}; right: auto;',
                 ],
             ]
         );
@@ -2072,6 +2114,7 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         $title_trim = $settings['title_trim'] ?? 10;
         $excerpt_trim = $settings['excerpt_trim'] ?? 20;
         $exclude_categories = $settings['exclude_categories'] ?? [];
+        $exclude_posts      = $settings['exclude_posts'] ?? [];
 
         $is_editor = \Elementor\Plugin::$instance->editor->is_edit_mode();
 
@@ -2109,20 +2152,51 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
         if ($settings['source_type'] === 'category' && !empty($settings['categories'])) {
             $args['category__in'] = $settings['categories'];
-        } elseif ($settings['source_type'] === 'post' && !empty($settings['post__in'])) {
-            $args['post__in'] = $settings['post__in'];
-            $args['orderby'] = 'post__in';
+        } elseif ($settings['source_type'] === 'post') {
+            // Specific Posts source. When posts are chosen, show them minus any excluded IDs
+            // (post__in and post__not_in cannot be combined reliably, so subtract directly;
+            // force an empty result [0] if every selected post is excluded). When no specific
+            // posts are chosen, fall back to all posts but still honour the excluded IDs.
+            $selected_posts = array_map( 'absint', (array) ( $settings['post__in'] ?? [] ) );
+            if ( ! empty( $selected_posts ) ) {
+                if ( ! empty( $exclude_posts ) ) {
+                    $selected_posts = array_values( array_diff( $selected_posts, array_map( 'absint', (array) $exclude_posts ) ) );
+                }
+                $args['post__in'] = ! empty( $selected_posts ) ? $selected_posts : [ 0 ];
+                $args['orderby'] = 'post__in';
+            } elseif ( ! empty( $exclude_posts ) ) {
+                $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts );
+            }
         }
 
         if (!empty($exclude_categories)) {
             $args['category__not_in'] = $exclude_categories;
         }
 
-        if ( (is_category() || is_tag() || is_tax()) && !$is_editor ) {
+        // Exclude specific posts for every source other than "Specific Posts" (which
+        // handles exclusion above by subtracting from post__in).
+        if (!empty($exclude_posts) && $settings['source_type'] !== 'post') {
+            $args['post__not_in'] = array_map( 'absint', (array) $exclude_posts );
+        }
+
+        $use_main_query = ( is_category() || is_tag() || is_tax() ) && !$is_editor;
+
+        if ( $use_main_query ) {
             global $wp_query;
             $query = $wp_query;
         } else {
             $query = new \WP_Query( $args );
+        }
+
+        // On archive/taxonomy templates the widget reuses the main query, whose args we do
+        // not control, so exclude the chosen posts from the fetched results directly. In the
+        // custom WP_Query path exclusion is already applied via the query args above.
+        if ( $use_main_query && !empty($exclude_posts) && $query->have_posts() ) {
+            $exclude_ids = array_map( 'absint', (array) $exclude_posts );
+            $query->posts = array_values( array_filter( $query->posts, function( $post ) use ( $exclude_ids ) {
+                return ! in_array( (int) $post->ID, $exclude_ids, true );
+            }));
+            $query->post_count = count( $query->posts );
         }
 
         if (!$query->have_posts()) {

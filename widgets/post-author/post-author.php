@@ -4,6 +4,8 @@ use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Background;
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -97,6 +99,171 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 			]
 		);
 
+		$this->end_controls_section();
+
+		// Style Box ( the whole author card )
+		$this->start_controls_section(
+			'box_style',
+			[
+				'label' => __( 'Box', 'easy-elements' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'box_align',
+			[
+				'label' => __( 'Alignment', 'easy-elements' ),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'left'   => [ 'title' => __( 'Left', 'easy-elements' ), 'icon' => 'eicon-text-align-left' ],
+					'center' => [ 'title' => __( 'Center', 'easy-elements' ), 'icon' => 'eicon-text-align-center' ],
+					'right'  => [ 'title' => __( 'Right', 'easy-elements' ), 'icon' => 'eicon-text-align-right' ],
+				],
+				'selectors' => [
+					'{{WRAPPER}}' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'box_align_items',
+			[
+				'label' => __( 'Vertical Alignment', 'easy-elements' ),
+				'type' => Controls_Manager::CHOOSE,
+				'options' => [
+					'flex-start' => [ 'title' => __( 'Top', 'easy-elements' ), 'icon' => 'eicon-v-align-top' ],
+					'center'     => [ 'title' => __( 'Middle', 'easy-elements' ), 'icon' => 'eicon-v-align-middle' ],
+					'flex-end'   => [ 'title' => __( 'Bottom', 'easy-elements' ), 'icon' => 'eicon-v-align-bottom' ],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info' => 'align-items: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name' => 'box_background',
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-author-info',
+			]
+		);
+
+		$this->add_responsive_control(
+			'box_padding',
+			[
+				'label' => __( 'Padding', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name' => 'box_border',
+				'selector' => '{{WRAPPER}} .eel-author-info',
+			]
+		);
+
+		$this->add_responsive_control(
+			'box_border_radius',
+			[
+				'label' => __( 'Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'box_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-author-info',
+			]
+		);
+
+		$this->end_controls_section();
+
+		// Style Avatar
+		$this->start_controls_section(
+			'avatar_style',
+			[
+				'label' => __( 'Avatar', 'easy-elements' ),
+				'tab' => Controls_Manager::TAB_STYLE,
+				'condition' => [ 'show_avatar' => 'yes' ],
+			]
+		);
+
+		$this->add_responsive_control(
+			'avatar_size',
+			[
+				'label' => __( 'Size', 'easy-elements' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [
+					'px' => [ 'min' => 24, 'max' => 400 ],
+				],
+				'default' => [ 'size' => 96, 'unit' => 'px' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info .eel-author-image img' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'avatar_object_fit',
+			[
+				'label' => __( 'Object Fit', 'easy-elements' ),
+				'type' => Controls_Manager::SELECT,
+				'default' => 'cover',
+				'options' => [
+					''        => __( 'Default', 'easy-elements' ),
+					'cover'   => __( 'Cover', 'easy-elements' ),
+					'contain' => __( 'Contain', 'easy-elements' ),
+					'fill'    => __( 'Fill', 'easy-elements' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info .eel-author-image img' => '-o-object-fit: {{VALUE}}; object-fit: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'avatar_border_radius',
+			[
+				'label' => __( 'Border Radius', 'easy-elements' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-author-info .eel-author-image img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name' => 'avatar_border',
+				'selector' => '{{WRAPPER}} .eel-author-info .eel-author-image img',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name' => 'avatar_box_shadow',
+				'selector' => '{{WRAPPER}} .eel-author-info .eel-author-image img',
+			]
+		);
 
 		$this->end_controls_section();
 
@@ -250,7 +417,10 @@ class Easyel_Free_Post_Author_Info_Widget extends Widget_Base {
 
 		echo '<div class="eel-author-image">';
 		if ( 'yes' === $settings['show_avatar'] ) {
-			echo get_avatar( $author_id, 96, '', $author_name, ['class' => 'eel-author-avatar'] );
+			// Request the avatar at ~2x the chosen display size ( bounded ) so it stays sharp.
+			$avatar_display = ( isset( $settings['avatar_size']['size'] ) && '' !== $settings['avatar_size']['size'] ) ? (int) $settings['avatar_size']['size'] : 96;
+			$avatar_src     = (int) max( 48, min( 512, $avatar_display * 2 ) );
+			echo get_avatar( $author_id, $avatar_src, '', $author_name, [ 'class' => 'eel-author-avatar' ] );
 		}
 		echo '</div>';
 

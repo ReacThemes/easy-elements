@@ -316,7 +316,8 @@
 .eel--blog-category-badge {
   position: absolute;
   top: 0;
-  left: 0;
+  left: auto;
+  right: 0;
   display: inline-flex;
   padding: 6px 14px;
   margin: 15px;
