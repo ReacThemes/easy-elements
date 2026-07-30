@@ -7,6 +7,7 @@
   display: inline-flex;
 }
 .eel-author-info .eel-author-image {
+  flex: 0 0 auto;
   max-width: -moz-max-content;
   max-width: max-content;
   min-width: -moz-max-content;
@@ -14,11 +15,15 @@
 }
 .eel-author-info .eel-author-image img {
   display: block;
+  width: 96px;
+  height: 96px;
+  -o-object-fit: cover;
+     object-fit: cover;
   border-radius: 16px;
 }
 .eel-author-info .eel-author-description {
-  flex: 0 0 91%;
-  max-width: 91%;
+  flex: 1 1 auto;
+  max-width: 100%;
   padding-left: 14px;
 }
 .eel-author-info .eel-author-name {

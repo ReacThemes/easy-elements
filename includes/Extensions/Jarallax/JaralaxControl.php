@@ -58,8 +58,8 @@ class JaralaxControl {
                     '%' => [ 'min' => 0, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-widget-container .jarallax' => 'width: {{SIZE}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .jarallax img' => 'width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jarallax' => 'width: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} img, {{WRAPPER}} .jarallax img' => 'width: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'enable_jarallax' => 'yes',
@@ -78,8 +78,8 @@ class JaralaxControl {
                     '%' => [ 'min' => 0, 'max' => 100 ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .elementor-widget-container .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
-                    '{{WRAPPER}} .elementor-widget-container img, {{WRAPPER}} .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .jarallax, {{WRAPPER}} .jarallax-container' => 'height: {{SIZE}}{{UNIT}} !important;',
+                    '{{WRAPPER}} img, {{WRAPPER}} .jarallax img' => 'height: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
                     'enable_jarallax' => 'yes',

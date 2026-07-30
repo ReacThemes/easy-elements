@@ -63,13 +63,8 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 .eel-social-share .eel-social-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
   color: #fff;
   text-decoration: none;
-}
-.eel-social-share .eel-social-button:active {
-  transform: translateY(0);
 }
 .eel-social-share .eel-social-button.eel-facebook {
   background-color: #1877F2;
@@ -615,18 +610,6 @@
     transform: translateY(0);
   }
 }
-.eel-social-share.eel-social-layout-horizontal .eel-social-button:hover {
-  transform: translateY(-2px) scale(1.05);
-}
-
-.eel-social-share.eel-social-layout-vertical .eel-social-button:hover {
-  transform: translateX(5px) scale(1.05);
-}
-
-.eel-social-share.eel-social-layout-grid .eel-social-button:hover {
-  transform: scale(1.1);
-}
-
 .eel-social-button.loading .eel-share-count {
   animation: loading-pulse 1.5s infinite;
 }
@@ -647,14 +630,6 @@
   outline: none;
 }
 
-@media (prefers-contrast: high) {
-  .eel-social-button {
-    border: 2px solid currentColor;
-  }
-  .eel-social-button:hover {
-    border-width: 3px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .eel-social-button {
     transition: none;

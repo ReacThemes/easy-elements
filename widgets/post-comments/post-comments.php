@@ -366,6 +366,263 @@ class Easyel_Free_Post_Comments_Widget extends \Elementor\Widget_Base {
 		$this->end_controls_tabs();
 		$this->end_controls_section();
 
+		/* ============================================================
+		 * Style: Comment Box ( each comment card + avatar )
+		 * ============================================================ */
+		$this->start_controls_section(
+			'comment_box_style',
+			[
+				'label' => __( 'Comment Box', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_responsive_control(
+			'comment_spacing',
+			[
+				'label' => __( 'Spacing Between Comments', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', 'em' ],
+				'range' => [ 'px' => [ 'min' => 0, 'max' => 100 ] ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-list li.comment' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Background::get_type(),
+			[
+				'name'  => 'comment_box_bg',
+				'label' => __( 'Background', 'easy-elements' ),
+				'types' => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-list li.comment .comment-body',
+			]
+		);
+
+		$this->add_responsive_control(
+			'comment_box_padding',
+			[
+				'label' => __( 'Padding', 'easy-elements' ),
+				'type'  => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-list li.comment .comment-body' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'comment_box_border',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-list li.comment .comment-body',
+			]
+		);
+
+		$this->add_responsive_control(
+			'comment_box_radius',
+			[
+				'label' => __( 'Border Radius', 'easy-elements' ),
+				'type'  => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-list li.comment .comment-body' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		// --- Avatar ---
+		$this->add_control(
+			'comment_avatar_heading',
+			[
+				'label' => __( 'Avatar', 'easy-elements' ),
+				'type'  => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'comment_avatar_size',
+			[
+				'label' => __( 'Size', 'easy-elements' ),
+				'type'  => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range' => [ 'px' => [ 'min' => 16, 'max' => 200 ] ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-author img.avatar' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'comment_avatar_radius',
+			[
+				'label' => __( 'Border Radius', 'easy-elements' ),
+				'type'  => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%' ],
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-author img.avatar' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Border::get_type(),
+			[
+				'name'     => 'comment_avatar_border',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-author img.avatar',
+			]
+		);
+
+		$this->end_controls_section();
+
+		/* ============================================================
+		 * Style: Comment Content ( author name, text, date, reply )
+		 * ============================================================ */
+		$this->start_controls_section(
+			'comment_content_style',
+			[
+				'label' => __( 'Comment Content', 'easy-elements' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		// --- Author name ---
+		$this->add_control(
+			'comment_author_heading',
+			[ 'label' => __( 'Author Name', 'easy-elements' ), 'type' => Controls_Manager::HEADING ]
+		);
+
+		$this->add_control(
+			'comment_author_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-author .fn, {{WRAPPER}} .eel-post-comments-widget .comment-author .fn a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'comment_author_hover_color',
+			[
+				'label' => __( 'Hover Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-author .fn a:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'comment_author_typography',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-author .fn, {{WRAPPER}} .eel-post-comments-widget .comment-author .fn a',
+			]
+		);
+
+		// --- Comment text ---
+		$this->add_control(
+			'comment_text_heading',
+			[ 'label' => __( 'Comment Text', 'easy-elements' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ]
+		);
+
+		$this->add_control(
+			'comment_text_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-content, {{WRAPPER}} .eel-post-comments-widget .comment-content p' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'comment_text_typography',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-content, {{WRAPPER}} .eel-post-comments-widget .comment-content p',
+			]
+		);
+
+		// --- Date / meta ---
+		$this->add_control(
+			'comment_meta_heading',
+			[ 'label' => __( 'Date', 'easy-elements' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ]
+		);
+
+		$this->add_control(
+			'comment_meta_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-metadata, {{WRAPPER}} .eel-post-comments-widget .comment-metadata a' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'comment_meta_hover_color',
+			[
+				'label' => __( 'Hover Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-metadata a:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'comment_meta_typography',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-metadata, {{WRAPPER}} .eel-post-comments-widget .comment-metadata a',
+			]
+		);
+
+		// --- Reply link ---
+		$this->add_control(
+			'comment_reply_heading',
+			[ 'label' => __( 'Reply Link', 'easy-elements' ), 'type' => Controls_Manager::HEADING, 'separator' => 'before' ]
+		);
+
+		$this->add_control(
+			'comment_reply_color',
+			[
+				'label' => __( 'Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-reply-link' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'comment_reply_hover_color',
+			[
+				'label' => __( 'Hover Color', 'easy-elements' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eel-post-comments-widget .comment-reply-link:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			\Elementor\Group_Control_Typography::get_type(),
+			[
+				'name' => 'comment_reply_typography',
+				'selector' => '{{WRAPPER}} .eel-post-comments-widget .comment-reply-link',
+			]
+		);
+
+		$this->end_controls_section();
+
 	}
 	
 
