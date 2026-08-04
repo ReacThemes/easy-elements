@@ -65,7 +65,11 @@ class Enqueue {
 		global $pagenow;
 		$screen = get_current_screen();
 		$dir = EASYELEMENTS_DIR_URL;
-		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.min.css', [], self::VERSION );
+		// Version the admin CSS by file modification time so updates bust the browser / server cache
+		// instead of being served stale under a constant version.
+		$admin_css_path = EASYELEMENTS_DIR_PATH . 'assets/css/admin/admin.min.css';
+		$admin_css_ver  = file_exists( $admin_css_path ) ? filemtime( $admin_css_path ) : self::VERSION;
+		wp_enqueue_style( 'e-e-elements-admin', $dir . 'assets/css/admin/admin.min.css', [], $admin_css_ver );
 		wp_enqueue_style( 'e-e-easy-custom-icons', $dir . 'assets/simplelineicons/css/simple-line-icons.css', [], self::VERSION );
 		wp_enqueue_style( 'e-e-easy-icons-font', $dir . 'includes/Admin/icons/css/easy-icons.css', [], self::VERSION );
 		wp_enqueue_style('e-e-admin-fonts-inter','https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',false, self::VERSION );

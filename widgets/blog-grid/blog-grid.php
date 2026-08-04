@@ -813,8 +813,31 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                 'label_off' => esc_html__( 'No', 'easy-elements' ),
                 'default' => 'yes',
             ]
-        );  
-        
+        );
+
+        $this->add_responsive_control(
+            'post_image_flex_wrap',
+            [
+                'label' => esc_html__( 'Flex Wrap', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'nowrap' => [
+                        'title' => esc_html__( 'No Wrap', 'easy-elements' ),
+                        'icon'  => 'eicon-flex eicon-nowrap',
+                    ],
+                    'wrap' => [
+                        'title' => esc_html__( 'Wrap', 'easy-elements' ),
+                        'icon'  => 'eicon-flex eicon-wrap',
+                    ],
+                ],
+                'default' => '',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item-inner' => 'flex-wrap: {{VALUE}};',
+                ],
+            ]
+        );
+
         $this->add_responsive_control(
             'post_image_alignment',
             [
