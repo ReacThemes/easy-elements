@@ -555,12 +555,14 @@ class Admin_Settings {
 
         wp_enqueue_media();
         
-        // Enqueue admin JavaScript
+        // Enqueue admin JavaScript ( versioned by file modification time so updates bust the cache ).
+        $easyel_admin_js_path = EASYELEMENTS_DIR_PATH . 'assets/js/admin.js';
+        $easyel_admin_js_ver  = file_exists( $easyel_admin_js_path ) ? filemtime( $easyel_admin_js_path ) : EASYELEMENTS_VER;
         wp_enqueue_script(
             'easy-elements-admin',
             EASYELEMENTS_DIR_URL . 'assets/js/admin.js',
             ['jquery'],
-            EASYELEMENTS_VER,
+            $easyel_admin_js_ver,
             true
         );
 
@@ -662,7 +664,16 @@ class Admin_Settings {
                 'docx_url'    => 'https://wpeasyelements.com/docs/image-carousel',
                 'is_pro'      => true,
                 'tab' => 'widget',
-            ],            
+            ],
+            'media_carousel' => [
+                'icon'        => 'easyelIcon-video',
+                'title'       => 'Media Carousel',
+                'description' => 'Image carousel where any item can add a video; images and videos open in one popup with prev/next. Supports any post type.',
+                'demo_url'    => 'https://wpeasyelements.com/video-carousel/',
+                'docx_url'    => 'https://wpeasyelements.com/docs/video-carousel',
+                'is_pro'      => true,
+                'tab' => 'widget',
+            ],
             'image_reveal' => [
                 'icon'        => 'easyelIcon-marquee-logo',
                 'title'       => 'Image Reveal',
