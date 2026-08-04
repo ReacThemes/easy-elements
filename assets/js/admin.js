@@ -551,8 +551,13 @@
                 $('.easyel-video-popup').on('click', function(e){
                     e.preventDefault();
                     var videoId = $(this).attr('href').split('v=')[1].split('&')[0];
-                    $videoContainer.html('<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>');
-                    $popup.fadeIn();
+                    // mute=1 lets the video autoplay ( browsers block autoplay with sound ). The iframe is
+                    // injected AFTER the popup is visible — YouTube will not autoplay in a hidden iframe, so
+                    // it would otherwise show its low-res, blurry paused thumbnail.
+                    var iframe = '<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&mute=1&rel=0&playsinline=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>';
+                    $popup.stop( true, true ).fadeIn( 200, function () {
+                        $videoContainer.html( iframe );
+                    });
                 });
 
                 $popup.on('click', '.easyel-popup-close, #easyel-popup-video-area', function(e){

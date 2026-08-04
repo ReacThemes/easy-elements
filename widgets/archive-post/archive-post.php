@@ -72,212 +72,6 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
 
     protected function register_controls() {
         $this->start_controls_section(
-            '_section_grid',
-            [
-                'label' => esc_html__( 'Posts Settings', 'easy-elements' ),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        $this->add_control(
-            'title_trim',
-            [
-                'label' => esc_html__( 'Title Trim Words', 'easy-elements' ),
-                'type' => Controls_Manager::NUMBER,
-                'default' => 10,
-                'min' => 1,
-                'max' => 100,
-                'description' => esc_html__('Limit number of words in the post title', 'easy-elements'),
-            ]
-        );
-
-
-        $this->add_control(
-            'show_excerpt',
-            [
-                'label' => esc_html__( 'Show Excerpt', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-                'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'default' => 'yes',
-            ]
-        );
-
-        $this->add_control(
-            'excerpt_trim',
-            [
-                'label' => esc_html__( 'Excerpt Trim Words', 'easy-elements' ),
-                'type' => Controls_Manager::NUMBER,
-                'default' => 20,
-                'min' => 5,
-                'max' => 200,
-                'description' => esc_html__('Limit number of words in the excerpt', 'easy-elements'),
-                'condition' => [
-                    'show_excerpt' => 'yes',
-                ]
-            ]
-        );
-
-        $this->add_control(
-           'title_tag',
-           [
-               'label' => esc_html__( 'Title HTML Tag', 'easy-elements' ),
-               'type' => Controls_Manager::SELECT,
-               'options' => [
-                   'h1' => 'H1',
-                   'h2' => 'H2',
-                   'h3' => 'H3',
-                   'h4' => 'H4',
-                   'h5' => 'H5',
-                   'h6' => 'H6',
-               ],
-               'default' => 'h3',
-           ]
-        );
-
-        $this->add_control(
-            'show_thumbnail',
-            [
-                'label' => esc_html__( 'Show Thumbnail', 'easy-elements' ),
-                'type' => Controls_Manager::SWITCHER,
-                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
-                'label_off' => esc_html__( 'No', 'easy-elements' ),
-                'default' => 'yes',
-            ]
-        );
-        
-
-        $this->add_group_control(
-           Group_Control_Image_Size::get_type(),
-           [
-               'name' => 'thumbnail',
-               // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
-               'exclude' => ['custom'],
-               'default' => 'medium',
-           ]
-        );
-
-        $this->add_responsive_control(
-            'image_border_radius',
-            [
-                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::DIMENSIONS,
-                'size_units' => [ 'px', '%' ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'post_image_height',
-            [
-                'label' => esc_html__( 'Image Height', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', 'em', '%' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 1000,
-                    ],
-                    'em' => [
-                        'min' => 0,
-                        'max' => 50,
-                    ],
-                    '%' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'height: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );       
-
-        $this->add_control(
-            'item_alignment',
-            [
-                'label' => __( 'Alignment', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => __( 'Left', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-left',
-                    ],
-                    'center' => [
-                        'title' => __( 'Center', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-center',
-                    ],
-                    'right' => [
-                        'title' => __( 'Right', 'easy-elements' ),
-                        'icon' => 'eicon-text-align-right',
-                    ],
-                ],
-                'default' => 'left',
-                'toggle' => true,
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'columns',
-            [
-                'label' => esc_html__( 'Select Columns', 'easy-elements' ),
-                'type' => Controls_Manager::SELECT,
-                'default' => '4',
-                'tablet_default' => '3',
-                'mobile_default' => '2',
-                'options' => [
-                    '1' => '1 Column',
-                    '2' => '2 Columns',
-                    '3' => '3 Columns',
-                    '4' => '4 Columns',
-                    '5' => '5 Columns',
-                    '6' => '6 Columns',
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap' => 
-                        'grid-template-columns: repeat({{VALUE}}, 1fr);',
-                ],
-            ]
-        );
-
-        $this->add_responsive_control(
-            'ar_flex_gap',
-            [
-                'label' => esc_html__( 'Column Spacing', 'easy-elements' ),
-                'type' => \Elementor\Controls_Manager::SLIDER,
-                'size_units' => [ 'px', 'em', 'rem' ],
-                'range' => [
-                    'px' => [
-                        'min' => 0,
-                        'max' => 100,
-                    ],
-                    'em' => [
-                        'min' => 0,
-                        'max' => 10,
-                    ],
-                    'rem' => [
-                        'min' => 0,
-                        'max' => 10,
-                    ],
-                ],
-                'default' => [
-                    'unit' => 'px',
-                    'size' => 30,
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .eel-post-grid-wrap' => 'gap: {{SIZE}}{{UNIT}};',
-                ],
-            ]
-        );
-
-        $this->end_controls_section();
-
-        $this->start_controls_section(
             '_section_grid_query',
             [
                 'label' => esc_html__( 'Query Settings', 'easy-elements' ),
@@ -382,6 +176,16 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
         }
 
         $this->add_control(
+            'posts_per_page',
+            [
+                'label' => esc_html__( 'Posts Per Page', 'easy-elements' ),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 6,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
             'offset',
             [
                 'label'       => esc_html__( 'Offset', 'easy-elements' ),
@@ -420,9 +224,231 @@ class Easyel_Free_Archive_Post__Widget extends \Elementor\Widget_Base {
             ]
         );
 
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            '_section_grid',
+            [
+                'label' => esc_html__( 'Posts Settings', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'title_trim',
+            [
+                'label' => esc_html__( 'Title Trim Words', 'easy-elements' ),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 10,
+                'min' => 1,
+                'max' => 100,
+                'description' => esc_html__('Limit number of words in the post title', 'easy-elements'),
+            ]
+        );
+
+
+        $this->add_control(
+            'show_excerpt',
+            [
+                'label' => esc_html__( 'Show Excerpt', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'excerpt_trim',
+            [
+                'label' => esc_html__( 'Excerpt Trim Words', 'easy-elements' ),
+                'type' => Controls_Manager::NUMBER,
+                'default' => 20,
+                'min' => 5,
+                'max' => 200,
+                'description' => esc_html__('Limit number of words in the excerpt', 'easy-elements'),
+                'condition' => [
+                    'show_excerpt' => 'yes',
+                ]
+            ]
+        );
+
+        $this->add_control(
+           'title_tag',
+           [
+               'label' => esc_html__( 'Title HTML Tag', 'easy-elements' ),
+               'type' => Controls_Manager::SELECT,
+               'options' => [
+                   'h1' => 'H1',
+                   'h2' => 'H2',
+                   'h3' => 'H3',
+                   'h4' => 'H4',
+                   'h5' => 'H5',
+                   'h6' => 'H6',
+               ],
+               'default' => 'h3',
+           ]
+        );
+
+        $this->add_control(
+            'item_alignment',
+            [
+                'label' => __( 'Alignment', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __( 'Left', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __( 'Center', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __( 'Right', 'easy-elements' ),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'left',
+                'toggle' => true,
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'columns',
+            [
+                'label' => esc_html__( 'Select Columns', 'easy-elements' ),
+                'type' => Controls_Manager::SELECT,
+                'default' => '4',
+                'tablet_default' => '3',
+                'mobile_default' => '2',
+                'options' => [
+                    '1' => '1 Column',
+                    '2' => '2 Columns',
+                    '3' => '3 Columns',
+                    '4' => '4 Columns',
+                    '5' => '5 Columns',
+                    '6' => '6 Columns',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 
+                        'grid-template-columns: repeat({{VALUE}}, 1fr);',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'ar_flex_gap',
+            [
+                'label' => esc_html__( 'Column Spacing', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                    'rem' => [
+                        'min' => 0,
+                        'max' => 10,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 30,
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap' => 'gap: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
 
         $this->end_controls_section();
 
+        $this->start_controls_section(
+            '_section_post_thumbnail',
+            [
+                'label' => esc_html__( 'Post Thumbnail', 'easy-elements' ),
+                'tab' => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'show_thumbnail',
+            [
+                'label' => esc_html__( 'Show Thumbnail', 'easy-elements' ),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => esc_html__( 'Yes', 'easy-elements' ),
+                'label_off' => esc_html__( 'No', 'easy-elements' ),
+                'default' => 'yes',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Image_Size::get_type(),
+            [
+                'name' => 'thumbnail',
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude
+                'exclude' => ['custom'],
+                'default' => 'medium',
+                'condition' => [
+                    'show_thumbnail' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'post_image_height',
+            [
+                'label' => esc_html__( 'Image Height', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::SLIDER,
+                'size_units' => [ 'px', 'em', '%' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                    ],
+                    'em' => [
+                        'min' => 0,
+                        'max' => 50,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'show_thumbnail' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'image_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'easy-elements' ),
+                'type' => \Elementor\Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eel-post-grid-wrap .grid-item img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'show_thumbnail' => 'yes',
+                ],
+            ]
+        );
+
+        $this->end_controls_section();
 
         $this->start_controls_section(
             '_section_meta',
