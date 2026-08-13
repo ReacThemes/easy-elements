@@ -252,7 +252,6 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 == Changelog ==
 
 = 1.5.4 – 30/07/26 =
-* Improved: popup builder  and jarallax and social
 * Fixed: Jarallax and social
 * Fixed: Mega menu update
 * Fixed: Advanced image issue fixes
