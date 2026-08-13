@@ -631,7 +631,7 @@
 		};
 
 		// Image widget parallax
-		var EasyJarallaxImage = function ($scope, $) {
+		var EasyJarallaxImage = function ($scope, $) {
 			if (typeof jarallax === 'undefined') { return; }
 			if (!$scope.hasClass('eele-has-jarallax-img-yes')) { return; }
 
@@ -640,7 +640,7 @@
 			var $img = $scope.find('.elementor-widget-container img').first();
 			if (!$img.length) {
 				$img = $scope.find('img').first();
-			}
+			}
 			if (!$img.length || !$img.attr('src')) { return; }
 
 			// jarallax uses the image as a background, so it must actually be loaded. Some widgets
@@ -741,7 +741,7 @@
 		// it never loops on its own DOM changes. Edit mode only — the front end uses the hooks.
 		if (elementorFrontend.isEditMode && elementorFrontend.isEditMode() && typeof MutationObserver !== 'undefined') {
 			var eelJarScan = function () {
-				var $found = $('.eele-has-jarallax-img-yes');
+				var $found = $('.eele-has-jarallax-img-yes');
 				$found.each(function () {
 					var $w = $(this);
 					if ($w.find('.eele-img-jarallax-wrap').length) return; // already done
@@ -1614,10 +1614,11 @@
 			return;
 		}
 
-		// Skip on mobile — the margin-top mutation on scroll causes layout
-		// shift that delays Elementor's IntersectionObserver, making motion
-		// fx widgets load late.
-		if (window.innerWidth < 768) return;
+		// The sticky header runs on mobile too, so topbar-sticky-hide behaves the same as on desktop.
+		// The old mobile bail existed because the scroll margin-top mutation caused a layout shift ( which
+		// delayed Elementor's IntersectionObserver / motion-fx widgets ). That mutation only happens while a
+		// topbar is being hidden, and the topbar height below is now taken ONLY when the topbar is actually
+		// visible — so a hidden mobile topbar makes no mutation at all, keeping motion-fx unaffected.
 
 		var header = $('header.easy-site-header');
 		var page = $('#page');
@@ -1632,7 +1633,10 @@
 
 		function updatePaddingAndMargin(scrollDirection, scroll) {
 			var headerHeight = header.outerHeight();
-			var topbarHeight = topbar.length ? topbar.outerHeight() : 0;
+			// Only offset the header by the topbar when it is actually visible. On mobile the topbar is
+			// commonly hidden ( display:none ), and a negative margin for a hidden topbar shifted the
+			// header out of place on scroll.
+			var topbarHeight = (topbar.length && topbar.is(':visible')) ? topbar.outerHeight() : 0;
 			var isTopSticky = header.hasClass('eel-fixed-top-sticky');
 
 			// page padding-top
