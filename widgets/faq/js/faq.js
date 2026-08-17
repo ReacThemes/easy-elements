@@ -3,6 +3,9 @@
     function handle_faq_($scope) {
         const $faqItems = $scope.find('.eel-faq-item');
         const duration = 300;
+        // When "Open All" is on, items start open and toggle independently
+        // (clicking one does not collapse the others).
+        const isOpenAll = $scope.find('.eel-faq-accordion').hasClass('eel-faq-open-all');
 
         $faqItems.each(function () {
             const $item = $(this);
@@ -21,14 +24,17 @@
             $question.on('click.faqToggle', function () {
                 const isActive = $item.hasClass('active');
 
-                // Close all other items
-                $faqItems.not($item).each(function () {
-                    var $other = $(this);
-                    if ($other.hasClass('active')) {
-                        $other.removeClass('active');
-                        $other.find('.eel-faq-answer').stop(true).slideUp(duration);
-                    }
-                });
+                // Close all other items (single-open accordion). Skipped for
+                // "Open All" so items can be toggled independently.
+                if ( ! isOpenAll ) {
+                    $faqItems.not($item).each(function () {
+                        var $other = $(this);
+                        if ($other.hasClass('active')) {
+                            $other.removeClass('active');
+                            $other.find('.eel-faq-answer').stop(true).slideUp(duration);
+                        }
+                    });
+                }
 
                 // Toggle current
                 if (isActive) {

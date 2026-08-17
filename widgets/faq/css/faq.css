@@ -81,14 +81,6 @@
   width: 100%;
 }
 
-.eel-faq-open-all .eel-faq-answer {
-  display: block !important;
-}
-
-.eel-faq-open-all .eel-faq-icon {
-  display: none !important;
-}
-
 @media screen and (max-width: 1024px) {
   body.sticky-enabled-overlap-faq {
     overflow-x: hidden !important;
