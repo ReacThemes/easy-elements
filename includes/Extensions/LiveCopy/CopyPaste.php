@@ -53,16 +53,16 @@ class CopyPaste {
             return;
         }
 
-        if ( function_exists( 'easyel_element_is_enabled' ) &&  easyel_element_is_enabled( 'enable_live_copy_paste' ) || ! easyel_premium_addon_active() ) { 
+        if ( easyel_premium_addon_active() && function_exists( 'easyel_element_is_enabled' ) && easyel_element_is_enabled( 'enable_live_copy_paste' ) ) {
 
             $element->start_controls_section(
                 'easy_live_copy_section',
                 [
-                    'label' => EASYEL_EXTENSION_BADGE . __( 'Live Copy Paste', 'easy-elements' ),
+                    'label' => __( 'Live Copy Paste', 'easy-elements' ),
                     'tab'   => \Elementor\Controls_Manager::TAB_ADVANCED,
                 ]
             );
-    
+
             $element->end_controls_section();
         }
     }
@@ -72,8 +72,8 @@ class CopyPaste {
     */
     public function easy_live_copy_register_controls( $element, $args ) {
         if(  ! easyel_premium_addon_active() ) {
-
-            HookControl::register_controls( $element, "live_copy_promo_key" );
+            // Free version: no locked "Pro" teaser controls.
+            return;
         } else {
 
             $pro_version = easyel_get_pro_clean_version();
