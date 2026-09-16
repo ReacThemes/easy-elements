@@ -565,6 +565,9 @@ header.eel-up-scroll {
   .easyel--elementor-template-mega-menu.sub-menu {
     width: 100% !important;
   }
+  .eel-nav-menu .menu-item-has-children > a:after {
+    display: none !important;
+  }
 }
 .easyel-mega--current-active .eel-nav-menu {
   display: block;
