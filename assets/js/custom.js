@@ -52,7 +52,10 @@
   	        slidesPerViewMobile = 1;
   	        centeredSlides = false;
   	    }
-  	    var paginationType = $slider.data('pagination') !== 'none' ? $slider.data('pagination') : false;
+  	    // Read with attr() ( not data() ) so the Elementor editor picks up a changed
+    // pagination type live instead of a value jQuery cached on first render.
+    var paginationValue = $slider.attr('data-pagination');
+    var paginationType = ( paginationValue && paginationValue !== 'none' ) ? paginationValue : false;
 	    var navigation = $slider.data('navigation') === true || $slider.data('navigation') === 'true';
 	    var effect = $slider.data('effect') || 'slide';
 	    var cubeShadow = $slider.data('cube-shadow') === true || $slider.data('cube-shadow') === 'true';

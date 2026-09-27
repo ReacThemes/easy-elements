@@ -666,7 +666,7 @@ class Admin_Settings {
                 'tab' => 'widget',
             ],
             'media_carousel' => [
-                'icon'        => 'easyelIcon-video',
+                'icon'        => 'easyelIcon-clients-logo-slider',
                 'title'       => 'Media Carousel',
                 'description' => 'Image carousel where any item can add a video; images and videos open in one popup with prev/next. Supports any post type.',
                 'demo_url'    => 'https://wpeasyelements.com/video-carousel/',
