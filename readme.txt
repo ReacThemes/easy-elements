@@ -251,10 +251,11 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 == Changelog ==
 
-= 1.5.4 – 30/07/26 =
+= 1.5.4 – 13/08/26 =
 * Fixed: Jarallax and social
 * Fixed: Mega menu update
 * Fixed: Advanced image issue fixes
+* Fixed: Sticky issue fixes.
 
 
 = 1.5.3 – 19/07/26 =
