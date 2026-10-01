@@ -49,7 +49,18 @@ foreach ($easyel_fields as $easyel_key => $easyel_data) {
                     $easyel_is_pro_enable = ! empty( $easyel_data['is_pro'] );
                     
                     $easyel_pro_locked    = $easyel_is_pro_enable && ! easyel_premium_addon_active();
+
+                    // Free version: never display locked Pro extensions (no trialware teaser).
+                    if ( $easyel_pro_locked ) {
+                        continue;
+                    }
+
                     $easyel_is_upcoming_enable = isset( $easyel_data['upcoming'] ) ? $easyel_data['upcoming'] : '';
+
+                    // Do not advertise "Upcoming" (not-yet-available) extensions.
+                    if ( $easyel_is_upcoming_enable ) {
+                        continue;
+                    }
                     $easyel_is_settings_enable = isset( $easyel_data['setting'] ) ? $easyel_data['setting'] : '';
                     $easyel_pro_widget    = $easyel_is_pro_enable ? ' easyel-pro-widget' : '';
                     $easyel_pro_class     = $easyel_pro_locked ? ' easyel-pro-enable' : '';

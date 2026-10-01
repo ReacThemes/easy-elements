@@ -1039,9 +1039,9 @@ class Easyel_Accordion_Widget extends \Elementor\Widget_Base {
 								<?php Icons_Manager::render_icon( $item_icon, [ 'aria-hidden' => 'true' ] ); ?>
 							</span>
 						<?php endif; ?>
-						<<?php echo esc_html( $title_tag ); ?> class="eel-accordion-title" tabindex="0">
+						<<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="eel-accordion-title" tabindex="0">
 							<?php echo esc_html( $title ); ?>
-						</<?php echo esc_html( $title_tag ); ?>>
+						</<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
 						<?php if ( $settings['show_icon'] === 'yes' ) : ?>
 						<span class="eel-accordion-icon eel-accordion-icon-open">
 							<?php

@@ -702,7 +702,7 @@ class Easyel_Navigation_Menu_Widget extends \Elementor\Widget_Base {
 			[
 				'name' => 'color_menu_item_m_typography',
 				'label' => esc_html__('Typography', 'easy-elements' ),
-				'selector' => '.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a',
+				'selector' => '.sidebar-on-mobile[data-nav-id="{{ID}}"] li.menu-item a, .sidebar-on-mobile[data-nav-id="{{ID}}"] li.easyel-mega--current-active .unicon-chevron-down::before',
 				'condition'    => [
 					'layout' => [ 'horizontal' ],
 				],

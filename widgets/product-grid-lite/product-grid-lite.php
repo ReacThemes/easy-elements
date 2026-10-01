@@ -1462,7 +1462,7 @@ class Easyel_Product_Grid_Lite_Widget extends Widget_Base {
 
 			printf(
 				'<%1$s class="eel-pgl-title"><a href="%2$s">%3$s</a></%1$s>',
-				esc_attr( $title_tag ),
+				esc_attr( easyel_escape_html_tag( $title_tag ) ),
 				esc_url( $permalink ),
 				esc_html( get_the_title() )
 			);

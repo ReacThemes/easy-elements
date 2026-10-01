@@ -807,7 +807,7 @@ class Easyel_Feature_List__Widget extends \Elementor\Widget_Base {
 
                     // Title
                     if ( ! empty( $item['fea_list_title'] ) ) {
-                        printf( '<%1$s class="eel-fea-list-title">%2$s</%1$s>', esc_attr($title_tag), wp_kses_post($item['fea_list_title']) );
+                        printf( '<%1$s class="eel-fea-list-title">%2$s</%1$s>', esc_attr( easyel_escape_html_tag( $title_tag ) ), wp_kses_post($item['fea_list_title']) );
                     }
 
                     // Description

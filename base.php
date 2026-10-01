@@ -145,6 +145,12 @@ final class Easyel_Elements_Elementor_Extension {
 
 	public function easyel_admin_promo_notice() {
 
+		// Only on this plugin's own admin screens, never across the whole dashboard.
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || false === strpos( (string) $screen->id, 'easy-elements' ) ) {
+			return;
+		}
+
 		// Already dismissed
 		if ( get_option( 'easyel_admin_promo_notice_dismissed2' ) ) {
 			return;

@@ -37,7 +37,13 @@ class EE_HFE_Default_Compat {
 			add_action( 'easy_header_before', [ Easy_Header_Footer_Elementor::class, 'get_before_header_content' ], 20 );
 		}
 
-		if ( easyel_easy_footer_enabled() || easyel_hfe_is_before_footer_enabled() ) {
+		// Only one plugin can close the document from `get_footer`. If Elementor
+		// Pro's theme builder has a footer of its own it renders that tail, so
+		// ours must not run as well — see easyel_hfe_location_owned_by_elementor_pro().
+		// The local checks come first so the Pro lookup is skipped entirely when
+		// there is nothing of ours to render.
+		if ( ( easyel_easy_footer_enabled() || easyel_hfe_is_before_footer_enabled() )
+			&& ! easyel_hfe_location_owned_by_elementor_pro( 'footer' ) ) {
 			// Replace footer.php template.
 			add_action( 'get_footer', [ $this, 'easy_override_footer' ] );
 		}

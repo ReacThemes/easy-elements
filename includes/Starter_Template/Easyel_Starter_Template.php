@@ -1750,7 +1750,7 @@ class Easyel_Starter_Template {
                         foreach ( $meta_keys as $key ) {
                             if ( isset( $data['metadata'][$key] ) && is_string( $data['metadata'][$key] ) ) {
                                 // Attempt to unserialize
-                                $unserialized = @unserialize( $data['metadata'][$key] );
+                                $unserialized = maybe_unserialize( $data['metadata'][$key] );
                                 if ( $unserialized !== false || $data['metadata'][$key] === 'b:0;' ) {
                                      $data['metadata'][$key] = $unserialized;
                                      $changed = true;

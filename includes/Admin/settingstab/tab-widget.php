@@ -41,9 +41,20 @@ foreach ( $available_elements as $easyel_key => $easyel_widget ) {
                 $easyel_is_pro_enable = isset($easyel_widget['is_pro']) && $easyel_widget['is_pro'];
                
                 $easyel_pro_locked = $easyel_is_pro_enable && ! easyel_premium_addon_active();
+
+                // Free version: never display locked Pro widgets (no trialware teaser).
+                if ( $easyel_pro_locked ) {
+                    continue;
+                }
+
                 $easyel_pro_widget = $easyel_is_pro_enable ? 'easyel-pro-widget' : '';
                 $easyel_pro_class  = $easyel_pro_locked ? ' easyel-pro-enable' : '';
                 $easyel_is_upcoming_enable = isset( $easyel_widget['upcoming'] ) ? $easyel_widget['upcoming'] : '';
+
+                // Do not advertise "Upcoming" (not-yet-available) widgets.
+                if ( $easyel_is_upcoming_enable ) {
+                    continue;
+                }
 
                 // Pro-locked widgets must never appear enabled when the Pro plugin is inactive.
                 $easyel_is_checked = ! $easyel_pro_locked && '1' === (string) $easyel_enabled;

@@ -117,6 +117,11 @@ final class EasyelExport {
             wp_die( esc_html__( 'Invalid request.', 'easy-elements' ) );
         }
 
+        // A post-scoped nonce is not authorization: any logged-in user can mint one.
+        if ( ! current_user_can( 'edit_post', $post_id ) ) {
+            wp_die( esc_html__( 'You are not allowed to export this item.', 'easy-elements' ) );
+        }
+
         $elementor_data = get_post_meta( $post_id, '_elementor_data', true );
 
         if ( empty( $elementor_data ) ) {

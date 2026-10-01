@@ -29,6 +29,9 @@ class QueryHelper {
 
     public function get_posts_by_query() {
         check_ajax_referer('easyel_autocomplete_nonce', 'security');
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( array( 'message' => 'You are not allowed to do this.' ), 403 );
+        }
 
         $search = isset($_POST['q']) ? sanitize_text_field( wp_unslash($_POST['q']) ) : '';
         $post_type = isset($_POST['post_type']) ? sanitize_text_field( wp_unslash($_POST['post_type']) ) : 'post';
@@ -110,6 +113,9 @@ class QueryHelper {
     public function get_posts_title_by_id() {
 
         check_ajax_referer('easyel_autocomplete_nonce', 'security');
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( array( 'message' => 'You are not allowed to do this.' ), 403 );
+        }
 
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $raw_ids = $_POST['id'] ?? [];
@@ -179,6 +185,9 @@ class QueryHelper {
     public function get_taxonomies_by_query() {
 
         check_ajax_referer('easyel_autocomplete_nonce', 'security');
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( array( 'message' => 'You are not allowed to do this.' ), 403 );
+        }
         $search = isset($_POST['q']) ? sanitize_text_field( wp_unslash($_POST['q']) ) : '';
 
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
@@ -199,6 +208,9 @@ class QueryHelper {
     public function get_taxonomies_title_by_id() {
 
         check_ajax_referer('easyel_autocomplete_nonce', 'security');
+        if ( ! current_user_can( 'edit_posts' ) ) {
+            wp_send_json_error( array( 'message' => 'You are not allowed to do this.' ), 403 );
+        }
 
         // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
         $raw_ids = $_POST['id'] ?? [];

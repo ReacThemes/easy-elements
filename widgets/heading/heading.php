@@ -1691,7 +1691,7 @@ class Easyel_Heading_Widget extends \Elementor\Widget_Base {
 
 				printf(
 					'<%1$s class="%2$s" %3$s>%4$s</%1$s>',
-					esc_html( $tag ),
+					esc_attr( easyel_escape_html_tag( $tag ) ),
 					esc_attr( $tag_class ),
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					$this->get_render_attribute_string( 'title' ),

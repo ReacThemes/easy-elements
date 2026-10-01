@@ -868,7 +868,7 @@ class Easyel_Contact_Box__Widget extends \Elementor\Widget_Base {
 
     protected function render_title($title, $tag) {
         if (!empty($title)) {
-            printf('<%1$s class="contact-box-title">%2$s</%1$s>', esc_attr($tag), esc_html($title));
+            printf('<%1$s class="contact-box-title">%2$s</%1$s>', esc_attr( easyel_escape_html_tag( $tag ) ), esc_html($title));
         }
     }
 

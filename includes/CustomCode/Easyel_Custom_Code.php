@@ -16,11 +16,8 @@ class Easyel_Custom_Code {
 	}
 
 	private function __construct() {
-
-		if( is_admin() && ! defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) ) {
-			add_action( 'admin_menu', [ $this, 'easyel_custom_code_menu' ], 20 );
-			add_action( 'admin_enqueue_scripts', [ $this, 'easy_custom_code_assets' ] );
-		}
+		// The Custom Code manager is provided by the Easy Elements Pro add-on.
+		// The free version does not register a locked "Upgrade to Pro" teaser page.
 	}
 
 	public function easy_custom_code_assets( $hook ) {

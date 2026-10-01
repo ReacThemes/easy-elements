@@ -495,15 +495,15 @@ class Easyel_Page_Title_Widget extends \Elementor\Widget_Base {
 		<div class="eel-page-title-wrapper eel-title-size-<?php echo esc_attr($title_size); ?> eel-border-position-<?php echo esc_attr($border_position); ?>">
 			
 		<?php if ( isset( $settings['custom_title_show_hide']) && !empty( $settings['custom_title_show_hide'] ) && $settings['custom_title_show_hide'] === 'yes' ){ ?>
-			<<?php echo esc_attr($tag); ?> class="eel-page-title">
+			<<?php echo esc_attr( easyel_escape_html_tag( $tag ) ); ?> class="eel-page-title">
 				<?php if ($border_show_hide == 'yes') { ?>
 					<span class="eel-border-left"></span>
 				<?php } ?>
 				<?php echo wp_kses_post($title); ?>
-			</<?php echo esc_attr($tag); ?>>
+			</<?php echo esc_attr( easyel_escape_html_tag( $tag ) ); ?>>
 		<?php } ?>
 			<?php if ($heading_title): ?>
-				<<?php echo esc_attr($heading_title_tag); ?> class="eel-heading-title"><?php echo wp_kses_post($processed_heading_title); ?></<?php echo esc_attr($heading_title_tag); ?>>
+				<<?php echo esc_attr( easyel_escape_html_tag( $heading_title_tag ) ); ?> class="eel-heading-title"><?php echo wp_kses_post($processed_heading_title); ?></<?php echo esc_attr( easyel_escape_html_tag( $heading_title_tag ) ); ?>>
 			<?php endif; ?>
 			
 			<?php if ($description): ?>
