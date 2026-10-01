@@ -2698,9 +2698,9 @@ class Easyel_Blog_Grid__Widget extends \Elementor\Widget_Base {
                             <div class="ee--blog-content eel-content--<?php echo esc_attr( $style_transparent ); ?>">
                                 <?php if ( 'up_title' === $settings['meta_position'] ) : $this->render_blog_meta( $settings ); endif; ?>
                                 
-                                <<?php echo esc_attr( $title_tag ); ?> class="ee--blog-title">
+                                <<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="ee--blog-title">
                                     <a href="<?php the_permalink(); ?>"><?php echo esc_html( $trimmed_title ); ?></a>
-                                </<?php echo esc_attr( $title_tag ); ?>>
+                                </<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
 
                                 <?php if ( 'below_title' === $settings['meta_position'] ) : $this->render_blog_meta( $settings ); endif; ?>
                                 

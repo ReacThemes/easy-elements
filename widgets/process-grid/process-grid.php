@@ -586,9 +586,9 @@ class Easyel_Process_Grid_Widget extends \Elementor\Widget_Base {
                             ?>
                             <?php if ( ! empty( $item['_title'] ) ) :
                                 $title_tag = isset( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3'; ?>
-                                <<?php echo esc_attr( $title_tag ); ?> class="icon-box-title">
+                                <<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="icon-box-title">
                                     <?php echo wp_kses_post( $item['_title'] ); ?>
-                                </<?php echo esc_attr( $title_tag ); ?>>
+                                </<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
                             <?php endif; ?>
 
                             <?php if ( ! empty( $item['_description'] ) ) : ?>

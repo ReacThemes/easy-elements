@@ -2,9 +2,9 @@
 Contributors: themewant
 Tags: elementor, elementor widgets, custom elements, elementor addons, page builder
 Requires at least: 6.3
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.4
+Stable tag: 1.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -250,6 +250,14 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 
 
 == Changelog ==
+
+= 1.5.5 - 1 Oct 2026 =
+* Security: Added capability checks to the Mega Menu AJAX actions. Previously any logged-in user could delete posts, create templates or rewrite menu settings.
+* Security: SVG uploads are limited to administrators and no longer bypass WordPress's own file-content check.
+* Security: The Duplicate and Export Elementor JSON actions now verify the user may edit the post, closing an information-disclosure gap.
+* Security: The Elementor autocomplete requests require edit permission.
+* Security: Every "Title HTML Tag" option is validated against an allowlist before output.
+* Fixed: The promotional notice now appears only on the plugin's own admin screens.
 
 = 1.5.4 – 30/07/26 =
 * Fixed: Jarallax and social

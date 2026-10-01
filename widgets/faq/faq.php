@@ -870,9 +870,9 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				?>
 				<div class="eel-faq-item <?php echo esc_attr( $is_active ); ?>">
 					<div class="eel-faq-question">
-						<<?php echo esc_html( $title_tag ); ?> class="eel-faq-title" tabindex="0">
+						<<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="eel-faq-title" tabindex="0">
 							<?php echo esc_html( $title ); ?>
-						</<?php echo esc_html( $title_tag ); ?>>
+						</<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
 						<span class="eel-faq-icon eel-faq-icon-open">
 							<?php
 								if ( ! empty( $icon_open ) && ! empty( $icon_open['value'] ) ) {

@@ -92,6 +92,11 @@ final class EasyelDuplicator {
 			wp_die('Invalid request.');
 		}
 
+		// A post-scoped nonce is not authorization: any logged-in user can mint one.
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_die( esc_html__( 'You are not allowed to duplicate this item.', 'easy-elements' ) );
+		}
+
 		$original = get_post($post_id);
 
 		if ( ! $original || 'trash' === $original->post_status ) {

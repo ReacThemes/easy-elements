@@ -167,7 +167,7 @@ class Easyel_Free_Post_Title_Widget extends \Elementor\Widget_Base {
 		$post_url = get_permalink();
 		?>
 
-		<<?php echo esc_attr( $tag ); ?>
+		<<?php echo esc_attr( easyel_escape_html_tag( $tag ) ); ?>
 			class="eel-post-title"
 			style="text-align:<?php echo esc_attr( $align ); ?>;">
 
@@ -179,7 +179,7 @@ class Easyel_Free_Post_Title_Widget extends \Elementor\Widget_Base {
 				<?php echo esc_html( $title ); ?>
 			<?php endif; ?>
 
-		</<?php echo esc_attr( $tag ); ?>>
+		</<?php echo esc_attr( easyel_escape_html_tag( $tag ) ); ?>>
 
 		<?php
 

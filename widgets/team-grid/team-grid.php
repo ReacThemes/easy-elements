@@ -1770,7 +1770,7 @@ $this->end_controls_section();
                 $unique_id = uniqid('eel_team_');
 
                 $title_tag = isset( $settings['title_tag'] ) ? $settings['title_tag'] : 'h4';
-                $name = sprintf( '<%1$s class="eel-name">%2$s</%1$s>', esc_attr( $title_tag ), esc_html( $settings['_name'] ));
+                $name = sprintf( '<%1$s class="eel-name">%2$s</%1$s>', esc_attr( easyel_escape_html_tag( $title_tag ) ), esc_html( $settings['_name'] ));
                 $designation = $settings['designation'] ?? '';
                 $details = $settings['details'] ?? '';
                 ?>
