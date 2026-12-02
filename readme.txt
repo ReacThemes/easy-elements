@@ -263,6 +263,7 @@ Free version includes Logo Grid & Pro version includes Logo Slider.
 * Fixed: Jarallax and social
 * Fixed: Mega menu update
 * Fixed: Advanced image issue fixes
+* Fixed: Sticky issue fixes.
 
 
 = 1.5.3 – 19/07/26 =
