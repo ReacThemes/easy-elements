@@ -470,12 +470,12 @@ class Easyel_Process_lists_Widget extends \Elementor\Widget_Base {
                 <div class="eel-process-wrap">                
                     <?php if ( ! empty( $settings['process_title'] ) ) :
                         $title_tag = isset( $settings['title_tag'] ) ? $settings['title_tag'] : 'h3'; ?>
-                        <<?php echo esc_attr( $title_tag ); ?> class="icon-box-title">
+                        <<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="icon-box-title">
                         <?php 
                                 $allowed_tags = wp_kses_allowed_html('post'); 
                                 echo wp_kses( $settings['process_title'], $allowed_tags );
                             ?>
-                        </<?php echo esc_attr( $title_tag ); ?>>
+                        </<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
                     <?php endif; ?>
 
                     <?php if ( ! empty( $settings['_description'] ) ) : ?>

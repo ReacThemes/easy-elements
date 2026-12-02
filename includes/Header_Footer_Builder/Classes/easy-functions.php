@@ -10,6 +10,41 @@ use Easyel\EasyElements\Header_Footer_Builder\Classes\Easy_Header_Footer_Element
  */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+/**
+ * Whether another Elementor theme builder already owns a core location.
+ *
+ * Elementor Pro (and forks such as PRO Elements) take over the document tail
+ * from `get_footer` the same way this plugin does, but register later — on
+ * `template_redirect` rather than `wp`. Ours would run first, print
+ * `wp_footer()` and close `</body></html>`, and everything the other builder
+ * prints afterwards would land outside the document. When it has a template of
+ * its own for the location, step aside and let it render.
+ *
+ * @since 1.0.0
+ * @param string $location Elementor core location, e.g. 'footer'.
+ * @return bool
+ */
+// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+function easyel_hfe_location_owned_by_elementor_pro( $location ) {
+	$owned = false;
+
+	if ( class_exists( '\ElementorPro\Modules\ThemeBuilder\Module' ) ) {
+		$module = \ElementorPro\Modules\ThemeBuilder\Module::instance();
+
+		if ( is_object( $module ) && method_exists( $module, 'get_conditions_manager' ) ) {
+			$conditions = $module->get_conditions_manager();
+
+			if ( is_object( $conditions ) && method_exists( $conditions, 'get_documents_for_location' ) ) {
+				$documents = $conditions->get_documents_for_location( $location );
+				$owned     = ! empty( $documents );
+			}
+		}
+	}
+
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+	return (bool) apply_filters( 'easyel_hfe_location_owned_by_elementor_pro', $owned, $location );
+}
+
 // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
 function easyel_easy_header_enabled() {
 	$header_id = Easy_Header_Footer_Elementor::get_settings( 'type_header', '' );

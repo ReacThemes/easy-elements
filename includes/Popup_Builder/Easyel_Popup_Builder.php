@@ -16,11 +16,8 @@ class Easyel_Popup_Builder {
 	}
 
 	private function __construct() {
-
-		if( is_admin() && ! defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) ) {
-			add_action( 'admin_menu', [ $this, 'easyel_popup_builder_menu' ], 20 );
-			add_action( 'admin_enqueue_scripts', [ $this, 'easyel_popup_builder_assets' ] );
-		}
+		// The Popup Builder is provided by the Easy Elements Pro add-on.
+		// The free version does not register a locked "Upgrade to Pro" teaser page.
 	}
 
 	public function easyel_popup_builder_assets( $hook ) {

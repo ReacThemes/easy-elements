@@ -618,8 +618,33 @@ if ( ! function_exists( 'easyel_get_license_activate_url' ) ) {
     }
 }
 
+if ( ! function_exists( 'easyel_escape_html_tag' ) ) {
+	/**
+	 * Return a value that is safe to write as an HTML tag name.
+	 *
+	 * A tag name cannot be made safe by escaping -- it is whitespace sensitive, so
+	 * anything after the first space becomes an attribute. Only an allowlist works.
+	 * A valid tag is returned unchanged, so legitimate output does not change.
+	 *
+	 * @param mixed  $tag      The stored tag name.
+	 * @param string $fallback Tag to use when $tag is not allowed.
+	 * @return string
+	 */
+	function easyel_escape_html_tag( $tag, $fallback = 'div' ) {
+		if ( class_exists( '\Elementor\Utils' ) && method_exists( '\Elementor\Utils', 'validate_html_tag' ) ) {
+			return \Elementor\Utils::validate_html_tag( $tag );
+		}
+		$allowed = array( 'article', 'aside', 'div', 'footer', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'header', 'main', 'nav', 'p', 'section', 'span' );
+		$tag = is_scalar( $tag ) ? strtolower( trim( (string) $tag ) ) : '';
+		return in_array( $tag, $allowed, true ) ? $tag : $fallback;
+	}
+}
+
 if ( ! function_exists( 'easyel_enable_svg_upload' ) ) {
     function easyel_enable_svg_upload( $mimes ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return $mimes;
+        }
         $mimes['svg']  = 'image/svg+xml';
         $mimes['svgz'] = 'image/svg+xml';
         return $mimes;
@@ -629,6 +654,9 @@ if ( ! function_exists( 'easyel_enable_svg_upload' ) ) {
 
 if ( ! function_exists( 'easyel_fix_svg_filetype' ) ) {
     function easyel_fix_svg_filetype( $data, $file, $filename, $mimes ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return $data;
+        }
         $ext = pathinfo( $filename, PATHINFO_EXTENSION );
         if ( strtolower( $ext ) === 'svg' || strtolower( $ext ) === 'svgz' ) {
             $data['ext']  = 'svg';
@@ -641,6 +669,9 @@ if ( ! function_exists( 'easyel_fix_svg_filetype' ) ) {
 
 if ( ! function_exists( 'easyel_handle_sideload_svg' ) ) {
     function easyel_handle_sideload_svg( $file ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return $file;
+        }
         $ext = pathinfo( $file['name'], PATHINFO_EXTENSION );
         if ( strtolower( $ext ) === 'svg' || strtolower( $ext ) === 'svgz' ) {
             $file['type'] = 'image/svg+xml';

@@ -24,8 +24,6 @@ class Admin_Settings {
         add_action( 'easyel_scroll_top_popup', array( $this, 'easyel_scroll_top_popup_callback' ), 7 );
         add_action( 'easyel_preloader_popup', array( $this, 'easyel_preloader_popup_callback' ), 8 );
 
-        add_action( "admin_footer", array( $this,"easyel_settings_toggle_popup_modal" ) );
-
         $this->easyel_settings_ajax();
        
     }
@@ -117,15 +115,18 @@ class Admin_Settings {
             );
         }
 
-        // Upload Custom Fonts Submenu
-        add_submenu_page(
-            'easy-elements-dashboard',
-            __('Upload Custom Fonts', 'easy-elements'),
-            __('Upload Custom Fonts', 'easy-elements'),
-            'manage_options',
-            'easyel-custom-fonts',
-            array( $this, 'easyel_custom_fonts_page_html' )
-        );
+        // Upload Custom Fonts Submenu (Pro feature). The free version does not
+        // register a locked "Upgrade to Pro" teaser page.
+        if ( defined( 'EASY_ELEMENTS_PRO_ACTIVE' ) && EASY_ELEMENTS_PRO_ACTIVE ) {
+            add_submenu_page(
+                'easy-elements-dashboard',
+                __('Upload Custom Fonts', 'easy-elements'),
+                __('Upload Custom Fonts', 'easy-elements'),
+                'manage_options',
+                'easyel-custom-fonts',
+                array( $this, 'easyel_custom_fonts_page_html' )
+            );
+        }
 
         // Off Canvas Submenu
         add_submenu_page(
@@ -146,46 +147,9 @@ class Admin_Settings {
 
     }
 
-    public function easyel_settings_toggle_popup_modal( ) { ?>
-
-        <div id="easyel-admin-toggle-pro-upgrade-modal" class="easyel-admin-toggle-pro-modal" style="display:none;">
-            <div class="easyel-admin-toggle-pro-modal-overlay"></div>
-
-            <div class="easyel-admin-toggle-pro-modal-content">
-                <button class="easyel-admin-toggle-pro-modal-close">×</button>
-
-                <span class="easyel-admin-toggle-pro-badge">PRO</span>
-
-                <h2>Unlock the PRO Features 🚀</h2>
-
-                <p>
-                    This widget is available in <strong>Easy Elements Pro</strong>.
-                    Upgrade now to unlock advanced widgets, premium features, and priority support.
-                </p>
-
-                <ul class="easyel-admin-toggle-pro-feature-list">
-                    <li> ✔ Advanced Elementor Widgets </li>
-                    <li> ✔ Premium Effects & Controls </li>
-                    <li> ✔ Faster Performance </li>
-                    <li> ✔ Priority Support </li>
-                </ul>
-
-                <div class="easyel-admin-toggle-pro-actions">
-                    <a href="https://wpeasyelements.com/pricing/"
-                    target="_blank"
-                    class="easyel-admin-toggle-pro-upgrade-btn">
-                        Upgrade to Pro
-                    </a>
-
-                    <button class="easyel-admin-toggle-pro-modal-cancel">
-                        Maybe Later
-                    </button>
-                </div>
-            </div>
-        </div>
-
-
-    <?php }
+    public function easyel_settings_toggle_popup_modal( ) {
+        // The free version does not display a locked "Pro" upgrade modal.
+    }
 
     public function easyel_enqueue_upgrade_menu_assets() {
 
@@ -482,8 +446,10 @@ class Admin_Settings {
                                         <h1 class="easyel-dashboard-heading"><?php esc_html_e('Widgets','easy-elements');?></h1>
                                         <div class="easyel-widget-filter-button">
                                             <button type="button" id="easyel_all" class="easyel-action-btn active" data-filter="easyel_all"><?php esc_html_e('All', 'easy-elements'); ?></button>
+                                            <?php if ( easyel_premium_addon_active() ) : ?>
                                             <button type="button" id="easyel_free" class="easyel-action-btn" data-filter="easyel_free"><?php esc_html_e('Free', 'easy-elements'); ?></button>
                                             <button type="button" id="easyel_pro" class="easyel-action-btn" data-filter="easyel_pro"><?php esc_html_e('Pro', 'easy-elements'); ?></button>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
                                     <div class="easyel-widget-search-enable">
@@ -666,7 +632,7 @@ class Admin_Settings {
                 'tab' => 'widget',
             ],
             'media_carousel' => [
-                'icon'        => 'easyelIcon-video',
+                'icon'        => 'easyelIcon-clients-logo-slider',
                 'title'       => 'Media Carousel',
                 'description' => 'Image carousel where any item can add a video; images and videos open in one popup with prev/next. Supports any post type.',
                 'demo_url'    => 'https://wpeasyelements.com/video-carousel/',
@@ -1820,14 +1786,6 @@ class Admin_Settings {
             'blog-page'       => __( 'Blog Page', 'easy-elements' ),
         ];
 
-        if ( ! apply_filters( 'easyel/pro_enabled', false ) ) {
-            foreach ( $display_options as $key => $label ) {
-                if ( $key !== 'global' ) {
-                    $display_options[ $key ] = $label . ' (Pro)';
-                }
-            }
-        }
-
         $pages = get_pages();
 
         ?>
@@ -1872,6 +1830,13 @@ class Admin_Settings {
 
                             <div class="easyel-checkbox-group">
                                 <?php foreach ( $display_options as $key => $label ) : ?>
+                                    <?php
+                                        // Page-specific targeting is a Pro option; the free version
+                                        // only offers the global display and hides the rest.
+                                        if ( ! apply_filters( 'easyel/pro_enabled', false ) && $key !== 'global' ) {
+                                            continue;
+                                        }
+                                    ?>
                                     <label class="easyel-checkbox-item">
                                         <input type="checkbox"
                                             name="reading_progressbar_display[]"
@@ -1883,11 +1848,6 @@ class Admin_Settings {
                                                     checked( true );
                                                 }
                                             ?>
-                                            <?php
-                                                if ( ! apply_filters( 'easyel/pro_enabled', false ) && $key !== 'global' ) {
-                                                    echo ' disabled';
-                                                }
-                                            ?>
                                         >
                                         <?php echo esc_html( $label ); ?>
                                     </label>
@@ -1895,6 +1855,7 @@ class Admin_Settings {
                             </div>
                         </div>
 
+                        <?php if ( apply_filters( 'easyel/pro_enabled', false ) ) : // Page-specific targeting is a Pro option. ?>
                         <!-- Specific Page Select -->
                         <div class="easyel-reading-progressbar-item">
                             <span class="easy-field-label"><?php esc_html_e( 'Specific Page', 'easy-elements' ); ?></span>
@@ -1903,7 +1864,6 @@ class Admin_Settings {
                                     class="easyel-readingprogress-barselect2"
                                     name="reading_progressbar_specific_page[]"
                                     multiple
-                                    <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) echo 'disabled'; ?>
                                 >
                                     <option value=""><?php esc_html_e( 'Select a page', 'easy-elements' ); ?></option>
                                     <?php foreach( $pages as $page ): ?>
@@ -1921,11 +1881,9 @@ class Admin_Settings {
                                     <?php endforeach; ?>
                                 </select>
 
-                                <?php if ( ! apply_filters( 'easyel/pro_enabled', false ) ) : ?>
-                                    <p class="easyel-pro-notice"><?php esc_html_e( 'Available in Pro.', 'easy-elements' ); ?></p>
-                                <?php endif; ?>
                             </div>
                         </div>
+                        <?php endif; ?>
 
 
                         <div class="easyel-reading-progressbar-item">

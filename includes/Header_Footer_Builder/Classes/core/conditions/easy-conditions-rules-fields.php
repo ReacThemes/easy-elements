@@ -1365,7 +1365,7 @@ class EASY_EHF_Target_Rules_Fields {
 		}
 
 		foreach ( $all_headers as $header ) {
-			$location_rules = unserialize( $header->meta_value );
+			$location_rules = maybe_unserialize( $header->meta_value );
 
 			if ( is_array( $location_rules ) && isset( $location_rules['rule'] ) ) {
 				foreach ( $location_rules['rule'] as $key => $rule ) {

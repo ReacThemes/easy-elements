@@ -490,7 +490,7 @@ class Easyel_Copyright_Widget extends Widget_Base {
 
 		printf(
 			'<%1$s class="eel-copyright">%2$s</%1$s>',
-			esc_attr( $tag ),
+			esc_attr( easyel_escape_html_tag( $tag ) ),
 			wp_kses( $output, $allowed_html ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		);
 	}

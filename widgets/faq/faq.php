@@ -857,8 +857,12 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 		?>
 
 		<div class="eel-faq-accordion <?php echo esc_attr( $open_all_class ); ?> <?php echo esc_attr( $enable_sticky ); ?>" id="<?php echo esc_attr( $this->get_id() ); ?>">
-			<?php foreach ( $settings['faq_items'] as $index => $item ) :
-				$is_active = ( ! empty( $item['active_toggle'] ) && $item['active_toggle'] === 'yes' ) ? 'active' : '';
+			<?php
+			$open_all = ( isset( $settings['open_all_toggle'] ) && $settings['open_all_toggle'] === 'yes' );
+			foreach ( $settings['faq_items'] as $index => $item ) :
+				// Open All starts every item expanded, but the item stays toggleable
+				// (the "active" class drives both the JS toggle and the open/close icon).
+				$is_active = ( $open_all || ( ! empty( $item['active_toggle'] ) && $item['active_toggle'] === 'yes' ) ) ? 'active' : '';
 				$title = isset( $item['title'] ) ? $item['title'] : '';
 				$description = isset( $item['description'] ) ? $item['description'] : '';
 				$icon_open = isset( $settings['icon_open'] ) ? $settings['icon_open'] : array();
@@ -866,9 +870,9 @@ class Easyel_FAQ_Accordion_Widget extends \Elementor\Widget_Base {
 				?>
 				<div class="eel-faq-item <?php echo esc_attr( $is_active ); ?>">
 					<div class="eel-faq-question">
-						<<?php echo esc_html( $title_tag ); ?> class="eel-faq-title" tabindex="0">
+						<<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?> class="eel-faq-title" tabindex="0">
 							<?php echo esc_html( $title ); ?>
-						</<?php echo esc_html( $title_tag ); ?>>
+						</<?php echo esc_attr( easyel_escape_html_tag( $title_tag ) ); ?>>
 						<span class="eel-faq-icon eel-faq-icon-open">
 							<?php
 								if ( ! empty( $icon_open ) && ! empty( $icon_open['value'] ) ) {
